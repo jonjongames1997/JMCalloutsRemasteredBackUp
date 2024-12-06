@@ -40,7 +40,15 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("JM Callouts Remastered Log: First Amendment Auditor callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
-            Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+           
+            if (Settings.HelpMessages == true)
+            {
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
+            }
+            else
+            {
+                Settings.HelpMessages = false;
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_First_Amendment_Auditor_Callout_Audio_2");
 
@@ -49,7 +57,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect.BlockPermanentEvents = true;
 
             suspectBlip = suspect.AttachBlip();
-            suspectBlip.Color = System.Drawing.Color.AliceBlue;
+            suspectBlip.Color = System.Drawing.Color.Red;
             suspectBlip.IsRouteEnabled = true;
 
             securityOfficer = new Ped("s_m_m_security_01", securitySpawnpoint, securityHeading);
@@ -58,7 +66,7 @@ namespace JMCalloutsRemastered.Callouts
             securityOfficer.BlockPermanentEvents = true;
 
             securityBlip = securityOfficer.AttachBlip();
-            securityBlip.Color = System.Drawing.Color.Cornsilk;
+            securityBlip.Color = System.Drawing.Color.Green;
 
             if (suspect.IsMale)
                 malefemale = "Sir";
@@ -94,11 +102,11 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
 
-            if(MainPlayer.DistanceTo(suspect) <= 10f)
+            if(MainPlayer.DistanceTo(suspect) <= 5f)
             {
-                if (Settings.HelpMessages)
+                if (Settings.HelpMessages == true)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~to talk to Suspect. ~y~Approach with caution.", false);
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~to talk to Suspect. ~y~Approach with caution.");
                 }
                 else
                 {
@@ -167,7 +175,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if(MainPlayer.DistanceTo(securityOfficer) <= 10f)
+            if (MainPlayer.DistanceTo(securityOfficer) <= 5f)
             {
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
@@ -228,31 +236,33 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead)
             {
+                if (suspect) suspect.Dismiss();
+                if (securityOfficer) securityOfficer.Dismiss();
+                if (suspectBlip) suspectBlip.Delete();
+                if (securityBlip) securityBlip.Delete();
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+
+                Game.LogTrivial("[LOG]: JM Callouts Remastered - First Amendment Auditor is Code 4!");
                 End();
             }
 
             if (Game.IsKeyDown(Settings.EndCall))
             {
+                if (suspect) suspect.Dismiss();
+                if (securityOfficer) securityOfficer.Dismiss();
+                if (suspectBlip) suspectBlip.Delete();
+                if (securityBlip) securityBlip.Delete();
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+
+                Game.LogTrivial("[LOG]: JM Callouts Remastered - First Amendment Auditor is Code 4!");
                 End();
             }
 
             base.Process();
         }
-
-        public override void End()
-        {
-            if (suspect) suspect.Dismiss();
-            if (securityOfficer) securityOfficer.Dismiss();
-            if (suspectBlip) suspectBlip.Delete();
-            if (securityBlip) securityBlip.Delete();
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-
-
-            Game.LogTrivial("[LOG]: JM Callouts Remastered - First Amendment Auditor is Code 4!");
-
-            base.End();
-        }
-
     }
 }
