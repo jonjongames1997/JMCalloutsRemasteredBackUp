@@ -60,7 +60,16 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("JM Callouts Remastered [LOG]: Person on the highway callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~y~Person On The Highway", "~b~Dispatch~w~: The suspect has been spotted. Respond ~r~Code 2~w~.");
-            Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+            
+            if (Settings.HelpMessages == true)
+            {
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
+            }
+            else
+            {
+                Settings.HelpMessages = false;
+            }
+            
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", spawnpoint);
 
@@ -157,24 +166,25 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead)
             {
+                if (suspect) suspect.Dismiss();
+                if (blip) blip.Delete();
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person On The Highway", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+                Game.LogTrivial("JM Callouts Remastered [LOG]: Person On The Highway is code 4!");
                 this.End();
             }
 
             if (Game.IsKeyDown(Settings.EndCall))
             {
+                if (suspect) suspect.Dismiss();
+                if (blip) blip.Delete();
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person On The Highway", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+                Game.LogTrivial("JM Callouts Remastered [LOG]: Person On The Highway is code 4!");
                 this.End();
             }
-        }
-
-        public override void End()
-        {
-            base.End();
-            if (suspect) suspect.Dismiss();
-            if (blip) blip.Delete();
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person On The Highway", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-
-            Game.LogTrivial("JM Callouts Remastered [LOG]: Person On The Highway is code 4!");
         }
     }
 }
