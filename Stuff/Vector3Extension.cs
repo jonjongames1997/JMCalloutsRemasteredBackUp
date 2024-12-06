@@ -16,9 +16,9 @@
 
         public static Vector3 ExtensionRandomXy()
         {
-            Random random = new Random(Environment.TickCount);
+            Random random = new(Environment.TickCount);
 
-            Vector3 vector3 = new Vector3();
+            Vector3 vector3 = new();
             vector3.X = (float)(random.NextDouble() - 0.5);
             vector3.Y = (float)(random.NextDouble() - 0.5);
             vector3.Z = 0.0f;
