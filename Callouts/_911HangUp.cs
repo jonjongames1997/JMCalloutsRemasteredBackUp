@@ -15,7 +15,6 @@ namespace JMCalloutsRemastered.Callouts
         private static string malefemale;
         private static int counter;
 
-
         public override bool OnBeforeCalloutDisplayed()
         {
             List<Vector3> list = new()
@@ -64,9 +63,10 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("[JM Callouts Remastered Log]: 9-1-1 Hang Up callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
-            if (Settings.HelpMessages)
+            
+            if (Settings.HelpMessages == true)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
             }
             else
             {
