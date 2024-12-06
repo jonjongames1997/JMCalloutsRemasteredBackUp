@@ -41,9 +41,9 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Railroad Property callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "Abandoned Vehicle On Railroad Tracks", "~b~Dispatch~w~: Vehicle Spotted. Respond ~r~Code 2~w~.");
 
-            if (Settings.HelpMessages)
+            if (Settings.HelpMessages == true)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
             }
             else
             {
@@ -73,7 +73,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
-            if(MainPlayer.DistanceTo(vehicle) <= 5f)
+            if(MainPlayer.DistanceTo(vehicle) <= 10f)
             {
                 Game.DisplayHelp("Inspect the vehicle then call a tow.");
             }
