@@ -1,5 +1,12 @@
 ﻿Changelog:
 
+v5.0.11.6:
+
+- Hopefully fixed an issue with the Help Messages not being displayed when set to false in the ini.
+- Fixed an error in 'First Amendment Auditor'
+- Removed more unnecessary code
+- 
+
 v5.0.10.5:
 
 - Added animation to the security officer in 'First Amendment Auditor' callout
