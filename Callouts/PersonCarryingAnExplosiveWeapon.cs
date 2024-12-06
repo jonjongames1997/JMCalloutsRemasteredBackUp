@@ -71,7 +71,14 @@ namespace JMCalloutsRemastered
 
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                Game.DisplayHelp("Press ~y~ " + Settings.Dialog + " ~w~ to interact with the suspect.", false);
+                if (Settings.HelpMessages == true)
+                {
+                    Game.DisplayHelp("Press ~y~ " + Settings.Dialog + " ~w~ to interact with the suspect.");
+                }
+                else
+                {
+                    Settings.HelpMessages = false;
+                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
@@ -112,25 +119,23 @@ namespace JMCalloutsRemastered
 
             if (MainPlayer.IsDead)
             {
+                if (suspect) suspect.Dismiss();
+                if (suspectBlip) suspectBlip.Delete();
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person Carrying An Explosive Weapon", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
                 End();
+                Game.LogTrivial("JM Callouts Remastered [LOG]: Person Carrying An Explosive Weapon callout is Code 4!");
             }
 
             if (Game.IsKeyDown(Settings.EndCall))
             {
+                if (suspect) suspect.Dismiss();
+                if (suspectBlip) suspectBlip.Delete();
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person Carrying An Explosive Weapon", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
                 End();
+                Game.LogTrivial("JM Callouts Remastered [LOG]: Person Carrying An Explosive Weapon callout is Code 4!");
             }
-        }
-
-        public override void End()
-        {
-            if (suspect) suspect.Dismiss();
-            if (suspectBlip) suspectBlip.Delete();
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person Carrying An Explosive Weapon", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-            UltimateBackup.API.Functions.dismissAllBackupUnits();
-            base.End();
-
-            Game.LogTrivial("JM Callouts Remastered [LOG]: Person Carrying An Explosive Weapon callout is Code 4!");
         }
     }
 }
