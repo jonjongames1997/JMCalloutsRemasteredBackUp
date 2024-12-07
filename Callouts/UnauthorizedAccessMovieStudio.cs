@@ -42,8 +42,15 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("JM Callouts Remastered Log: Unauthorized Acces Movie Studio callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Unauthorized Access Movie Studio", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
-            Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
 
+            if (Settings.HelpMessages == true)
+            {
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+            }
+            else
+            {
+                Settings.HelpMessages = false;
+            }
 
             suspect = new Ped(spawnpoint);
             suspect.IsPersistent = true;
@@ -77,7 +84,15 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                Game.DisplayHelp("Press ~y~E~w~ to interact with suspect.", false);
+
+                if (Settings.HelpMessages == true)
+                {
+                    Game.DisplayHelp("Press ~y~ " + Settings.Dialog + "~w~ to interact with suspect.");
+                }
+                else
+                {
+                    Settings.HelpMessages = false;
+                }
 
                 if (Game.IsKeyDown(System.Windows.Forms.Keys.E))
                 {
@@ -113,25 +128,32 @@ namespace JMCalloutsRemastered.Callouts
                         Game.DisplaySubtitle("~r~Suspect~w~: ~r~KIFFLOM MOTHERF**KAS~w~!");
                         suspect.Tasks.FightAgainst(MainPlayer);
                         suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
-                        UltimateBackup.API.Functions.callPanicButtonBackup(MainPlayer);
                     }
                 }
             }
-            if (MainPlayer.IsDead) End();
-            if (Game.IsKeyDown(Settings.EndCall)) End();
-        }
 
-        public override void End()
-        {
-            if (suspect) suspect.Dismiss();
-            if (susBlip) susBlip.Delete();
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Unauthorized Access Movie Studio", "~b~You:~w~ Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("ATTENTION_THIS_IS_DISPATCH_HIGH ALL_UNITS_CODE4 NO_FURTHER_UNITS_REQUIRED");
-            UltimateBackup.API.Functions.dismissAllBackupUnits();
-            
-            base.End();
+            if (MainPlayer.IsDead)
+            {
+                if (suspect) suspect.Dismiss();
+                if (susBlip) susBlip.Delete();
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Unauthorized Access Movie Studio", "~b~You:~w~ Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("ATTENTION_THIS_IS_DISPATCH_HIGH ALL_UNITS_CODE4 NO_FURTHER_UNITS_REQUIRED");
+                End();
 
-            Game.LogTrivial("JM Callouts Remastered Log: Unauthorized Access Movie Studio is code 4");
+                Game.LogTrivial("JM Callouts Remastered Log: Unauthorized Access Movie Studio is code 4");
+            }
+
+
+            if (Game.IsKeyDown(Settings.EndCall))
+            {
+                if (suspect) suspect.Dismiss();
+                if (susBlip) susBlip.Delete();
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Unauthorized Access Movie Studio", "~b~You:~w~ Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("ATTENTION_THIS_IS_DISPATCH_HIGH ALL_UNITS_CODE4 NO_FURTHER_UNITS_REQUIRED");
+                End();
+
+                Game.LogTrivial("JM Callouts Remastered Log: Unauthorized Access Movie Studio is code 4");
+            }
         }
     }
 }
