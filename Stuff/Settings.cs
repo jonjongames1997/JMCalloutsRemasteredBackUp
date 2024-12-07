@@ -20,7 +20,7 @@ namespace JMCalloutsRemastered
         internal static bool CodeKaren = true;
         internal static bool TrespassingOnConstructionProperty = true;
         internal static bool LostIndividual = true;
-        internal static bool UnauthorizedAccessMovieStudio = false;
+        internal static bool UnauthorizedAccessMovieStudio = true;
         internal static bool DeadBody = true;
         internal static bool SolicitingDelPerroPier = true;
         internal static bool WrecklessDriving = true;
@@ -77,7 +77,7 @@ namespace JMCalloutsRemastered
             Settings._911HangUp = Inifile.ReadBoolean("Callouts", "_911HangUp", true);
             Settings.TrespassingOnConstructionProperty = Inifile.ReadBoolean("Callouts", "TrespassingOnConstructionProperty", true);
             Settings.LostIndividual = Inifile.ReadBoolean("Callouts", "LostIndividual", true);
-            Settings.UnauthorizedAccessMovieStudio = Inifile.ReadBoolean("Callouts", "UnauthorizedAccessMovieStudio", false);
+            Settings.UnauthorizedAccessMovieStudio = Inifile.ReadBoolean("Callouts", "UnauthorizedAccessMovieStudio", true);
             Settings.DeadBody = Inifile.ReadBoolean("Callouts", "DeadBody", true);
             Settings.SolicitingDelPerroPier = Inifile.ReadBoolean("Callouts", "SolicitingDelPerro", true);
             Settings.StolenEmergencyVehicle = Inifile.ReadBoolean("Callouts", "StolenEmergencyVehicle", true);
