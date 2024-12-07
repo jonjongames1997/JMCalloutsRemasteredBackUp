@@ -5,6 +5,8 @@ v5.0.11.6:
 - Hopefully fixed an issue with the Help Messages not being displayed when set to false in the ini.
 - Fixed an error in 'First Amendment Auditor'
 - Removed more unnecessary code
+- Fixed the ini not reading the values when setting true or false for the callouts. Thanks to Gelse16 for the report.
+- Fixed an error in 'Unauthorized Access Movie Studio' callout
 - 
 
 v5.0.10.5:
