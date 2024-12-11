@@ -9,8 +9,8 @@ This is a list of Supported/Not Suppported versions for JM Callouts Remastered
 | 9110.3407        |  ⚙️               |
 | 8943.3351        |  ✅               |
 | 8943.3337        |  ❌               |
-| 8943.3323        |  ❌               |
-| 8943.3274        |  ❌                |
+| 8943.3323        |  ❌ (Out of Support)|
+| 8943.3274        |  ❌ (Out of Support)|
 | 8943.3258        |  ❌ (Out of Support)|
 | 8757.3179        |  ❌ (Out of Support)|
 | 8757.3095        |  ❌ (Out of Support)|
