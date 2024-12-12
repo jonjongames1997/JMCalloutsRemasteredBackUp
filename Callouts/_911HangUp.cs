@@ -63,14 +63,16 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("[JM Callouts Remastered Log]: 9-1-1 Hang Up callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
-            
+
             if (Settings.HelpMessages == true)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout.");
+                Game.LogTrivial("Help Messages are still enabled.");
             }
             else
             {
                 Settings.HelpMessages = false;
+                Game.LogTrivial("Help Messages is DISABLED!");
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_911HangUp_Callout_Audio_2");
