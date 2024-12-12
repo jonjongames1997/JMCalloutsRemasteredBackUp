@@ -25,6 +25,9 @@ namespace JMCalloutsRemastered.Callouts
             {
                 new(-1156.54f, -1517.99f, 10.63f), // Debra's Apartment
                 new(1977.52f, 3819.61f, 33.45f), // Trevor's Trailer
+                new(),
+                new(),
+                new(),
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             AddMinimumDistanceCheck(100f, Spawnpoint);
