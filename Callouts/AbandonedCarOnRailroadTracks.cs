@@ -43,11 +43,13 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Settings.HelpMessages == true)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout.");
+                Game.LogTrivial("Help Messages are still enabled.");
             }
             else
             {
                 Settings.HelpMessages = false;
+                Game.LogTrivial("Help Messages is DISABLED!");
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_AbandonedVehicleOnRailroadTracks_Callout_Audio_2");
