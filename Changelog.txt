@@ -5,9 +5,12 @@ v5.0.11.6:
 - Hopefully fixed an issue with the Help Messages not being displayed when set to false in the ini.
 - Fixed an error in 'First Amendment Auditor'
 - Removed more unnecessary code
-- Fixed the ini not reading the values when setting true or false for the callouts. Thanks to Gelse16 for the report.
 - Fixed an error in 'Unauthorized Access Movie Studio' callout
 - Removed the warning messages completely.
+- Updated LSPDFR API reference
+
+JMCallouts Remastered v5.0 or lower is NO LONGER SUPPORTED as of 12/13/2024. Update to latest version for guaranteed
+support. 
 
 v5.0.10.5:
 
