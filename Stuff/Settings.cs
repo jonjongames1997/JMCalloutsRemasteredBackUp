@@ -53,7 +53,6 @@ namespace JMCalloutsRemastered
         internal static bool AbandonedCarOnRailroadTracks = true;
         internal static bool BicycleBlockingRoadway = true;
         internal static bool HelpMessages = true;
-        internal static bool WarningMessages = true;
         internal static Keys EndCall = Keys.End;
         internal static Keys Dialog = Keys.Y;
         internal static InitializationFile Inifile;
@@ -107,7 +106,6 @@ namespace JMCalloutsRemastered
             Settings.AbandonedCarOnRailroadTracks = Inifile.ReadBoolean("Callouts", "AbandonedCarOnRailroadTracks", true);
             Settings.BicycleBlockingRoadway = Inifile.ReadBoolean("Callouts", "BicycleBlockingRoadway", true);
             Settings.HelpMessages = Inifile.ReadBoolean("Help Messages", "HelpMessages", true);
-            Settings.WarningMessages = Inifile.ReadBoolean("Misc", "WarningMessages", true);
             Settings.EndCall = Inifile.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = Inifile.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
         }
