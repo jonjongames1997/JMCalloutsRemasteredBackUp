@@ -7,7 +7,7 @@ v5.0.11.6:
 - Removed more unnecessary code
 - Fixed the ini not reading the values when setting true or false for the callouts. Thanks to Gelse16 for the report.
 - Fixed an error in 'Unauthorized Access Movie Studio' callout
-- 
+- Removed the warning messages completely.
 
 v5.0.10.5:
 
