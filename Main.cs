@@ -43,25 +43,6 @@ namespace JMCalloutsRemastered
 
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~g~v" + Assembly.GetExecutingAssembly().GetName().Version.ToString() + " ~r~by ~o~OfficerMorrison", "~b~successfully loaded!");
                 
-                #region Help Messages
-                if (Settings.HelpMessages)
-                {
-                    Game.DisplayHelp("You can disable the help messages in JMCalloutsRemastered.ini at any time.");
-                }
-                else
-                {
-                    Settings.HelpMessages = false;
-                }
-                #endregion
-
-                if (Settings.WarningMessages == true)
-                {
-                    Game.DisplayHelp("~y~JM Callouts Remasterd Warning: If this callout pack is redistributed on any other sites that aren'tapproved by JM Modifications, You'll be sent a DMCA Takedown Notice.");
-                }
-                else
-                {
-                    Settings.WarningMessages = false;
-                }
 
                 VersionChecker.PluginCheck.IsUpdateAvailable();
 
