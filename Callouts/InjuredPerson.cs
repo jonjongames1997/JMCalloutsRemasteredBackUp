@@ -42,7 +42,17 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured Person", "~b~Dispatch~w~: Victim and Suspect has been spotted. Respond Code 2.");
-            Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout.");
+
+            if (Settings.HelpMessages == true)
+            {
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout.");
+                Game.LogTrivial("Help Messages are still enabled.");
+            }
+            else
+            {
+                Settings.HelpMessages = false;
+                Game.LogTrivial("Help Messages is DISABLED!");
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Injured_Person_Audio_2");
 
