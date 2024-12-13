@@ -9,6 +9,7 @@ v5.0.11.6:
 - Removed the warning messages completely.
 - Updated LSPDFR API reference
 - Added 3 new locations for the Public Ordinace Easter Egg callouts (Continuing to add more)
+- Fixed the ini not reading the true or false values correctly. Thanks to Gelse16 for the report
 
 JMCallouts Remastered v5.0 or lower is NO LONGER SUPPORTED as of 12/13/2024. Update to latest version for guaranteed
 support. 
