@@ -158,18 +158,24 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Game.IsKeyDown(Settings.EndCall))
             {
-                if (suspect) suspect.Dismiss();
-                if (victim) victim.Dismiss();
-                if (vicBlip) vicBlip.Delete();
-                if (susBlip) susBlip.Delete();
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Lost Individual", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-                this.End();
-
-                Game.LogTrivial("[JM Callouts Remastered]: Lost Individual is CODE 4!");
+                End();
             }
 
             base.Process();
+        }
+
+        public override void End()
+        {
+            if (suspect) suspect.Dismiss();
+            if (victim) victim.Dismiss();
+            if (vicBlip) vicBlip.Delete();
+            if (susBlip) susBlip.Delete();
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Lost Individual", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            Game.LogTrivial("[JM Callouts Remastered]: Lost Individual is CODE 4!");
+
+            base.End();
         }
     }
 }
