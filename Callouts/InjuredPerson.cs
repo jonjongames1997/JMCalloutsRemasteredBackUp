@@ -156,17 +156,23 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Game.IsKeyDown(Settings.EndCall))
             {
-                if (suspect) suspect.Dismiss();
-                if (victim) victim.Dismiss();
-                if (suspectVehicle) suspectVehicle.Delete();
-                if (suspectBlip) suspectBlip.Delete();
-                if (vicBlip) vicBlip.Delete();
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured Person", "~b~you~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
                 End();
-
-                Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is code 4!");
             }
+        }
+
+        public override void End()
+        {
+            if (suspect) suspect.Dismiss();
+            if (victim) victim.Dismiss();
+            if (suspectVehicle) suspectVehicle.Delete();
+            if (suspectBlip) suspectBlip.Delete();
+            if (vicBlip) vicBlip.Delete();
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured Person", "~b~you~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is code 4!");
+
+            base.End();
         }
     }
 }
