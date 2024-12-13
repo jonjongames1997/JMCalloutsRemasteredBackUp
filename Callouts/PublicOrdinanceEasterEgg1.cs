@@ -25,9 +25,9 @@ namespace JMCalloutsRemastered.Callouts
             {
                 new(-1156.54f, -1517.99f, 10.63f), // Debra's Apartment
                 new(1977.52f, 3819.61f, 33.45f), // Trevor's Trailer
-                new(),
-                new(),
-                new(),
+                new(339.57f, -997.26f, -99.20f),
+                new(-42.58f, -574.70f, 88.71f),
+                new(259.00f, -997.84f, -99.01f),
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             AddMinimumDistanceCheck(100f, Spawnpoint);
@@ -47,7 +47,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Settings.HelpMessages)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
             }
             else
             {
