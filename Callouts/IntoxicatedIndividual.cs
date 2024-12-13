@@ -131,23 +131,26 @@ namespace JMCalloutsRemastered.Callouts
             {
                 if (Suspect) Suspect.Dismiss();
                 if (SuspectBlip) SuspectBlip.Delete();
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Intoxicated Individual", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-                Game.LogTrivial("JM Callouts Remastered - Intoxicated Individual is Code 4!");
                 End();
             }
 
             if (Game.IsKeyDown(Settings.EndCall))
             {
-                if (Suspect) Suspect.Dismiss();
-                if (SuspectBlip) SuspectBlip.Delete();
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Intoxicated Individual", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-
-                Game.LogTrivial("JM Callouts Remastered - Intoxicated Individual is Code 4!");
                 End();
             }
+        }
+
+        public override void End()
+        {
+            if (Suspect) Suspect.Dismiss();
+            if (SuspectBlip) SuspectBlip.Delete();
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Intoxicated Individual", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            Game.LogTrivial("JM Callouts Remastered - Intoxicated Individual is Code 4!");
+
+            base.End();
         }
     }
 }
