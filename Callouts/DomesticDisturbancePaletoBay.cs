@@ -200,12 +200,12 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead)
             {
-                this.End();
+                End();
             }
 
             if (Game.IsKeyDown(Settings.EndCall))
             {
-                this.End();
+                End();
             }
 
         }
