@@ -8,6 +8,7 @@ v5.0.11.6:
 - Fixed an error in 'Unauthorized Access Movie Studio' callout
 - Removed the warning messages completely.
 - Updated LSPDFR API reference
+- Added 3 new locations for the Public Ordinace Easter Egg callouts (Continuing to add more)
 
 JMCallouts Remastered v5.0 or lower is NO LONGER SUPPORTED as of 12/13/2024. Update to latest version for guaranteed
 support. 
