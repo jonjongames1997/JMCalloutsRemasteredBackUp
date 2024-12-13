@@ -32,7 +32,15 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("JM Callouts Remastered Log: Illegal Prostitution callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Prostitution", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
-            Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+
+            if (Settings.HelpMessages)
+            {
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+            }
+            else
+            {
+                Settings.HelpMessages = false;
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -145,22 +153,25 @@ namespace JMCalloutsRemastered.Callouts
             {
                 if (Suspect) Suspect.Dismiss();
                 if (SuspectBlip) SuspectBlip.Delete();
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Prostitution", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-                Game.LogTrivial("[LOG]: JM Callouts Remastered - Illegal Prostitution is Code 4!");
                 End();
             }
 
             if (Game.IsKeyDown(Settings.EndCall))
             {
-                if (Suspect) Suspect.Dismiss();
-                if (SuspectBlip) SuspectBlip.Delete();
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Prostitution", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-                Game.LogTrivial("[LOG]: JM Callouts Remastered - Illegal Prostitution is Code 4!");
 
                 End();
             }
+        }
+
+        public override void End()
+        {
+            if (Suspect) Suspect.Dismiss();
+            if (SuspectBlip) SuspectBlip.Delete();
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Prostitution", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+            Game.LogTrivial("[LOG]: JM Callouts Remastered - Illegal Prostitution is Code 4!");
+
+            base.End();
         }
     }
 }
