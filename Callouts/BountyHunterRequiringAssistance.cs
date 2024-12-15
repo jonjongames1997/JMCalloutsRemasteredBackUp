@@ -33,7 +33,15 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("[JM Callouts Remastered Log]: Bounty Hunter Requiring Assistance - Los Santos callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Bounty Hunter Requiring Assistance - Los Santos", "~b~Dispatch:~w~ Suspect has been spotted. Respond ~r~Code 3.");
-            Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+
+            if (Settings.HelpMessages == true)
+            {
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
+            }
+            else
+            {
+                Settings.HelpMessages = false;
+            }
 
             suspect = new Ped(spawnpoint);
             suspect.IsPersistent = true;
@@ -66,12 +74,18 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if(MainPlayer.DistanceTo(suspect) <= 5f)
+            if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
+                if (Settings.HelpMessages == true)
+                {
+                    Game.DisplayHelp("Press ~y~ " + Settings.Dialog + " ~w~ to interact with ~r~suspect~w~.");
+                }
+                else
+                {
+                    Settings.HelpMessages = false;
+                }
 
-                Game.DisplayHelp("Press ~y~E~w~ to interact with ~r~suspect~w~.", false);
-
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.E))
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
                     counter++;
 
