@@ -94,6 +94,12 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\JMCalloutsRemasteredReferences\CalloutInterfaceAPI.dll</HintPath>
     </Reference>
+    <Reference Include="INIFileParser, Version=2.5.2.0, Culture=neutral, PublicKeyToken=79af7b307b65cf3c, processorArchitecture=MSIL">
+      <HintPath>packages\ini-parser.2.5.2\lib\net20\INIFileParser.dll</HintPath>
+    </Reference>
+    <Reference Include="LemonUI.RagePluginHook, Version=2.1.2.0, Culture=neutral, processorArchitecture=AMD64">
+      <HintPath>packages\LemonUI.RagePluginHook.2.1.2\lib\net472\LemonUI.RagePluginHook.dll</HintPath>
+    </Reference>
     <Reference Include="LSPD First Response, Version=0.4.8943.27879, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\JMCalloutsRemasteredReferences\LSPD First Response.dll</HintPath>
@@ -104,11 +110,11 @@
     <Reference Include="PreEmptive.Attributes, Version=2.0.0.0, Culture=neutral, PublicKeyToken=0a50e0ef4ca013fe">
       <HintPath>packages\PreEmptive.Protection.Checks.Attributes.2.0.0\lib\net11\PreEmptive.Attributes.dll</HintPath>
     </Reference>
-    <Reference Include="RAGENativeUI">
-      <HintPath>..\JMCalloutsRemasteredReferences\RAGENativeUI.dll</HintPath>
+    <Reference Include="RAGENativeUI, Version=1.9.3.0, Culture=neutral, processorArchitecture=AMD64">
+      <HintPath>packages\RAGENativeUI.1.9.3\lib\net472\RAGENativeUI.dll</HintPath>
     </Reference>
-    <Reference Include="RagePluginHookSDK">
-      <HintPath>..\JMCalloutsRemasteredReferences\RagePluginHookSDK.dll</HintPath>
+    <Reference Include="RagePluginHook, Version=0.0.0.0, Culture=neutral, processorArchitecture=AMD64">
+      <HintPath>packages\RagePluginHook.1.109.1\lib\net472\RagePluginHook.dll</HintPath>
     </Reference>
     <Reference Include="SceneManager">
       <HintPath>..\JMCalloutsRemasteredReferences\SceneManager.dll</HintPath>
