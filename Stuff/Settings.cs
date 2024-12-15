@@ -30,7 +30,7 @@ namespace JMCalloutsRemastered
         internal static bool StolenConstructionEquipment = true;
         internal static bool DomesticDisturbance = true;
         internal static bool StolenMilitaryEquipment = true;
-        internal static bool MovieHopping = false;
+        internal static bool MovieHopping = true;
         internal static bool AbandonedVehicleOnRailRoadTracks = true;
         internal static bool Stalking = true;
         internal static bool PurpleAlert = true;
@@ -109,6 +109,6 @@ namespace JMCalloutsRemastered
             Settings.EndCall = Inifile.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = Inifile.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
         }
-        public static readonly string PluginVersion = "5.0.11.6";
+        public static readonly string PluginVersion = "5.0.12";
     }
 }
