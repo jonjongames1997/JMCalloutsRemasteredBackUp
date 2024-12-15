@@ -1,5 +1,9 @@
 ﻿Changelog:
 
+v5.0.12:
+
+- 
+
 v5.0.11.6:
 
 - Hopefully fixed an issue with the Help Messages not being displayed when set to false in the ini.
