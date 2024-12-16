@@ -11,9 +11,11 @@ Drag and drop "Plugins" and "lspdfr" folders into your main GTA Directory!
 
 This is required otherwise you'll get an "IMGR" icon.
 
-For "web_jonjongames.ytd", follow the pathway:
+To Uninstall the "web_jonjongames.ytd", go to this pathway:
 
-Go to Grand Theft Auto V\mods\update\update.rpf\x64\data\cdimages\scaleform_generic.rpf\ then drag and drop the .ytd file in there.
+Grand Theft Auto V\mods\update\update.rpf\x64\data\cdimages\scaleform_generic.rpf\
+
+locate "web_jonjongames.ytd" > left click > delete > done!
 
 For additional Information, Click the "Information" folder for additional text files.
 
@@ -23,4 +25,4 @@ NOTE:
 
 The JM Callouts Remastered Logo was made with Adobe FireFly
 
-// JM Callouts ReadMe version 1.7 
+// JM Callouts ReadMe version 1.8 
