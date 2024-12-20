@@ -49,7 +49,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                return false;
+                Settings.HelpMessages = false;
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
@@ -90,7 +90,7 @@ namespace JMCalloutsRemastered.Callouts
 
                 if (Settings.HelpMessages == true)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with ~r~suspect~w~.", false);
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with ~r~suspect~w~.");
                 }
                 else
                 {
