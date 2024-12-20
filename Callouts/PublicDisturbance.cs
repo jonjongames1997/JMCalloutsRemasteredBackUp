@@ -61,11 +61,11 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Settings.HelpMessages == true)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
             }
             else
             {
-                return false;
+                Settings.HelpMessages = false;
             }
 
             Game.DisplayNotification("~r~WARNING~w~: Some Players may find this callout controversial or disturbing. Player Discretion is Advised.");
@@ -105,8 +105,14 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
-
-                Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to talk to suspect. ~y~Approach with caution~w~.", false);
+                if (Settings.HelpMessages == true)
+                {
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to talk to suspect. ~y~Approach with caution~w~.");
+                }
+                else
+                {
+                    Settings.HelpMessages = false;
+                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
@@ -163,7 +169,10 @@ namespace JMCalloutsRemastered.Callouts
                     End();
                 }
 
-                if (Game.IsKeyDown(Settings.EndCall)) this.End();
+                if (Game.IsKeyDown(Settings.EndCall)) 
+                {
+                    End(); 
+                }
             }
         }
 
