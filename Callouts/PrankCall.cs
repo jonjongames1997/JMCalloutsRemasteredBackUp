@@ -33,7 +33,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Settings.HelpMessages)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
             }
             else
             {
@@ -78,7 +78,15 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to talk to the suspect.", false);
+
+                if (Settings.HelpMessages == true)
+                {
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to talk to the suspect.");
+                }
+                else
+                {
+                    Settings.HelpMessages = false;
+                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
