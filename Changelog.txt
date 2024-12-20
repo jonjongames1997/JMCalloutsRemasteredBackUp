@@ -4,7 +4,9 @@ v5.0.12:
 
 - Added a texture OIV install for faster installation. Note: You have to manually uninstall it yourself
 - Updated ReadMe
-- 
+- Bug fixes
+- Minor Adjustments
+- Help Messages in every callout should not be able to be disabled/enabled by the ini value.
 
 v5.0.11.6:
 
