@@ -76,8 +76,14 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
-
-                Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with ~r~Suspect~w~.", false);
+                if (Settings.HelpMessages == true)
+                {
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with ~r~Suspect~w~.");
+                }
+                else
+                {
+                    Settings.HelpMessages = false;
+                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
