@@ -102,7 +102,7 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
 
-            if(MainPlayer.DistanceTo(suspect) <= 5f)
+            if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -160,8 +160,8 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if(counter == 13)
                     {
-                        suspect.Inventory.GiveNewWeapon("WEAPON_PISTOL", 500, true);
-                        suspect.Tasks.FightAgainst(MainPlayer);
+                        suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
+                        suspect.Tasks.ReactAndFlee(suspect);
                         Game.DisplaySubtitle("Conversation Ended! Arrest the suspect, Officer.");
                     }
                 }
@@ -170,11 +170,6 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead)
             {
-                if (suspect) suspect.Dismiss();
-                if (securityOfficer) securityOfficer.Dismiss();
-                if (suspectBlip) suspectBlip.Delete();
-                if (securityBlip) securityBlip.Delete();
-
                 End();
             }
 
