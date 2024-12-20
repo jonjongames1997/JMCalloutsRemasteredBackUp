@@ -56,7 +56,15 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("[JM Callouts Remastered Log]: Illegal Campfire On Public Beach callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Campfire On Public Beach", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
-            Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+
+            if (Settings.HelpMessages == true)
+            {
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
+            }
+            else
+            {
+                Settings.HelpMessages = false;
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -95,8 +103,14 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-
-                Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to speak with the ~r~suspect~w~.", false);
+                if (Settings.HelpMessages == true)
+                {
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to speak with the ~r~suspect~w~.");
+                }
+                else
+                {
+                    HelpMessages = false;
+                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
