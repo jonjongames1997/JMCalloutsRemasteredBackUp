@@ -85,14 +85,14 @@ namespace JMCalloutsRemastered.Callouts
             {
                 if (Settings.HelpMessages == true)
                 {
-                    Game.DisplayHelp("Press ~y~E~w~ to interact with suspect.");
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with suspect.");
                 }
                 else
                 {
                     Settings.HelpMessages = false;
                 }
 
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.E))
+                if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
 
