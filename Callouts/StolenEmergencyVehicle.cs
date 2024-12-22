@@ -47,6 +47,7 @@ namespace JMCalloutsRemastered.Callouts
             emergencyVehicle.IsSirenOn = true;
             emergencyVehicle.IsPersistent = true;
             emergencyVehicle.IsStolen = true;
+            emergencyVehicle.IsValid();
 
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Dispatch", "Loading ~g~Information~w~ of the ~o~LSPD Database~w~...");
             LSPD_First_Response.Mod.API.Functions.DisplayVehicleRecord(emergencyVehicle, true);
@@ -55,6 +56,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect.Inventory.GiveNewWeapon("WEAPON_PISTOL", 500, true);
             suspect.BlockPermanentEvents = true;
             suspect.IsPersistent = true;
+            suspect.IsValid();
 
             blip = suspect.AttachBlip();
 
