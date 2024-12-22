@@ -52,6 +52,7 @@ namespace JMCalloutsRemastered
         internal static bool PublicOrdinanceEasterEgg2 = true;
         internal static bool AbandonedCarOnRailroadTracks = true;
         internal static bool BicycleBlockingRoadway = true;
+        internal static bool StolenMoneyTruck = true;
         internal static bool HelpMessages = true;
         internal static Keys EndCall = Keys.End;
         internal static Keys Dialog = Keys.Y;
@@ -105,10 +106,11 @@ namespace JMCalloutsRemastered
             Settings.PublicOrdinanceEasterEgg2 = Inifile.ReadBoolean("Callouts", "PublicOrdinanceEasterEgg2", true);
             Settings.AbandonedCarOnRailroadTracks = Inifile.ReadBoolean("Callouts", "AbandonedCarOnRailroadTracks", true);
             Settings.BicycleBlockingRoadway = Inifile.ReadBoolean("Callouts", "BicycleBlockingRoadway", true);
+            Settings.StolenMoneyTruck = Inifile.ReadBoolean("Callouts", "StolenMoneyTruck", true);
             Settings.HelpMessages = Inifile.ReadBoolean("Help Messages", "HelpMessages", true);
             Settings.EndCall = Inifile.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = Inifile.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
         }
-        public static readonly string PluginVersion = "5.0.12";
+        public static readonly string PluginVersion = "5.0.13.1";
     }
 }
