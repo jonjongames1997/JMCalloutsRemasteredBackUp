@@ -53,6 +53,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect = new Ped(spawnpoint);
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
+            suspect.IsValid();
 
             susBlip = suspect.AttachBlip();
             suspect.Tasks.PutHandsUp(500, MainPlayer);
