@@ -75,6 +75,7 @@ namespace JMCalloutsRemastered.Callouts
             Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 0f);
             Suspect.IsPersistent = true;
             Suspect.BlockPermanentEvents = true;
+            Suspect.IsValid();
 
             Game.DisplayNotification("Tip: This callout works better at night time when other prostitutes are on the streets.");
 
