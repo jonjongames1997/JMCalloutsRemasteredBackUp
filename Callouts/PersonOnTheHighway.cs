@@ -77,6 +77,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
             suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub_island@dancers@club@"), "hi_idle_b_m03", -1, AnimationFlags.Loop);
+            suspect.IsValid();
 
             blip = suspect.AttachBlip();
             blip.Color = System.Drawing.Color.Gold;
