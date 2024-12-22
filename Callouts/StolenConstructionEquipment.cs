@@ -46,6 +46,7 @@ namespace JMCalloutsRemastered.Callouts
 
             constructionVehicle = new Vehicle(constructionVehicles[new Random().Next((int)constructionVehicles.Length)], spawnpoint);
             constructionVehicle.IsPersistent = true;
+            constructionVehicle.IsValid();
 
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Dispatch", "Loading ~g~Information~w~ of the ~o~LSPD Database~w~...");
             LSPD_First_Response.Mod.API.Functions.DisplayVehicleRecord(constructionVehicle, true);
@@ -54,6 +55,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
             suspect.BlockPermanentEvents = true;
             suspect.IsPersistent = true;
+            suspect.IsValid();
 
             blip = suspect.AttachBlip();
 
