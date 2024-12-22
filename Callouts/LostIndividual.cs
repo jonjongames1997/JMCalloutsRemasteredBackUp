@@ -1,5 +1,4 @@
 ﻿using CalloutInterfaceAPI;
-using System.Windows.Forms;
 
 
 namespace JMCalloutsRemastered.Callouts
@@ -59,6 +58,7 @@ namespace JMCalloutsRemastered.Callouts
             victim = new Ped("IG_AMANDATOWNLEY", spawnPoint, heading);
             victim.IsPersistent = true;
             victim.BlockPermanentEvents = true;
+            victim.IsValid();
 
             victim.Tasks.PlayAnimation(new AnimationDictionary("anim_heist@arcade@fortune@male@"), "reaction_confused", -1f, AnimationFlags.Loop);
 
@@ -68,6 +68,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect.BlockPermanentEvents = true;
             suspect.KeepTasks = true;
             suspect.Tasks.StandStill(500);
+            suspect.IsValid();
 
             vicBlip = victim.AttachBlip();
             vicBlip.Color = System.Drawing.Color.Pink;
