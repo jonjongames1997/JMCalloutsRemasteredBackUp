@@ -55,6 +55,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect = new Ped(spawnpoint, suspectHeading);
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
+            suspect.IsValid();
 
             suspectBlip = suspect.AttachBlip();
             suspectBlip.Color = System.Drawing.Color.Red;
@@ -64,6 +65,7 @@ namespace JMCalloutsRemastered.Callouts
             securityOfficer.KeepTasks = true;
             securityOfficer.IsPersistent = true;
             securityOfficer.BlockPermanentEvents = true;
+            securityOfficer.IsValid();
 
             securityBlip = securityOfficer.AttachBlip();
             securityBlip.Color = System.Drawing.Color.Green;
