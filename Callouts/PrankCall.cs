@@ -46,6 +46,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect = new Ped(spawnpoint);
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
+            suspect.IsValid();
 
             suspect.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mountain_dancer@monologue_3@monologue_3a"), "mnt_dnc_buttwag", -1f, AnimationFlags.Loop);
 
