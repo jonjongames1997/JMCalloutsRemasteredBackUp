@@ -64,6 +64,7 @@ namespace JMCalloutsRemastered.Callouts
             Suspect = new Ped(Spawnnpoint);
             Suspect.IsPersistent = true;
             Suspect.BlockPermanentEvents = true;
+            Suspect.IsValid();
 
             StopThePed.API.Functions.setPedAlcoholOverLimit(Suspect, true);
 
