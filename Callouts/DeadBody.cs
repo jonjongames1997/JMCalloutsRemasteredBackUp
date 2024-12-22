@@ -23,6 +23,7 @@ namespace JMCalloutsRemastered.Callouts
             deadBody.IsPersistent = true;
             deadBody.BlockPermanentEvents = true;
             deadBody.Kill();
+            deadBody.IsValid();
 
             NativeFunction.Natives.APPLY_PED_DAMAGE_PACK(deadBody, "BigHitByVehicle", 1f, 1f);
 
