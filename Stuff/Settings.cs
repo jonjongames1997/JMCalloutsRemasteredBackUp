@@ -106,7 +106,7 @@ namespace JMCalloutsRemastered
             Settings.AbandonedCarOnRailroadTracks = ini.ReadBoolean("Callouts", "AbandonedCarOnRailroadTracks", true);
             Settings.BicycleBlockingRoadway = ini.ReadBoolean("Callouts", "BicycleBlockingRoadway", true);
             Settings.StolenMoneyTruck = ini.ReadBoolean("Callouts", "StolenMoneyTruck", true);
-            Settings.HelpMessages = ini.ReadBoolean("Help Messages", "HelpMessages", true);
+            Settings.HelpMessages = ini.ReadBoolean("Misc Settings", "HelpMessages", true);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
         }
