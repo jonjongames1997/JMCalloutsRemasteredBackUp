@@ -8,6 +8,8 @@ v5.0.13.1:
 - Added 1 new soundboard audio file for "First Amendment Auditor" callout (The security officer dialogue for more immersive gameplay experience)
 - Bug fixes
 - Minor adjustments
+- Ini Update
+- 
 
 v5.0.12:
 
