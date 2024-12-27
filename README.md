@@ -7,7 +7,7 @@
  JM Callouts Remastered is the remastered callout pack from the original JM Callouts BETA 
 pack previously uploaded to LSPDFR.com. This callout pack will have the best callouts that I ever done. Expect a lot from this pack. 
 
- Version of Visual Studio that this pack uses is Visual Studio Community 2019!
+ Version of Visual Studio that this pack uses is Visual Studio Community 2022! Previously VS Community 2019
 
 My Personal Discord: New Link Coming Soon (Report Issues or get Early Access to newly added callouts before Public release)
 
