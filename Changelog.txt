@@ -9,6 +9,10 @@ v5.0.13.1:
 - Bug fixes
 - Minor adjustments
 - Ini Update
+- Added 9 new police vehicles for "Stolen Emergency Vehicle" callout
+
+Note: Make sure to have the online DLC cars installed, otherwise the Stolen Emergency vehicle callout will crash if the Online DLC Vehicles
+is not installed. The callout is programmed to choose a random emergency vehicle.
 
 v5.0.12:
 
@@ -16,7 +20,7 @@ v5.0.12:
 - Updated ReadMe
 - Bug fixes
 - Minor Adjustments
-- Help Messages in every callout should not be able to be disabled/enabled by the ini value.
+- Help Messages in every callout should be able to be disabled/enabled by the ini value.
 
 v5.0.11.6:
 
