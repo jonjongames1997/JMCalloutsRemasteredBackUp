@@ -140,7 +140,7 @@ namespace JMCalloutsRemastered
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~OfficerMorrison", "Successfully unloaded. I'm shocked you made it alive.");
         }
 
-        // Credit to SuperPyroManiac: https://www.lcpdfr.com/forums/topic/147923-psa-to-devs-you-do-not-need-ini-parser-with-rph/#comment-797340
+        // Credit to SuperPyroManiac: https://www.lcpdfr.com/forums/topic/147923-psa-to-devs-you-do-not-need-ini-parser-with-rph/
         private static void Run()
         {
             Settings.LoadSettings();
