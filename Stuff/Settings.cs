@@ -85,7 +85,7 @@ namespace JMCalloutsRemastered
             Settings.StolenConstructionEquipment = ini.ReadBoolean("Callouts", "StolenConstructionEquipment", true);
             Settings.DomesticDisturbance = ini.ReadBoolean("Callouts", "DomesticDisturbance", true);
             Settings.StolenMilitaryEquipment = ini.ReadBoolean("Callouts", "StolenMilitaryEquipment", true);
-            Settings.MovieHopping = ini.ReadBoolean("Callouts", "MovieHopping", false);
+            Settings.MovieHopping = ini.ReadBoolean("Callouts", "MovieHopping", true);
             Settings.Stalking = ini.ReadBoolean("Callouts", "Stalking", true);
             Settings.PurpleAlert = ini.ReadBoolean("Callouts", "PurpleAlert", true);
             Settings.PeepingTom = ini.ReadBoolean("Callouts", "PeepingTom", true);
