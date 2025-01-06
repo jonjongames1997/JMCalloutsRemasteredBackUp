@@ -1,4 +1,6 @@
-﻿namespace JMCalloutsRemastered.VersionChecker
+﻿using System.Net.Http;
+
+namespace JMCalloutsRemastered.VersionChecker
 {
     public class PluginCheck
     {
@@ -7,11 +9,11 @@
         {
             string curVersion = Settings.PluginVersion;
             Uri latestVersionUri = new("https://www.lcpdfr.com/applications/downloadsng/interface/api.php?do=checkForUpdates&fileId=43616&textOnly=1");
-            WebClient webClient = new();
+            HttpClient httpClient = new();
             string recieveData;
             try
             {
-                recieveData = webClient.DownloadString(latestVersionUri).Trim();
+                recieveData = httpClient.ToString();
             }
             catch (WebException)
             {
@@ -42,7 +44,7 @@
             }
             else
             {
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "", "Detected the ~g~latest~w~ build of ~o~JM Callouts Remastered! ~w~Thank you for downloading! :-)");
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "", "Detected the ~g~latest~w~ build of ~o~JM Callouts Remastered~w~! Thank you for downloading! :-)");
                 return false;
             }
         }
