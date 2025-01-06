@@ -11,6 +11,7 @@ v5.0.13.1:
 - Ini Update
 - Added 9 new police vehicles for "Stolen Emergency Vehicle" callout
 - Fixed an error where a setting is not reading a valid boolean in the settings.cs
+- Removed deprecated webClient and replaced it with HttpClient in the plugincheck.cs
 
 Note: Make sure to have the online DLC cars installed, otherwise the Stolen Emergency vehicle callout will crash if the Online DLC Vehicles
 is not installed. The callout is programmed to choose a random emergency vehicle.
