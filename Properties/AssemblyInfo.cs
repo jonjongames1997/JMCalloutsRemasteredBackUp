@@ -14,6 +14,6 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyVersion("5.0.13.1")]
 [assembly: AssemblyFileVersion("5.0.13.1")]
 [assembly: AssemblyMetadata("UpdateBuddy-ModName", "JM Callouts Remastered")]
-[assembly: AssemblyMetadata("UpdateBuddy-UpdateUrl", "https://www.dropbox.com/scl/fi/9qbm4vvx0bx40vwe7uaqd/JMCalloutsRemastered.rar?rlkey=db16emo9z724osvb30hy06j75&st=j48d5ncf&dl=0")]
-[assembly: AssemblyMetadata("UpdateBuddy-VersionUrl", "https://www.dl.dropboxusercontent.com/scl/fi/znt3rez8ksi8u0h4px3x6/version.rar?rlkey=ck8ayx4fvtccggg5jjsf5cyte&st=v967c8oh&dl=0")]
+[assembly: AssemblyMetadata("UpdateBuddy-UpdateUrl", "https://www.dl.dropboxusercontent.com/scl/fi/9qbm4vvx0bx40vwe7uaqd/JMCalloutsRemastered.rar?rlkey=db16emo9z724osvb30hy06j75&st=j48d5ncf&dl=0")]
+[assembly: AssemblyMetadata("UpdateBuddy-VersionUrl", "https://www.dl.dropboxusercontent.com/scl/fi/p8gx6miv2201wmsdv6deo/version.txt?rlkey=9s13hlfcyzk5av092rkt5hf9t&st=9u28hdai&dl=0")]
 [assembly: AssemblyMetadata("UpdateBuddy-Version", "5.0.13.1")]
