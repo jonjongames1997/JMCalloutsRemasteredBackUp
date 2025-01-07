@@ -13,7 +13,7 @@ namespace JMCalloutsRemastered.VersionChecker
             string recieveData;
             try
             {
-                recieveData = httpClient.ToString();
+                recieveData = httpClient.BaseAddress.ToString();
             }
             catch (WebException)
             {
