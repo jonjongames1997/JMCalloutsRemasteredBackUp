@@ -33,7 +33,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Settings.HelpMessages == true)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
             }
             else
             {
