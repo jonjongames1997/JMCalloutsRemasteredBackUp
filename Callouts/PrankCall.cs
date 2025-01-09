@@ -31,7 +31,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered [LOG]: Prank Call callout has been accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prank Call", "~b~Dispatch~w~: Suspect spotted. Respond ~r~Code 2~w~.");
 
-            if (Settings.HelpMessages)
+            if (Settings.HelpMessages == true)
             {
                 Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
             }
