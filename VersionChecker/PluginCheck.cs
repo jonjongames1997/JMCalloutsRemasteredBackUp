@@ -9,11 +9,11 @@ namespace JMCalloutsRemastered.VersionChecker
         {
             string curVersion = Settings.PluginVersion;
             Uri latestVersionUri = new("https://www.lcpdfr.com/applications/downloadsng/interface/api.php?do=checkForUpdates&fileId=43616&textOnly=1");
-            HttpClient httpClient = new();
+            WebClient webClient = new();
             string recieveData;
             try
             {
-                recieveData = httpClient.BaseAddress.ToString();
+                recieveData = webClient.DownloadString(latestVersionUri).ToString();
             }
             catch (WebException)
             {
