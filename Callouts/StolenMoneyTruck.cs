@@ -3,7 +3,7 @@
 namespace JMCalloutsRemastered.Callouts
 {
 
-    [CalloutInterface("[JM Callouts] Stolen Money Truck", CalloutProbability.Medium, "Reports of a stolen money truck", "Code 3", "SAHP")]
+    [CalloutInterface("[JM Callouts] Stolen Money Truck [BETA]", CalloutProbability.Medium, "Reports of a stolen money truck", "Code 3", "SAHP")]
 
     public class StolenMoneyTruck : Callout
     {
@@ -56,24 +56,23 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Dispatch", "Loading ~g~Information~w~ of the ~o~LSPD Database~w~...");
             LSPD_First_Response.Mod.API.Functions.DisplayVehicleRecord(BankTruck, true);
             suspect1 = new Ped(spawnpoint);
+            suspect1.IsValid();
             suspect1.WarpIntoVehicle(BankTruck, -1);
             suspect1.Inventory.GiveNewWeapon("WEAPON_PISTOL", 500, true);
             suspect1.IsPersistent = true;
             suspect1.BlockPermanentEvents = true;
-            suspect1.IsValid();
             suspect1.Tasks.FightAgainst(MainPlayer);
 
             suspect2 = new Ped(spawnpoint);
+            suspect2.IsValid();
             suspect2.WarpIntoVehicle(BankTruck, -2);
             suspect2.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
             suspect2.IsPersistent = true;
             suspect2.BlockPermanentEvents = true;
-            suspect2.IsValid();
             suspect2.Tasks.FightAgainst(MainPlayer);
 
             blip = suspect1.AttachBlip();
             blip.Color = System.Drawing.Color.Red;
-            blip.IsRouteEnabled = true;
 
             blip2 = suspect2.AttachBlip();
             blip2.Color = System.Drawing.Color.Red;
