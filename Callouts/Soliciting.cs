@@ -120,7 +120,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         Game.DisplaySubtitle("Conversation ended!");
                         Suspect.Tasks.ReactAndFlee(Suspect);
-                        LSPD_First_Response.Mod.API.Functions.CreatePursuit();
+                        pursuit = LSPD_First_Response.Mod.API.Functions.CreatePursuit();
                         LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, Suspect);
                         LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
                         isPursuitEnabled = true;
