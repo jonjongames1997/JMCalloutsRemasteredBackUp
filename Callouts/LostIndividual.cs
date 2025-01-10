@@ -52,7 +52,7 @@ namespace JMCalloutsRemastered.Callouts
             }
 
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Lost_Individual_Audo_2");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Lost_Individual_Audio_2");
 
             // Amanda is a decoy in this situation //
             victim = new Ped("IG_AMANDATOWNLEY", spawnPoint, heading);
