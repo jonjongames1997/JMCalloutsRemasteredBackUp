@@ -14,6 +14,8 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 Spawnpoint;
         private static int counter;
         private static string malefemale;
+        private static LHandle pursuit;
+        private static bool isPursuitEnabled = false;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -54,6 +56,8 @@ namespace JMCalloutsRemastered.Callouts
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+
+            Suspect.Tasks.PlayAnimation(new AnimationDictionary("timetable@tracy@ig_5@idle_a"), "idle_a", 1f, AnimationFlags.Loop);
 
             Suspect = new Ped(Spawnpoint);
             Suspect.IsPersistent = true;
@@ -110,11 +114,16 @@ namespace JMCalloutsRemastered.Callouts
                     if (counter == 2)
                     {
                         Game.DisplaySubtitle("~y~Suspect:~w~ Oh, Shit!! The po po is here!");
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@team_idles@male_a"), "idle", -1f, AnimationFlags.Loop);
                     }
                     if (counter == 3)
                     {
                         Game.DisplaySubtitle("Conversation ended!");
                         Suspect.Tasks.ReactAndFlee(Suspect);
+                        LSPD_First_Response.Mod.API.Functions.CreatePursuit();
+                        LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, Suspect);
+                        LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
+                        isPursuitEnabled = true;
                     }
                 }
             }
