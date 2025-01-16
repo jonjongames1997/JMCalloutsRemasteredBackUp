@@ -49,7 +49,7 @@ namespace JMCalloutsRemastered.Callouts
             Suspect.BlockPermanentEvents = true;
             Suspect.IsValid();
 
-            Suspect.Tasks.PlayAnimation(new AnimationDictionary("switch@michael@prostitute"), "base_hooker", -1f, AnimationFlags.Loop);
+            Suspect.Tasks.PlayAnimation(new AnimationDictionary("mp_safehouse"), "lap_dance_girl", -1f, AnimationFlags.Loop);
 
             SuspectBlip = Suspect.AttachBlip();
             SuspectBlip.Color = System.Drawing.Color.DeepPink;
