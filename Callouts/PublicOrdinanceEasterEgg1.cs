@@ -30,7 +30,6 @@ namespace JMCalloutsRemastered.Callouts
                 new(259.00f, -997.84f, -99.01f),
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
-            AddMinimumDistanceCheck(100f, Spawnpoint);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A person being very loud.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Public_Ordinance_Easter_Egg_1_Audio_1");
@@ -47,7 +46,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Settings.HelpMessages == true)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
             }
             else
             {
@@ -153,8 +152,15 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead) this.End();
-            if (Game.IsKeyDown(Settings.EndCall)) this.End();
+            if (MainPlayer.IsDead)
+            {
+                End();
+            }
+
+            if (Game.IsKeyDown(Settings.EndCall))
+            {
+                End();
+            }
         }
 
         public override void End()
