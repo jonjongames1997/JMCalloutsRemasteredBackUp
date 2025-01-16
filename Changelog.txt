@@ -1,5 +1,13 @@
 ﻿Changelog:
 
+v5.0.13.2:
+
+- Fixed an error for Public Ordinance Easter Egg callouts
+- Bug fixes
+- Minor Adjustments
+- Improvements to "Illegal Prostitution" callout
+- 
+
 v5.0.13.1:
 
 - Added 1 new callout ("Stolen Money Truck")
