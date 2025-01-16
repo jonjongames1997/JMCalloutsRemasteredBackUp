@@ -16,7 +16,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(1000f));
+            spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(500f));
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Suspicious_Person_Callout_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "Multiple reports of a suspicous person in the area.");
@@ -42,9 +42,7 @@ namespace JMCalloutsRemastered.Callouts
 
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
-            // Testing out back up units to be on scene first before player // 
-            LSPD_First_Response.Mod.API.Functions.RequestBackup(spawnpoint, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
-            LSPD_First_Response.Mod.API.Functions.RequestBackup(spawnpoint, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+            
 
             suspect = new Ped(spawnpoint);
             suspect.IsPersistent = true;
@@ -100,16 +98,17 @@ namespace JMCalloutsRemastered.Callouts
 
                     if(counter == 1)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: Police! Stop right there, " + malefemale + ". Better not reach for anything.");
                     }
                     if(counter == 2)
                     {
-                        suspect.Face(MainPlayer);
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~y~Suspect~w~: Oh, Shit. What's going on here, officer?");
                     }
                     if(counter == 3)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: We have gotten reports of suspicious activity. What's going on here?");
                     }
                     if(counter == 4)
@@ -119,6 +118,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if(counter == 5)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: What's your name, " + malefemale + "?");
                     }
                     if(counter == 6)
@@ -128,6 +128,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if(counter == 7)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: Identify yourself or you're gonna go to jail. This is your only opportunity to identify yourself.");
                     }
                     if(counter == 8)
@@ -137,6 +138,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if(counter == 9)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: You're under arrest, " + malefemale + ", for failing to indentify yourself to a law enforcement officer.");
                     }
                     if(counter == 10)
@@ -147,14 +149,21 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 11)
                     {
                         Game.DisplaySubtitle("END OF CONVERSATION!");
-                        suspect.Tasks.FightAgainst(MainPlayer);
-                        suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
+                        suspect.Tasks.ReactAndFlee(suspect);
                     }
                 }
             }
 
-            if (MainPlayer.IsDead) this.End();
-            if(Game.IsKeyDown(Settings.EndCall)) this.End();
+            if (MainPlayer.IsDead)
+            {
+                End();
+            }
+
+
+            if (Game.IsKeyDown(Settings.EndCall))
+            {
+                End();
+            }
         }
 
         public override void End()
