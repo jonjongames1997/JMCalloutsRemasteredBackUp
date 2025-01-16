@@ -42,9 +42,9 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Lost Individual callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Lost Individual", "~b~Dispatch: ~w~Victim has been spotted. Respond ~r~Code 2.");
 
-            if (Settings.HelpMessages)
+            if (Settings.HelpMessages == true)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
             }
             else
             {
@@ -71,7 +71,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect.IsValid();
 
             vicBlip = victim.AttachBlip();
-            vicBlip.Color = System.Drawing.Color.Pink;
+            vicBlip.Color = System.Drawing.Color.Yellow;
             vicBlip.IsRouteEnabled = true;
 
             susBlip = suspect.AttachBlip();
