@@ -95,7 +95,7 @@ namespace JMCalloutsRemastered.Callouts
                     Settings.HelpMessages = false;
                 }
 
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.E))
+                if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
 
