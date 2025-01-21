@@ -61,9 +61,9 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Possible Prostitution callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~b~Dispatch:~w~ Suspect has been spotted. Respond ~r~Code 2.");
 
-            if (Settings.HelpMessages)
+            if (Settings.HelpMessages == true)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
             }
             else
             {
@@ -80,7 +80,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("Tip: This callout works better at night time when other prostitutes are on the streets.");
 
             SuspectBlip = Suspect.AttachBlip();
-            SuspectBlip.Color = System.Drawing.Color.Cyan;
+            SuspectBlip.Color = System.Drawing.Color.Yellow;
             SuspectBlip.IsRouteEnabled = true;
 
             Suspect.Tasks.PlayAnimation(new AnimationDictionary("switch@michael@prostitute"), "base_hooker", -1f, AnimationFlags.Loop);
@@ -177,8 +177,16 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead) this.End();
-            if (Game.IsKeyDown(Settings.EndCall)) this.End();
+            if (MainPlayer.IsDead)
+            {
+                End();
+            }
+
+
+            if (Game.IsKeyDown(Settings.EndCall))
+            {
+                End();
+            }
 
         }
 
