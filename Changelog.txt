@@ -9,6 +9,10 @@ v5.0.13.3:
 - Fixed an error where the dialog key was not set to desired keybind for "Unauthorized Access Movie Studio" callout
 - Temporarily disabled "Domestic Disturbance - Paleto Bay" callout until a fix is made.
 - No new callouts
+- Removed certain apartment coordinates from the Public Ordinance Easeter Egg callouts until I find a new coordinates for the callouts.
+- Added a warning message for "Possible Prostitution" callout
+- Disabled Possible Prostitution callout by default. You can enable this anytime. Player Discretion is advised.
+
 
 v5.0.13.1:
 
