@@ -32,6 +32,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("JM Callouts Remastered Log: Illegal Prostitution callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Prostitution", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
+            Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered Warning", "Illegal Prostitution Warning", "Some players may find this callout Disturbing/offensive. Player Discretion is advised.");
 
             if (Settings.HelpMessages == true)
             {
