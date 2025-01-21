@@ -43,8 +43,6 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
-            suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmcollect_paperleadinout@"), "meditiate_idle", -1f, AnimationFlags.Loop);
-
             suspect = new Ped(spawnpoint);
             suspect.IsPersistent = true;
             suspect.IsValid();
