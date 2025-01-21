@@ -25,9 +25,6 @@ namespace JMCalloutsRemastered.Callouts
             {
                 new(-1156.54f, -1517.99f, 10.63f), // Debra's Apartment
                 new(1977.52f, 3819.61f, 33.45f), // Trevor's Trailer
-                new(339.57f, -997.26f, -99.20f),
-                new(-42.58f, -574.70f, 88.71f),
-                new(259.00f, -997.84f, -99.01f),
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
