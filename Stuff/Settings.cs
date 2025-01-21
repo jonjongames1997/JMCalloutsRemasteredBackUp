@@ -45,7 +45,7 @@ namespace JMCalloutsRemastered
         internal static bool BountyHunterRequiringAssistance = false;
         internal static bool HomelessPerson = true;
         internal static bool DomesticDisturbanceGrapeseed = true;
-        internal static bool DomesticDistrubancePaletoBay = true;
+        internal static bool DomesticDistrubancePaletoBay = false;
         internal static bool DomesticDisturbanceHarmony = true;
         internal static bool DomesticDisturbanceSandyShores = true;
         internal static bool PublicOrdinanceEasterEgg1 = true;
@@ -100,7 +100,7 @@ namespace JMCalloutsRemastered
             Settings.DomesticDisturbanceGrapeseed = ini.ReadBoolean("Callouts", "DomesticDisturbanceGrapeseed", true);
             Settings.DomesticDistrubancePaletoBay = ini.ReadBoolean("Callouts", "DomesticDistrubancePaletoBay", true);
             Settings.DomesticDisturbanceHarmony = ini.ReadBoolean("Callouts", "DomesticDisturbanceHarmony", true);
-            Settings.DomesticDistrubancePaletoBay = ini.ReadBoolean("Callouts", "DomesticDistrubancePaletoBay", true);
+            Settings.DomesticDistrubancePaletoBay = ini.ReadBoolean("Callouts", "DomesticDistrubancePaletoBay", false);
             Settings.PublicOrdinanceEasterEgg1 = ini.ReadBoolean("Callouts", "PublicOrdinanceEasterEgg1", true);
             Settings.PublicOrdinanceEasterEgg2 = ini.ReadBoolean("Callouts", "PublicOrdinanceEasterEgg2", true);
             Settings.AbandonedCarOnRailroadTracks = ini.ReadBoolean("Callouts", "AbandonedCarOnRailroadTracks", true);
@@ -124,7 +124,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "DomesticDisturbance", true);
             ini.Write("Callouts", "DomesticDisturbanceGrapeSeed", true);
             ini.Write("Callouts", "DomesticDisturbanceHarmony", true);
-            ini.Write("Callouts", "DomesticDisturbancePaletoBay", true);
+            ini.Write("Callouts", "DomesticDisturbancePaletoBay", false);
             ini.Write("Callouts", "DomesticDisturbanceSandyShores", true);
             ini.Write("Callouts", "FirstAmendmentAuditor", true);
             ini.Write("Callouts", "HomelessPerson", true);
@@ -165,6 +165,6 @@ namespace JMCalloutsRemastered
             ini.Write("Misc Settings", "HelpMessages", true);
         }
 
-        public static readonly string PluginVersion = "5.0.13.2";
+        public static readonly string PluginVersion = "5.0.13.3";
     }
 }
