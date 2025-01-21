@@ -11,16 +11,26 @@ namespace JMCalloutsRemastered.Callouts
 
         // General Variables //
         private static Ped suspect;
+        private static string[] pedList = new string[] { "g_m_y_strpunk_02", "u_m_o_taphillbilly", "s_m_y_xmech_02", "s_m_y_xmech_02_mp", "mp_m_weed_01", "mp_m_bogdangoon", "ig_helmsmanpavel", "s_m_m_highsec_04" };
+        private static Vehicle bountyVehicle;
+        private static Blip vehBlip;
+        private static Vector3 vehicleSpawn;
         private static Vector3 spawnpoint;
         private static Blip susBlip;
         private static int counter;
         private static string malefemale;
+        private static float heading;
+        private static float VehicleHeading;
 
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
+            spawnpoint = new();
+            heading = 178.9f;
+            vehicleSpawn = new();
+            VehicleHeading = 499.68f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("");
             CalloutInterfaceAPI.Functions.SendMessage(this, "A bounty hunter requiring asssitance");
             CalloutMessage = "A bounty hunter needing assistance with bringing a suspect into custody";
             CalloutPosition = spawnpoint;
@@ -36,21 +46,15 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Settings.HelpMessages == true)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
             }
             else
             {
                 Settings.HelpMessages = false;
             }
 
-            suspect = new Ped(spawnpoint);
-            suspect.IsPersistent = true;
-            suspect.BlockPermanentEvents = true;
-            suspect.IsValid();
+            suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], spawnpoint, 0f);
 
-            susBlip = suspect.AttachBlip();
-            susBlip.Color = System.Drawing.Color.Red;
-            susBlip.IsRouteEnabled = true;
 
             if (suspect.IsMale)
                 malefemale = "Sir";
@@ -85,25 +89,10 @@ namespace JMCalloutsRemastered.Callouts
                     Settings.HelpMessages = false;
                 }
 
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
 
-                    if(counter == 1)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Police! Stop right where you are and surrender carefully! Reach for anything, you'll be shot graveyard dead.");
-                    }
-                    if(counter == 2)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: You'll never take me alive coppers!");
-                    }
-                    if(counter == 3)
-                    {
-                        Game.DisplaySubtitle("Conversation Ended!");
-                        suspect.Inventory.GiveNewWeapon("WEAPON_COMBATMG", 500, true);
-                        suspect.Tasks.FightAgainst(MainPlayer);
-                        suspect.Armor = 500;
-                    }
                 }
             }
 
@@ -123,11 +112,11 @@ namespace JMCalloutsRemastered.Callouts
             if (suspect) suspect.Dismiss();
             if (susBlip) susBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Bounty Hunter Requiring Assistance - Los Santos", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("ATTENTION_THIS_IS_DISPATCH_HIGH ALL_UNITS_CODE4 NO_FURTHER_UNITS_REQUIRED");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
             base.End();
 
-            Game.LogTrivial("JM Callouts Remastered - Bounty Hunter Requiring Assistance - Los Santos is Code 4!");
+            Game.LogTrivial("JM Callouts Remastered [LOG]: Bounty Hunter Requiring Assistance - Los Santos is Code 4!");
         }
 
     }
