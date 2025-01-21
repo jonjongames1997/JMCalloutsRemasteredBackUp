@@ -22,9 +22,6 @@ namespace JMCalloutsRemastered.Callouts
             {
                 new(-802.29f, 172.75f, 72.84f), // Michael's House
                 new(-7.00f, 515.00f, 174.64f), // Franklin's House in Vinewood
-                new(-1478.21f, -534.82f, 68.15f),
-                new(-753.96f, 317.12f, 221.86f),
-                new(340.67f, -997.59f, -99.20f),
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
