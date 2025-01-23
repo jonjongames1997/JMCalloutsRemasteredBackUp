@@ -36,7 +36,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Settings.HelpMessages == true)
             {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + " ~w~ at anytime to end the callout");
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
             }
             else
             {
@@ -82,7 +82,7 @@ namespace JMCalloutsRemastered.Callouts
             {
                 if (Settings.HelpMessages == true)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + " ~w~to talk to Suspect. ~y~Approach with caution.");
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + " ~w~ to talk to Suspect. ~y~Approach with caution.");
                 }
                 else
                 {
@@ -100,12 +100,12 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if (counter == 2)
                     {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", 1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~y~Suspect~w~: Sure. What seems to be the problem, Officer?");
                     }
                     if (counter == 3)
                     {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", 1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~Player~w~: We've gotten reports of you selling your body for money. Can you explain why for me please? I want to remind you that you're under oath.");
                     }
                     if (counter == 4)
@@ -125,7 +125,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if (counter == 7)
                     {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", 1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~Player~w~: You know you can apply for Food Stamps and get benefits to help you get food. Selling your body is not the way to go. My job as an officer of the law is to prevent you from doing this. (1/2)");
                     }
                     if (counter == 8)
@@ -148,7 +148,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if (counter == 12)
                     {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", 1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~y~Suspect~w~: Yes, Officer. I promise I won't be back here again.");
                     }
                     if (counter == 13)
