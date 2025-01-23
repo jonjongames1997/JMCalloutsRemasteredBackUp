@@ -1,5 +1,12 @@
 ﻿Changelog:
 
+v5.0.13.4:
+
+- Added MinimumDistanceCheck for "Soliciting" callout
+- Removed Legion Square Coordinate until I come up with a new coordinate to replace Legion Square
+- Minor adjustments to "Illegal Prostitution" callout.
+- Person With A Knife callout has returned and revamped! Use at your own risk!
+
 v5.0.13.3:
 
 - Fixed an error for Public Ordinance Easter Egg callouts
