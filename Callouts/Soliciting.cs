@@ -21,7 +21,6 @@ namespace JMCalloutsRemastered.Callouts
         {
             List<Vector3> list = new()
             {
-                new(154.39f, -987.48f, 30.09f), // Legion Square in Mission Row //
                 new(-330.96f, 6081.46f, 31.45f), // Ammunation Near Paleto PD
                 new(-113.23f, 6469.90f, 31.63f), // Paleto Bank
                 new(-57.16f, 6522.26f, 31.49f), // Willie's Grocery Store
@@ -33,6 +32,7 @@ namespace JMCalloutsRemastered.Callouts
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
+            AddMinimumDistanceCheck(100f, Spawnpoint);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Soliciting_Callout_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "An individual is asking people for money and harassing them.");
             CalloutMessage = "An Individual asking people for money.";
