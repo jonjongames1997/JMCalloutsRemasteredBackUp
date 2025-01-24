@@ -103,7 +103,7 @@ namespace JMCalloutsRemastered.Callouts
             {
                 if (Settings.HelpMessages == true)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~victim~w~.");
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~y~victim~w~.");
                 }
                 else
                 {
