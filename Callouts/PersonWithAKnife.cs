@@ -1,10 +1,11 @@
 ﻿using CalloutInterfaceAPI;
 using LSPD_First_Response.Engine;
+using NativeUI;
 
 namespace JMCalloutsRemastered.Callouts
 {
 
-    [CalloutInterface("[JM Callouts] Person With A Knife [BETA]", CalloutProbability.Medium, "Reports of a person with a knife", "Code 3", "LSPD")]
+    [CalloutInterface("[JM Callouts] Person With A Knife", CalloutProbability.Medium, "Reports of a person with a knife", "Code 3", "LSPD")]
 
     public class PersonWithAKnife : Callout
     {
@@ -79,6 +80,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
+
             if (suspect.Inventory.Weapons.Contains(WeaponHash.Knife) && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 18f)
             {
                 suspect.Inventory.GiveNewWeapon("WEAPON_KNIFE", 500, true);
@@ -131,9 +133,15 @@ namespace JMCalloutsRemastered.Callouts
                     }
                 });
 
-                if (MainPlayer.IsDead) End();
-                if (Game.IsKeyDown(Settings.EndCall)) End();
-                
+                if (MainPlayer.IsDead)
+                {
+                    End();
+                }
+
+                if (Game.IsKeyDown(Settings.EndCall))
+                {
+                    End();
+                }
             }
 
             base.Process();
@@ -143,7 +151,8 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (suspect) suspect.Dismiss();
             if (suspectBlip) suspectBlip.Delete();
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
+            BigMessageThread.MessageInstance.ShowSimpleShard("JM Callouts Remastered", "SIKE! You got trolled!");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person With A Knife", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
             Game.LogTrivial("JM Callouts Remastered [LOG]: Person With A Knife [BETA] is Code 4!");
