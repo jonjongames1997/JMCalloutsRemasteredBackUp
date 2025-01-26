@@ -155,7 +155,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person With A Knife", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            Game.LogTrivial("JM Callouts Remastered [LOG]: Person With A Knife [BETA] is Code 4!");
+            Game.LogTrivial("JM Callouts Remastered [LOG]: Person With A Knife is Code 4!");
 
             base.End();
         }
