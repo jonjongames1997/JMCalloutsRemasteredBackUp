@@ -105,16 +105,19 @@ namespace JMCalloutsRemastered.Callouts
                             switch (Rndm.Next(1, 4))
                             {
                                 case 1:
-                                    Game.DisplaySubtitle("~r~Suspect: ~w~Go away! I will kill someone if you don't back up.", 4000);
+                                    Game.DisplaySubtitle("~r~Suspect~w~: Go away! I will kill someone if you don't back up.", 4000);
                                     hasSpoke = true;
                                     break;
                                 case 2:
-                                    Game.DisplaySubtitle(
-                                        "~r~Suspect: ~w~Go away! - I'm not going back to that prison hell hole!", 4000);
+                                    Game.DisplaySubtitle("~r~Suspect~w~: Go away! - I'm not going back to that prison hell hole!", 4000);
                                     hasSpoke = true;
                                     break;
                                 case 3:
-                                    Game.DisplaySubtitle("~r~Suspect: ~w~You can't take me alive, coppers!", 4000);
+                                    Game.DisplaySubtitle("~r~Suspect~w~: You can't take me alive, coppers!", 4000);
+                                    hasSpoke = true;
+                                    break;
+                                case 4:
+                                    Game.DisplaySubtitle("~r~Suspect~w~: Don't come near me or someone will get hurt!");
                                     hasSpoke = true;
                                     break;
                             }
