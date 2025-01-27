@@ -117,6 +117,10 @@ namespace JMCalloutsRemastered.Callouts
                                     Game.DisplaySubtitle("~r~Suspect: ~w~You can't take me alive, coppers!", 4000);
                                     hasSpoke = true;
                                     break;
+                                case 4:
+                                    Game.DisplaySubtitle("~r~Suspect~w~: Don't come near me or someone will get hurt!");
+                                    hasSpoke = true;
+                                    break;
                             }
                             GameFiber.Wait(2000);
                             break;
