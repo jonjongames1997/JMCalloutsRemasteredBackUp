@@ -171,6 +171,6 @@ namespace JMCalloutsRemastered
             ini.Write("Misc Settings", "HelpMessages", true);
         }
 
-        public static readonly string PluginVersion = "5.0.13.4";
+        public static readonly string PluginVersion = "5.0.14.4";
     }
 }
