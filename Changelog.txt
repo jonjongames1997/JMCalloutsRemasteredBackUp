@@ -1,6 +1,6 @@
 ﻿Changelog:
 
-v5.0.13.4:
+v5.0.14.4:
 
 - Added MinimumDistanceCheck for "Soliciting" callout
 - Removed Legion Square Coordinate until I come up with a new coordinate to replace Legion Square
