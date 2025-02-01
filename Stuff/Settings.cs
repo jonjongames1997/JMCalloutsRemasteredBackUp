@@ -62,7 +62,7 @@ namespace JMCalloutsRemastered
         internal static void LoadSettings()
         {
             Game.Console.Print("[LOG]: Loading config file from JM Callouts Remastered.");
-            var ini = new InitializationFile("Plugins/LSPDFR/JMCalloutsRemastered.ini");
+            var ini = new InitializationFile(@"Plugins/LSPDFR/JMCalloutsRemastered.ini");
             ini.Create();
             Game.LogTrivial("Initializing Config for JMCalloutsRemastered....");
             Settings.CodeKaren = ini.ReadBoolean("Callouts", "CodeKaren", true);
@@ -117,7 +117,7 @@ namespace JMCalloutsRemastered
 
         internal static void SaveSettings()
         {
-            var ini = new InitializationFile("Plugins/LSPDFR/JMCalloutsRemastered.ini");
+            var ini = new InitializationFile(@"Plugins/LSPDFR/JMCalloutsRemastered.ini");
             ini.Create();
             ini.Write("Callouts", "_911Hangup", true);
             ini.Write("Callouts", "AbandonedCarOnRailroadTracks", true);
