@@ -25,7 +25,7 @@ namespace JMCalloutsRemastered.Callouts
         public override bool OnBeforeCalloutDisplayed()
         {
             scenerio = new Random().Next(0, 100);
-            spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
+            spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(1000f));
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Multiple reports from civilians that a person is threatening them with a knife. ");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_PersonWithAKnife_Callout_Audio");
@@ -59,13 +59,10 @@ namespace JMCalloutsRemastered.Callouts
 
             searchArea = spawnpoint.Around2D(1f, 2f);
             suspectBlip = new Blip(searchArea, 80f);
-            suspectBlip.Color = Color.Yellow;
+            suspectBlip.Color = Color.Red;
             suspectBlip.EnableRoute(Color.Yellow);
             suspectBlip.Alpha = 0.5f;
-
             suspectBlip = suspect.AttachBlip();
-            suspectBlip.Color = System.Drawing.Color.Red;
-            suspectBlip.IsRouteEnabled = false;
 
             return base.OnCalloutAccepted();
         }
@@ -81,28 +78,28 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
 
-            if (suspect.Inventory.Weapons.Contains(WeaponHash.Knife) && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 18f)
+            if (suspect.Inventory.Weapons.Contains(WeaponHash.Knife) && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 10f)
             {
                 suspect.Inventory.GiveNewWeapon("WEAPON_KNIFE", 500, true);
                 isArmed = true;
             }
-            else if (!isArmed && suspect.Inventory.Weapons.Contains(WeaponHash.Knife) && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 18f)
+            else if (!isArmed && suspect.Inventory.Weapons.Contains(WeaponHash.Knife) && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 10f)
             {
                 suspect.Inventory.EquippedWeapon = WeaponHash.Knife;
                 isArmed = true;
             }
 
-            if(!hasBegunAttacking && suspect && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 18f)
+            if(!hasBegunAttacking && suspect && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 10f)
             {
                 hasBegunAttacking = true;
                 GameFiber.StartNew(() =>
                 {
                     switch (scenerio)
                     {
-                        case > 40:
+                        case > 50:
                             suspect.KeepTasks = true;
                             suspect.Tasks.FightAgainst(MainPlayer);
-                            switch (Rndm.Next(1, 4))
+                            switch (Rndm.Next(1, 5))
                             {
                                 case 1:
                                     Game.DisplaySubtitle("~r~Suspect~w~: Go away! I will kill someone if you don't back up.", 4000);
