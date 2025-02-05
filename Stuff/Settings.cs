@@ -108,7 +108,7 @@ namespace JMCalloutsRemastered
             Settings.AbandonedCarOnRailroadTracks = ini.ReadBoolean("Callouts", "AbandonedCarOnRailroadTracks", true);
             Settings.BicycleBlockingRoadway = ini.ReadBoolean("Callouts", "BicycleBlockingRoadway", true);
             Settings.StolenMoneyTruck = ini.ReadBoolean("Callouts", "StolenMoneyTruck", true);
-            Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife", true);
+            Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife", false);
             Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife2", true);
             Settings.HelpMessages = ini.ReadBoolean("Misc Settings", "HelpMessages", true);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
@@ -164,13 +164,13 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "TrespassingOnRailRoadProperty", true);
             ini.Write("Callouts", "TrespassingOnSchoolGrounds", true);
             ini.Write("Callouts", "UnauthorizedAccessMovieStudio", true);
-            ini.Write("Callouts", "PersonWithAKnife", true);
+            ini.Write("Callouts", "PersonWithAKnife", false);
             ini.Write("Callouts", "PersonWithAKnife2", true);
             ini.Write("Keys", "Dialog", Keys.Y);
             ini.Write("Keys", "EndCall", Keys.End);
             ini.Write("Misc Settings", "HelpMessages", true);
         }
 
-        public static readonly string PluginVersion = "5.0.14.4";
+        public static readonly string PluginVersion = "5.0.16.5";
     }
 }
