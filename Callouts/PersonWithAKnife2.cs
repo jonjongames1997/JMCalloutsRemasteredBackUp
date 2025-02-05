@@ -59,13 +59,10 @@ namespace JMCalloutsRemastered.Callouts
 
             searchArea = spawnpoint.Around2D(1f, 2f);
             suspectBlip = new Blip(searchArea, 80f);
-            suspectBlip.Color = Color.Yellow;
+            suspectBlip.Color = Color.Red;
             suspectBlip.EnableRoute(Color.Yellow);
             suspectBlip.Alpha = 0.5f;
-
             suspectBlip = suspect.AttachBlip();
-            suspectBlip.Color = System.Drawing.Color.Red;
-            suspectBlip.IsRouteEnabled = false;
 
             return base.OnCalloutAccepted();
         }
@@ -81,25 +78,25 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
 
-            if (suspect.Inventory.Weapons.Contains(WeaponHash.Knife) && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 18f)
+            if (suspect.Inventory.Weapons.Contains(WeaponHash.Knife) && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 10f)
             {
                 suspect.Inventory.GiveNewWeapon("WEAPON_KNIFE", 500, true);
                 isArmed = true;
             }
-            else if (!isArmed && suspect.Inventory.Weapons.Contains(WeaponHash.Knife) && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 18f)
+            else if (!isArmed && suspect.Inventory.Weapons.Contains(WeaponHash.Knife) && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 10f)
             {
                 suspect.Inventory.EquippedWeapon = WeaponHash.Knife;
                 isArmed = true;
             }
 
-            if (!hasBegunAttacking && suspect && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 18f)
+            if (!hasBegunAttacking && suspect && suspect.DistanceTo(MainPlayer.GetOffsetPosition(Vector3.RelativeFront)) < 10f)
             {
                 hasBegunAttacking = true;
                 GameFiber.StartNew(() =>
                 {
                     switch (scenerio)
                     {
-                        case > 40:
+                        case > 50:
                             suspect.KeepTasks = true;
                             suspect.Tasks.FightAgainst(MainPlayer);
                             switch (Rndm.Next(1, 4))
@@ -109,8 +106,7 @@ namespace JMCalloutsRemastered.Callouts
                                     hasSpoke = true;
                                     break;
                                 case 2:
-                                    Game.DisplaySubtitle(
-                                        "~r~Suspect: ~w~Go away! - I'm not going back to that prison hell hole!", 4000);
+                                    Game.DisplaySubtitle("~r~Suspect: ~w~Go away! - I'm not going back to that prison hell hole!", 4000);
                                     hasSpoke = true;
                                     break;
                                 case 3:
