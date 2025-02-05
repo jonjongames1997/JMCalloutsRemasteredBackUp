@@ -3,6 +3,7 @@
 v5.0.16.5:
 
 - Minor adjustments to "Person With A Knife" callouts
+- Disabled 'Person With a Knife' callout until a fix is made.
 - 
 
 v5.0.14.4:
