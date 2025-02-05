@@ -1,5 +1,10 @@
 ﻿Changelog:
 
+v5.0.16.5:
+
+- Minor adjustments to "Person With A Knife" callouts
+- 
+
 v5.0.14.4:
 
 - Added MinimumDistanceCheck for "Soliciting" callout
