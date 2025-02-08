@@ -7,6 +7,6 @@ namespace JMCalloutsRemastered.Callouts
 
     public class SurpervisorRequested : Callout
     {
-
+        
     }
 }
