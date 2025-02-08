@@ -143,9 +143,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Callouts\BicycleBlockingRoadway.cs" />
+    <Compile Include="Callouts\MaritalDispute.cs" />
     <Compile Include="Callouts\PersonWithAKnife.cs" />
     <Compile Include="Callouts\PersonWithAKnife2.cs" />
     <Compile Include="Callouts\StolenMoneyTruck.cs" />
+    <Compile Include="Callouts\SurpervisorRequested.cs" />
     <Compile Include="Callouts\_911HangUp.cs" />
     <Compile Include="Callouts\AbandonedCarOnRailroadTracks.cs" />
     <Compile Include="Callouts\BountyHunterRequiringAssistance.cs" />
