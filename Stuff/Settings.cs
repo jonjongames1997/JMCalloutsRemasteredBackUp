@@ -55,6 +55,7 @@ namespace JMCalloutsRemastered
         internal static bool StolenMoneyTruck = true;
         internal static bool PersonWithAKnife = true;
         internal static bool PersonWithAKnife2 = true;
+        internal static bool MaritalDispute = true;
         internal static bool HelpMessages = true;
         internal static Keys EndCall = Keys.End;
         internal static Keys Dialog = Keys.Y;
@@ -110,6 +111,7 @@ namespace JMCalloutsRemastered
             Settings.StolenMoneyTruck = ini.ReadBoolean("Callouts", "StolenMoneyTruck", true);
             Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife", true);
             Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife2", true);
+            Settings.MaritalDispute = ini.ReadBoolean("Callouts", "MaritalDispute", true);
             Settings.HelpMessages = ini.ReadBoolean("Misc Settings", "HelpMessages", true);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
@@ -166,6 +168,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "UnauthorizedAccessMovieStudio", true);
             ini.Write("Callouts", "PersonWithAKnife", true);
             ini.Write("Callouts", "PersonWithAKnife2", true);
+            ini.Write("Callouts", "MaritalDispute", true);
             ini.Write("Keys", "Dialog", Keys.Y);
             ini.Write("Keys", "EndCall", Keys.End);
             ini.Write("Misc Settings", "HelpMessages", true);
