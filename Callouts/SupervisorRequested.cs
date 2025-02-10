@@ -18,6 +18,7 @@ namespace JMCalloutsRemastered.Callouts
         private static float copheading;
         private static float leovehicleHeading;
         private static readonly string[] emergencyVehicleList = new string[] { "POLICE", "POLICE2", "POLICE3", "SHERIFF", "SHERIFF2", "POLICE4", "FBI", "FBI2", "POLICEB", "PBUS", "PRANGER", "POLICET", "RIOT", "RIOT2", "LGUARD", "POLICEOLD1", "POLICEOLD2", "POLICET3", "POLIMPALER5", "POLIMAPLER6", "POLGAUNTLET", "POLICE5", "poldominator10", "poldorado", "polgreenwood", "polimpaler5", "polimpaler6", "polcaracara", "polcoquette4", "polfaction2", "polterminus" };
+        private static readonly string[] copPedList = new string[] { "s_f_y_cop_01", "s_m_y_cop_01", "csb_cop", "s_f_y_sheriff_01", "s_m_y_sheriff_01", "s_m_y_hwaycop_01", };
         private static int counter;
         private static string malefemale;
         private static string copGender;
@@ -41,6 +42,22 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            Game.LogTrivial("JMCallouts [LOG]: Supervisor Requested callout has been accepted!");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~Dispatch: ~w~The officier has been spotted. Respond ~r~Code 2~w~.");
+
+            if (Settings.HelpMessages == true)
+            {
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
+                Game.LogTrivial("JM Callouts [LOG]: Help Messages still enabled! You can turn it off in the JMCalloutsRemastered.ini");
+            }
+            else
+            {
+                Settings.HelpMessages = false;
+                Game.LogTrivial("JM Callouts [LOG]: Help Messages have been disabled! You can turn it on in the JMCalloutsRemastered.ini");
+            }
+
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+
 
 
             return base.OnCalloutAccepted();
