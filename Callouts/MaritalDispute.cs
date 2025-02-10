@@ -32,7 +32,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 1000f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_MaritalDispute_Audio_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Marital Dispute in progress");
-            CalloutMessage = "A couple arguing loudly non-stop.";
+            CalloutMessage = "A couple arguing loudly non-stop. Caller mentioned the spouse is armed with a weapon.";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -101,10 +101,95 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
+            if(MainPlayer.DistanceTo(victim) <= 10f)
+            {
+                if (Settings.HelpMessages == true)
+                {
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~Victim~w~.");
+                }
+                else
+                {
+                    Settings.HelpMessages = false;
+                }
 
+                if (Game.IsKeyDown(Settings.Dialog))
+                {
+                    counter++;
 
+                    if(counter == 1)
+                    {
+                        Game.DisplaySubtitle("~b~You~w~: Hello, what's seems to be the issue?");
+                    }
+                    if(counter == 2)
+                    {
+                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
+                        Game.DisplaySubtitle("~y~Victim~w~: The wife and I were arguing about how I keep coming home late drunk and shit. I told her that I'm having a boys night out.");
+                    }
+                    if(counter == 3)
+                    {
+                        Game.DisplaySubtitle("~b~You~w~: Ok. Go on.");
+                    }
+                    if(counter == 4)
+                    {
+                        Game.DisplaySubtitle("~y~Victim~w~: Then she grabbed her chancla and threw punches at me. I got a few bruises here and there but I'm fine.");
+                    }
+                    if(counter == 5)
+                    {
+                        Game.DisplaySubtitle("~b~You~w~: You sure you don't need medical attention?");
+                    }
+                    if(counter == 6)
+                    {
+                        Game.DisplaySubtitle("~Victim~w~: I was on my way to the hospital anyway, I can drive myself there. Thanks though, " + Settings.Rank + ".");
+                    }
+                    if(counter == 7)
+                    {
+                        Game.DisplaySubtitle("~b~You~w~: Would you like to press charges against her?");
+                    }
+                    if(counter == 8)
+                    {
+                        Game.DisplaySubtitle("~y~Vicim~w~: HELL YEAH! That woman is psycho crazy.");
+                    }
+                    if(counter == 9)
+                    {
+                        Game.DisplaySubtitle("~b~You~w~: Ok, I will take it from here. Stay stay tight and we'll go from here.");
+                    }
+                    if(counter == 10)
+                    {
+                        Game.DisplaySubtitle("~y~Victim~w~: Ok. No worries, " + Settings.Rank + ".");
+                    }
+                    if(counter == 11)
+                    {
+                        Game.DisplaySubtitle("Convo ended. Deal with the situation you may see fit.");
+                    }
+                    if(counter == 12)
+                    {
+                        Game.DisplaySubtitle("~rSuspect~w~: You motherfucker you! Now you get what you dewserved, you ungrateful prick! I'll see you in hell!");
+                        victim2.Inventory.GiveNewWeapon("WEAPON_GUSENBERG", 9999, true);
+                        victim2.Tasks.FightAgainst(victim);
+                        victim2.Armor = 1000;
+                    }
+                }
+            }
+
+            if (MainPlayer.IsDead) End();
+
+            if (Game.IsKeyDown(Settings.EndCall)) End();
 
             base.Process();
+        }
+
+        public override void End()
+        {
+            if (victim) victim.Dismiss();
+            if (victim2) victim2.Dismiss();
+            if (blip1) blip1.Delete();
+            if (blip2) blip2.Delete();
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            base.End();
+
+            Game.LogTrivial("[LOG]: JM Callouts Remastered - Marital Dispute is Code 4!");
         }
     }
 }
