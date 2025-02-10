@@ -48,7 +48,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Public_Disturbance_Callout_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "A citizen's reporting a public disturbance.");
-            CalloutMessage = "A citizen's reporting a person threatening a victim's life with a deadly weapon.";
+            CalloutMessage = "A Deranged Person Reported";
             CalloutPosition = spawnPoint;
 
             return base.OnBeforeCalloutDisplayed();
