@@ -14,9 +14,11 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 spawnpoint;
         private static Vector3 spawnpoint2;
         private static Vector3 spawnpoint3;
+        private static Vector3 spawnpoint4;
         private static float susheading;
         private static float copheading;
         private static float leovehicleHeading;
+        private static float susVehicleHeading;
         private static readonly string[] emergencyVehicleList = new string[] { "POLICE", "POLICE2", "POLICE3", "SHERIFF", "SHERIFF2", "POLICE4", "FBI", "FBI2", "POLICEB", "PBUS", "PRANGER", "POLICET", "RIOT", "RIOT2", "LGUARD", "POLICEOLD1", "POLICEOLD2", "POLICET3", "POLIMPALER5", "POLIMAPLER6", "POLGAUNTLET", "POLICE5", "poldominator10", "poldorado", "polgreenwood", "polimpaler5", "polimpaler6", "polcaracara", "polcoquette4", "polfaction2", "polterminus" };
         private static readonly string[] copPedList = new string[] { "s_f_y_cop_01", "s_m_y_cop_01", "csb_cop", "s_f_y_sheriff_01", "s_m_y_sheriff_01", "s_m_y_hwaycop_01", };
         private static int counter;
@@ -31,6 +33,8 @@ namespace JMCalloutsRemastered.Callouts
             copheading = 202.65f;
             spawnpoint3 = new();
             leovehicleHeading = 210.65f;
+            susVehicle = new();
+            susVehicleHeading = 168.89f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_SupervisorRequested_Callout_Audio_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "An officer requesting a supervisor");
@@ -58,9 +62,54 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
+            suspect = new Ped(spawnpoint, susheading);
+            suspect.IsPersistent = true;
+            suspect.BlockPermanentEvents = true;
+            suspect.IsValid();
 
+            cop1 = new Ped(copPedList[new Random().Next((int)copPedList.Length)], spawnpoint2, copheading);
+            cop1.IsPersistent = true;
+            cop1.BlockPermanentEvents = true;
+            cop1.IsValid();
+
+            copVehicle = new Vehicle(emergencyVehicleList[new Random().Next((int)emergencyVehicleList.Length)], spawnpoint3, leovehicleHeading);
+            copVehicle.IsPersistent = true;
+            copVehicle.IsValid();
+
+            susVehicle = new Vehicle(spawnpoint4, susVehicleHeading);
+            susVehicle.IsPersistent= true;
+            susVehicle.IsValid();
+
+            if (suspect.IsMale)
+                malefemale = "Sir";
+            else
+                malefemale = "Ma'am";
+
+            if (MainPlayer.IsMale)
+                copGender = "Sir";
+            else
+                copGender = "Ma'am";
+
+            counter = 0;
 
             return base.OnCalloutAccepted();
+        }
+
+        public override void OnCalloutNotAccepted()
+        {
+            if (suspect) suspect.Delete();
+            if (cop1) cop1.Delete();
+            if (susVehicle) susVehicle.Delete();
+            if (copVehicle) copVehicle.Delete();
+
+            base.OnCalloutNotAccepted();
+        }
+
+        public override void Process()
+        {
+
+
+            base.Process();
         }
     }
 }
