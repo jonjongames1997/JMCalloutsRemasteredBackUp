@@ -7,6 +7,10 @@ namespace JMCalloutsRemastered.Callouts
 
     public class SurpervisorRequested : Callout
     {
-        
+        private static Ped suspect;
+        private static Ped cop1;
+        private static Vehicle susVehicle;
+        private static Vehicle copVehicle;
+        private static 
     }
 }
