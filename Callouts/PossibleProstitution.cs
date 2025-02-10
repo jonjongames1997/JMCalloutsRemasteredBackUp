@@ -50,7 +50,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Possible_Prostitution_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "A prostitute on the streets");
-            CalloutMessage = "Citizens reporting a young female possibly selling her body for money.";
+            CalloutMessage = "Possible Prostitution Reported";
             CalloutPosition = Spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
