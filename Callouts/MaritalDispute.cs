@@ -25,10 +25,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            spawnpoint = new();
-            vicHeading1 = 896.65f;
-            spawnpoint2 = new();
-            vicHeading2 = 759.64f;
+            spawnpoint = new(1254.27f, -668.40f, 67.61f);
+            vicHeading1 = 317.27f;
+            spawnpoint2 = new(1249.22f, -654.97f, 67.72f);
+            vicHeading2 = 209.94f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 1000f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_MaritalDispute_Audio_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Marital Dispute in progress");
