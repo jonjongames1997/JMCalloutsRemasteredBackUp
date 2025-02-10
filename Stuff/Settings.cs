@@ -60,6 +60,8 @@ namespace JMCalloutsRemastered
         internal static bool HelpMessages = true;
         internal static Keys EndCall = Keys.End;
         internal static Keys Dialog = Keys.Y;
+        internal static string OfficerName = "Officer McJackelson"; // Change this to your desired offiicer name //
+        internal static string Rank = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
 
         internal static void LoadSettings()
         {
@@ -113,10 +115,12 @@ namespace JMCalloutsRemastered
             Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife", true);
             Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife2", true);
             Settings.MaritalDispute = ini.ReadBoolean("Callouts", "MaritalDispute", true);
-            Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", true);
+            Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", false);
             Settings.HelpMessages = ini.ReadBoolean("Misc Settings", "HelpMessages", true);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
+            Settings.OfficerName = ini.ReadString("Misc Settings", "OfficerName", "Officer McJackelson");
+            Settings.Rank = ini.ReadString("Misc Settings", "Rank", "Sergeant");
         }
 
         internal static void SaveSettings()
@@ -171,10 +175,12 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "PersonWithAKnife", true);
             ini.Write("Callouts", "PersonWithAKnife2", true);
             ini.Write("Callouts", "MaritalDispute", true);
-            ini.Write("Callouts", "SupervisorRequested", true);
+            ini.Write("Callouts", "SupervisorRequested", false);
             ini.Write("Keys", "Dialog", Keys.Y);
             ini.Write("Keys", "EndCall", Keys.End);
             ini.Write("Misc Settings", "HelpMessages", true);
+            ini.Write("Misc Settings", "OfficerName", "Officer McJackelson");
+            ini.Write("Misc Settings", "Rank", "Sergeant");
         }
 
         public static readonly string PluginVersion = "5.0.17.0";
