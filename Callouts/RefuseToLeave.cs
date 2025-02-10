@@ -30,6 +30,10 @@ namespace JMCalloutsRemastered.Callouts
                 new(-1276.61f, -1417.05f, 4.34f),
                 new(26.69f, -1343.42f, 29.50f),
                 new(4.41f, -1604.42f, 29.29f),
+                new(),
+                new(),
+                new(),
+                new(),
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
