@@ -5,6 +5,10 @@ v5.0.16.5:
 - Minor adjustments to "Person With A Knife" callouts
 - Disabled 'Person With a Knife' callout until a fix is made.
 - Added 2 new callouts
+- Added 2 new locations to "Stalking" callout
+- Adjustments to callout message notifications to certain callouts.
+- Added 3 new locations to "Solicitiing" and "Trespassing on Private Property" callouts
+- Added 4 new locations to "Refuse To Leave" callout
 
 v5.0.14.4:
 
