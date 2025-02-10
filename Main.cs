@@ -131,6 +131,7 @@ namespace JMCalloutsRemastered
             if (Settings.PersonWithAKnife) { Functions.RegisterCallout(typeof(PersonWithAKnife)); }
             if (Settings.PersonWithAKnife2) { Functions.RegisterCallout(typeof(PersonWithAKnife2)); }
             if (Settings.MaritalDispute) { Functions.RegisterCallout(typeof(MaritalDispute)); }
+            if (Settings.SupervisorRequested) { Functions.RegisterCallout(typeof(SupervisorRequested)); }
             Game.Console.Print("[LOG]: All callouts of the JMCalloutsRemastered.ini were loaded successfully.");
             Game.Console.Print();
             Game.Console.Print("================================================== JM Callouts Remastered ===================================================");
