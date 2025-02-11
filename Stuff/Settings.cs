@@ -115,7 +115,7 @@ namespace JMCalloutsRemastered
             Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife", true);
             Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife2", true);
             Settings.MaritalDispute = ini.ReadBoolean("Callouts", "MaritalDispute", true);
-            Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", false);
+            Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", true);
             Settings.HelpMessages = ini.ReadBoolean("Misc Settings", "HelpMessages", true);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
@@ -175,7 +175,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "PersonWithAKnife", true);
             ini.Write("Callouts", "PersonWithAKnife2", true);
             ini.Write("Callouts", "MaritalDispute", true);
-            ini.Write("Callouts", "SupervisorRequested", false);
+            ini.Write("Callouts", "SupervisorRequested", true);
             ini.Write("Keys", "Dialog", Keys.Y);
             ini.Write("Keys", "EndCall", Keys.End);
             ini.Write("Misc Settings", "HelpMessages", true);
