@@ -18,7 +18,7 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 spawnpoint3;
         private static float susheading;
         private static float copheading;
-        private static readonly string[] emergencyVehicleList = new string[] { "POLICE", "POLICE2", "POLICE3", "SHERIFF", "SHERIFF2", "POLICE4", "FBI", "FBI2", "POLICEB", "PBUS", "PRANGER", "POLICET", "RIOT", "RIOT2", "LGUARD", "POLICEOLD1", "POLICEOLD2", "POLICET3", "POLIMPALER5", "POLIMAPLER6", "POLGAUNTLET", "POLICE5", "poldominator10", "poldorado", "polgreenwood", "polimpaler5", "polimpaler6", "polcaracara", "polcoquette4", "polfaction2", "polterminus" };
+        private static readonly string[] emergencyVehicleList = new string[] { "POLICE", "POLICE2", "POLICE3", "SHERIFF", "SHERIFF2", "POLICE4", "FBI", "FBI2", "POLICEB", "POLICET", "POLICEOLD1", "POLICEOLD2", "POLICET3", "POLIMPALER5", "POLIMAPLER6", "POLGAUNTLET", "POLICE5", "poldominator10", "poldorado", "polgreenwood", "polimpaler5", "polimpaler6", "polcaracara", "polcoquette4", "polfaction2", "polterminus" };
         private static readonly string[] copPedList = new string[] { "s_f_y_cop_01", "s_m_y_cop_01", "csb_cop", "s_f_y_sheriff_01", "s_m_y_sheriff_01", "s_m_y_hwaycop_01", };
         private static int counter;
         private static string malefemale;
@@ -32,7 +32,7 @@ namespace JMCalloutsRemastered.Callouts
             copheading = 158.83f;
             spawnpoint3 = new(88.62f, -1452.89f, 28.72f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_SupervisorRequested_Callout_Audio_01", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_SupervisorRequest_Callout_Audio_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "An officer requesting a supervisor");
             CalloutMessage = "An Officer Requesting a Supervisor";
             CalloutPosition = spawnpoint;
@@ -63,7 +63,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect.BlockPermanentEvents = true;
             suspect.IsValid();
 
-            StopThePed.API.Functions.isPedAlcoholOverLimit(suspect);
+            StopThePed.API.Functions.setPedAlcoholOverLimit(suspect, true);
 
             copVehicle = new Vehicle(emergencyVehicleList[new Random().Next((int)emergencyVehicleList.Length)], spawnpoint3, 0f);
             copVehicle.IsPersistent = true;
@@ -102,6 +102,7 @@ namespace JMCalloutsRemastered.Callouts
             if (cop1) cop1.Delete();
             if (susBlip) susBlip.Delete();
             if (copBlip) copBlip.Delete();
+            if (copVehicle) copVehicle.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -131,7 +132,7 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 2)
                     {
                         cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~" + Settings.OfficerName + "r~w~: Hey, " + Settings.Rank + ". I stopped this guy for harassing other people and when I showed up, he looked to be impaired.");
+                        Game.DisplaySubtitle("~b~" + Settings.OfficerName + "~w~: Hey, " + Settings.Rank + ". I stopped this guy for harassing other people and when I showed up, he looked to be impaired.");
                     }
                     if(counter == 3)
                     {
@@ -165,10 +166,11 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect) suspect.Delete();
-            if (cop1) cop1.Delete();
+            if (suspect) suspect.Dismiss();
+            if (cop1) cop1.Dismiss();
             if (susBlip) susBlip.Delete();
             if (copBlip) copBlip.Delete();
+            if (copVehicle) copVehicle.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
