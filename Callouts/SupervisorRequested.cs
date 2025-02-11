@@ -1,4 +1,5 @@
 ﻿using CalloutInterfaceAPI;
+using LSPD_First_Response.Engine;
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -11,18 +12,12 @@ namespace JMCalloutsRemastered.Callouts
         private static Ped cop1;
         private static Blip susBlip;
         private static Blip copBlip;
-        private static Blip LEOBlip;
-        private static Blip susVehicleBlip;
-        private static Vehicle susVehicle;
         private static Vehicle copVehicle;
         private static Vector3 spawnpoint;
         private static Vector3 spawnpoint2;
         private static Vector3 spawnpoint3;
-        private static Vector3 spawnpoint4;
         private static float susheading;
         private static float copheading;
-        private static float leovehicleHeading;
-        private static float susVehicleHeading;
         private static readonly string[] emergencyVehicleList = new string[] { "POLICE", "POLICE2", "POLICE3", "SHERIFF", "SHERIFF2", "POLICE4", "FBI", "FBI2", "POLICEB", "PBUS", "PRANGER", "POLICET", "RIOT", "RIOT2", "LGUARD", "POLICEOLD1", "POLICEOLD2", "POLICET3", "POLIMPALER5", "POLIMAPLER6", "POLGAUNTLET", "POLICE5", "poldominator10", "poldorado", "polgreenwood", "polimpaler5", "polimpaler6", "polcaracara", "polcoquette4", "polfaction2", "polterminus" };
         private static readonly string[] copPedList = new string[] { "s_f_y_cop_01", "s_m_y_cop_01", "csb_cop", "s_f_y_sheriff_01", "s_m_y_sheriff_01", "s_m_y_hwaycop_01", };
         private static int counter;
@@ -31,14 +26,11 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            spawnpoint = new();
-            susheading = 179.65f;
-            spawnpoint2 = new();
-            copheading = 202.65f;
-            spawnpoint3 = new();
-            leovehicleHeading = 210.65f;
-            susVehicle = new();
-            susVehicleHeading = 168.89f;
+            spawnpoint = new(78.29f, -1456.59f, 29.29f);
+            susheading = 326.97f;
+            spawnpoint2 = new(85.85f, -1447.46f, 29.25f);
+            copheading = 158.83f;
+            spawnpoint3 = new(88.62f, -1452.89f, 28.72f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_SupervisorRequested_Callout_Audio_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "An officer requesting a supervisor");
@@ -72,22 +64,15 @@ namespace JMCalloutsRemastered.Callouts
             suspect.IsValid();
 
             StopThePed.API.Functions.isPedAlcoholOverLimit(suspect);
-            StopThePed.API.Functions.injectVehicleSearchItems(susVehicle);
-            StopThePed.API.Functions.setVehicleRegistrationStatus(susVehicle, StopThePed.API.STPVehicleStatus.None);
-            StopThePed.API.Functions.setVehicleInsuranceStatus(susVehicle, StopThePed.API.STPVehicleStatus.None);
+
+            copVehicle = new Vehicle(emergencyVehicleList[new Random().Next((int)emergencyVehicleList.Length)], spawnpoint3, 0f);
+            copVehicle.IsPersistent = true;
+            copVehicle.IsValid();
 
             cop1 = new Ped(copPedList[new Random().Next((int)copPedList.Length)], spawnpoint2, copheading);
             cop1.IsPersistent = true;
             cop1.BlockPermanentEvents = true;
             cop1.IsValid();
-
-            copVehicle = new Vehicle(emergencyVehicleList[new Random().Next((int)emergencyVehicleList.Length)], spawnpoint3, leovehicleHeading);
-            copVehicle.IsPersistent = true;
-            copVehicle.IsValid();
-
-            susVehicle = new Vehicle(spawnpoint4, susVehicleHeading);
-            susVehicle.IsPersistent= true;
-            susVehicle.IsValid();
 
             susBlip = suspect.AttachBlip();
             susBlip.Color = System.Drawing.Color.Yellow;
@@ -95,12 +80,6 @@ namespace JMCalloutsRemastered.Callouts
 
             copBlip = cop1.AttachBlip();
             copBlip.Color = System.Drawing.Color.Blue;
-
-            susVehicleBlip = susVehicle.AttachBlip();
-            susVehicleBlip.Color = System.Drawing.Color.Red;
-
-            LEOBlip = copVehicle.AttachBlip();
-            LEOBlip.Color = System.Drawing.Color.DarkBlue;
 
             if (suspect.IsMale)
                 malefemale = "Sir";
@@ -121,11 +100,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (suspect) suspect.Delete();
             if (cop1) cop1.Delete();
-            if (susVehicle) susVehicle.Delete();
-            if (copVehicle) copVehicle.Delete();
             if (susBlip) susBlip.Delete();
-            if (LEOBlip) LEOBlip.Delete();
-            if (susVehicleBlip) susVehicleBlip.Delete();
             if (copBlip) copBlip.Delete();
 
             base.OnCalloutNotAccepted();
@@ -156,7 +131,7 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 2)
                     {
                         cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~" + Settings.OfficerName + "r~w~: Hey, " + Settings.Rank + ". I stopped this guy for being all ova da woad. The driver seems to be intoxicated. That's why they are out of the vehicle.");
+                        Game.DisplaySubtitle("~b~" + Settings.OfficerName + "r~w~: Hey, " + Settings.Rank + ". I stopped this guy for harassing other people and when I showed up, he looked to be impaired.");
                     }
                     if(counter == 3)
                     {
@@ -164,7 +139,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if(counter == 4)
                     {
-                        Game.DisplaySubtitle("~b~" + Settings.OfficerName + "~w~: I ran the plates and the vehicle has no insurance and registration at all.");
+                        Game.DisplaySubtitle("~b~" + Settings.OfficerName + "~w~: I tried to run his name but he refused to show me his I.D., " + Settings.Rank + ".");
                     }
                     if(counter == 5)
                     {
@@ -192,11 +167,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (suspect) suspect.Delete();
             if (cop1) cop1.Delete();
-            if (susVehicle) susVehicle.Delete();
-            if (copVehicle) copVehicle.Delete();
             if (susBlip) susBlip.Delete();
-            if (LEOBlip) LEOBlip.Delete();
-            if (susVehicleBlip) susVehicleBlip.Delete();
             if (copBlip) copBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
