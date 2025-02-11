@@ -139,31 +139,26 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if(counter == 6)
                     {
-                        Game.DisplaySubtitle("~Victim~w~: I was on my way to the hospital anyway, I can drive myself there. Thanks though, " + Settings.Rank + ".");
+                        Game.DisplaySubtitle("~b~You~w~: Would you like to press charges against her?");
                     }
                     if(counter == 7)
                     {
-                        Game.DisplaySubtitle("~b~You~w~: Would you like to press charges against her?");
+                        Game.DisplaySubtitle("~y~Vicim~w~: HELL YEAH! That woman is psycho crazy.");
                     }
                     if(counter == 8)
                     {
-                        Game.DisplaySubtitle("~y~Vicim~w~: HELL YEAH! That woman is psycho crazy.");
+                        Game.DisplaySubtitle("~b~You~w~: Ok, I will take it from here. Stay stay tight and we'll go from here.");
                     }
                     if(counter == 9)
                     {
-                        Game.DisplaySubtitle("~b~You~w~: Ok, I will take it from here. Stay stay tight and we'll go from here.");
+                        Game.DisplaySubtitle("~y~Victim~w~: Ok. No worries, " + Settings.Rank + ".");
                     }
                     if(counter == 10)
                     {
-                        Game.DisplaySubtitle("~y~Victim~w~: Ok. No worries, " + Settings.Rank + ".");
+                        Game.DisplaySubtitle("Convo ended. Deal with the situation you may see fit.");
                     }
                     if(counter == 11)
                     {
-                        Game.DisplaySubtitle("Convo ended. Deal with the situation you may see fit.");
-                    }
-                    if(counter == 12)
-                    {
-                        Game.DisplaySubtitle("~rSuspect~w~: You motherfucker you! Now you get what you dewserved, you ungrateful prick! I'll see you in hell!");
                         victim2.Inventory.GiveNewWeapon("WEAPON_GUSENBERG", 9999, true);
                         victim2.Tasks.FightAgainst(victim);
                         victim2.Armor = 1000;
