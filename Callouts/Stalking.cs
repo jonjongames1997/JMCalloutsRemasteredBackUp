@@ -27,8 +27,8 @@ namespace JMCalloutsRemastered.Callouts
                 new(-43.31f, 6505.73f, 31.52f),
                 new(-294.99f, 6258.98f, 31.49f),
                 new(1254.27f, -668.40f, 67.61f),
-                new(),
-                new(),
+                new(132.272614f, -1905.56909f, 23.3135319f), // Grove Street Gang Area
+                new(1323.41772f, -1745.984f, 54.3503761f), // Murietta Hieghts Near Lester The Molester's House
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
