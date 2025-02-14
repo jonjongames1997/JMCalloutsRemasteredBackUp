@@ -27,12 +27,13 @@ namespace JMCalloutsRemastered.Callouts
                 new(-1820.98f, 792.17f, 138.12f),
                 new(-3170.89f, 1043.86f, 20.86f),
                 new(-3041.66f, 585.92f, 7.91f),
+                new(-1109.27075f, 2709.905f, 19.1078682f), // Discount Store on Route 68 near Fort Zancudo
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Refuse_To_Pay_Callout_Audio_1");
-            CalloutInterfaceAPI.Functions.SendMessage(this, "An Individual is refusing to pay for their gas. The individual is being little aggressive. Approach with caution");
-            CalloutMessage = "Individual Refusing to pay";
+            CalloutInterfaceAPI.Functions.SendMessage(this, "An Individual is refusing to pay.");
+            CalloutMessage = "Individual Refusing To Pay";
             CalloutPosition = Spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -68,7 +69,7 @@ namespace JMCalloutsRemastered.Callouts
             else
                 malefemale = "Ma'am";
 
-            counter = 0;
+                counter = 0;
 
             return base.OnCalloutAccepted();
         }
@@ -120,7 +121,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if (counter == 5)
                     {
-                        Game.DisplaySubtitle("~y~Suspect~w~: I was coming to get gas and the pump had no gas in it. I came in here to talk to the cashier about it and said that I'm lying.");
+                        Game.DisplaySubtitle("~y~Suspect~w~: I was coming to get my necessities and I forgot to grab my wallet. I asked the cashier if I can go grab my wallet real quick and said that I'm lying.");
                     }
                     if (counter == 6)
                     {
@@ -128,7 +129,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if (counter == 7)
                     {
-                        Game.DisplaySubtitle("~y~Suspect~w~: I told them, 'I'm not lying, go check it for yourself'. Then they called the cops and now I'm talking to you.");
+                        Game.DisplaySubtitle("~y~Suspect~w~: I told them, 'I'm not lying, I really need to grab so I can fucking pay you for this stuff'. Then they called the cops and now I'm talking to you.");
                     }
                     if (counter == 8)
                     {
@@ -140,11 +141,11 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if (counter == 10)
                     {
-                        Game.DisplayHelp("Go up to the business and review the CCTV footage then click 'E' to continue the investigation.");
+                        Game.DisplayHelp("Go up to the shopkeeper and review the CCTV footage then click 'E' to continue the investigation.");
                     }
                     if (counter == 11)
                     {
-                        Game.DisplayNotification("You reviewed the CCTV footage. Suspect pumped gas in their car. Refused to pay for the gas.");
+                        Game.DisplayNotification("You reviewed the CCTV footage. Suspect tried to stuff merchandise into a duffle bag. Refused to pay for the merchandise.");
                     }
                     if (counter == 12)
                     {
@@ -158,10 +159,14 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         Game.DisplaySubtitle("Conversation ended!");
                         Suspect.Tasks.ReactAndFlee(Suspect);
-                        Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
+                        Suspect.Armor = 1000;
+                        Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
                     }
                 }
             }
+
+
+
             if (MainPlayer.IsDead)
             {
                 End();
