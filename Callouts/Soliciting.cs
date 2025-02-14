@@ -28,10 +28,10 @@ namespace JMCalloutsRemastered.Callouts
                 new(-1014.72f, -1366.83f, 5.55f),
                 new(-1181.91f, -884.12f, 13.78f),
                 new(-32.71f, -145.04f, 57.09f),
-                new(243.80f, -42.57f, 69.90f),
-                new(),
-                new(),
-                new(),
+                new(243.80f, -42.57f, 69.90f), 
+                new(1162.14868f, -327.073822f, 69.21683f), // LTD Gas Station in Mirror Park
+                new(-3162.8623f, 1058.80139f, 20.853281f), // Surbabn in Chumash
+                new(-2542.202f, 2317.575f, 33.2156944f), // Ron Station near Fort Zancudo / Off of G.O.H./On Route 68
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
