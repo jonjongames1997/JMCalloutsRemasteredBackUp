@@ -30,9 +30,9 @@ namespace JMCalloutsRemastered.Callouts
                 new(1643.42f, 4772.87f, 42.01f),
                 new(-366.61f, 6207.90f, 31.57f),
                 new(-368.03f, 6341.05f, 29.84f),
-                new(),
-                new(),
-                new(),
+                new(1274.82251f, -1721.72473f, 54.65502f), // Lester The Molester's House 
+                new(1414.40515f, -1479.8667f, 60.2580376f), // Near the Oil fields
+                new(1266.172f, -703.6823f, 64.5484848f), // Mirror Park
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
