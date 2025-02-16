@@ -122,8 +122,9 @@
     <Reference Include="SceneManager">
       <HintPath>..\JMCalloutsRemasteredReferences\SceneManager.dll</HintPath>
     </Reference>
-    <Reference Include="ScriptHookVDotNet3">
-      <HintPath>..\GTA Scripts\references\ScriptHookVDotNet3.dll</HintPath>
+    <Reference Include="ScriptHookVDotNet3, Version=3.6.0.0, Culture=neutral, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\EpicGames_GTAV\Grand Theft Auto v\GTAV\ScriptHookVDotNet3.dll</HintPath>
     </Reference>
     <Reference Include="StopThePed, Version=4.9.5.2, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
