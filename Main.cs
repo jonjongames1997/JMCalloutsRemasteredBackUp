@@ -17,6 +17,7 @@ namespace JMCalloutsRemastered
         public override void Initialize()
         {
             Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
+            Settings.LoadSettings();
         }
 
         static void Functions_OnOnDutyStateChanged(bool onDuty)
