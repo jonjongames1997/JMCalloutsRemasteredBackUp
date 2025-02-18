@@ -10,6 +10,7 @@ v5.0.17.0:
 - Added 3 new locations to "Solicitiing" and "Trespassing on Private Property" callouts
 - Added 4 new locations to "Refuse To Leave" callout
 - Added 1 new location to "Refuse To Pay" callout
+- Adjusted the AmberAlert sound effect (Highly requested)
 
 v5.0.14.4:
 
