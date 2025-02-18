@@ -5,7 +5,7 @@ using NativeUI;
 namespace JMCalloutsRemastered.Callouts
 {
 
-    [CalloutInterface("[JM Callouts] Person With A Knife", CalloutProbability.Medium, "Reports of a person with a knife", "Code 3", "LSPD")]
+    [CalloutInterface("[JM Callouts] Person With A Knife", CalloutProbability.Medium, "Person With A Knife Reported", "Code 3", "LSPD")]
 
     public class PersonWithAKnife : Callout
     {
@@ -27,7 +27,7 @@ namespace JMCalloutsRemastered.Callouts
             scenerio = new Random().Next(0, 100);
             spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(1000f));
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            CalloutInterfaceAPI.Functions.SendMessage(this, "Multiple reports from civilians that a person is threatening them with a knife. ");
+            CalloutInterfaceAPI.Functions.SendMessage(this, "Person With A Knife Reported");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_PersonWithAKnife_Callout_Audio");
             CalloutMessage = "Caller also mentioned that they threatened to stab a Law Enforcement when they arrive.";
             CalloutPosition = spawnpoint;
