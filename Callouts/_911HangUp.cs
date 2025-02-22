@@ -14,6 +14,8 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 Spawnpoint;
         private static string malefemale;
         private static int counter;
+        private static bool callerDialogue = false;
+        private static bool officerdialogue = false;
 
         public override bool OnBeforeCalloutDisplayed()
         {
