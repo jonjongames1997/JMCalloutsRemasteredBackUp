@@ -37,16 +37,17 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            Settings.CallsAccepted++;
+            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
+            Settings.Stats.Save(Settings.statsXMLPath);
+
             Game.LogTrivial("[JM Callouts Remastered Log]: Person With A Knife [BETA] callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person With A Knife", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 3~w~.");
 
-            if (Settings.HelpMessages == true)
+            bool helpMessages = Settings.HelpMessages;
+            if (helpMessages)
             {
                 Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ to end the callout at anytime.");
-            }
-            else
-            {
-                Settings.HelpMessages = false;
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
@@ -149,6 +150,15 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
+            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect);
+            if (flag)
+            {
+                Settings.Arrests++;
+                Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
+                Settings.Stats.Save(Settings.statsXMLPath);
+            }
+            StatsManager.StatsDisplayUI();
+
             if (suspect) suspect.Dismiss();
             if (suspectBlip) suspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person With A Knife", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
