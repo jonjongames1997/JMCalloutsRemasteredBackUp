@@ -3,6 +3,7 @@ using JMCalloutsRemastered.VersionChecker;
 using LSPD_First_Response.Mod.Utils;
 using IniParser;
 using IniParser.Model;
+using JMCalloutsRemastered.Stuff;
 
 [assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "OfficerMorrison")]
 namespace JMCalloutsRemastered
@@ -43,9 +44,16 @@ namespace JMCalloutsRemastered
                     Game.Console.Print();
 
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~g~v" + Assembly.GetExecutingAssembly().GetName().Version.ToString() + " ~r~by ~o~OfficerMorrison", "~b~successfully loaded!");
-                
+
+                bool helpMessages = Settings.HelpMessages;
+                if (helpMessages)
+                {
+                    Game.DisplayHelp("You can change the settings in the JMCalloutsRemastered.ini at enytime", 5000);
+                }
 
                 VersionChecker.PluginCheck.IsUpdateAvailable();
+
+                StatsManager.StatsDisplayUI();
 
                 GameFiber.Wait(300);
             });
