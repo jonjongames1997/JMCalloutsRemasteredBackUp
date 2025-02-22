@@ -69,6 +69,7 @@ namespace JMCalloutsRemastered
         internal static int ShootoutsInvolved = 0;
         internal static int CallsAccepted = 0;
         internal static bool AIVoices = true;
+        internal static string CitizenVolume = "100";
 
         internal static void LoadSettings()
         {
@@ -134,6 +135,8 @@ namespace JMCalloutsRemastered
             Settings.ShootoutsInvolved = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/ShootoutsInvolved").InnerText);
             Settings.PursuitChases = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/PursuitChases").InnerText);
             Settings.AIVoices = ini.ReadBoolean("Misc Settings", "AIVoices", true);
+            Settings.CitizenVolume = ini.ReadString("AI Voice Volume Settings", "Volume", "100");
+
         }
 
         internal static void SaveSettings()
@@ -193,8 +196,9 @@ namespace JMCalloutsRemastered
             ini.Write("Keys", "EndCall", Keys.End);
             ini.Write("Misc Settings", "HelpMessages", true);
             ini.Write("Misc Settings", "AIVoices", true);
+            ini.Write("AI Voice Volume Settings", "Volume", "100");
         }
 
-        public static readonly string PluginVersion = "5.0.17.0";
+        public static readonly string PluginVersion = "5.1.0.0";
     }
 }
