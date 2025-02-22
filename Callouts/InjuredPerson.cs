@@ -40,18 +40,17 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            Settings.CallsAccepted++;
+            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
+            Settings.Stats.Save(Settings.statsXMLPath);
+
             Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured Person", "~b~Dispatch~w~: Victim and Suspect has been spotted. Respond Code 2.");
 
-            if (Settings.HelpMessages == true)
+            bool helpMessages = Settings.HelpMessages;
+            if (helpMessages)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout.");
-                Game.LogTrivial("Help Messages are still enabled.");
-            }
-            else
-            {
-                Settings.HelpMessages = false;
-                Game.LogTrivial("Help Messages is DISABLED!");
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout.");
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Injured_Person_Audio_2");
@@ -110,13 +109,10 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                if(Settings.HelpMessages == true)
+                bool helpMessages = Settings.HelpMessages;
+                if(helpMessages)
                 {
                     Game.DisplayHelp("Press ~y~ " + Settings.Dialog + " ~w~ to interact with the ~r~suspect~w~.");
-                }
-                else
-                {
-                    Settings.HelpMessages = false;
                 }
                 
 
@@ -159,6 +155,14 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
+            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect);
+            if (flag)
+            {
+                Settings.Arrests++;
+                Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
+                Settings.Stats.Save(Settings.statsXMLPath);
+            }
+            StatsManager.StatsDisplayUI();
             if (suspect) suspect.Dismiss();
             if (victim) victim.Dismiss();
             if (suspectVehicle) suspectVehicle.Delete();
