@@ -1,5 +1,9 @@
 ﻿Changelog:
 
+v5.0.17.1:
+
+- Corrected the assembly version
+
 v5.0.17.0:
 
 - Minor adjustments to "Person With A Knife" callouts
