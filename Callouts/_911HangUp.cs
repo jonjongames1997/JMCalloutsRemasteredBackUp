@@ -172,6 +172,14 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
+            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(Suspect);
+            if (flag)
+            {
+                Settings.Arrests++;
+                Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
+                Settings.Stats.Save(statsXMLPath);
+            }
+            StatsManager.StatsDisplayUI();
             if (Suspect) Suspect.Dismiss();
             if (SuspectBlip) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
