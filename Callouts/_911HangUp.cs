@@ -175,7 +175,7 @@ namespace JMCalloutsRemastered.Callouts
             {
                 Settings.Arrests++;
                 Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
-                Settings.Stats.Save(statsXMLPath);
+                Settings.Stats.Save(Settings.statsXMLPath);
             }
             StatsManager.StatsDisplayUI();
             if (Suspect) Suspect.Dismiss();
@@ -183,7 +183,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            Game.LogTrivial("JM Callouts Remastered - 911 Hang Up is Code 4!");
+            Game.LogTrivial("JM Callouts Remastered [LOG]: 911 Hang Up is Code 4!");
             base.End();
         }
     }
