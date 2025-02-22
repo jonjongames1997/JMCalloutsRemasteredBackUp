@@ -22,7 +22,7 @@ namespace JMCalloutsRemastered
             spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(500f));
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Person_Carrying_An_Explosive_Weapon_Audio_1", spawnpoint);
-            CalloutInterfaceAPI.Functions.SendMessage(this, "Multiple reports of an explosive device");
+            CalloutInterfaceAPI.Functions.SendMessage(this, "Explosive Weapon Reported");
             CalloutMessage = "An idividual with a deadly weapon reported by civilian";
             CalloutPosition = spawnpoint;
 
@@ -31,16 +31,17 @@ namespace JMCalloutsRemastered
 
         public override bool OnCalloutAccepted()
         {
+            Settings.CallsAccepted++;
+            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
+            Settings.Stats.Save(Settings.statsXMLPath);
+
             Game.LogTrivial("JM Callouts Remastered [LOG]: Person Carrying An Explosive Weapon has been accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person Carrying An Explosive Weapon", "~b~Dispatch~w~: Suspect has been spotted! Respond ~r~Code 3~w~.");
 
-            if (Settings.HelpMessages == true)
+            bool helpMessages = Settings.HelpMessages;
+            if (helpMessages)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
-            }
-            else
-            {
-                Settings.HelpMessages = false;
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_3_Audio", spawnpoint);
@@ -80,13 +81,10 @@ namespace JMCalloutsRemastered
 
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                if (Settings.HelpMessages == true)
+                bool helpMessages = Settings.HelpMessages;
+                if (helpMessages)
                 {
                     Game.DisplayHelp("Press ~y~ " + Settings.Dialog + " ~w~ to interact with the suspect.");
-                }
-                else
-                {
-                    Settings.HelpMessages = false;
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -142,6 +140,7 @@ namespace JMCalloutsRemastered
 
         public override void End()
         {
+            StatsManager.StatsDisplayUI();
             if (suspect) suspect.Dismiss();
             if (suspectBlip) suspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person Carrying An Explosive Weapon", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
