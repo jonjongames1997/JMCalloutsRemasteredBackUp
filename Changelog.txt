@@ -7,6 +7,8 @@ v5.0.18.2:
 - Moved the JMCalloutsRemastered.ini from plugins > LSPDFR directory to plugins > LSPDFR > JMCalloutsRemastered [Folder]
 - 
 
+I am working on AI Voices, please bare with me. The AI voices will be part of v5.1 update.
+
 v5.0.17.1:
 
 - Corrected the assembly version
