@@ -62,6 +62,12 @@ namespace JMCalloutsRemastered
         internal static Keys Dialog = Keys.Y;
         internal static string OfficerName = "Officer McJackelson"; // Change this to your desired offiicer name //
         internal static string Rank = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
+        internal static string statsXMLPath = "Plugins/LSPDFR/JMCalloutsRemastered/Stats/stats.xml";
+        internal static XmlDocument Stats = new XmlDocument();
+        internal static int Arrests = 0;
+        internal static int PursuitChases = 0;
+        internal static int ShootoutsInvolved = 0;
+        internal static int CallsAccepted = 0;
 
         internal static void LoadSettings()
         {
@@ -121,6 +127,11 @@ namespace JMCalloutsRemastered
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
             Settings.OfficerName = ini.ReadString("Misc Settings", "OfficerName", "Officer McJackelson");
             Settings.Rank = ini.ReadString("Misc Settings", "Rank", "Sergeant");
+            Settings.Stats.Load(statsXMLPath);
+            Settings.CallsAccepted = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/Calls Accepted").InnerText);
+            Settings.Arrests = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/Arrests").InnerText);
+            Settings.ShootoutsInvolved = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/Shootouts Involved").InnerText);
+            Settings.PursuitChases = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/Pursuit Chases").InnerText);
         }
 
         internal static void SaveSettings()
