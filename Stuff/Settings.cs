@@ -128,10 +128,10 @@ namespace JMCalloutsRemastered
             Settings.OfficerName = ini.ReadString("Misc Settings", "OfficerName", "Officer McJackelson");
             Settings.Rank = ini.ReadString("Misc Settings", "Rank", "Sergeant");
             Settings.Stats.Load(statsXMLPath);
-            Settings.CallsAccepted = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/Calls Accepted").InnerText);
+            Settings.CallsAccepted = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText);
             Settings.Arrests = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/Arrests").InnerText);
-            Settings.ShootoutsInvolved = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/Shootouts Involved").InnerText);
-            Settings.PursuitChases = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/Pursuit Chases").InnerText);
+            Settings.ShootoutsInvolved = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/ShootoutsInvolved").InnerText);
+            Settings.PursuitChases = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/PursuitChases").InnerText);
         }
 
         internal static void SaveSettings()
