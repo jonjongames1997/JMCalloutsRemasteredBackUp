@@ -199,6 +199,6 @@ namespace JMCalloutsRemastered
             ini.Write("AI Voice Volume Settings", "Volume", "100");
         }
 
-        public static readonly string PluginVersion = "5.1.0.0";
+        public static readonly string PluginVersion = "5.0.18.2";
     }
 }
