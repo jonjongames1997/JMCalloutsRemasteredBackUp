@@ -1,5 +1,6 @@
 ﻿using CalloutInterfaceAPI;
 using LSPD_First_Response.Engine;
+using static RAGENativeUI.Elements.UIMenuStatsPanel;
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -42,18 +43,17 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            Settings.CallsAccepted++;
+            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
+            Settings.Stats.Save(Settings.statsXMLPath);
+
             Game.LogTrivial("JMCallouts [LOG]: Supervisor Requested callout has been accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~Dispatch: ~w~The officier has been spotted. Respond ~r~Code 2~w~.");
 
-            if (Settings.HelpMessages == true)
+            bool helpMessages = Settings.HelpMessages;
+            if (helpMessages)
             {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
-                Game.LogTrivial("JM Callouts [LOG]: Help Messages still enabled! You can turn it off in the JMCalloutsRemastered.ini");
-            }
-            else
-            {
-                Settings.HelpMessages = false;
-                Game.LogTrivial("JM Callouts [LOG]: Help Messages have been disabled! You can turn it on in the JMCalloutsRemastered.ini");
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout", 5000);
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
@@ -111,13 +111,10 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (MainPlayer.DistanceTo(cop1) <= 10f)
             {
-                if (Settings.HelpMessages == true)
+                bool helpMessages = Settings.HelpMessages;
+                if (helpMessages)
                 {
                     Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~b~Officer~w~.");
-                }
-                else
-                {
-                    Settings.HelpMessages = false;
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -159,6 +156,8 @@ namespace JMCalloutsRemastered.Callouts
                 if (MainPlayer.IsDead) End();
 
                 if (Game.IsKeyDown(Settings.EndCall)) End();
+
+
             }
 
             base.Process();
@@ -166,6 +165,14 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
+            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect);
+            if (flag)
+            {
+                Settings.Arrests++;
+                Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
+                Settings.Stats.Save(Settings.statsXMLPath);
+            }
+            StatsManager.StatsDisplayUI();
             if (suspect) suspect.Dismiss();
             if (cop1) cop1.Dismiss();
             if (susBlip) susBlip.Delete();
