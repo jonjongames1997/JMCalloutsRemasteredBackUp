@@ -237,6 +237,7 @@
     <Compile Include="Stuff\LocationChooser.cs" />
     <Compile Include="Stuff\StatsManager.cs" />
     <Compile Include="Stuff\Vector3Extension.cs" />
+    <Compile Include="Utilities\JMCommonFunctions.cs" />
     <Compile Include="Utilities\VehicleColor.cs" />
     <Compile Include="Utilities\VehicleExtensions.cs" />
     <Compile Include="VersionChecker\PluginCheck.cs" />
