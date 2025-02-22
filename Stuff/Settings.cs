@@ -125,7 +125,7 @@ namespace JMCalloutsRemastered
 
         internal static void SaveSettings()
         {
-            var ini = new InitializationFile("Plugins/LSPDFR/JMCalloutsRemastered.ini");
+            var ini = new InitializationFile("Plugins/LSPDFR/JMCalloutsRemastered/JMCalloutsRemastered.ini");
             ini.Create();
             ini.Write("Callouts", "_911Hangup", true);
             ini.Write("Callouts", "AbandonedCarOnRailroadTracks", true);
