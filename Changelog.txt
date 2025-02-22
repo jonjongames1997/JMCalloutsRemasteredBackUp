@@ -1,5 +1,12 @@
 ﻿Changelog:
 
+v5.0.18.2:
+
+- Minor code cleanup
+- Added a statisitics system
+- Moved the JMCalloutsRemastered.ini from plugins > LSPDFR directory to plugins > LSPDFR > JMCalloutsRemastered [Folder]
+- 
+
 v5.0.17.1:
 
 - Corrected the assembly version
