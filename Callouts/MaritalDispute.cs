@@ -41,18 +41,17 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            Settings.CallsAccepted++;
+            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
+            Settings.Stats.Save(Settings.statsXMLPath);
+
             Game.LogTrivial("[JM Callouts Remastered Log]: Marital Dispute callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~Dispatch: ~w~Victim has been spotted. Respond ~r~Code 2~w~.");
 
-            if (Settings.HelpMessages == true)
+            bool helpMessages = Settings.HelpMessages;
+            if (helpMessages)
             {
                 Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
-                Game.LogTrivial("JM Callouts Remastered [LOG]: Help Messages still enabled! You can turn it off in the JMCalloutsRemastered.ini");
-            }
-            else
-            {
-                Settings.HelpMessages = false;
-                Game.LogTrivial("JM Callouts Remastered [LOG]: Help Messages have been disabled! You can turn it on in the JMCalloutsRemastered.ini");
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
@@ -73,6 +72,8 @@ namespace JMCalloutsRemastered.Callouts
 
             blip2 = victim2.AttachBlip();
             blip2.Color = System.Drawing.Color.Yellow;
+
+            victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@waving@male"), "ground_wave", -1f, AnimationFlags.Loop);
 
             if (victim.IsMale)
                 malefemale = "Sir";
@@ -103,13 +104,10 @@ namespace JMCalloutsRemastered.Callouts
         {
             if(MainPlayer.DistanceTo(victim) <= 10f)
             {
-                if (Settings.HelpMessages == true)
+                bool helpMessages = Settings.HelpMessages;
+                if (helpMessages)
                 {
                     Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~Victim~w~.");
-                }
-                else
-                {
-                    Settings.HelpMessages = false;
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -127,41 +125,45 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if(counter == 3)
                     {
+                        victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: Ok. Go on.");
                     }
                     if(counter == 4)
                     {
+                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
                         Game.DisplaySubtitle("~y~Victim~w~: Then she grabbed her chancla and threw punches at me. I got a few bruises here and there but I'm fine.");
                     }
                     if(counter == 5)
                     {
-                        Game.DisplaySubtitle("~b~You~w~: You sure you don't need medical attention?");
+                        victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                        Game.DisplaySubtitle("~b~You~w~: Would you like to press charges against her?");
                     }
                     if(counter == 6)
                     {
-                        Game.DisplaySubtitle("~b~You~w~: Would you like to press charges against her?");
+                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
+                        Game.DisplaySubtitle("~y~Vicim~w~: HELL YEAH! That woman is psycho crazy.");
                     }
                     if(counter == 7)
                     {
-                        Game.DisplaySubtitle("~y~Vicim~w~: HELL YEAH! That woman is psycho crazy.");
+                        victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                        Game.DisplaySubtitle("~b~You~w~: Ok, I will take it from here. Stay stay tight and we'll go from here.");
                     }
                     if(counter == 8)
                     {
-                        Game.DisplaySubtitle("~b~You~w~: Ok, I will take it from here. Stay stay tight and we'll go from here.");
+                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
+                        Game.DisplaySubtitle("~y~Victim~w~: Ok. No worries, " + Settings.Rank + ".");
                     }
                     if(counter == 9)
                     {
-                        Game.DisplaySubtitle("~y~Victim~w~: Ok. No worries, " + Settings.Rank + ".");
-                    }
-                    if(counter == 10)
-                    {
+                        victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("Convo ended. Deal with the situation you may see fit.");
                     }
-                    if(counter == 11)
+                    if(counter == 10)
                     {
                         victim2.Inventory.GiveNewWeapon("WEAPON_GUSENBERG", 9999, true);
                         victim2.Tasks.FightAgainst(victim);
                         victim2.Armor = 1000;
+                        victim.Tasks.Cower(5000);
                     }
                 }
             }
@@ -175,6 +177,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
+            StatsManager.StatsDisplayUI();
             if (victim) victim.Dismiss();
             if (victim2) victim2.Dismiss();
             if (blip1) blip1.Delete();
