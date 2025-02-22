@@ -13,6 +13,8 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 spawnpoint;
         private static string malefemale;
         private static int counter;
+        private static LHandle pursuit;
+        private static bool isPursuitCreated = false;
 
         public override void OnCalloutDisplayed()
         {
@@ -35,17 +37,17 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            Settings.CallsAccepted++;
+            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
+            Settings.Stats.Save(Settings.statsXMLPath);
 
             Game.LogTrivial("[JM Callouts Remastered Log]: Homeless Person Loitering callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person Loitering", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            if (Settings.HelpMessages == true)
+            bool helpMessages = Settings.HelpMessages;
+            if (helpMessages)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
-            }
-            else
-            {
-                Settings.HelpMessages = false;
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout", 5000);
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
@@ -83,10 +85,13 @@ namespace JMCalloutsRemastered.Callouts
             base.Process();
 
 
-            if(MainPlayer.DistanceTo(suspect) <= 5f)
+            if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
-
-                Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to speak with the ~r~suspect~w~.", false);
+                bool helpMessages = Settings.HelpMessages;
+                if (helpMessages)
+                {
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to speak with the ~r~suspect~w~.");
+                }
 
                 if(Game.IsKeyDown(Settings.Dialog))
                 {
@@ -120,6 +125,9 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         Game.DisplaySubtitle("~b~You~: Dispatch, suspect is on foot. He's fleeing from me. Show me in pursuit of that suspect.");
                         suspect.Tasks.ReactAndFlee(suspect);
+                        LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, suspect);
+                        LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
+                        isPursuitCreated = true;
                     }
                 }
             }
@@ -137,6 +145,15 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
+            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect);
+            if (flag)
+            {
+                Settings.Arrests++;
+                Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
+                Settings.Stats.Save(Settings.statsXMLPath);
+            }
+            StatsManager.StatsDisplayUI();
+
             base.End();
 
             if (suspect) suspect.Dismiss();
