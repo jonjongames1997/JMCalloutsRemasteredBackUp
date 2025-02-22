@@ -66,7 +66,7 @@ namespace JMCalloutsRemastered
         internal static void LoadSettings()
         {
             Game.Console.Print("[LOG]: Loading config file from JM Callouts Remastered.");
-            var ini = new InitializationFile("Plugins/LSPDFR/JMCalloutsRemastered.ini");
+            var ini = new InitializationFile("Plugins/LSPDFR/JMCalloutsRemastered/JMCalloutsRemastered.ini");
             ini.Create();
             Game.LogTrivial("Initializing Config for JMCalloutsRemastered....");
             Settings.CodeKaren = ini.ReadBoolean("Callouts", "CodeKaren", true);
