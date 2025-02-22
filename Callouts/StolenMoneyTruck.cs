@@ -118,6 +118,21 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
+            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect1);
+            if (flag)
+            {
+                Settings.Arrests++;
+                Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
+                Settings.Stats.Save(Settings.statsXMLPath);
+            }
+            bool flag2 = LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect2);
+            if (flag2)
+            {
+                Settings.Arrests++;
+                Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
+                Settings.Stats.Save(Settings.statsXMLPath);
+            }
+            StatsManager.StatsDisplayUI();
             if (suspect1) suspect1.Dismiss();
             if (suspect2) suspect2.Dismiss();
             if (BankTruck) BankTruck.Dismiss();
