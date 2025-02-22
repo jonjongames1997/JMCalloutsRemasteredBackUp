@@ -147,7 +147,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(Suspect);
+            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect);
             if (flag)
             {
                 Settings.Arrests++;
