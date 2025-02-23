@@ -55,7 +55,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A civilian called 9-1-1 then immediately hung up. Deal with this, Officer.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_911HangUp_Callout_Audio_1");
-            CalloutMessage = "A citizen called 911 then hung up on dispatch"; // Brief description of callout //
+            CalloutMessage = "9-1-1 Hangup"; // Brief description of callout //
             CalloutPosition = Spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -69,7 +69,7 @@ namespace JMCalloutsRemastered.Callouts
             bool helpMessages = Settings.HelpMessages;
             if (helpMessages)
             {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout", 5000);
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_911HangUp_Callout_Audio_2");
