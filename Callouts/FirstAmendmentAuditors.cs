@@ -30,7 +30,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_First_Amendment_Auditor_Callout_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "Security officer requiring assitance.");
-            CalloutMessage = "An individual claiming to be 'The Press' refusing to leave government building.";
+            CalloutMessage = "Security Guard Requesting Assistance";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
