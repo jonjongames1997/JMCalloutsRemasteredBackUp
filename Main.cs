@@ -147,7 +147,7 @@ namespace JMCalloutsRemastered
         public override void Finally()
         {
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~OfficerMorrison", "Successfully unloaded. I'm shocked you made it alive.");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~OfficerMorrison", "Successfully unloaded. You want a cookie?");
         }
 
         // Credit to SuperPyroManiac: https://www.lcpdfr.com/forums/topic/147923-psa-to-devs-you-do-not-need-ini-parser-with-rph/
