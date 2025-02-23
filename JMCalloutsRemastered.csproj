@@ -182,7 +182,6 @@
     <Compile Include="Callouts\BicycleBlockingRoadway.cs" />
     <Compile Include="Callouts\MaritalDispute.cs" />
     <Compile Include="Callouts\PersonWithAKnife.cs" />
-    <Compile Include="Callouts\PersonWithAKnife2.cs" />
     <Compile Include="Callouts\StolenMoneyTruck.cs" />
     <Compile Include="Callouts\SupervisorRequested.cs" />
     <Compile Include="Callouts\_911HangUp.cs" />
@@ -235,7 +234,6 @@
     <Compile Include="Stuff\Settings.cs" />
     <Compile Include="Stuff\Helper.cs" />
     <Compile Include="Stuff\LocationChooser.cs" />
-    <Compile Include="Stuff\StatsManager.cs" />
     <Compile Include="Stuff\Vector3Extension.cs" />
     <Compile Include="Utilities\VehicleColor.cs" />
     <Compile Include="Utilities\VehicleExtensions.cs" />
@@ -251,7 +249,6 @@
   <ItemGroup>
     <Content Include="Changelog.txt" />
     <Content Include="ReadMe.txt" />
-    <Content Include="Stats.xml" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
