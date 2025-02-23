@@ -22,7 +22,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("AMBERALERT JMCallouts_Purple_Alert_Callout_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "A family member reported missing.");
-            CalloutMessage = "An individual not responding to calls or texts.";
+            CalloutMessage = "Amber Alert for Missing Person.";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -30,9 +30,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Settings.CallsAccepted++;
-            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
-            Settings.Stats.Save(Settings.statsXMLPath);
 
             Game.LogTrivial("JM Callouts Remastered Log: Purple Alert callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Purple Alert", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
@@ -134,14 +131,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect);
-            if (flag)
-            {
-                Settings.Arrests++;
-                Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
-                Settings.Stats.Save(Settings.statsXMLPath);
-            }
-            StatsManager.StatsDisplayUI();
             if (suspect) suspect.Dismiss();
             if (blip) blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Purple Alert", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
