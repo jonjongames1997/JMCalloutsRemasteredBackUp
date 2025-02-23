@@ -43,10 +43,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Settings.CallsAccepted++;
-            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
-            Settings.Stats.Save(Settings.statsXMLPath);
-
             Game.LogTrivial("JMCallouts [LOG]: Supervisor Requested callout has been accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~Dispatch: ~w~The officier has been spotted. Respond ~r~Code 2~w~.");
 
@@ -165,14 +161,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect);
-            if (flag)
-            {
-                Settings.Arrests++;
-                Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
-                Settings.Stats.Save(Settings.statsXMLPath);
-            }
-            StatsManager.StatsDisplayUI();
             if (suspect) suspect.Dismiss();
             if (cop1) cop1.Dismiss();
             if (susBlip) susBlip.Delete();
