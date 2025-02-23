@@ -16,7 +16,7 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(1000f));
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of a deceased body found.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallotus_DeadBody_Callout_Audio_1", spawnpoint);
-            CalloutMessage = "Reports of a deceased body";
+            CalloutMessage = "Dead Body Reported";
             CalloutPosition = spawnpoint;
 
             deadBody = new Ped(spawnpoint);
