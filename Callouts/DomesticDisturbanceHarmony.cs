@@ -39,7 +39,12 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("[JM Callouts Remastered Log]: Domestic Disturbance - Harmony callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance - Grapeseed", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
-            Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout", false);
+
+            bool helpMessages = Settings.HelpMessages;
+            if (helpMessages)
+            {
+                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout");
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
 
@@ -87,7 +92,11 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(victim) <= 10f)
             {
-                Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~Victim~w~.", false);
+                bool helpMessages = Settings.HelpMessages;
+                if (helpMessages)
+                {
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~Victim~w~.");
+                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
