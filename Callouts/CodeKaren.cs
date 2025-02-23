@@ -52,7 +52,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A business employee reporting an individual causing a scene. Respond Code 2. Possibly a Karen.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_CodeKaren_Callout_Audio_1");
-            CalloutMessage = "A business employee requesting an officer to escort a individual causing a scene";
+            CalloutMessage = "Code Karen Reported";
             CalloutPosition = Spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
