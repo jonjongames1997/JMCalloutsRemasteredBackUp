@@ -62,14 +62,6 @@ namespace JMCalloutsRemastered
         internal static Keys Dialog = Keys.Y;
         internal static string OfficerName = "Officer McJackelson"; // Change this to your desired offiicer name //
         internal static string Rank = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
-        internal static string statsXMLPath = "Plugins/LSPDFR/JMCalloutsRemastered/Stats/stats.xml";
-        internal static XmlDocument Stats = new XmlDocument();
-        internal static int Arrests = 0;
-        internal static int PursuitChases = 0;
-        internal static int ShootoutsInvolved = 0;
-        internal static int CallsAccepted = 0;
-        internal static bool AIVoices = true;
-        internal static string CitizenVolume = "100";
 
         internal static void LoadSettings()
         {
@@ -129,13 +121,6 @@ namespace JMCalloutsRemastered
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
             Settings.OfficerName = ini.ReadString("Misc Settings", "OfficerName", "Officer McJackelson");
             Settings.Rank = ini.ReadString("Misc Settings", "Rank", "Sergeant");
-            Settings.Stats.Load(statsXMLPath);
-            Settings.CallsAccepted = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText);
-            Settings.Arrests = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/Arrests").InnerText);
-            Settings.ShootoutsInvolved = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/ShootoutsInvolved").InnerText);
-            Settings.PursuitChases = Convert.ToInt32(Settings.Stats.SelectSingleNode("Stats/PursuitChases").InnerText);
-            Settings.AIVoices = ini.ReadBoolean("Misc Settings", "AIVoices", true);
-            Settings.CitizenVolume = ini.ReadString("AI Voice Volume Settings", "Volume", "100");
 
         }
 
@@ -195,8 +180,8 @@ namespace JMCalloutsRemastered
             ini.Write("Keys", "Dialog", Keys.Y);
             ini.Write("Keys", "EndCall", Keys.End);
             ini.Write("Misc Settings", "HelpMessages", true);
-            ini.Write("Misc Settings", "AIVoices", true);
-            ini.Write("AI Voice Volume Settings", "Volume", "100");
+            ini.Write("Misc Settings", "OfficerName", "Officer McJackelson");
+            ini.Write("Misc Settings", "Rank", "Sergeant");
         }
 
         public static readonly string PluginVersion = "5.0.18.2";
