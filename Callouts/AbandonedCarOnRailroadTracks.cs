@@ -30,7 +30,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of an abandoned vehicle on train tracks.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_AbandonedVehicleOnRailroadTracks_Callout_Audio_1");
-            CalloutMessage = "Abandoned Vehicle";
+            CalloutMessage = "Abandoned Vehicle Reported";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -42,15 +42,11 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Railroad Property callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "Abandoned Vehicle On Railroad Tracks", "~b~Dispatch~w~: Vehicle Spotted. Respond ~r~Code 2~w~.");
 
-            if (Settings.HelpMessages == true)
+            bool helpMessages = Settings.HelpMessages;
+            if (helpMessages)
             {
-                Game.DisplayHelp("Press ~y~END~w~ at anytime to end the callout.");
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout.");
                 Game.LogTrivial("Help Messages are still enabled.");
-            }
-            else
-            {
-                Settings.HelpMessages = false;
-                Game.LogTrivial("Help Messages is DISABLED!");
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_AbandonedVehicleOnRailroadTracks_Callout_Audio_2");
