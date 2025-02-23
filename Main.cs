@@ -53,8 +53,6 @@ namespace JMCalloutsRemastered
 
                 VersionChecker.PluginCheck.IsUpdateAvailable();
 
-                StatsManager.StatsDisplayUI();
-
                 GameFiber.Wait(300);
             });
         }
