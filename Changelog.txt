@@ -3,7 +3,6 @@
 v5.0.18.2:
 
 - Minor code cleanup
-- Added a statisitics system
 - Moved the JMCalloutsRemastered.ini from plugins > LSPDFR directory to plugins > LSPDFR > JMCalloutsRemastered [Folder]
 - Added 1 new location for "Refuse To Leave" - The new location requires YouTool Store Addon by zmalone
 
