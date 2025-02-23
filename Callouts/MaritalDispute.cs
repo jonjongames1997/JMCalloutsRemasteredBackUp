@@ -32,7 +32,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 1000f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_MaritalDispute_Audio_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Marital Dispute in progress");
-            CalloutMessage = "A couple arguing loudly non-stop. Caller mentioned the spouse is armed with a weapon.";
+            CalloutMessage = "Marital Dispute In Progress";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
