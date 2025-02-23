@@ -28,7 +28,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Movie_Hopping_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of a movie goer without a movie ticket");
-            CalloutMessage = "Movie goer failing to show a movie ticket";
+            CalloutMessage = "Movie Hopping In Progresst";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
