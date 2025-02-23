@@ -46,7 +46,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 500f); // Blips the area of the callout //
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Illegal_Campfire_On_A_Public_Beach_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "Vespucci Beach Security reporting an individual starting a campfire on the beach. Suspect refused to put out the fire as requested by security.");
-            CalloutMessage = "Individual started an illegal campfire on the beach!"; // Brief description of the call //
+            CalloutMessage = "Illegal Campfire Reported"; // Brief description of the call //
             CalloutPosition = Spawnpoint; // Gives the position of where the callout is located at //
 
             return base.OnBeforeCalloutDisplayed();
