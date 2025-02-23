@@ -111,7 +111,7 @@ namespace JMCalloutsRemastered.Callouts
                                     hasSpoke = true;
                                     break;
                                 case 4:
-                                    Game.DisplaySubtitle("~r~Suspect~w~: Don't come near me or someone will get hurt!");
+                                    Game.DisplaySubtitle("~r~Suspect~w~: Don't come near me or someone will get hurt!", 5000);
                                     hasSpoke = true;
                                     break;
                             }
