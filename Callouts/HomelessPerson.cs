@@ -29,7 +29,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A homeless person loitering");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Homeless_Person_Callout_Audio_1", spawnpoint);
-            CalloutMessage = "A homeless person loitering and refusing to leave by owner";
+            CalloutMessage = "Homeless Person Reported";
             CalloutPosition = spawnpoint;
 
             base.OnCalloutDisplayed();
