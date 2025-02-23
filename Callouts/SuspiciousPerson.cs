@@ -28,10 +28,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Settings.CallsAccepted++;
-            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
-            Settings.Stats.Save(Settings.statsXMLPath);
-
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Suspicious Person callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remasterd", "~w~Suspicious Person", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
@@ -164,14 +160,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect);
-            if (flag)
-            {
-                Settings.Arrests++;
-                Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
-                Settings.Stats.Save(Settings.statsXMLPath);
-            }
-            StatsManager.StatsDisplayUI();
             if (suspect) suspect.Dismiss();
             if (susBlip) susBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Suspicious Person", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
