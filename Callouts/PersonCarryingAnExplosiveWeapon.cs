@@ -23,7 +23,7 @@ namespace JMCalloutsRemastered
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Person_Carrying_An_Explosive_Weapon_Audio_1", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Explosive Weapon Reported");
-            CalloutMessage = "An idividual with a deadly weapon reported by civilian";
+            CalloutMessage = "Person With An Explosive Weapon Reported";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
