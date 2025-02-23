@@ -53,8 +53,7 @@ namespace JMCalloutsRemastered
         internal static bool AbandonedCarOnRailroadTracks = true;
         internal static bool BicycleBlockingRoadway = true;
         internal static bool StolenMoneyTruck = true;
-        internal static bool PersonWithAKnife = false;
-        internal static bool PersonWithAKnife2 = true;
+        internal static bool PersonWithAKnife = true;
         internal static bool MaritalDispute = true;
         internal static bool SupervisorRequested = true;
         internal static bool HelpMessages = true;
@@ -112,8 +111,7 @@ namespace JMCalloutsRemastered
             Settings.AbandonedCarOnRailroadTracks = ini.ReadBoolean("Callouts", "AbandonedCarOnRailroadTracks", true);
             Settings.BicycleBlockingRoadway = ini.ReadBoolean("Callouts", "BicycleBlockingRoadway", true);
             Settings.StolenMoneyTruck = ini.ReadBoolean("Callouts", "StolenMoneyTruck", true);
-            Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife", false);
-            Settings.PersonWithAKnife2 = ini.ReadBoolean("Callouts", "PersonWithAKnife2", true);
+            Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife", true);
             Settings.MaritalDispute = ini.ReadBoolean("Callouts", "MaritalDispute", true);
             Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", true);
             Settings.HelpMessages = ini.ReadBoolean("Misc Settings", "HelpMessages", true);
@@ -173,8 +171,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "TrespassingOnRailRoadProperty", true);
             ini.Write("Callouts", "TrespassingOnSchoolGrounds", true);
             ini.Write("Callouts", "UnauthorizedAccessMovieStudio", true);
-            ini.Write("Callouts", "PersonWithAKnife", false);
-            ini.Write("Callouts", "PersonWithAKnife2", true);
+            ini.Write("Callouts", "PersonWithAKnife", true);
             ini.Write("Callouts", "MaritalDispute", true);
             ini.Write("Callouts", "SupervisorRequested", true);
             ini.Write("Keys", "Dialog", Keys.Y);
