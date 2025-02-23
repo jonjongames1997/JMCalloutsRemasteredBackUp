@@ -34,10 +34,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Settings.CallsAccepted++;
-            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
-            Settings.Stats.Save(Settings.statsXMLPath);
-
             Game.LogTrivial("[JM Callouts Remastered Log]: The Taco Dispute callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~The Taco Dispute", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
@@ -80,13 +76,10 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (Settings.HelpMessages == true)
+            bool helpMessages = Settings.HelpMessages;
+            if (helpMessages)
             {
                 Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with ~r~suspect~w~. ~y~Approach with caution~w~.");
-            }
-            else
-            {
-                Settings.HelpMessages = false;
             }
 
             if (Game.IsKeyDown(Settings.Dialog))
@@ -174,14 +167,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect);
-            if (flag)
-            {
-                Settings.Arrests++;
-                Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
-                Settings.Stats.Save(Settings.statsXMLPath);
-            }
-            StatsManager.StatsDisplayUI();
             if (suspect) suspect.Dismiss();
             if (suspectBlip) suspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~The Taco Dispute", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
