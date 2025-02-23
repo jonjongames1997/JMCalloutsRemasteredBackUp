@@ -34,7 +34,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Peeping_Tom_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "A sus person peeping through a window");
-            CalloutMessage = "Reports of a peeping Tom. Suspect is armed";
+            CalloutMessage = "Peeping Tom Reported";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
