@@ -41,9 +41,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Settings.CallsAccepted++;
-            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
-            Settings.Stats.Save(Settings.statsXMLPath);
 
             Game.LogTrivial("[JM Callouts Remastered Log]: Marital Dispute callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~Dispatch: ~w~Victim has been spotted. Respond ~r~Code 2~w~.");
@@ -177,7 +174,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            StatsManager.StatsDisplayUI();
             if (victim) victim.Dismiss();
             if (victim2) victim2.Dismiss();
             if (blip1) blip1.Delete();
