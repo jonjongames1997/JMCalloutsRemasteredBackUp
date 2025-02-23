@@ -38,9 +38,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Settings.CallsAccepted++;
-            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
-            Settings.Stats.Save(Settings.statsXMLPath);
 
             Game.LogTrivial("JM Callouts Remastered Log: First Amendment Auditor callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
@@ -186,10 +183,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            Settings.ShootoutsInvolved++;
-            Settings.Stats.SelectSingleNode("Stats/ShootoutsInvolved").InnerText = Settings.Arrests.ToString();
-            Settings.Stats.Save(Settings.statsXMLPath);
-            StatsManager.StatsDisplayUI();
             if (suspect) suspect.Dismiss();
             if (securityOfficer) securityOfficer.Dismiss();
             if (suspectBlip) suspectBlip.Delete();
