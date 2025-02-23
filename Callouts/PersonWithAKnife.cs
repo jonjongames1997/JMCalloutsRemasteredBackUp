@@ -29,7 +29,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Person With A Knife Reported");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_PersonWithAKnife_Callout_Audio");
-            CalloutMessage = "Caller also mentioned that they threatened to stab a Law Enforcement when they arrive.";
+            CalloutMessage = "Person With A Knife Reported";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -40,13 +40,10 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Person With A Knife [BETA] callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person With A Knife", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 3~w~.");
 
-            if(Settings.HelpMessages == true)
+            bool helpMessages = Settings.HelpMessages;
+            if(helpMessages)
             {
                 Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ to end the callout at anytime.");
-            }
-            else
-            {
-                Settings.HelpMessages = false;
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
@@ -124,7 +121,7 @@ namespace JMCalloutsRemastered.Callouts
                             if (!hasPursuitBegun)
                             {
                                 pursuit = LSPD_First_Response.Mod.API.Functions.CreatePursuit();
-                                LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, MainPlayer);
+                                LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, suspect);
                                 LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
                                 hasPursuitBegun = true;
                             }
@@ -151,7 +148,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (suspect) suspect.Dismiss();
             if (suspectBlip) suspectBlip.Delete();
-            BigMessageThread.MessageInstance.ShowSimpleShard("JM Callouts Remastered", "SIKE! You got trolled!");
+            BigMessageThread.MessageInstance.ShowSimpleShard("Mission Passed", "You Want A Cookie, Officer?");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person With A Knife", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
