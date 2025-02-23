@@ -31,7 +31,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Lost_Individual_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "Michael DeSanta reported his wife missing. Locate and help her get home safely, Officer.");
-            CalloutMessage = "Reports of a missing person";
+            CalloutMessage = "Lost Individual Reported";
             CalloutPosition = spawnPoint;
 
             return base.OnBeforeCalloutDisplayed();
