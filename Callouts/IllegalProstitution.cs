@@ -22,7 +22,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Illegal_Prostitution_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "Illegal Prostitution In Progress");
-            CalloutMessage = "Citizens reporting a young female selling her body for money.";
+            CalloutMessage = "Illegal Prostitution Reported";
             CalloutPosition = Spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
