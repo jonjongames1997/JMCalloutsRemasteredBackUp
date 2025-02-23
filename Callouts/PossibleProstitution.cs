@@ -58,9 +58,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Settings.CallsAccepted++;
-            Settings.Stats.SelectSingleNode("Stats/CallsAccepted").InnerText = Settings.CallsAccepted.ToString();
-            Settings.Stats.Save(Settings.statsXMLPath);
 
             Game.LogTrivial("[JM Callouts Remastered Log]: Possible Prostitution callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~b~Dispatch:~w~ Suspect has been spotted. Respond ~r~Code 2.");
@@ -128,26 +125,32 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if (counter == 2)
                     {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~y~Suspect~w~: Sure. What seems to be the problem, Officer?");
                     }
                     if (counter == 3)
                     {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: I have gotten reports of you possibly selling your body for money. Is it true?");
                     }
                     if (counter == 4)
                     {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~y~Suspect~w~: Yes. I need the money to pay off my college debt.");
                     }
                     if (counter == 5)
                     {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: You know that's illegal in the state of San Andreas. Which I can arrest you for that.");
                     }
                     if (counter == 6)
                     {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~y~Suspect~w~: What you gonna do? I'm not going anywhere!");
                     }
                     if (counter == 7)
                     {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", You can get a job anywhere here in the city. We can help you get a job through a vocational school.");
                     }
                     if (counter == 8)
@@ -190,15 +193,6 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            bool flag = LSPD_First_Response.Mod.API.Functions.IsPedArrested(Suspect);
-            if (flag)
-            {
-                Settings.Arrests++;
-                Settings.Stats.SelectSingleNode("Stats/Arrest").InnerText = Settings.Arrests.ToString();
-                Settings.Stats.Save(Settings.statsXMLPath);
-            }
-            StatsManager.StatsDisplayUI();
-
             base.End();
 
             if (Suspect) Suspect.Dismiss();
