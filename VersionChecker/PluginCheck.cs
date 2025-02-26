@@ -34,7 +34,7 @@ namespace JMCalloutsRemastered.VersionChecker
                 Game.Console.Print();
                 Game.Console.Print("===================================================== JM Callouts Remastered ===========================================");
                 Game.Console.Print();
-                Game.Console.Print("[WARNING!]: A new version of JM Callouts Remastered is NOW AVAILABLE to download! Update to latest build! v5.0 or lower is ~r~NOT SUPPORTED~w~ due to LSPDFR API Changes.");
+                Game.Console.Print("[WARNING!]: A new version of JM Callouts Remastered is NOW AVAILABLE to download! Update to latest build! v5.0.10 or lower is ~r~NOT SUPPORTED~w~ due to LSPDFR API Changes.");
                 Game.Console.Print("[LOG]: Current Version:" + curVersion);
                 Game.Console.Print("[LOG]: New Version:" + recieveData);
                 Game.Console.Print();
