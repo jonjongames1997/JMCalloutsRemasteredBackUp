@@ -1,5 +1,9 @@
 ﻿Changelog:
 
+v5.0.19.3:
+
+- 
+
 v5.0.18.2:
 
 - Minor code cleanup
