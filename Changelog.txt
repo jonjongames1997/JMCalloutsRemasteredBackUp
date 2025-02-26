@@ -2,7 +2,7 @@
 
 v5.0.19.3:
 
-- 
+- Fixed a bug in Peeping Tom callout that was reported by SuperPyro's Auto Helper Discord Bot
 
 v5.0.18.2:
 
