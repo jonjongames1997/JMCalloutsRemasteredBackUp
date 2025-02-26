@@ -39,6 +39,8 @@ namespace JMCalloutsRemastered
                     Game.Console.Print("For support, Join the official Jon Jon Games Discord: https://discord.gg/N9KgZx4KUn");
                     Game.Console.Print();
                     Game.Console.Print();
+                    Game.Console.Print("If you're banned from the Discord and want to appeal, file an appeal here: https://forms.gle/DTCy1NJbnCEgjsJo7");
+                    Game.Console.Print();
                     Game.Console.Print();
                     Game.Console.Print("=============================================== JM Callouts Remastered by OfficerMorrison ================================================");
                     Game.Console.Print();
@@ -147,7 +149,7 @@ namespace JMCalloutsRemastered
         public override void Finally()
         {
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~OfficerMorrison", "Successfully unloaded. You want a cookie?");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~OfficerMorrison", "MISSION PASSED. You want a cookie?");
         }
 
         // Credit to SuperPyroManiac: https://www.lcpdfr.com/forums/topic/147923-psa-to-devs-you-do-not-need-ini-parser-with-rph/
