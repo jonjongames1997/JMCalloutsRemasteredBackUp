@@ -88,7 +88,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if(MainPlayer.DistanceTo(suspect)   <= 10f)
+            if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
                 bool helpMessages = Settings.HelpMessages;
                 if (helpMessages)
