@@ -21,6 +21,7 @@ namespace JMCalloutsRemastered.Callouts
         private static bool hasPursuitBegun = false;
         private static bool hasSpoke = false;
         private static bool pursuitCreated = false;
+        private static string gender;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -61,7 +62,12 @@ namespace JMCalloutsRemastered.Callouts
             suspectBlip.Alpha = 0.5f;
             suspectBlip = suspect.AttachBlip();
 
-            return base.OnCalloutAccepted();
+            if (suspect.IsMale)
+                gender = "brother";
+            else
+                gender = "sister";
+
+                return base.OnCalloutAccepted();
         }
 
         public override void OnCalloutNotAccepted()
@@ -114,6 +120,10 @@ namespace JMCalloutsRemastered.Callouts
                                     Game.DisplaySubtitle("~r~Suspect~w~: Don't come near me or someone will get hurt!", 5000);
                                     hasSpoke = true;
                                     break;
+                                case 5:
+                                    Game.DisplaySubtitle("~r~Suspect~w~: Just who I was waiting for. This is for my twin " + gender + ", you donut eaters!", 5000);
+                                    hasSpoke = true;
+                                    break;
                             }
                             GameFiber.Wait(2000);
                             break;
@@ -148,7 +158,6 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (suspect) suspect.Dismiss();
             if (suspectBlip) suspectBlip.Delete();
-            BigMessageThread.MessageInstance.ShowSimpleShard("Mission Passed", "You Want A Cookie, Officer?");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person With A Knife", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
