@@ -20,4 +20,7 @@ global using static JMCalloutsRemastered.Settings;
 global using static JMCalloutsRemastered.Stuff.Vector3Extension;
 global using static JMCalloutsRemastered.IniFile;
 global using System.Threading;
+global using NAudio;
+global using NAudio.Wave;
+global using NAudio.Wasapi;
 #endregion
