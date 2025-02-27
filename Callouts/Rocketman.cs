@@ -8,6 +8,7 @@ namespace JMCalloutsRemastered.Callouts
 
     public class Rocketman : Callout
     {
+        private static readonly string[] pedList = new string[] { "ig_abigail", "u_m_y_abner", "a_m_o_acult_02", "a_m_m_afriamer_01", "ig_mp_agent14", "ig_amandatownley", "csb_anita", "ig_ashley", "g_m_y_ballaorig_01", "g_f_y_ballas_01" };
         private static readonly string[] wepList = new string[] { "WEAPON_RPG", "WEAPON_HOMINGLAUNCHER", "WEAPON_FIREWORK" };
         private static Ped suspect;
         private static Blip susBlip;
@@ -22,7 +23,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Rocketman_Callout_Audio_1", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Citizen's reporting a individual carrying an explosive weapon.");
-            CalloutMessage = "An individual is threatening citizens with an explosive weapon.";
+            CalloutMessage = "Rocketman Reported";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -40,8 +41,9 @@ namespace JMCalloutsRemastered.Callouts
             }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Here_Comes_Rocketman");
 
-            suspect = new Ped(spawnpoint);
+            suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], spawnpoint, 0f);
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
             suspect.IsValid();
@@ -130,11 +132,13 @@ namespace JMCalloutsRemastered.Callouts
                     if (counter == 11)
                     {
                         Game.DisplaySubtitle("~r~Suspect~w~: Fuck you! Take your last breath of fresh air, motherfuckers!");
+                    }
+                    if(counter == 12)
+                    {
                         suspect.Tasks.FightAgainst(MainPlayer);
-                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Here_Comes_Rocketman");
                         suspect.Inventory.GiveNewWeapon(wepList[new Random().Next((int)wepList.Length)], 500, true);
                         suspect.KeepTasks = true;
-                        suspect.Armor = 500;
+                        suspect.Armor = 1000;
                     }
                 }
             }
