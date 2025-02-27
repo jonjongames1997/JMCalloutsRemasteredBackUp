@@ -1,8 +1,10 @@
 ﻿Changelog:
 
-v5.0.19.3:
+v5.0.18.3:
 
 - Fixed a bug in Peeping Tom callout that was reported by SuperPyro's Auto Helper Discord Bot
+- Minor changes to "Rocketman" callout
+- 
 
 v5.0.18.2:
 
