@@ -18,6 +18,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
+
             List<Vector3> list = new()
             {
                 new(-535.76f, -849.20f, 29.44f), // Near Lucky Plucker in Little Seoul // 
@@ -50,7 +51,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Possible_Prostitution_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "A prostitute on the streets");
-            CalloutMessage = "Possible Prostitution Reported";
+            CalloutMessage = "Possible Prostitute reported";
             CalloutPosition = Spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -67,7 +68,6 @@ namespace JMCalloutsRemastered.Callouts
             {
                 Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
             }
-
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", Spawnpoint);
 
