@@ -39,7 +39,7 @@ namespace JMCalloutsRemastered
                     Game.Console.Print("For support, Join the official Jon Jon Games Discord: https://discord.gg/N9KgZx4KUn");
                     Game.Console.Print();
                     Game.Console.Print();
-                    Game.Console.Print("If you're banned from the Discord and want to appeal, file an appeal here: https://forms.gle/DTCy1NJbnCEgjsJo7");
+                    Game.Console.Print("If you're banned from the Discord and want to appeal, file an appeal here: https://appeal.gg/N9KgZx4KUn7");
                     Game.Console.Print();
                     Game.Console.Print();
                     Game.Console.Print("=============================================== JM Callouts Remastered by OfficerMorrison ================================================");
