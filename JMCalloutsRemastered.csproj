@@ -244,7 +244,6 @@
   <ItemGroup>
     <AdditionalFiles Include="JMCalloutsRemastered.ini" />
     <None Include=".editorconfig" />
-    <None Include="app.config" />
     <None Include="packages.config" />
     <None Include="SupportedLSPDFRVersions.md" />
   </ItemGroup>
