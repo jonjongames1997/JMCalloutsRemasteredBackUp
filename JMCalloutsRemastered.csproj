@@ -228,6 +228,7 @@
     <Compile Include="Callouts\UnauthorizedAccessMovieStudio.cs" />
     <Compile Include="GlobalUsing.cs" />
     <Compile Include="IniFile.cs" />
+    <Compile Include="Stuff\Localization.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="Callouts\PersonCarryingAnExplosiveWeapon.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
