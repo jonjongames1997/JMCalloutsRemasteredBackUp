@@ -4,6 +4,7 @@ v5.0.18.3:
 
 - Fixed a bug in Peeping Tom callout that was reported by SuperPyro's Auto Helper Discord Bot
 - Minor changes to "Rocketman" callout
+- Removed Superpyro's ini.write code for writing the ini.
 - 
 
 v5.0.18.2:
