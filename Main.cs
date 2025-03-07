@@ -151,12 +151,6 @@ namespace JMCalloutsRemastered
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~OfficerMorrison", "MISSION PASSED. You want a cookie?");
         }
-
-        // Credit to SuperPyroManiac: https://www.lcpdfr.com/forums/topic/147923-psa-to-devs-you-do-not-need-ini-parser-with-rph/
-        private static void Run()
-        {
-            Settings.LoadSettings();
-        }
     }
 
 }
