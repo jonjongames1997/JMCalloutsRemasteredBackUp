@@ -21,11 +21,14 @@ namespace JMCalloutsRemastered
             Settings.LoadSettings();
         }
 
-        static void Functions_OnOnDutyStateChanged(bool onDuty)
+        private static void Functions_OnOnDutyStateChanged(bool onDuty)
         {
-            if (onDuty)
-            GameFiber.StartNew(delegate
+            bool flag = !onDuty;
+            if (!flag)
             {
+                GameFiber.StartNew(delegate
+                {
+                    Localization.SetLanguage(Settings.Language);
                     RegisterCallouts();
                     Game.Console.Print();
                     Game.Console.Print("=============================================== JM Callouts Remastered by OfficerMorrison ================================================");
@@ -47,17 +50,19 @@ namespace JMCalloutsRemastered
 
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~g~v" + Assembly.GetExecutingAssembly().GetName().Version.ToString() + " ~r~by ~o~OfficerMorrison", "~b~successfully loaded!");
 
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("You can change the settings in the JMCalloutsRemastered.ini at enytime", 5000);
-                }
+                    bool helpMessages = Settings.HelpMessages;
+                    if (helpMessages)
+                    {
+                        Game.DisplayHelp("You can change the settings in the JMCalloutsRemastered.ini at enytime", 5000);
+                    }
 
-                VersionChecker.PluginCheck.IsUpdateAvailable();
+                    VersionChecker.PluginCheck.IsUpdateAvailable();
 
-                GameFiber.Wait(300);
-            });
+                    GameFiber.Wait(300);
+                });
+            }
         }
+
         private static void RegisterCallouts()
         {
             if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("CalloutInterface")) == true)
