@@ -23,4 +23,5 @@ global using System.Threading;
 global using NAudio;
 global using NAudio.Wave;
 global using NAudio.Wasapi;
+global using static JMCalloutsRemastered.Stuff.Localization;
 #endregion
