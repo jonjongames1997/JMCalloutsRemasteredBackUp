@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace JMCalloutsRemastered
+namespace JMCalloutsRemastered.Stuff
 {
 
     // Credit to TAG1534 for his localization template to help me with localization. ///
