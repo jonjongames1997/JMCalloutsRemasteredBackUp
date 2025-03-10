@@ -110,7 +110,7 @@ namespace JMCalloutsRemastered.Callouts
                 bool helpMessages = Settings.HelpMessages;
                 if (helpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to speak with the ~r~suspect~w~.");
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to speak with the ~r~suspect~w~.");
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
