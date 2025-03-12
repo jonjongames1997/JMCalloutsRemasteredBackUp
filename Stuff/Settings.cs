@@ -59,7 +59,6 @@ namespace JMCalloutsRemastered
         internal static bool HelpMessages = true;
         internal static Keys EndCall = Keys.End;
         internal static Keys Dialog = Keys.Y;
-        internal static Keys Interact = Keys.E;
         internal static string AIOfficerName = "Officer McJackelson"; // Change this to your desired AI offiicer name //
         internal static string Rank = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
         internal static string Language = "English"; // Change this to your desired language. Default: English //
@@ -117,14 +116,13 @@ namespace JMCalloutsRemastered
             Settings.PersonWithAKnife = initializationFile.ReadBoolean("Callouts", "PersonWithAKnife", true);
             Settings.MaritalDispute = initializationFile.ReadBoolean("Callouts", "MaritalDispute", true);
             Settings.SupervisorRequested = initializationFile.ReadBoolean("Callouts", "SupervisorRequested", true);
-            Settings.HelpMessages = initializationFile.ReadBoolean("Misc Settings", "HelpMessages", true);
-            Settings.EndCall = initializationFile.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
-            Settings.Dialog = initializationFile.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
-            Settings.Interact = initializationFile.ReadEnum<Keys>("Keys", "Interact", Keys.E);
-            Settings.AIOfficerName = initializationFile.ReadString("Misc Settings", "OfficerName", "Officer McJackelson");
-            Settings.Rank = initializationFile.ReadString("Misc Settings", "Rank", "Sergeant");
-            Settings.Language = initializationFile.ReadString("Misc Settings", "Language", "English");
-            Settings.OfficerPlayerName = initializationFile.ReadString("Misc Settings", "OfficerPlayerName", "Officer ChickenSoup");
+            HelpMessages = initializationFile.ReadBoolean("Misc Settings", "HelpMessages", true);
+            EndCall = initializationFile.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
+            Dialog = initializationFile.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
+            AIOfficerName = initializationFile.ReadString("Misc Settings", "OfficerName", "Officer McJackelson");
+            Rank = initializationFile.ReadString("Misc Settings", "Rank", "Sergeant");
+            Language = initializationFile.ReadString("Misc Settings", "Language", "English");
+            OfficerPlayerName = initializationFile.ReadString("Misc Settings", "OfficerPlayerName", "Officer ChickenSoup");
 
         }
 
