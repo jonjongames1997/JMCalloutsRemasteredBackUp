@@ -17,8 +17,15 @@ namespace JMCalloutsRemastered
 
         public override void Initialize()
         {
-            Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
-            Settings.LoadSettings();
+            try
+            {
+                Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
+                Settings.LoadSettings();
+            }
+            catch(Exception ex)
+            {
+                Game.LogTrivial("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
+            }
         }
 
         private static void Functions_OnOnDutyStateChanged(bool onDuty)
@@ -72,7 +79,7 @@ namespace JMCalloutsRemastered
             }
             else
             {
-                Game.LogTrivial("User do NOT have CalloutInterface installed. Stopping integration....");
+                Game.LogTrivial("User does NOT have CalloutInterface installed. Stopping integration....");
                 CalloutInterface = false;
             }
             if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("StopThePed")) == true)
@@ -82,7 +89,7 @@ namespace JMCalloutsRemastered
             }
             else
             {
-                Game.LogTrivial("User doe not have Stop The Ped by Bejoijo Plugins installed. Stopping integration....");
+                Game.LogTrivial("User does not have Stop The Ped by Bejoijo Plugins installed. Stopping integration....");
                 StopThePed = false;
             }
             if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("UltimateBackup")) == true)
