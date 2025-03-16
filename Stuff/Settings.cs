@@ -45,7 +45,7 @@ namespace JMCalloutsRemastered
         internal static bool BountyHunterRequiringAssistance = false;
         internal static bool HomelessPerson = true;
         internal static bool DomesticDisturbanceGrapeseed = true;
-        internal static bool DomesticDistrubancePaletoBay = false;
+        internal static bool DomesticDistrubancePaletoBay = true;
         internal static bool DomesticDisturbanceHarmony = true;
         internal static bool DomesticDisturbanceSandyShores = true;
         internal static bool PublicOrdinanceEasterEgg1 = true;
@@ -107,7 +107,7 @@ namespace JMCalloutsRemastered
             Settings.DomesticDisturbanceGrapeseed = initializationFile.ReadBoolean("Callouts", "DomesticDisturbanceGrapeseed", true);
             Settings.DomesticDistrubancePaletoBay = initializationFile.ReadBoolean("Callouts", "DomesticDistrubancePaletoBay", true);
             Settings.DomesticDisturbanceHarmony = initializationFile.ReadBoolean("Callouts", "DomesticDisturbanceHarmony", true);
-            Settings.DomesticDistrubancePaletoBay = initializationFile.ReadBoolean("Callouts", "DomesticDistrubancePaletoBay", false);
+            Settings.DomesticDistrubancePaletoBay = initializationFile.ReadBoolean("Callouts", "DomesticDistrubancePaletoBay", true);
             Settings.PublicOrdinanceEasterEgg1 = initializationFile.ReadBoolean("Callouts", "PublicOrdinanceEasterEgg1", true);
             Settings.PublicOrdinanceEasterEgg2 = initializationFile.ReadBoolean("Callouts", "PublicOrdinanceEasterEgg2", true);
             Settings.AbandonedCarOnRailroadTracks = initializationFile.ReadBoolean("Callouts", "AbandonedCarOnRailroadTracks", true);
