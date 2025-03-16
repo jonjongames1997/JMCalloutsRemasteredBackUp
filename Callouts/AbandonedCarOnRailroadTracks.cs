@@ -42,13 +42,6 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Railroad Property callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "Abandoned Vehicle On Railroad Tracks", "~b~Dispatch~w~: Vehicle Spotted. Respond ~r~Code 2~w~.");
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout.");
-                Game.LogTrivial("Help Messages are still enabled.");
-            }
-
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_AbandonedVehicleOnRailroadTracks_Callout_Audio_2");
 
             vehicle = new Vehicle(spawnpoint);
@@ -74,18 +67,16 @@ namespace JMCalloutsRemastered.Callouts
         {
             if(MainPlayer.DistanceTo(vehicle) <= 10f)
             {
-                Game.DisplayHelp("Inspect the vehicle then call a tow.");
+                bool helpMessages = Settings.HelpMessages;
+                if (helpMessages)
+                {
+                    Game.DisplayHelp("Inspect the vehicle then call a tow.", 5000);
+                }
             }
 
-            if (MainPlayer.IsDead)
-            {
-                End();
-            }
+            if (MainPlayer.IsDead) End();
 
-            if (Game.IsKeyDown(Settings.EndCall))
-            {
-                End();
-            }
+            if (Game.IsKeyDown(Settings.EndCall)) End();
 
             base.Process();
         }
