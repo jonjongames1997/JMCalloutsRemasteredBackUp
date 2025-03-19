@@ -56,6 +56,7 @@ namespace JMCalloutsRemastered
         internal static bool PersonWithAKnife = true;
         internal static bool MaritalDispute = true;
         internal static bool SupervisorRequested = true;
+        internal static bool OfficerInvolvedShooting = true;
         internal static bool HelpMessages = true;
         internal static Keys EndCall = Keys.End;
         internal static Keys Dialog = Keys.Y;
@@ -116,6 +117,7 @@ namespace JMCalloutsRemastered
             Settings.PersonWithAKnife = initializationFile.ReadBoolean("Callouts", "PersonWithAKnife", true);
             Settings.MaritalDispute = initializationFile.ReadBoolean("Callouts", "MaritalDispute", true);
             Settings.SupervisorRequested = initializationFile.ReadBoolean("Callouts", "SupervisorRequested", true);
+            Settings.OfficerInvolvedShooting = initializationFile.ReadBoolean("Callouts", "OfficerInvolvedShooting", true);
             HelpMessages = initializationFile.ReadBoolean("Misc Settings", "HelpMessages", true);
             EndCall = initializationFile.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Dialog = initializationFile.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
