@@ -68,9 +68,12 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_911HangUp_Callout_Audio_2");
 
-            Suspect = new Ped(Spawnpoint);
-            Suspect.IsPersistent = true;
-            Suspect.BlockPermanentEvents = true;
+            Suspect = new Ped(Spawnpoint)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
+            Suspect.IsValid();
 
             SuspectBlip = Suspect.AttachBlip();
             Suspect.Tasks.PutHandsUp(500, MainPlayer);
@@ -104,7 +107,7 @@ namespace JMCalloutsRemastered.Callouts
                 bool helpMessages = Settings.HelpMessages;
                 if (helpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to speak with the ~r~suspect~w~.");
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to speak with the ~r~suspect~w~.", 5000);
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -150,6 +153,8 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 End();
             }
         }
@@ -160,6 +165,10 @@ namespace JMCalloutsRemastered.Callouts
             if (SuspectBlip) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "9-1-1 Hang Up is under control", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             Game.LogTrivial("JM Callouts Remastered [LOG]: 911 Hang Up is Code 4!");
             base.End();
