@@ -162,7 +162,7 @@ namespace JMCalloutsRemastered.Callouts
 
             BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard("MISSION COMPLETED!", "Lost Individual is safe and sound.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "Lost Individual is safe and sound.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             Game.LogTrivial("[JM Callouts Remastered]: Lost Individual is CODE 4!");
 
