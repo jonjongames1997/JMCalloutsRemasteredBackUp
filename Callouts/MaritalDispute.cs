@@ -53,14 +53,18 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
-            victim = new Ped(malePedList[new Random().Next((int)malePedList.Length)], spawnpoint, vicHeading1);
-            victim.IsPersistent = true;
-            victim.BlockPermanentEvents = true;
+            victim = new Ped(malePedList[new Random().Next((int)malePedList.Length)], spawnpoint, vicHeading1)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             victim.IsValid();
 
-            victim2 = new Ped(femalePedList[new Random().Next((int)femalePedList.Length)], spawnpoint2, vicHeading2);
-            victim2.IsPersistent = true;
-            victim2.BlockPermanentEvents = true;
+            victim2 = new Ped(femalePedList[new Random().Next((int)femalePedList.Length)], spawnpoint2, vicHeading2)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             victim2.IsValid();
 
             blip1 = victim.AttachBlip();
@@ -104,7 +108,7 @@ namespace JMCalloutsRemastered.Callouts
                 bool helpMessages = Settings.HelpMessages;
                 if (helpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~Victim~w~.");
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~Victim~w~.", 5000);
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -165,9 +169,12 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead) End();
-
-            if (Game.IsKeyDown(Settings.EndCall)) End();
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                End();
+            }
 
             base.Process();
         }
@@ -180,6 +187,10 @@ namespace JMCalloutsRemastered.Callouts
             if (blip2) blip2.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("MISSION COMPLETE!", "You have resolved the situation.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             base.End();
 
