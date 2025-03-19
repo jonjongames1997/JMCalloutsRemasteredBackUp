@@ -46,17 +46,13 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JMCallouts [LOG]: Supervisor Requested callout has been accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~Dispatch: ~w~The officier has been spotted. Respond ~r~Code 2~w~.");
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout", 5000);
-            }
-
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
-            suspect = new Ped(spawnpoint, susheading);
-            suspect.IsPersistent = true;
-            suspect.BlockPermanentEvents = true;
+            suspect = new Ped(spawnpoint, susheading)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             suspect.IsValid();
 
             StopThePed.API.Functions.setPedAlcoholOverLimit(suspect, true);
@@ -65,9 +61,11 @@ namespace JMCalloutsRemastered.Callouts
             copVehicle.IsPersistent = true;
             copVehicle.IsValid();
 
-            cop1 = new Ped(copPedList[new Random().Next((int)copPedList.Length)], spawnpoint2, copheading);
-            cop1.IsPersistent = true;
-            cop1.BlockPermanentEvents = true;
+            cop1 = new Ped(copPedList[new Random().Next((int)copPedList.Length)], spawnpoint2, copheading)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             cop1.IsValid();
 
             susBlip = suspect.AttachBlip();
@@ -110,7 +108,7 @@ namespace JMCalloutsRemastered.Callouts
                 bool helpMessages = Settings.HelpMessages;
                 if (helpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~b~Officer~w~.");
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~b~Officer~w~.", 5000);
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -149,9 +147,12 @@ namespace JMCalloutsRemastered.Callouts
                     }
                 }
 
-                if (MainPlayer.IsDead) End();
-
-                if (Game.IsKeyDown(Settings.EndCall)) End();
+                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    End();
+                }
 
 
             }
@@ -168,6 +169,10 @@ namespace JMCalloutsRemastered.Callouts
             if (copVehicle) copVehicle.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Supervisor Requested is Code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             base.End();
 
