@@ -44,27 +44,27 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured Person", "~b~Dispatch~w~: Victim and Suspect has been spotted. Respond Code 2.");
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout.");
-            }
-
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Injured_Person_Audio_2");
 
-            victim = new Ped(spawnpoint, vicHeading);
-            victim.IsPersistent = true;
-            victim.BlockPermanentEvents = true;
+            victim = new Ped(spawnpoint, vicHeading)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             victim.IsValid();
 
-            vicBlip = new Blip(victim);
+            vicBlip = new Blip(victim)
+            {
+                Color = System.Drawing.Color.Blue,
+                IsRouteEnabled = true
+            };
             vicBlip = victim.AttachBlip();
-            vicBlip.Color = System.Drawing.Color.Red;
-            vicBlip.IsRouteEnabled = true;
 
-            suspect = new Ped(suspectSpawn, suspectHeading);
-            suspect.IsPersistent = true;
-            suspect.BlockPermanentEvents = true;
+            suspect = new Ped(suspectSpawn, suspectHeading)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             suspect.IsValid();
 
             NativeFunction.Natives.APPLY_PED_DAMAGE_PACK(victim, "HitByVehicle", 1f, 1f);
@@ -109,7 +109,7 @@ namespace JMCalloutsRemastered.Callouts
                 bool helpMessages = Settings.HelpMessages;
                 if(helpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~ " + Settings.Dialog + " ~w~ to interact with the ~r~suspect~w~.");
+                    Game.DisplayHelp("Press ~y~ " + Settings.Dialog + " ~w~ to interact with the ~r~suspect~w~.", 5000);
                 }
                 
 
@@ -144,8 +144,10 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 End();
             }
         }
@@ -159,6 +161,10 @@ namespace JMCalloutsRemastered.Callouts
             if (vicBlip) vicBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured Person", "~b~you~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("MISSION COMPLETE!", "Injured Person callout is code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is code 4!");
 
