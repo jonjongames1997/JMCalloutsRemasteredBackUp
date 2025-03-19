@@ -123,9 +123,10 @@ namespace JMCalloutsRemastered.Callouts
                 UltimateBackup.API.Functions.callPanicButtonBackup(true);
                 UltimateBackup.API.Functions.callCode3SwatBackup(true, true);
 
-                if (MainPlayer.IsDead) End();
-                if (Game.IsKeyDown(Settings.EndCall)) End();
-
+                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                {
+                    End();
+                }
             }
 
         }
