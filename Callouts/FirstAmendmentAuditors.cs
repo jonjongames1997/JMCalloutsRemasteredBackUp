@@ -44,19 +44,23 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_First_Amendment_Auditor_Callout_Audio_2");
 
-            suspect = new Ped(spawnpoint, suspectHeading);
-            suspect.IsPersistent = true;
-            suspect.BlockPermanentEvents = true;
+            suspect = new Ped(spawnpoint, suspectHeading)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             suspect.IsValid();
 
             suspectBlip = suspect.AttachBlip();
             suspectBlip.Color = System.Drawing.Color.Red;
             suspectBlip.IsRouteEnabled = true;
 
-            securityOfficer = new Ped("s_m_m_security_01", securitySpawnpoint, securityHeading);
+            securityOfficer = new Ped("s_m_m_security_01", securitySpawnpoint, securityHeading)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             securityOfficer.KeepTasks = true;
-            securityOfficer.IsPersistent = true;
-            securityOfficer.BlockPermanentEvents = true;
             securityOfficer.IsValid();
 
             securityBlip = securityOfficer.AttachBlip();
@@ -156,19 +160,16 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
                         suspect.Tasks.ReactAndFlee(suspect);
-                        Game.DisplaySubtitle("Conversation Ended! Arrest the suspect, Officer.");
+                        Game.DisplaySubtitle("Conversation Ended! Arrest the suspect, Officer.", 5000);
                     }
                 }
             }
 
 
-            if (MainPlayer.IsDead)
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                End();
-            }
-
-            if (Game.IsKeyDown(Settings.EndCall))
-            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 End();
             }
 
@@ -184,6 +185,9 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "First Amendment Auditor is under control.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             Game.LogTrivial("[LOG]: JM Callouts Remastered - First Amendment Auditor is Code 4!");
 
