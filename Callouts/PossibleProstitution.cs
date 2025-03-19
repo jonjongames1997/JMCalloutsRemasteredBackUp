@@ -18,36 +18,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
-
-            List<Vector3> list = new()
-            {
-                new(-535.76f, -849.20f, 29.44f), // Near Lucky Plucker in Little Seoul // 
-                new(-415.10f, 1172.77f, 325.81f), // Galileo Observatory
-                new(-1137.11f, 2664.79f, 18.07f), // Route 68 near Fort Zancudo
-                new(-2326.10f, 374.99f, 174.61f), // University of Los Santos
-                new(-1618.14f, 178.25f, 60.26f), // Kortz Center
-                new(203.46f, -2952.93f, 6.02f),
-                new(241.05f, -2631.20f, 6.02f),
-                new(277.89f, -2539.12f, 5.76f),
-                new(880.85f, -2449.57f, 28.57f),
-                new(912.89f, -2196.08f, 30.47f),
-                new(1046.61f, -2179.10f, 31.47f),
-                new(1443.83f, -1856.55f, 71.50f),
-                new(1317.76f, -1615.19f, 52.35f),
-                new(-3144.28f, 1056.61f, 20.54f),
-                new(-2937.53f, 481.45f, 15.24f),
-                new(-2074.46f, -326.96f, 13.32f),
-                new(-1544.78f, -329.74f, 46.98f),
-                new(-1327.82f, -202.22f, 43.58f),
-                new(-1182.08f, -136.73f, 40.13f),
-                new(-935.60f, -125.23f, 37.76f),
-                new(-601.90f, 120.41f, 59.81f),
-                new(-528.28f, 308.22f, 83.02f),
-                new(-374.88f, 188.17f, 80.59f),
-                new(-229.39f, 108.89f, 69.70f),
-                new(20.42f, -90.22f, 58.74f),
-            };
-            Spawnpoint = LocationChooser.ChooseNearestLocation(list);
+            Spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Possible_Prostitution_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "A prostitute on the streets");
@@ -65,9 +36,11 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", Spawnpoint);
 
-            Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 0f);
-            Suspect.IsPersistent = true;
-            Suspect.BlockPermanentEvents = true;
+            Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 0f)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             Suspect.IsValid();
 
             Game.DisplayNotification("Tip: This callout works better at night time when other prostitutes are on the streets.");
