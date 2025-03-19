@@ -41,11 +41,10 @@ namespace JMCalloutsRemastered.Callouts
 
             thebike = new Vehicle(bikeList[new Random().Next((int)bikeList.Length)], spawnpoint, 0f)
             {
-                IsPersistent = true
+                IsPersistent = true,
+                IsStolen = true
             };
             thebike.IsValid();
-
-            thebike.IsStolen = true;
 
             blip = thebike.AttachBlip();
             blip.Color = System.Drawing.Color.Yellow;
@@ -70,12 +69,14 @@ namespace JMCalloutsRemastered.Callouts
                 bool helpMessages = Settings.HelpMessages;
                 if (helpMessages)
                 {
-                    Game.DisplayHelp("Deal with the situation as you see fit.");
+                    Game.DisplayHelp("Deal with the situation as you see fit.", 5000);
                 }
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 End();
             }
 
@@ -88,6 +89,10 @@ namespace JMCalloutsRemastered.Callouts
             if (blip) blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "The bicycle has been removed from the roadway.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             base.End();
 
