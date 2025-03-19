@@ -34,25 +34,24 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Stolen Military Equipment callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Stolen Military Equipment", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 3~w~.");
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
-            }
-
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
 
-            militaryVehicle = new Vehicle(militaryVehicles[new Random().Next((int)militaryVehicles.Length)], spawnpoint);
-            militaryVehicle.IsPersistent = true;
+            militaryVehicle = new Vehicle(militaryVehicles[new Random().Next((int)militaryVehicles.Length)], spawnpoint)
+            {
+                IsPersistent = true,
+            };
             militaryVehicle.IsValid();
 
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Dispatch", "Loading ~g~Information~w~ of the ~o~LSPD Database~w~...");
             LSPD_First_Response.Mod.API.Functions.DisplayVehicleRecord(militaryVehicle, true);
-            suspect = new Ped(spawnpoint);
+
+            suspect = new Ped(spawnpoint)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             suspect.WarpIntoVehicle(militaryVehicle, -1);
             suspect.Inventory.GiveNewWeapon("WEAPON_PISTOL_MK2", 500, true);
-            suspect.BlockPermanentEvents = true;
-            suspect.IsPersistent = true;
             suspect.IsValid();
 
             blip = suspect.AttachBlip();
@@ -78,9 +77,12 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (MainPlayer.IsDead) End();
-
-            if (Game.IsKeyDown(Settings.EndCall)) End();
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                End();
+            }
         }
 
         public override void End()
@@ -91,7 +93,10 @@ namespace JMCalloutsRemastered.Callouts
             if (blip) blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Stolen Construction Equipment", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-            UltimateBackup.API.Functions.dismissAllBackupUnits();
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "All units return to patrol", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             Game.LogTrivial("[JM Callouts Remastered Log]: Stolen Military Equipment is CODE 4!");
         }
