@@ -170,7 +170,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Illegal Prostitution is Code 4!");
 
             BigMessageThread bigMessage = new BigMessageThread();
-            bigMessage.MessageInstance.ShowMissionPassedMessage("Callout Complete!", 5000);
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Illegal Prostitution is under control", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             base.End();
         }
