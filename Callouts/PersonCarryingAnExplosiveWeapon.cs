@@ -35,17 +35,13 @@ namespace JMCalloutsRemastered
             Game.LogTrivial("JM Callouts Remastered [LOG]: Person Carrying An Explosive Weapon has been accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person Carrying An Explosive Weapon", "~b~Dispatch~w~: Suspect has been spotted! Respond ~r~Code 3~w~.");
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
-            }
-
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_3_Audio", spawnpoint);
 
-            suspect = new Ped(spawnpoint);
-            suspect.IsPersistent = true;
-            suspect.BlockPermanentEvents = true;
+            suspect = new Ped(spawnpoint)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             suspect.IsValid();
 
             suspect.Inventory.GiveNewWeapon(wepList[new Random().Next((int)wepList.Length)], 500, true);
@@ -81,7 +77,7 @@ namespace JMCalloutsRemastered
                 bool helpMessages = Settings.HelpMessages;
                 if (helpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~ " + Settings.Dialog + " ~w~ to interact with the suspect.");
+                    Game.DisplayHelp("Press ~y~ " + Settings.Dialog + " ~w~ to interact with the suspect.", 5000);
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -121,16 +117,10 @@ namespace JMCalloutsRemastered
                 }
             }
 
-            if (MainPlayer.IsDead)
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                if (suspect) suspect.Dismiss();
-                if (suspectBlip) suspectBlip.Delete();
-                
-                End();
-            }
-
-            if (Game.IsKeyDown(Settings.EndCall))
-            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 End();
             }
         }
@@ -142,6 +132,10 @@ namespace JMCalloutsRemastered
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person Carrying An Explosive Weapon", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             Game.LogTrivial("JM Callouts Remastered [LOG]: Person Carrying An Explosive Weapon callout is Code 4!");
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Neutralized!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             base.End();
         }
