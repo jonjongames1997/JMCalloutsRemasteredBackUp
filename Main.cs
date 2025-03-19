@@ -63,7 +63,7 @@ namespace JMCalloutsRemastered
                         Game.DisplayHelp("You can change the settings in the JMCalloutsRemastered.ini at enytime", 5000);
                     }
 
-                    VersionChecker.PluginCheck.IsUpdateAvailable();
+                    VersionChecker.PluginCheck.IsUpdateAvailableAsync().GetAwaiter().GetResult();
 
                     GameFiber.Wait(300);
                 });
