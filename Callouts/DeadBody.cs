@@ -13,23 +13,12 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(1000f));
+            spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
+            ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of a deceased body found.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallotus_DeadBody_Callout_Audio_1", spawnpoint);
             CalloutMessage = "Dead Body Reported";
             CalloutPosition = spawnpoint;
-
-            deadBody = new Ped(spawnpoint);
-            deadBody.IsPersistent = true;
-            deadBody.BlockPermanentEvents = true;
-            deadBody.Kill();
-            deadBody.IsValid();
-
-            NativeFunction.Natives.APPLY_PED_DAMAGE_PACK(deadBody, "BigHitByVehicle", 1f, 1f);
-
-            CalloutMessage = "Reports of a dead body";
-            CalloutPosition = spawnpoint;
-            ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
 
             return base.OnBeforeCalloutDisplayed();
         }
@@ -40,13 +29,17 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered Log: Dead body callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~y~Dead Body", "~b~Dispatch~w~: The dead body has been spotted! Respond ~r~Code 3~w~.");
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout.");
-            }
-
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallotus_DeadBody_Callout_Audio_2");
+
+            deadBody = new Ped(spawnpoint)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
+            deadBody.Kill();
+            deadBody.IsValid();
+
+            NativeFunction.Natives.APPLY_PED_DAMAGE_PACK(deadBody, "BigHitByVehicle", 1f, 1f);
 
             deadBlip = new Blip(deadBody)
             {
@@ -71,15 +64,17 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (deadBody.DistanceTo(MainPlayer) < 10f)
             {
-                Game.DisplayNotification("Call EMS to attempt CPR or Call a Coroner to pick up the deceased body.");
+                bool helpMessages = Settings.HelpMessages;
+                if (helpMessages)
+                {
+                    Game.DisplayHelp("Call EMS to attempt CPR or Call a Coroner to pick up the deceased body.", 5000);
+                }
             }
 
-            if (MainPlayer.IsDead)
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
                 End();
             }
-
-            if (Game.IsKeyDown(Settings.EndCall)) End();
 
             base.Process();
         }
