@@ -1,0 +1,148 @@
+﻿using CalloutInterfaceAPI;
+using RAGENativeUI;
+using RAGENativeUI.Elements;
+using RAGENativeUI.PauseMenu;
+
+namespace JMCalloutsRemastered.Callouts
+{
+
+    [CalloutInterface("[JM Callouts] Officer Involved Shooting", CalloutProbability.Medium, "Officer Involved Shooting Reported", "Code 3", "LSPD")]
+
+    public class OfficerInvolvedShooting : Callout
+    {
+
+        private static readonly string[] copList = new string[] { "s_f_y_cop_01", "s_m_y_cop_01", "csb_cop", "s_f_y_sheriff_01", "s_m_y_sheriff_01" };
+        private static Ped suspect;
+        private static Ped cop;
+        private static Vector3 spawnpoint;
+        private static Vector3 suspectSpawn;
+        private static float heading;
+        private static float susHeading;
+        private static Blip copBlip;
+        private static Blip suspectBlip;
+        private static Blip vehicleBlip;
+        private static readonly string[] emergencyVehicleList = new string[] { "police", "police2", "police3", "police4", "sheriff", "sheriff2", "police5", "polgauntlet", "policeb", "fbi", "fbi2", "riot", "policeold1", "policeold2", "poldominator10", "poldorado", "polgreenwood", "polimpaler5", "polimpaler6", "polcaracara", "polcoquette4", "polfaction2", "polterminus" };
+        private static Vector3 vehicleSpawn;
+        private static Vehicle LawEnforcementVehicle;
+
+
+        public override bool OnBeforeCalloutDisplayed()
+        {
+            spawnpoint = new();
+            heading = 159.36f;
+            suspectSpawn = new();
+            susHeading = 178.99f;
+            vehicleSpawn = new();
+            ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("CRIME_SHOTS_FIRED_AT_AN_OFFICER_03 JMCallouts_Officer_Involved_Shooting_Audio_01");
+            CalloutInterfaceAPI.Functions.SendMessage(this, "Officer Involved Shooting Reported");
+            CalloutMessage = "Shooting occurred";
+            CalloutPosition = spawnpoint;
+
+            return base.OnBeforeCalloutDisplayed();
+        }
+
+        public override bool OnCalloutAccepted()
+        {
+            Game.LogTrivial("JM Callouts Remastered [Log]: First Amendment Auditor callout accepted!");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Officer Involved Shooting", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 3~w~.");
+
+            Game.DisplayNotification("3dtextures", "mpgroundlogo_cops", "~b~Chief of Police", "Chief McChuckleson", "Lethal Force Is Authorized! Take him out, damn it!");
+
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("LETHALFORCEISAUTHORIZED");
+
+            cop = new Ped(copList[new Random().Next((int)copList.Length)], spawnpoint, 0f);
+            cop.IsPersistent = true;
+            cop.BlockPermanentEvents = true;
+            cop.IsValid();
+
+            suspect = new Ped(suspectSpawn, susHeading);
+            suspect.IsPersistent = true;
+            suspect.BlockPermanentEvents = true;
+            suspect.IsValid();
+
+            suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
+
+            suspect.Tasks.TakeCoverFrom(cop, 5000);
+
+            suspect.Armor = 1500;
+
+            LawEnforcementVehicle = new Vehicle(emergencyVehicleList[new Random().Next((int)emergencyVehicleList.Length)], vehicleSpawn, 0f);
+            LawEnforcementVehicle.IsPersistent = true;
+            LawEnforcementVehicle.IsValid();
+            LawEnforcementVehicle.DefaultEmergencyLighting.IsBuiltIn();
+
+            copBlip = cop.AttachBlip();
+            copBlip.Color = System.Drawing.Color.Blue;
+            copBlip.IsFriendly = true;
+            copBlip.IsRouteEnabled = true;
+
+            suspectBlip = suspect.AttachBlip();
+            suspectBlip.Color = System.Drawing.Color.Red;
+            suspectBlip.IsFriendly = false;
+
+            vehicleBlip = LawEnforcementVehicle.AttachBlip();
+            vehicleBlip.Color = System.Drawing.Color.LightBlue;
+            vehicleBlip.IsFriendly = true;
+
+
+            return base.OnCalloutAccepted();
+        }
+
+        public override void OnCalloutNotAccepted()
+        {
+            if (cop) cop.Delete();
+            if (copBlip) copBlip.Delete();
+            if (LawEnforcementVehicle) LawEnforcementVehicle.Delete();
+            if (vehicleBlip) vehicleBlip.Delete();
+            if (suspect) suspect.Delete();
+            if (suspectBlip) suspectBlip.Delete();
+
+            base.OnCalloutNotAccepted();
+        }
+
+        public override void Process()
+        {
+            base.Process();
+
+            if(MainPlayer.DistanceTo(cop) <= 10f)
+            {
+                cop.Tasks.FightAgainst(suspect);
+                cop.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
+                cop.Armor = 1500;
+
+                suspect.Tasks.FightAgainst(MainPlayer);
+                suspect.Tasks.FightAgainst(cop);
+
+                UltimateBackup.API.Functions.callPanicButtonBackup(true);
+                UltimateBackup.API.Functions.callCode3SwatBackup(true, true);
+
+                if (MainPlayer.IsDead) End();
+                if (Game.IsKeyDown(Settings.EndCall)) End();
+
+            }
+
+        }
+
+        public override void End()
+        {
+            if (cop) cop.Dismiss();
+            if (copBlip) copBlip.Delete();
+            if (LawEnforcementVehicle) LawEnforcementVehicle.Delete();
+            if (vehicleBlip) vehicleBlip.Delete();
+            if (suspect) suspect.Dismiss();
+            if (suspectBlip) suspectBlip.Delete();
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Officer Involved Shooting", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowMissionPassedMessage("Callout Complete!", 5000);
+
+            Game.LogTrivial("[LOG]: JM Callouts Remastered - Officer Involved Shooting is Code 4!");
+
+            base.End();
+        }
+
+    }
+}
