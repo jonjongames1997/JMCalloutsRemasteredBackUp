@@ -32,12 +32,6 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Stolen Emergency Vehicle callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Stolen Emergency Vehicle", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 3~w~.");
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
-            }
-
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
 
             emergencyVehicle = new Vehicle(emergencyVehicles[new Random().Next((int)emergencyVehicles.Length)], spawnpoint);
@@ -77,15 +71,9 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
-            if (MainPlayer.IsDead)
-            {
-                End();
-            }
+            if (MainPlayer.IsDead) End();
 
-            if (Game.IsKeyDown(Settings.EndCall))
-            {
-                End();
-            }
+            if (Game.IsKeyDown(Settings.EndCall)) End();
 
             base.Process();
         }
