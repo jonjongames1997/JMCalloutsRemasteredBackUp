@@ -6,7 +6,8 @@ v5.0.19.3:
 - Minor changes to "Rocketman" callout
 - Removed Superpyro's ini.write code for writing the ini.
 - Added 2 new locations for Bicycle Blocking Roadway callout
-- Callout Audio has been reworked
+- Refactored Version Checker
+- Refactored some callout logic
 
 v5.0.18.2:
 
