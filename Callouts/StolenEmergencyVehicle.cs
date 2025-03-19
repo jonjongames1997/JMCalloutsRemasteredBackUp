@@ -34,19 +34,24 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
 
-            emergencyVehicle = new Vehicle(emergencyVehicles[new Random().Next((int)emergencyVehicles.Length)], spawnpoint);
+            emergencyVehicle = new Vehicle(emergencyVehicles[new Random().Next((int)emergencyVehicles.Length)], spawnpoint)
+            {
+                IsPersistent = true,
+                IsStolen = true
+            };
             emergencyVehicle.IsSirenOn = true;
-            emergencyVehicle.IsPersistent = true;
-            emergencyVehicle.IsStolen = true;
             emergencyVehicle.IsValid();
 
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Dispatch", "Loading ~g~Information~w~ of the ~o~LSPD Database~w~...");
             LSPD_First_Response.Mod.API.Functions.DisplayVehicleRecord(emergencyVehicle, true);
-            suspect = new Ped(spawnpoint);
+
+            suspect = new Ped(spawnpoint)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             suspect.WarpIntoVehicle(emergencyVehicle, -1);
             suspect.Inventory.GiveNewWeapon("WEAPON_PISTOL", 500, true);
-            suspect.BlockPermanentEvents = true;
-            suspect.IsPersistent = true;
             suspect.IsValid();
 
             blip = suspect.AttachBlip();
@@ -55,7 +60,6 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, suspect);
             LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
             pursuitCreated = true;
-            UltimateBackup.API.Functions.callPursuitBackup();
 
             return base.OnCalloutAccepted();
         }
@@ -71,9 +75,12 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
-            if (MainPlayer.IsDead) End();
-
-            if (Game.IsKeyDown(Settings.EndCall)) End();
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                End();
+            }
 
             base.Process();
         }
@@ -83,10 +90,12 @@ namespace JMCalloutsRemastered.Callouts
             if (suspect) suspect.Dismiss();
             if (emergencyVehicle) emergencyVehicle.Dismiss();
             if (blip) blip.Delete();
-            UltimateBackup.API.Functions.dismissAllBackupUnits();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Stolen Emergency Vehicle", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-            UltimateBackup.API.Functions.dismissAllBackupUnits();
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "All units, you can clear this call. No further assistance required.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             base.End();
 
