@@ -60,19 +60,15 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Public Disturbance callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Disturbance", "~b~Dispatch:~w~ Suspect has been spotted!. Respond ~r~Code 2.");
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
-            }
-
             Game.DisplayNotification("~r~WARNING~w~: Some Players may find this callout controversial or disturbing. Player Discretion is Advised.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
-            suspect = new Ped(spawnPoint);
-            suspect.IsPersistent = true;
-            suspect.BlockPermanentEvents = true;
+            suspect = new Ped(spawnPoint)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_prostitute@crackhooker@base"), "base", -1f, AnimationFlags.Loop);
 
             SuspectBlip = suspect.AttachBlip();
@@ -106,7 +102,7 @@ namespace JMCalloutsRemastered.Callouts
                 bool helpMessages = Settings.HelpMessages;
                 if (helpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to talk to suspect. ~y~Approach with caution~w~.");
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to talk to suspect. ~y~Approach with caution~w~.", 5000);
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -159,14 +155,12 @@ namespace JMCalloutsRemastered.Callouts
                         suspect.Tasks.Wander();
                     }
                 }
-                if (MainPlayer.IsDead)
-                {
-                    End();
-                }
 
-                if (Game.IsKeyDown(Settings.EndCall)) 
+                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
                 {
-                    End(); 
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    End();
                 }
             }
         }
@@ -178,6 +172,10 @@ namespace JMCalloutsRemastered.Callouts
             if (SuspectBlip) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Disturbance", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "All units, return to patrol.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             Game.LogTrivial("JM Callouts Remastered - Public Disturbance is Code 4!");
         }
