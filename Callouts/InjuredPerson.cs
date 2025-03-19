@@ -164,7 +164,7 @@ namespace JMCalloutsRemastered.Callouts
 
             BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard("MISSION COMPLETE!", "Injured Person callout is code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "Injured Person callout is code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is code 4!");
 
