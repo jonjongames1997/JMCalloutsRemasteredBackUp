@@ -57,6 +57,10 @@ namespace JMCalloutsRemastered
 
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~g~v" + Assembly.GetExecutingAssembly().GetName().Version.ToString() + " ~r~by ~o~OfficerMorrison", "~b~successfully loaded!");
 
+                    BigMessageThread bigMessage = new BigMessageThread();
+
+                    bigMessage.MessageInstance.ShowColoredShard("Mission Started!", "Survive Your Shift", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
                     bool helpMessages = Settings.HelpMessages;
                     if (helpMessages)
                     {
@@ -162,7 +166,11 @@ namespace JMCalloutsRemastered
         public override void Finally()
         {
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~OfficerMorrison", "MISSION PASSED. You want a cookie?");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~OfficerMorrison", "Enjoy your night, officer");
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("MISSION PASSED", "You want a cookie?", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
         }
     }
 
