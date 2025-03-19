@@ -146,7 +146,7 @@ namespace JMCalloutsRemastered.Callouts
 
             BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowMissionPassedMessage("Callout Complete!", 5000);
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Neutralized!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Officer Involved Shooting is Code 4!");
 
