@@ -51,14 +51,18 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("LETHALFORCEISAUTHORIZED");
 
-            cop = new Ped(copList[new Random().Next((int)copList.Length)], spawnpoint, 0f);
-            cop.IsPersistent = true;
-            cop.BlockPermanentEvents = true;
+            cop = new Ped(copList[new Random().Next((int)copList.Length)], spawnpoint, 0f)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             cop.IsValid();
 
-            suspect = new Ped(suspectSpawn, susHeading);
-            suspect.IsPersistent = true;
-            suspect.BlockPermanentEvents = true;
+            suspect = new Ped(suspectSpawn, susHeading)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             suspect.IsValid();
 
             suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
@@ -67,8 +71,10 @@ namespace JMCalloutsRemastered.Callouts
 
             suspect.Armor = 1500;
 
-            LawEnforcementVehicle = new Vehicle(emergencyVehicleList[new Random().Next((int)emergencyVehicleList.Length)], vehicleSpawn, 0f);
-            LawEnforcementVehicle.IsPersistent = true;
+            LawEnforcementVehicle = new Vehicle(emergencyVehicleList[new Random().Next((int)emergencyVehicleList.Length)], vehicleSpawn, 0f)
+            {
+                IsPersistent = true,
+            };
             LawEnforcementVehicle.IsValid();
             LawEnforcementVehicle.DefaultEmergencyLighting.IsBuiltIn();
 
