@@ -1,6 +1,5 @@
 ﻿using CalloutInterfaceAPI;
 using LSPD_First_Response.Engine;
-using NativeUI;
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -40,12 +39,6 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("[JM Callouts Remastered Log]: Person With A Knife [BETA] callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person With A Knife", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 3~w~.");
-
-            bool helpMessages = Settings.HelpMessages;
-            if(helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ to end the callout at anytime.");
-            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
 
@@ -140,13 +133,10 @@ namespace JMCalloutsRemastered.Callouts
                     }
                 });
 
-                if (MainPlayer.IsDead)
+                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
                 {
-                    End();
-                }
-
-                if (Game.IsKeyDown(Settings.EndCall))
-                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                     End();
                 }
             }
@@ -160,6 +150,10 @@ namespace JMCalloutsRemastered.Callouts
             if (suspectBlip) suspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person With A Knife", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Situation under control", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             Game.LogTrivial("JM Callouts Remastered [LOG]: Person With A Knife is Code 4!");
 
