@@ -71,61 +71,69 @@ namespace JMCalloutsRemastered
             InitializationFile initializationFile = new InitializationFile("Plugins/LSPDFR/JMCalloutsRemastered/JMCalloutsRemastered.ini");
             initializationFile.Create();
             Game.LogTrivial("Initializing Config for JMCalloutsRemastered....");
-            Settings.CodeKaren = initializationFile.ReadBoolean("Callouts", "CodeKaren", true);
-            Settings.IllegalCampfireOnPublicBeach = initializationFile.ReadBoolean("Callouts", "IllegalCampfireOnPublicBeach", true);
-            Settings.IllegalProstitution = initializationFile.ReadBoolean("Callouts", "IllegalProstitution", true);
-            Settings.IntoxicatedIndividual = initializationFile.ReadBoolean("Callouts", "IntoxicatedIndividual", true);
-            Settings.PossibleProstitution = initializationFile.ReadBoolean("Callouts", "PossibleProstitution", true);
-            Settings.PublicDisturbance = initializationFile.ReadBoolean("Callouts", "PublicDisturbance", true);
-            Settings.RefuseToLeave = initializationFile.ReadBoolean("Callouts", "RefuseToLeave", true);
-            Settings.Soliciting = initializationFile.ReadBoolean("Callouts", "Soliciting", true);
-            Settings.TrespassingOnPrivateProperty = initializationFile.ReadBoolean("Callouts", "TrespassingOnPrivateProperty", true);
-            Settings.TrespassingOnRailRoadProperty = initializationFile.ReadBoolean("Callouts", "TrespassingOnRailRoadProperty", true);
-            Settings._911HangUp = initializationFile.ReadBoolean("Callouts", "_911HangUp", true);
-            Settings.TrespassingOnConstructionProperty = initializationFile.ReadBoolean("Callouts", "TrespassingOnConstructionProperty", true);
-            Settings.LostIndividual = initializationFile.ReadBoolean("Callouts", "LostIndividual", true);
-            Settings.UnauthorizedAccessMovieStudio = initializationFile.ReadBoolean("Callouts", "UnauthorizedAccessMovieStudio", true);
-            Settings.DeadBody = initializationFile.ReadBoolean("Callouts", "DeadBody", true);
-            Settings.SolicitingDelPerroPier = initializationFile.ReadBoolean("Callouts", "SolicitingDelPerro", true);
-            Settings.StolenEmergencyVehicle = initializationFile.ReadBoolean("Callouts", "StolenEmergencyVehicle", true);
-            Settings.TrespassingOnSchoolGrounds = initializationFile.ReadBoolean("Callouts", "TrespassingOnSchoolGrounds", true);
-            Settings.PersonOnTheHighway = initializationFile.ReadBoolean("Callouts", "PersonOnTheHighway", true);
-            Settings.StolenConstructionEquipment = initializationFile.ReadBoolean("Callouts", "StolenConstructionEquipment", true);
-            Settings.DomesticDisturbance = initializationFile.ReadBoolean("Callouts", "DomesticDisturbance", true);
-            Settings.StolenMilitaryEquipment = initializationFile.ReadBoolean("Callouts", "StolenMilitaryEquipment", true);
-            Settings.MovieHopping = initializationFile.ReadBoolean("Callouts", "MovieHopping", true);
-            Settings.Stalking = initializationFile.ReadBoolean("Callouts", "Stalking", true);
-            Settings.PurpleAlert = initializationFile.ReadBoolean("Callouts", "PurpleAlert", true);
-            Settings.PeepingTom = initializationFile.ReadBoolean("Callouts", "PeepingTom", true);
-            Settings.TheTacoDispute = initializationFile.ReadBoolean("Callouts", "TheTacoDispute", true);
-            Settings.SuspiciousPerson = initializationFile.ReadBoolean("Callouts", "SuspiciousPerson", true);
-            Settings.Rocketman = initializationFile.ReadBoolean("Callouts", "Rocketman", true);;
-            Settings.PrankCall = initializationFile.ReadBoolean("Callouts", "PrankCall", true);
-            Settings.InjuredPerson = initializationFile.ReadBoolean("Callouts", "InjuredPerson", true);
-            Settings.PersonCarryingAnExplosiveWeapon = initializationFile.ReadBoolean("Callouts", "PersonCarryingAnExplosiveWeapon", true);
-            Settings.BountyHunterRequiringAssistance = initializationFile.ReadBoolean("Callouts", "BountyHunterRequiringAssistance", false);
-            Settings.HomelessPerson = initializationFile.ReadBoolean("Callouts", "HomelessPerson", true);
-            Settings.DomesticDisturbanceGrapeseed = initializationFile.ReadBoolean("Callouts", "DomesticDisturbanceGrapeseed", true);
-            Settings.DomesticDistrubancePaletoBay = initializationFile.ReadBoolean("Callouts", "DomesticDistrubancePaletoBay", true);
-            Settings.DomesticDisturbanceHarmony = initializationFile.ReadBoolean("Callouts", "DomesticDisturbanceHarmony", true);
-            Settings.DomesticDistrubancePaletoBay = initializationFile.ReadBoolean("Callouts", "DomesticDistrubancePaletoBay", true);
-            Settings.PublicOrdinanceEasterEgg1 = initializationFile.ReadBoolean("Callouts", "PublicOrdinanceEasterEgg1", true);
-            Settings.PublicOrdinanceEasterEgg2 = initializationFile.ReadBoolean("Callouts", "PublicOrdinanceEasterEgg2", true);
-            Settings.AbandonedCarOnRailroadTracks = initializationFile.ReadBoolean("Callouts", "AbandonedCarOnRailroadTracks", true);
-            Settings.BicycleBlockingRoadway = initializationFile.ReadBoolean("Callouts", "BicycleBlockingRoadway", true);
-            Settings.StolenMoneyTruck = initializationFile.ReadBoolean("Callouts", "StolenMoneyTruck", true);
-            Settings.PersonWithAKnife = initializationFile.ReadBoolean("Callouts", "PersonWithAKnife", true);
-            Settings.MaritalDispute = initializationFile.ReadBoolean("Callouts", "MaritalDispute", true);
-            Settings.SupervisorRequested = initializationFile.ReadBoolean("Callouts", "SupervisorRequested", true);
-            Settings.OfficerInvolvedShooting = initializationFile.ReadBoolean("Callouts", "OfficerInvolvedShooting", true);
-            HelpMessages = initializationFile.ReadBoolean("Misc Settings", "HelpMessages", true);
+
+            var booleanSettings = new Dictionary<string, Action<bool>>
+    {
+        { "CodeKaren", value => Settings.CodeKaren = value },
+        { "IllegalCampfireOnPublicBeach", value => Settings.IllegalCampfireOnPublicBeach = value },
+        { "IllegalProstitution", value => Settings.IllegalProstitution = value },
+        { "IntoxicatedIndividual", value => Settings.IntoxicatedIndividual = value },
+        { "PossibleProstitution", value => Settings.PossibleProstitution = value },
+        { "PublicDisturbance", value => Settings.PublicDisturbance = value },
+        { "RefuseToLeave", value => Settings.RefuseToLeave = value },
+        { "Soliciting", value => Settings.Soliciting = value },
+        { "TrespassingOnPrivateProperty", value => Settings.TrespassingOnPrivateProperty = value },
+        { "TrespassingOnRailRoadProperty", value => Settings.TrespassingOnRailRoadProperty = value },
+        { "_911HangUp", value => Settings._911HangUp = value },
+        { "TrespassingOnConstructionProperty", value => Settings.TrespassingOnConstructionProperty = value },
+        { "LostIndividual", value => Settings.LostIndividual = value },
+        { "UnauthorizedAccessMovieStudio", value => Settings.UnauthorizedAccessMovieStudio = value },
+        { "DeadBody", value => Settings.DeadBody = value },
+        { "SolicitingDelPerro", value => Settings.SolicitingDelPerroPier = value },
+        { "StolenEmergencyVehicle", value => Settings.StolenEmergencyVehicle = value },
+        { "TrespassingOnSchoolGrounds", value => Settings.TrespassingOnSchoolGrounds = value },
+        { "PersonOnTheHighway", value => Settings.PersonOnTheHighway = value },
+        { "StolenConstructionEquipment", value => Settings.StolenConstructionEquipment = value },
+        { "DomesticDisturbance", value => Settings.DomesticDisturbance = value },
+        { "StolenMilitaryEquipment", value => Settings.StolenMilitaryEquipment = value },
+        { "MovieHopping", value => Settings.MovieHopping = value },
+        { "Stalking", value => Settings.Stalking = value },
+        { "PurpleAlert", value => Settings.PurpleAlert = value },
+        { "PeepingTom", value => Settings.PeepingTom = value },
+        { "TheTacoDispute", value => Settings.TheTacoDispute = value },
+        { "SuspiciousPerson", value => Settings.SuspiciousPerson = value },
+        { "Rocketman", value => Settings.Rocketman = value },
+        { "PrankCall", value => Settings.PrankCall = value },
+        { "InjuredPerson", value => Settings.InjuredPerson = value },
+        { "PersonCarryingAnExplosiveWeapon", value => Settings.PersonCarryingAnExplosiveWeapon = value },
+        { "BountyHunterRequiringAssistance", value => Settings.BountyHunterRequiringAssistance = value },
+        { "HomelessPerson", value => Settings.HomelessPerson = value },
+        { "DomesticDisturbanceGrapeseed", value => Settings.DomesticDisturbanceGrapeseed = value },
+        { "DomesticDistrubancePaletoBay", value => Settings.DomesticDistrubancePaletoBay = value },
+        { "DomesticDisturbanceHarmony", value => Settings.DomesticDisturbanceHarmony = value },
+        { "PublicOrdinanceEasterEgg1", value => Settings.PublicOrdinanceEasterEgg1 = value },
+        { "PublicOrdinanceEasterEgg2", value => Settings.PublicOrdinanceEasterEgg2 = value },
+        { "AbandonedCarOnRailroadTracks", value => Settings.AbandonedCarOnRailroadTracks = value },
+        { "BicycleBlockingRoadway", value => Settings.BicycleBlockingRoadway = value },
+        { "StolenMoneyTruck", value => Settings.StolenMoneyTruck = value },
+        { "PersonWithAKnife", value => Settings.PersonWithAKnife = value },
+        { "MaritalDispute", value => Settings.MaritalDispute = value },
+        { "SupervisorRequested", value => Settings.SupervisorRequested = value },
+        { "OfficerInvolvedShooting", value => Settings.OfficerInvolvedShooting = value },
+        { "HelpMessages", value => Settings.HelpMessages = value }
+    };
+
+            foreach (var setting in booleanSettings)
+            {
+                booleanSettings[setting.Key](initializationFile.ReadBoolean("Callouts", setting.Key, true));
+            }
+
             EndCall = initializationFile.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Dialog = initializationFile.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
             AIOfficerName = initializationFile.ReadString("Misc Settings", "OfficerName", "Officer McJackelson");
             Rank = initializationFile.ReadString("Misc Settings", "Rank", "Sergeant");
             Language = initializationFile.ReadString("Misc Settings", "Language", "English");
             OfficerPlayerName = initializationFile.ReadString("Misc Settings", "OfficerPlayerName", "Officer ChickenSoup");
-
         }
 
         public static readonly string PluginVersion = "5.0.19.3";
