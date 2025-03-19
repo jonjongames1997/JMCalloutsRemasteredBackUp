@@ -133,7 +133,6 @@ namespace JMCalloutsRemastered
             AIOfficerName = initializationFile.ReadString("Misc Settings", "OfficerName", "Officer McJackelson");
             Rank = initializationFile.ReadString("Misc Settings", "Rank", "Sergeant");
             Language = initializationFile.ReadString("Misc Settings", "Language", "English");
-            OfficerPlayerName = initializationFile.ReadString("Misc Settings", "OfficerPlayerName", "Officer ChickenSoup");
         }
 
         public static readonly string PluginVersion = "5.0.19.3";
