@@ -123,7 +123,7 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 2)
                     {
                         cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~" + Settings.AIOfficerName + "~w~: Hey, " + Settings.Rank + Settings.OfficerPlayerName + ". I stopped this guy for harassing other people and when I showed up, he looked to be impaired.");
+                        Game.DisplaySubtitle("~b~" + Settings.AIOfficerName + "~w~: Hey, " + Settings.Rank + ". I stopped this guy for harassing other people and when I showed up, he looked to be impaired.");
                     }
                     if(counter == 3)
                     {
