@@ -37,19 +37,15 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[Adam69 Callouts LOG]: Bicycle Blocking Roadway callout accepted!");
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Bicycle Blocking Roadway", "~b~Dispatch~w~: The vehicle has been spotted! Respond ~r~Code 2~w~.");
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout.");
-            }
-
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
 
-            thebike = new Vehicle(bikeList[new Random().Next((int)bikeList.Length)], spawnpoint, 0f);
+            thebike = new Vehicle(bikeList[new Random().Next((int)bikeList.Length)], spawnpoint, 0f)
+            {
+                IsPersistent = true
+            };
             thebike.IsValid();
-            thebike.IsPersistent = true;
 
-            thebike.IsStolen = false;
+            thebike.IsStolen = true;
 
             blip = thebike.AttachBlip();
             blip.Color = System.Drawing.Color.Yellow;
@@ -78,7 +74,10 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (Game.IsKeyDown(Settings.EndCall)) End();
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            {
+                End();
+            }
 
             base.Process();
         }
