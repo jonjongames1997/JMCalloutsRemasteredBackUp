@@ -9,6 +9,8 @@ v5.0.19.3:
 - Refactored Version Checker
 - Refactored some callout logic
 
+Callout Audio is being reworked. NO ETA on when it will be done. Please be patient.
+
 v5.0.18.2:
 
 - Minor code cleanup
