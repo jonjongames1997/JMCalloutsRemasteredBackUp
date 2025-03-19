@@ -156,7 +156,7 @@ namespace JMCalloutsRemastered.Callouts
 
             BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowMissionPassedMessage("Callout Complete!", 5000);
+            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Complied!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             base.End();
 
