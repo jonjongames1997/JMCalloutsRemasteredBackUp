@@ -42,26 +42,24 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Lost Individual callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Lost Individual", "~b~Dispatch: ~w~Victim has been spotted. Respond ~r~Code 2.");
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
-            }
-
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Lost_Individual_Audio_2");
 
             // Amanda is a decoy in this situation //
-            victim = new Ped("IG_AMANDATOWNLEY", spawnPoint, heading);
-            victim.IsPersistent = true;
-            victim.BlockPermanentEvents = true;
+            victim = new Ped("IG_AMANDATOWNLEY", spawnPoint, heading)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             victim.IsValid();
 
             victim.Tasks.PlayAnimation(new AnimationDictionary("anim_heist@arcade@fortune@male@"), "reaction_confused", -1f, AnimationFlags.Loop);
 
             // Michael Spawns and equips a gun //
-            suspect = new Ped("PLAYER_ZERO", suspectSpawnpoint, suspectHeading);
-            suspect.IsPersistent = true;
-            suspect.BlockPermanentEvents = true;
+            suspect = new Ped("PLAYER_ZERO", suspectSpawnpoint, suspectHeading)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
             suspect.KeepTasks = true;
             suspect.Tasks.StandStill(500);
             suspect.IsValid();
@@ -100,7 +98,7 @@ namespace JMCalloutsRemastered.Callouts
                 bool helpMessages = Settings.HelpMessages;
                 if (helpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~y~victim~w~.");
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~y~victim~w~.", 5000);
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -143,13 +141,10 @@ namespace JMCalloutsRemastered.Callouts
 
             }
 
-            if (MainPlayer.IsDead)
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                End();
-            }
-
-            if (Game.IsKeyDown(Settings.EndCall))
-            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 End();
             }
 
@@ -164,6 +159,10 @@ namespace JMCalloutsRemastered.Callouts
             if (susBlip) susBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Lost Individual", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("MISSION COMPLETED!", "Lost Individual is safe and sound.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             Game.LogTrivial("[JM Callouts Remastered]: Lost Individual is CODE 4!");
 
