@@ -39,11 +39,9 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
 
-            thebike = new Vehicle(bikeList[new Random().Next((int)bikeList.Length)], spawnpoint, 0f)
-            {
-                IsPersistent = true,
-                IsStolen = true
-            };
+            thebike = new Vehicle(bikeList[new Random().Next((int)bikeList.Length)], spawnpoint, 0f);
+            thebike.IsPersistent = true;
+            thebike.IsStolen = true;
             thebike.IsValid();
 
             blip = thebike.AttachBlip();
