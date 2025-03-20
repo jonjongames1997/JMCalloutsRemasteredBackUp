@@ -38,11 +38,9 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
-            Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 0f)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 0f);
+            Suspect.IsPersistent = true;
+            Suspect.BlockPermanentEvents = true;
             Suspect.IsValid();
 
             Suspect.Tasks.PlayAnimation(new AnimationDictionary("mp_safehouse"), "lap_dance_girl", -1f, AnimationFlags.Loop);
