@@ -28,11 +28,11 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            spawnpoint = new();
-            heading = 159.36f;
-            suspectSpawn = new();
-            susHeading = 178.99f;
-            vehicleSpawn = new();
+            spawnpoint = new(1115.81873f, -3115.11768f, 5.80089569f);
+            heading = 267.799866f;
+            suspectSpawn = new(1147.40564f, -3114.71729f, 5.8009f);
+            susHeading = 110.051826f;
+            vehicleSpawn = new(1101.583f, -3107.8103f, 5.900779f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("CRIME_SHOTS_FIRED_AT_AN_OFFICER_03 JMCallouts_Officer_Involved_Shooting_Audio_01");
             CalloutInterfaceAPI.Functions.SendMessage(this, "Officer Involved Shooting Reported");
@@ -119,9 +119,6 @@ namespace JMCalloutsRemastered.Callouts
 
                 suspect.Tasks.FightAgainst(MainPlayer);
                 suspect.Tasks.FightAgainst(cop);
-
-                UltimateBackup.API.Functions.callPanicButtonBackup(true);
-                UltimateBackup.API.Functions.callCode3SwatBackup(true, true);
 
                 if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
                 {
