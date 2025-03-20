@@ -41,12 +41,6 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Domestic Disturbance - Paleto Bay callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance - Grapeseed", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
-            }
-
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
             victim = new Ped(spawnPoint, heading);
@@ -113,14 +107,10 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(victim) <= 10f)
             {
-
-                if (Settings.HelpMessages == true)
+                bool helpMessages = Settings.HelpMessages;
+                if (helpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~Victim~w~.");
-                }
-                else
-                {
-                    Settings.HelpMessages = false;
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~Victim~w~.", 5000);
                 }
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -163,61 +153,10 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if(MainPlayer.DistanceTo(suspect) <= 10f)
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                if (Game.IsKeyDown(Settings.Dialog))
-                {
-                    counter++;
-
-                    if(counter == 1)
-                    {
-                        suspect.Face(MainPlayer);
-                        Game.DisplaySubtitle("~b~You~w~: Hello, " + malefemale + ". Can you tell me what's going on?");
-                    }
-                    if(counter == 2)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: My landlord is way overcahrging me than what rent is worth.");
-                    }
-                    if(counter == 3)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: That's why you're refusing to pay rent?");
-                    }
-                    if(counter == 4)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: Yes, " + copGender + ". I'm not made out of money. " + pronoun2 + " knew about my financial situation.");
-                    }
-                    if(counter == 5)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Well, I can tell you that if you feel like they are doing to you is illegal, you can file a civil lawsuit and settle it in court. Nothing much I can do on my side.");
-                    }
-                    if(counter == 6)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: Oh, hell no. You can't doing anything to that prick? What he's doing is illegal.");
-                    }
-                    if(counter == 7)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Sorry, there's so much I can do. The law is the law.");
-                    }
-                    if(counter == 8)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: Fine. Whatever.");
-                    }
-                    if(counter == 9)
-                    {
-                        suspect.Tasks.StandStill(5000);
-                        Game.DisplaySubtitle("Convo ended. Deal with the situation you may see fit.");
-                    }
-                }
-
-            }
-
-            if (MainPlayer.IsDead)
-            {
-                End();
-            }
-
-            if (Game.IsKeyDown(Settings.EndCall))
-            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 End();
             }
 
@@ -232,6 +171,10 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance - Grapeseed", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Domestic Disturbance in Paleto Bay is Code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Domestic Disturbance - Paleto Bay is Code 4!");
         }
