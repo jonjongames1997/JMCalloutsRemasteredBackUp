@@ -2,12 +2,12 @@
 
 v5.0.19.3:
 
-- Fixed a bug in Peeping Tom callout that was reported by SuperPyro's Auto Helper Discord Bot
+- Fixed a bug in Peeping Tom callout that was reported by Pyro's Auto Helper Discord Bot
 - Minor changes to "Rocketman" callout
-- Removed Superpyro's ini.write code for writing the ini.
 - Refactored Version Checker
 - Refactored some callout logic
 - Added 1 new callout ("Officer Involved Shooting")
+- Added console commands [EndCallout and ReloadJMCalloutsRemasteredConfig] - Thanks to Rich's LSPDFR Plugin template for the guidance.
 
 Callout Audio is being reworked. NO ETA on when it will be done. Please be patient. JMCallouts Remastered has almost 50+ Callouts
 and that's a lot of audio to go through. Be patient. It's worth the wait. Trust me.
