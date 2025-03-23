@@ -118,9 +118,12 @@ namespace JMCalloutsRemastered
             Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife", false);
             Settings.MaritalDispute = ini.ReadBoolean("Callouts", "MaritalDispute", true);
             Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", true);
-            Settings.HelpMessages = ini.ReadBoolean("Misc Settings", "HelpMessages", true);
+            Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
+            Settings.AIOfficerName = ini.ReadString("Callouts", "AIOfficerName", AIOfficerName);
+            Settings.Rank = ini.ReadString("Callouts", "Rank", Rank);
+            Settings.Language = ini.ReadString("Settings", "Language", Language);
         }
 
         internal static void WriteConfig()
@@ -173,9 +176,12 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "PersonWithAKnife", PersonWithAKnife);
             ini.Write("Callouts", "MaritalDispute", MaritalDispute);
             ini.Write("Callouts", "SupervisorRequested", SupervisorRequested);
-            ini.Write("Misc Settings", "HelpMessages", HelpMessages);
+            ini.Write("Settings", "HelpMessages", HelpMessages);
             ini.Write("Keys", "EndCall", EndCall);
             ini.Write("Keys", "Dialog", Dialog);
+            ini.Write("Settings", "AIOfficerName", AIOfficerName);
+            ini.Write("Settings", "Rank", Rank);
+            ini.Write("Settings", "Language", Language);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
