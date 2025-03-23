@@ -184,6 +184,12 @@ namespace JMCalloutsRemastered
 
             bigMessage.MessageInstance.ShowColoredShard("MISSION PASSED", "You want a cookie?", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
         }
+
+        private static void LoadConfig()
+        {
+            // Load the configuration file
+            Settings.LoadSettings();
+        }
     }
 
 }
