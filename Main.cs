@@ -5,7 +5,7 @@ using IniParser;
 using IniParser.Model;
 using JMCalloutsRemastered.Stuff;
 
-[assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "OfficerMorrison")]
+[assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
 namespace JMCalloutsRemastered
 {
 
@@ -23,10 +23,12 @@ namespace JMCalloutsRemastered
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Settings.LoadSettings();
                 Game.AddConsoleCommands();
+                LoggingManager.Logging("JM Callouts Remastered by JM Modifications has been initialized.");
             }
             catch(Exception ex)
             {
                 Game.LogTrivial("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
+                LoggingManager.Logging("An error occurred while initializing the plugin: " + ex.Message);
             }
         }
 
@@ -179,7 +181,7 @@ namespace JMCalloutsRemastered
         {
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~OfficerMorrison", "Enjoy your night, officer");
-
+            LoggingManager.Logging("JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
             BigMessageThread bigMessage = new BigMessageThread();
 
             bigMessage.MessageInstance.ShowColoredShard("MISSION PASSED", "You want a cookie?", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
@@ -189,6 +191,7 @@ namespace JMCalloutsRemastered
         {
             // Load the configuration file
             Settings.LoadSettings();
+            LoggingManager.Logging("Configuration file loaded successfully.");
         }
     }
 
