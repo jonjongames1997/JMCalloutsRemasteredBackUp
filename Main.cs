@@ -22,6 +22,7 @@ namespace JMCalloutsRemastered
             {
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Settings.LoadSettings();
+                Game.AddConsoleCommands();
             }
             catch(Exception ex)
             {
