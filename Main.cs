@@ -14,6 +14,7 @@ namespace JMCalloutsRemastered
         public static bool CalloutInterface;
         public static bool StopThePed;
         public static bool UltimateBackup;
+        public static bool RageNativeUI;
 
         public override void Initialize()
         {
@@ -105,6 +106,16 @@ namespace JMCalloutsRemastered
             {
                 Game.LogTrivial("User does not have Ultimate Backup by Bejoijo Plugins installed. Stopping integration....");
                 UltimateBackup = false;
+            }
+            if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("RageNativeUI")) == true)
+            {
+                Game.LogTrivial("User has Rage Native UI by alexguirre installed. Starting integration....");
+                RageNativeUI = true;
+            }
+            else
+            {
+                Game.LogTrivial("User does not have Rage Native UI by alexguirre installed. Stopping integration....");
+                RageNativeUI = false;
             }
             Game.Console.Print();
             Game.Console.Print();
