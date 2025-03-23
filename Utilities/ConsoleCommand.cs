@@ -26,5 +26,18 @@ namespace JMCalloutsRemastered.Utilities
 
             Functions.StopCurrentCallout(); // Stops the current callout
         }
+
+        [ConsoleCommand("ReloadJMCalloutsRemasteredConfig", Description = "Reloads the JMCalloutsRemastered configuration file")]
+
+        internal static void Command_ReloadJMCalloutsRemasteredConfig([ConsoleCommandParameter(AutoCompleterType = typeof(ConsoleCommandAutoCompleterBoolean))] bool reloadConfig = true)
+        {
+            if (!reloadConfig)
+            {
+                return;
+            }
+            // Reload the configuration file
+            Settings.LoadSettings();
+            Game.DisplayNotification("~g~JMCalloutsRemastered~s~: Configuration reloaded successfully.");
+        }
     }
 }
