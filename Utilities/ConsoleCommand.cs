@@ -39,5 +39,16 @@ namespace JMCalloutsRemastered.Utilities
             Settings.LoadSettings();
             Game.DisplayNotification("~g~JMCalloutsRemastered~s~: Configuration reloaded successfully.");
         }
+
+        [ConsoleCommand("PoliceLoadOutMenu", Description = "Open the Police Load Out Menu")]
+        internal static void Command_PoliceLoadOutMenu([ConsoleCommandParameter(AutoCompleterType = typeof(ConsoleCommandAutoCompleterBoolean))] bool openMenu = true)
+        {
+            if (!openMenu)
+            {
+                return;
+            }
+            // Open the Police Load Out Menu
+            PoliceLoadOutMenu.LoadOutMenu();
+        }
     }
 }
