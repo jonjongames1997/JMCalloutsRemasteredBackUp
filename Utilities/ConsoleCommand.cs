@@ -1,0 +1,30 @@
+﻿using Rage;
+using Rage.Attributes;
+using Rage.ConsoleCommands.AutoCompleters;
+
+namespace JMCalloutsRemastered.Utilities
+{
+    internal static class ConsoleCommand
+    {
+        // Credit to Rich for the original code for this command. Source: https://www.lcpdfr.com/forums/topic/148138-lspdfr-plugin-visual-studio-project-template/#comment-797893
+
+        [ConsoleCommand("EndCallout", Description = "End the current callout")]
+        
+        internal static void Command_EndCallout([ConsoleCommandParameter(AutoCompleterType = typeof(ConsoleCommandAutoCompleterBoolean))] bool endCallout = true)
+        {
+            if (!endCallout)
+            {
+                return;
+            }
+
+            // Check if a callout is currently running or not
+            if (!Functions.IsCalloutRunning())
+            {
+                Game.DisplayNotification("No callout is currently running at the moment.");
+                return;
+            }
+
+            Functions.StopCurrentCallout(); // Stops the current callout
+        }
+    }
+}
