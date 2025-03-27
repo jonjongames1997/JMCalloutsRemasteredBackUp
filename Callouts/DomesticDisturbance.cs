@@ -19,6 +19,7 @@ namespace JMCalloutsRemastered.Callouts
         private static float heading;
         private static int counter;
         private static string malefemale;
+        private static string[] weaponList = new string[] { "weapon_crowbar", "weapon_pistol", "weapon_combatpistol", "weapon_doubleaction", "weapon_knife", "weapon_battleaxe", "weapon_switchblade" };
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -104,8 +105,8 @@ namespace JMCalloutsRemastered.Callouts
 
                     if(counter == 1)
                     {
-                        victim.Face(MainPlayer);
-                        Game.DisplaySubtitle("~b~You~w~: Los Santos Police Department. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing about something.");
+                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, 5000);
+                        Game.DisplaySubtitle("~b~You~w~: It's the Police. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing about something.");
                     }
                     if(counter == 2)
                     {
@@ -127,7 +128,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if(counter == 6)
                     {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
+                        victim.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~o~Victim~w~: I'm not a Gen Z, officer, my buddy is. But ok officer.");
                     }
                     if(counter == 7)
@@ -138,9 +139,8 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 8)
                     {
                         suspect.Tasks.FightAgainst(MainPlayer);
-                        suspect.Inventory.GiveNewWeapon("WEAPON_CROWBAR", 500, true);
+                        suspect.Inventory.GiveNewWeapon(weaponList[new Random().Next((int)weaponList.Length)], 9999, true);
                         suspect.Armor = 500;
-                        MainPlayer.Armor = 500;
                     }
                 }
             }
