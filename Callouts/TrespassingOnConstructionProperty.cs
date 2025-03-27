@@ -21,7 +21,6 @@ namespace JMCalloutsRemastered.Callouts
             {
                 new(7.788585f, -394.9392f, 39.41744f), // Construction site next the Freeway
                 new(-129.83f, -1041.61f, 27.27f), // Across from Simeon's Dealership
-                new(-1140.92f, -1405.55f, 4.44f), // Near Floyd's Apartment
                 new(-2349.65f, 3997.07f, 26.90f), // On the G.O.H near Route 68
                 new(-452.89f, -541.51f, 25.13f),
                 new(-59.43f, -546.32f, 31.59f),
@@ -33,7 +32,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Trespassing_On_Construction_Property_Callout_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "A citizen reporting a trespasser on construction property.");
-            CalloutMessage = "Reports of an individual trespassing on constrcution property";
+            CalloutMessage = "Reports of a trespasser on Construction Property";
             CalloutPosition = Spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
