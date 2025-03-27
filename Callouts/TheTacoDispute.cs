@@ -47,6 +47,8 @@ namespace JMCalloutsRemastered.Callouts
             };
             suspect.IsValid();
 
+            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+
             suspectBlip = suspect.AttachBlip();
             suspectBlip.Color = System.Drawing.Color.Coral;
             suspectBlip.IsRouteEnabled = true;
@@ -85,70 +87,86 @@ namespace JMCalloutsRemastered.Callouts
 
                 if(counter == 1)
                 {
+                    NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, 5000);
                     Game.DisplaySubtitle("~b~You~w~: Excuse me, " + malefemale + ". What's going on here? What's the problem?");
                 }
                 if(counter == 2)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~y~Suspect~w~: About time! These people are not letting me buy my tacos. It's my right to eat my American made tacos.");
                 }
                 if(counter == 3)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~b~You~w~: What exactly was said?");
                 }
                 if(counter == 4)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~y~Suspect~w~: Are you for real?");
                 }
                 if(counter == 5)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~b~You~w~: Yes. I need more information on the situation. I wasn't here, I don't know what happened. Just explain to me what happened so I understand the situation.");
                 }
                 if(counter == 6)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~y~Suspect~w~: Oh, Jesus fucking Christ. Okay fine. I was hungry, I decided to go to the taco stand and get me some tacos, I stepped aside to make sure I have money to pay for my food.");
                 }
                 if(counter == 7)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~b~You~w~: Okay, go on.");
                 }
                 if(counter == 8)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~y~Suspect~w~: I went up to the window and started ordering but the manager told me that I need to leave and I asked why.");
                 }
                 if(counter == 9)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~b~You~w~: Did they give you a reason why they told you to leave?");
                 }
                 if(counter == 10)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~y~Suspect~w~: No. I didn't do anything wrong. I have my 'Murican right to eat tacos, I'm hangry, I need food in me.....Pause. I'm just hangry.");
                 }
                 if(counter == 11)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~b~You~w~: Okay, I'll talk to the manager and see what they say. Sit tight for me.");
                 }
                 if(counter == 12)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~y~Suspect~w~: Okay.");
                 }
                 if(counter == 13)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                     Game.DisplayHelp("Talk to the manager. *Roleplay it out*");
                 }
                 if(counter == 14)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~b~You~w~: Okay, " + malefemale + ". I talked to the manager and they said you've made that story up and they said, you were pan handling outside of their store.");
                 }
                 if(counter == 15)
                 {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
                     Game.DisplaySubtitle("~y~Suspect~w~: ~o~BULLSHIT~w~! I call bullshit!");
                 }
                 if(counter == 16)
                 {
-                    Game.DisplaySubtitle("Conversation Ended!");
-                    suspect.Tasks.StandStill(500);
-                    suspect.KeepTasks = true;
+
+                    Game.DisplaySubtitle("Conversation Ended! Deal with the situation");
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                 }
+
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
