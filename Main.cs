@@ -110,14 +110,14 @@ namespace JMCalloutsRemastered
                 Game.LogTrivial("User does not have Ultimate Backup by Bejoijo Plugins installed. Stopping integration....");
                 UltimateBackup = false;
             }
-            if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("RageNativeUI")) == true)
+            if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("RAGENativeUI")) == true)
             {
-                Game.LogTrivial("User has Rage Native UI by alexguirre installed. Starting integration....");
+                Game.LogTrivial("User has RAGENativeUI by alexguirre installed. Starting integration....");
                 RageNativeUI = true;
             }
             else
             {
-                Game.LogTrivial("User does not have Rage Native UI by alexguirre installed. Stopping integration....");
+                Game.LogTrivial("User does NOT have RAGENativeUI by alexguirre installed. Stopping integration....");
                 RageNativeUI = false;
             }
             Game.Console.Print();
