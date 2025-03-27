@@ -115,11 +115,11 @@ namespace JMCalloutsRemastered.Callouts
 
                     if (counter == 1)
                     {
+                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, 5000);
                         Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". I'm gonna have to ask you to leave the premises cause the employee doesn't want you here.");
                     }
                     if (counter == 2)
                     {
-                        Suspect.Face(MainPlayer);
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~y~Suspect~w~: Fuck no! I can come into this business anytime I want. It's public property!");
                     }
