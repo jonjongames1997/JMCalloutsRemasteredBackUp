@@ -67,7 +67,7 @@ namespace JMCalloutsRemastered.Callouts
 
             suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
 
-            suspect.Tasks.TakeCoverFrom(cop, 5000);
+            NativeFunction.Natives.IS_PED_GOING_INTO_COVER(suspect);
 
             suspect.Armor = 1500;
 
@@ -76,7 +76,6 @@ namespace JMCalloutsRemastered.Callouts
                 IsPersistent = true,
             };
             LawEnforcementVehicle.IsValid();
-            LawEnforcementVehicle.DefaultEmergencyLighting.IsBuiltIn();
 
             copBlip = cop.AttachBlip();
             copBlip.Color = System.Drawing.Color.Blue;
@@ -116,6 +115,10 @@ namespace JMCalloutsRemastered.Callouts
                 cop.Tasks.FightAgainst(suspect);
                 cop.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
                 cop.Armor = 1500;
+
+                NativeFunction.Natives.IS_PED_GOING_INTO_COVER(cop);
+
+                NativeFunction.Natives.SET_PED_DIES_WHEN_INJURED(suspect, false);
 
                 suspect.Tasks.FightAgainst(MainPlayer);
                 suspect.Tasks.FightAgainst(cop);
