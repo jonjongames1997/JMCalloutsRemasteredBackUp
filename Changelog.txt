@@ -9,6 +9,7 @@ v5.0.19.3:
 - Added 1 new callout ("Officer Involved Shooting")
 - Added console commands [EndCallout and ReloadJMCalloutsRemasteredConfig] - Thanks to Rich's LSPDFR Plugin template for the guidance.
 - Made some dialog adjustments
+- Fixed the issue where Injured Person callout will crash LSPDFR.
 
 Callout Audio is being reworked. NO ETA on when it will be done. Please be patient. JMCallouts Remastered has almost 50+ Callouts
 and that's a lot of audio to go through. Be patient. It's worth the wait. Trust me.
