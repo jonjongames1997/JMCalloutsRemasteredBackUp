@@ -46,28 +46,25 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Injured_Person_Audio_2");
 
-            victim = new Ped(spawnpoint, vicHeading)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            victim = new Ped(spawnpoint, vicHeading);
+            victim.IsPersistent = true;
+            victim.BlockPermanentEvents = true;
+
             victim.IsValid();
 
-            vicBlip = new Blip(victim)
-            {
-                Color = System.Drawing.Color.Blue,
-                IsRouteEnabled = true
-            };
+            vicBlip = new Blip(victim);
+            vicBlip.Color = System.Drawing.Color.Blue;
+            vicBlip.IsRouteEnabled = true;
+
             vicBlip = victim.AttachBlip();
 
-            suspect = new Ped(suspectSpawn, suspectHeading)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            suspect = new Ped(suspectSpawn, suspectHeading);
+            suspect.IsPersistent = true;
+            suspect.BlockPermanentEvents = true;
+
             suspect.IsValid();
 
-            NativeFunction.Natives.APPLY_PED_DAMAGE_PACK(victim, "HitByVehicle", 1f, 1f);
+            NativeFunction.Natives.IS_PED_INJURED(victim);
 
             suspect.KeepTasks = true;
             suspect.Tasks.PlayAnimation(new AnimationDictionary("missarmenian2"), "standing_idle_loop_drunk", -1f, AnimationFlags.Loop);
@@ -109,7 +106,7 @@ namespace JMCalloutsRemastered.Callouts
                 bool helpMessages = Settings.HelpMessages;
                 if(helpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~ " + Settings.Dialog + " ~w~ to interact with the ~r~suspect~w~.", 5000);
+                    Game.DisplayHelp("Press ~y~ " + Settings.Dialog.ToString() + " ~w~ to interact with the ~r~suspect~w~.", 5000);
                 }
                 
 
@@ -119,6 +116,7 @@ namespace JMCalloutsRemastered.Callouts
 
                     if(counter == 1)
                     {
+                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
                         Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", tell me what happened and how did this occurred.");
                     }
                     if(counter == 2)
@@ -139,7 +137,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if(counter == 6)
                     {
-                        Game.DisplaySubtitle("Conversation Ended. Talk to the victim. *RP it out*");
+                        Game.DisplaySubtitle("Conversation Ended. Talk to the victim. *RP it out* and Deal with the situation you may see fit.");
                     }
                 }
             }
