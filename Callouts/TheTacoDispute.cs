@@ -87,7 +87,7 @@ namespace JMCalloutsRemastered.Callouts
 
                 if(counter == 1)
                 {
-                    NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, 5000);
+                    NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
                     Game.DisplaySubtitle("~b~You~w~: Excuse me, " + malefemale + ". What's going on here? What's the problem?");
                 }
                 if(counter == 2)
