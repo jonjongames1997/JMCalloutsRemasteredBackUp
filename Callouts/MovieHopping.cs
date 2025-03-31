@@ -42,11 +42,9 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
 
-            suspect = new Ped(spawnpoint)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            suspect = new Ped(spawnpoint);
+            suspect.IsPersistent = true;
+            suspect.BlockPermanentEvents = true;
             suspect.IsValid();
 
             suspectBlip = suspect.AttachBlip();
@@ -89,6 +87,7 @@ namespace JMCalloutsRemastered.Callouts
 
                     if (counter == 1)
                     {
+                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
                         Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Come here and talk to me.");
                     }
                     if (counter == 2)
