@@ -64,7 +64,10 @@ namespace JMCalloutsRemastered.Callouts
 
             suspect.IsValid();
 
-            NativeFunction.Natives.IS_PED_INJURED(victim);
+            NativeFunction.Natives.SET_PED_INJURED_ON_GROUND_BEHAVIOUR(victim, -1);
+            NativeFunction.Natives.IS_PED_INJURED(victim, true);
+
+            victim.Tasks.PlayAnimation(new AnimationDictionary("misschinese2_crystalmaze"), "2int_loop_a_taocheng", -1f, AnimationFlags.Loop);
 
             suspect.KeepTasks = true;
             suspect.Tasks.PlayAnimation(new AnimationDictionary("missarmenian2"), "standing_idle_loop_drunk", -1f, AnimationFlags.Loop);
@@ -106,7 +109,7 @@ namespace JMCalloutsRemastered.Callouts
                 bool helpMessages = Settings.HelpMessages;
                 if(helpMessages)
                 {
-                    Game.DisplayHelp("Press ~y~ " + Settings.Dialog.ToString() + " ~w~ to interact with the ~r~suspect~w~.", 5000);
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to interact with the ~r~suspect~w~.", 5000);
                 }
                 
 
