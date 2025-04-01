@@ -22,7 +22,7 @@ namespace JMCalloutsRemastered
         internal static bool LostIndividual = true;
         internal static bool UnauthorizedAccessMovieStudio = true;
         internal static bool DeadBody = true;
-        internal static bool SolicitingDelPerroPier = true;
+        internal static bool SolicitingDelPerro = true;
         internal static bool WrecklessDriving = true;
         internal static bool StolenEmergencyVehicle = true;
         internal static bool TrespassingOnSchoolGrounds = true;
@@ -87,7 +87,7 @@ namespace JMCalloutsRemastered
             Settings.LostIndividual = ini.ReadBoolean("Callouts", "LostIndividual", true);
             Settings.UnauthorizedAccessMovieStudio = ini.ReadBoolean("Callouts", "UnauthorizedAccessMovieStudio", true);
             Settings.DeadBody = ini.ReadBoolean("Callouts", "DeadBody", true);
-            Settings.SolicitingDelPerroPier = ini.ReadBoolean("Callouts", "SolicitingDelPerro", true);
+            Settings.SolicitingDelPerro = ini.ReadBoolean("Callouts", "SolicitingDelPerro", true);
             Settings.StolenEmergencyVehicle = ini.ReadBoolean("Callouts", "StolenEmergencyVehicle", true);
             Settings.TrespassingOnSchoolGrounds = ini.ReadBoolean("Callouts", "TrespassingOnSchoolGrounds", true);
             Settings.PersonOnTheHighway = ini.ReadBoolean("Callouts", "PersonOnTheHighway", true);
@@ -145,7 +145,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "LostIndividual", LostIndividual);
             ini.Write("Callouts", "UnauthorizedAccessMovieStudio", UnauthorizedAccessMovieStudio);
             ini.Write("Callouts", "DeadBody", DeadBody);
-            ini.Write("Callouts", "SolicitingDelPerro", Soliciting);
+            ini.Write("Callouts", "SolicitingDelPerro", SolicitingDelPerro);
             ini.Write("Callouts", "StolenEmergencyVehicle", StolenEmergencyVehicle);
             ini.Write("Callouts", "TrespassingOnSchoolGrounds", TrespassingOnSchoolGrounds);
             ini.Write("Callouts", "PersonOnTheHighway", PersonOnTheHighway);
@@ -157,7 +157,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "PurpleAlert", PurpleAlert);
             ini.Write("Callouts", "PeepingTom", PeepingTom);
             ini.Write("Callouts", "TheTacoDispute", TheTacoDispute);
-            ini.Write("Callouts", "SuspiciousPerson", Settings.SuspiciousPerson);
+            ini.Write("Callouts", "SuspiciousPerson", SuspiciousPerson);
             ini.Write("Callouts", "Rocketman", Rocketman);
             ini.Write("Callouts", "PrankCall", PrankCall);
             ini.Write("Callouts", "InjuredPerson", InjuredPerson);
