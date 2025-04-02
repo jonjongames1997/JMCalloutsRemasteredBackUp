@@ -51,23 +51,18 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("LETHALFORCEISAUTHORIZED");
 
-            cop = new Ped(copList[new Random().Next((int)copList.Length)], spawnpoint, 0f)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            cop = new Ped(copList[new Random().Next((int)copList.Length)], spawnpoint, 0f);
+            cop.IsPersistent = true;
+            cop.BlockPermanentEvents = true;
+
             cop.IsValid();
 
-            suspect = new Ped(suspectSpawn, susHeading)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            suspect = new Ped(suspectSpawn, susHeading);
+            suspect.IsPersistent = true;
+            suspect.BlockPermanentEvents = true;
             suspect.IsValid();
 
             suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
-
-            NativeFunction.Natives.IS_PED_GOING_INTO_COVER(suspect);
 
             suspect.Armor = 1500;
 
@@ -110,15 +105,11 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if(MainPlayer.DistanceTo(cop) <= 10f)
+            if(MainPlayer.DistanceTo(cop) <= 25f)
             {
                 cop.Tasks.FightAgainst(suspect);
                 cop.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
                 cop.Armor = 1500;
-
-                NativeFunction.Natives.IS_PED_GOING_INTO_COVER(cop);
-
-                NativeFunction.Natives.SET_PED_DIES_WHEN_INJURED(suspect, false);
 
                 suspect.Tasks.FightAgainst(MainPlayer);
                 suspect.Tasks.FightAgainst(cop);
