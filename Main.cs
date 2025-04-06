@@ -70,8 +70,14 @@ namespace JMCalloutsRemastered
                     {
                         Game.DisplayHelp("You can change the settings in the JMCalloutsRemastered.ini at enytime", 5000);
                     }
+                    else
+                    {
+                        helpMessages = false;
+                        LoggingManager.Logging("Help messages are disabled in the config file.");
+                        return;
+                    }
 
-                    VersionChecker.PluginCheck.IsUpdateAvailableAsync().GetAwaiter().GetResult();
+                        VersionChecker.PluginCheck.IsUpdateAvailableAsync().GetAwaiter().GetResult();
 
                     GameFiber.Wait(300);
                 });
