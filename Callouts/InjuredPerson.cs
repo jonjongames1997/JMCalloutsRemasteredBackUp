@@ -111,36 +111,50 @@ namespace JMCalloutsRemastered.Callouts
                 {
                     Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to interact with the ~r~suspect~w~.", 5000);
                 }
-                
+                else
+                {
+                    helpMessages = false;
+                    LoggingManager.Logging("Help messages are disabled in the settings.");
+                    return;
+                }
+
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
 
-                    if(counter == 1)
+                    try
                     {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
-                        Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", tell me what happened and how did this occurred.");
+                        if (counter == 1)
+                        {
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
+                            Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", tell me what happened and how did this occurred.");
+                        }
+                        if (counter == 2)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: I was driving to Jon Boy's Towing Services to apply for a job. (1/2)");
+                        }
+                        if (counter == 3)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: The light was green in my favor then this jackass decided to cross the street. They even have the right of way. I have witnesses. (2/2)");
+                        }
+                        if (counter == 4)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: Ok, I will talk to the witnesses and we'll go from there. Sit tight for me.");
+                        }
+                        if (counter == 5)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Ok.");
+                        }
+                        if (counter == 6)
+                        {
+                            Game.DisplaySubtitle("Conversation Ended. Talk to the victim. *RP it out* and Deal with the situation you may see fit.");
+                        }
                     }
-                    if(counter == 2)
+                    catch (Exception ex)
                     {
-                        Game.DisplaySubtitle("~y~Suspect~w~: I was driving to Jon Boy's Towing Services to apply for a job. (1/2)");
-                    }
-                    if(counter == 3)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: The light was green in my favor then this jackass decided to cross the street. They even have the right of way. I have witnesses. (2/2)");
-                    }
-                    if(counter == 4)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Ok, I will talk to the witnesses and we'll go from there. Sit tight for me.");
-                    }
-                    if(counter == 5)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Ok.");
-                    }
-                    if(counter == 6)
-                    {
-                        Game.DisplaySubtitle("Conversation Ended. Talk to the victim. *RP it out* and Deal with the situation you may see fit.");
+                        LoggingManager.Logging("Error: " + ex.Message);
+                        LoggingManager.Logging("Error: " + ex.StackTrace);
                     }
                 }
             }
