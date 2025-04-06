@@ -76,10 +76,12 @@ namespace JMCalloutsRemastered.Callouts
                 if (helpMessages)
                 {
                     Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~~w~ to talk to Suspect. ~y~Approach with caution~w~.");
+                    LoggingManager.Logging("JMCallouts [LOG]: Help messages are enabled in the settings.");
                 }
                 else
                 {
                     helpMessages = false;
+                    LoggingManager.Logging("JMCallouts [LOG]: Help messages are disabled in the settings.");
                     return;
                 }
 
