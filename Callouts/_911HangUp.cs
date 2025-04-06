@@ -109,44 +109,58 @@ namespace JMCalloutsRemastered.Callouts
                 {
                     Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to speak with the ~r~suspect~w~.", 5000);
                 }
+                else
+                {
+                    helpMessages = false;
+                    LoggingManager.Logging("Help messages are disabled in the settings.");
+                    return;
+                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
 
-                    if (counter == 1)
+                    try
                     {
-                        Game.DisplaySubtitle("~b~Player~w~: Excuse me " + malefemale + ", Can I speak to you for a moment?");
+                        if (counter == 1)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: Excuse me " + malefemale + ", Can I speak to you for a moment?");
+                        }
+                        if (counter == 2)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Sure, Officer. What seems to be the problem?");
+                        }
+                        if (counter == 3)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: We received a call from your cell phone ping. Did you call 9-1-1?");
+                        }
+                        if (counter == 4)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Oh, shit. I think Siri misheard what I've said. Oh, my lord, I do apologize about thi... Am I getting arrested?");
+                        }
+                        if (counter == 5)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: Ok, let me see some identification from you and we'll go from there. Do you have any warrants that I should know about?");
+                        }
+                        if (counter == 6)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Sure, here's my ID and no, officer, no warrants. I never been arrested before.");
+                        }
+                        if (counter == 7)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: Ok, let me run your information real quick and we'll go from there.");
+                        }
+                        if (counter == 8)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Take your last breath of fresh air, motherfucker.");
+                            Suspect.Tasks.FightAgainst(MainPlayer);
+                            Suspect.Armor = 500;
+                        }
                     }
-                    if (counter == 2)
+                    catch (Exception ex)
                     {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Sure, Officer. What seems to be the problem?");
-                    }
-                    if (counter == 3)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: We received a call from your cell phone ping. Did you call 9-1-1?");
-                    }
-                    if (counter == 4)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Oh, shit. I think Siri misheard what I've said. Oh, my lord, I do apologize about thi... Am I getting arrested?");
-                    }
-                    if (counter == 5)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: Ok, let me see some identification from you and we'll go from there. Do you have any warrants that I should know about?");
-                    }
-                    if (counter == 6)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Sure, here's my ID and no, officer, no warrants. I never been arrested before.");
-                    }
-                    if (counter == 7)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: Ok, let me run your information real quick and we'll go from there.");
-                    }
-                    if (counter == 8)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Take your last breath of fresh air, motherfucker.");
-                        Suspect.Tasks.FightAgainst(MainPlayer);
-                        Suspect.Armor = 500;
+                        LoggingManager.Logging("JMCallouts [LOG]: Error found in 9-1-1 Hangup callout: " + ex.Message);
+                        LoggingManager.Logging("JMCallouts [LOG]: Stacktrace Error: " + ex.StackTrace);
                     }
                 }
             }
