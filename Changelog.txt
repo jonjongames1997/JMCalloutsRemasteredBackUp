@@ -6,7 +6,7 @@ v5.0.19.3:
 - Minor changes to "Rocketman" callout
 - Refactored Version Checker
 - Refactored some callout logic
-- Added 1 new callout ("Officer Involved Shooting")
+- Added 2 new callouts ("Officer Involved Shooting" and "Trespassing On Casino Track")
 - Added console commands [EndCallout and ReloadJMCalloutsRemasteredConfig] - Thanks to Rich's LSPDFR Plugin template for the guidance.
 - Made some dialog adjustments
 - Fixed the issue where Injured Person callout will crash LSPDFR.
