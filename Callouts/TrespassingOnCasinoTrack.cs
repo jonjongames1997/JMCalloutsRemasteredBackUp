@@ -88,75 +88,85 @@ namespace JMCalloutsRemastered.Callouts
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
-
-                    if(counter == 1)
+                    try 
                     {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
-                        Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + maleFemale + ". Can you come talk to me for a minute?");
+                        if (counter == 1)
+                        {
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
+                            Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + maleFemale + ". Can you come talk to me for a minute?");
+                        }
+                        if (counter == 2)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: I need to ask you a few questions.");
+                        }
+                        if (counter == 3)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~y~Suspect~w~: What do you want? I'm filming here.");
+                        }
+                        if (counter == 4)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~Player~w~: You can't be on casino property. It's against the law. Are you an employee of the casino?");
+                        }
+                        if (counter == 5)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~y~Suspect~w~: No, I'm not. I just wanted to film here.");
+                        }
+                        if (counter == 6)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~Player~w~: You need to leave the area immediately.");
+                        }
+                        if (counter == 7)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~y~Suspect~w~: Okay, I'm leaving.");
+                        }
+                        if (counter == 8)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~Player~w~: Thank you for your cooperation.");
+                        }
+                        if (counter == 9)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~y~Suspect~w~: No problem.");
+                        }
+                        if (counter == 10)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~Player~w~: Have a nice day.");
+                        }
+                        if (counter == 11)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~y~Suspect~w~: You too.");
+                        }
+                        if (counter == 12)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~Player~w~: You are free to go.");
+                        }
+                        if (counter == 13)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~y~Suspect~w~: Thank you.");
+                        }
+                        if (counter == 14)
+                        {
+                            Game.DisplaySubtitle("Conversation Ended!");
+                            suspect.Tasks.Wander();
+                        }
+                        LoggingManager.Logging("JMCallouts [LOG]: Dialog conversation");
                     }
-                    if (counter == 2)
+                    catch (Exception ex)
                     {
-                        Game.DisplaySubtitle("~b~Player~w~: I need to ask you a few questions.");
-                    }
-                    if (counter == 3)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: What do you want? I'm filming here.");
-                    }
-                    if (counter == 4)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: You can't be on casino property. It's against the law. Are you an employee of the casino?");
-                    }
-                    if(counter == 5)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: No, I'm not. I just wanted to film here.");
-                    }
-                    if (counter == 6)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: You need to leave the area immediately.");
-                    }
-                    if (counter == 7)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Okay, I'm leaving.");
-                    }
-                    if (counter == 8)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: Thank you for your cooperation.");
-                    }
-                    if (counter == 9)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: No problem.");
-                    }
-                    if (counter == 10)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: Have a nice day.");
-                    }
-                    if (counter == 11)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: You too.");
-                    }
-                    if (counter == 12)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: You are free to go.");
-                    }
-                    if (counter == 13)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Thank you.");
-                    }
-                    if(counter == 14)
-                    {
-                        Game.DisplaySubtitle("Conversation Ended!");
-                        suspect.Tasks.Wander();
+                        LoggingManager.Logging("[JM Callouts Remastered Log]: Exception: " + ex.Message);
+                        LoggingManager.Logging("[JM Callouts Remastered Log]: Exception: " + ex.StackTrace);
+                        Game.LogTrivial("[JM Callouts Remastered Log]: Exception: " + ex.Message);
+                        Game.LogTrivial("[JM Callouts Remastered Log]: Exception: " + ex.StackTrace);
                     }
                 }
 
