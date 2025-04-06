@@ -11,6 +11,7 @@ v5.0.19.3:
 - Made some dialog adjustments
 - Fixed the issue where Injured Person callout will crash LSPDFR.
 - Rewritten "Soliciting Del Perro" callout from scratch.
+- Added 7 new peds for Illegal Prostitution callout
 
 Callout Audio is being reworked. NO ETA on when it will be done. Please be patient. JMCallouts Remastered has almost 50+ Callouts
 and that's a lot of audio to go through. Be patient. It's worth the wait. Trust me.
