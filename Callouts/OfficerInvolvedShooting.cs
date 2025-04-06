@@ -68,7 +68,7 @@ namespace JMCalloutsRemastered.Callouts
 
             LawEnforcementVehicle = new Vehicle(emergencyVehicleList[new Random().Next((int)emergencyVehicleList.Length)], vehicleSpawn, 0f)
             {
-                IsPersistent = true,
+                IsPersistent = true
             };
             LawEnforcementVehicle.IsValid();
 
