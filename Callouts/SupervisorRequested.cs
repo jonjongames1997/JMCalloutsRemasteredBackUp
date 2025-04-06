@@ -48,11 +48,9 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
-            suspect = new Ped(spawnpoint, susheading)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            suspect = new Ped(spawnpoint, susheading);
+            suspect.IsPersistent = true;
+            suspect.BlockPermanentEvents = true;
             suspect.IsValid();
 
             StopThePed.API.Functions.setPedAlcoholOverLimit(suspect, true);
@@ -61,11 +59,9 @@ namespace JMCalloutsRemastered.Callouts
             copVehicle.IsPersistent = true;
             copVehicle.IsValid();
 
-            cop1 = new Ped(copPedList[new Random().Next((int)copPedList.Length)], spawnpoint2, copheading)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            cop1 = new Ped(copPedList[new Random().Next((int)copPedList.Length)], spawnpoint2, copheading);
+            cop1.IsPersistent = true;
+            cop1.BlockPermanentEvents = true;
             cop1.IsValid();
 
             susBlip = suspect.AttachBlip();
@@ -110,40 +106,53 @@ namespace JMCalloutsRemastered.Callouts
                 {
                     Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~b~Officer~w~.", 5000);
                 }
+                else
+                {
+                    helpMessages = false;
+                    LoggingManager.Logging("Help messages are disabled in the config file.");
+                    return;
+                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
-
-                    if(counter == 1)
+                    try 
                     {
-                        cop1.Face(MainPlayer);
-                        Game.DisplaySubtitle("~b~You~w~: Hello, what seems to be the issue here, officer?");
+                        if (counter == 1)
+                        {
+                            cop1.Face(MainPlayer);
+                            Game.DisplaySubtitle("~b~You~w~: Hello, what seems to be the issue here, officer?");
+                        }
+                        if (counter == 2)
+                        {
+                            cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName + "~w~: Hey, " + Settings.Rank + ". I stopped this guy for harassing other people and when I showed up, he looked to be impaired.");
+                        }
+                        if (counter == 3)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: Ok. Did you notice anything else that I need to know?");
+                        }
+                        if (counter == 4)
+                        {
+                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName + "~w~: I tried to run his name but he refused to show me his I.D., " + Settings.Rank + ".");
+                        }
+                        if (counter == 5)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: Ok, I will take over this from here. Stay right here just in case, he does anything stupid.");
+                        }
+                        if (counter == 6)
+                        {
+                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName + "~w~: 10-4, I got your back " + Settings.Rank + ".");
+                        }
+                        if (counter == 7)
+                        {
+                            Game.DisplaySubtitle("Convo ended. Talk to the driver (RP it out like you do in FiveM).");
+                        }
                     }
-                    if(counter == 2)
+                    catch (Exception ex)
                     {
-                        cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~" + Settings.AIOfficerName + "~w~: Hey, " + Settings.Rank + ". I stopped this guy for harassing other people and when I showed up, he looked to be impaired.");
-                    }
-                    if(counter == 3)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Ok. Did you notice anything else that I need to know?");
-                    }
-                    if(counter == 4)
-                    {
-                        Game.DisplaySubtitle("~b~" + Settings.AIOfficerName + "~w~: I tried to run his name but he refused to show me his I.D., " + Settings.Rank + ".");
-                    }
-                    if(counter == 5)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Ok, I will take over this from here. Stay right here just in case, he does anything stupid.");
-                    }
-                    if(counter == 6)
-                    {
-                        Game.DisplaySubtitle("~b~" + Settings.AIOfficerName + "~w~: 10-4, I got your back " + Settings.Rank +".");
-                    }
-                    if(counter == 7)
-                    {
-                        Game.DisplaySubtitle("Convo ended. Talk to the driver (RP it out like you do in FiveM).");
+                        Game.LogTrivial("JMCallouts [LOG]: Exception in Supervisor Requested callout: " + ex.Message);
+                        LoggingManager.Logging("Exception in Supervisor Requested callout: " + ex.Message);
                     }
                 }
 
