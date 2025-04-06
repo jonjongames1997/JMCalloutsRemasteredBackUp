@@ -186,6 +186,7 @@
     <Compile Include="Callouts\SolicitingDelPerro.cs" />
     <Compile Include="Callouts\StolenMoneyTruck.cs" />
     <Compile Include="Callouts\SupervisorRequested.cs" />
+    <Compile Include="Callouts\TrespassingOnCasinoTrack.cs" />
     <Compile Include="Callouts\_911HangUp.cs" />
     <Compile Include="Callouts\AbandonedCarOnRailroadTracks.cs" />
     <Compile Include="Callouts\BountyHunterRequiringAssistance.cs" />
