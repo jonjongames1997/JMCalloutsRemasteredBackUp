@@ -53,7 +53,7 @@ namespace JMCalloutsRemastered
                     Game.Console.Print("For support, Join the official Jon Jon Games Discord: https://discord.gg/N9KgZx4KUn");
                     Game.Console.Print();
                     Game.Console.Print();
-                    Game.Console.Print("If you're banned from the Discord and want to appeal, file an appeal here: https://appeal.gg/N9KgZx4KUn7");
+                    Game.Console.Print("If you're banned from the Discord and want to appeal, file an appeal here: https://appeal.gg/N9KgZx4KUn");
                     Game.Console.Print();
                     Game.Console.Print();
                     Game.Console.Print("=============================================== JM Callouts Remastered by OfficerMorrison ================================================");
@@ -115,16 +115,6 @@ namespace JMCalloutsRemastered
             {
                 Game.LogTrivial("User does not have Ultimate Backup by Bejoijo Plugins installed. Stopping integration....");
                 UltimateBackup = false;
-            }
-            if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("RAGENativeUI")) == true)
-            {
-                Game.LogTrivial("User has RAGENativeUI by alexguirre installed. Starting integration....");
-                RageNativeUI = true;
-            }
-            else
-            {
-                Game.LogTrivial("User does NOT have RAGENativeUI by alexguirre installed. Stopping integration....");
-                RageNativeUI = false;
             }
             Game.Console.Print();
             Game.Console.Print();
