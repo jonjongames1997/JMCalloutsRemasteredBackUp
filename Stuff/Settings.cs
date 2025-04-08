@@ -123,9 +123,9 @@ namespace JMCalloutsRemastered
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
-            Settings.AIOfficerName = ini.ReadString("Callouts", "AIOfficerName", AIOfficerName);
-            Settings.Rank = ini.ReadString("Callouts", "Rank", Rank);
-            Settings.Language = ini.ReadString("Settings", "Language", Language);
+            AIOfficerName = ini.ReadString("Callouts", "AIOfficerName", AIOfficerName);
+            Rank = ini.ReadString("Callouts", "Rank", Rank);
+            Language = ini.ReadString("Settings", "Language", Language);
         }
 
         internal static void WriteConfig()
@@ -185,6 +185,7 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "AIOfficerName", AIOfficerName);
             ini.Write("Settings", "Rank", Rank);
             ini.Write("Settings", "Language", Language);
+            ini.Write("Settings", "OfficerPlayerName", OfficerPlayerName);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
