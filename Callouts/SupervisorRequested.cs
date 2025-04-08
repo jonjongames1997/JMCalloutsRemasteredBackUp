@@ -134,7 +134,7 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 4)
                         {
-                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: I tried to run his name but he refused to show me his I.D., " + Settings.Rank + ".");
+                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: I tried to run his name but he refused to show me his I.D., " + Settings.Rank.ToString() + ".");
                         }
                         if (counter == 5)
                         {
@@ -142,7 +142,7 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 6)
                         {
-                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: 10-4, I got your back " + Settings.Rank + ".");
+                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: 10-4, I got your back " + Settings.Rank.ToString() + ".");
                         }
                         if (counter == 7)
                         {
