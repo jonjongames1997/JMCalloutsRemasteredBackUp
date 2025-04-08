@@ -120,13 +120,13 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            cop1.Face(MainPlayer);
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(cop1, MainPlayer, -1);
                             Game.DisplaySubtitle("~b~You~w~: Hello, what seems to be the issue here, officer?");
                         }
                         if (counter == 2)
                         {
                             cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName + "~w~: Hey, " + Settings.Rank + ". I stopped this guy for harassing other people and when I showed up, he looked to be impaired.");
+                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: Hey, " + Settings.Rank.ToString() + " " + Settings.OfficerPlayerName.ToString() + ". I stopped this guy for harassing other people and when I showed up, he looked to be impaired.");
                         }
                         if (counter == 3)
                         {
@@ -134,7 +134,7 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 4)
                         {
-                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName + "~w~: I tried to run his name but he refused to show me his I.D., " + Settings.Rank + ".");
+                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: I tried to run his name but he refused to show me his I.D., " + Settings.Rank + ".");
                         }
                         if (counter == 5)
                         {
@@ -142,7 +142,7 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 6)
                         {
-                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName + "~w~: 10-4, I got your back " + Settings.Rank + ".");
+                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: 10-4, I got your back " + Settings.Rank + ".");
                         }
                         if (counter == 7)
                         {
