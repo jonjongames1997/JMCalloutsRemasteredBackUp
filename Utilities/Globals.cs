@@ -2,7 +2,7 @@
 
 namespace JMCalloutsRemastered.Utilities
 {
-    internal static class MenuGlobals
+    internal static class Globals
     {
         internal static class theApplication
         {

@@ -1,7 +1,10 @@
 ﻿Changelog:
 
-v5.0.19.3:
+[April 15, 2025]
 
+v5.0.20.0:
+
+- Updated to the newest RAGE SDK and LSPDFR API
 - Fixed a bug in Peeping Tom callout that was reported by Pyro's Auto Helper Discord Bot
 - Minor changes to "Rocketman" callout
 - Refactored Version Checker
@@ -12,9 +15,12 @@ v5.0.19.3:
 - Fixed the issue where Injured Person callout will crash LSPDFR.
 - Rewritten "Soliciting Del Perro" callout from scratch.
 - Added 7 new peds for Illegal Prostitution callout
+- Added try catch blocks to certain callouts to catch any errors that may occur.
 
 Callout Audio is being reworked. NO ETA on when it will be done. Please be patient. JMCallouts Remastered has almost 50+ Callouts
 and that's a lot of audio to go through. Be patient. It's worth the wait. Trust me.
+
+v5.0.18.2 and lower is NO Longer Supported. Update to the newest version for guaranteed support.
 
 v5.0.18.2:
 

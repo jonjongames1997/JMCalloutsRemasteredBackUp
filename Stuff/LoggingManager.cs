@@ -9,7 +9,7 @@ namespace JMCalloutsRemastered.Stuff
 
         internal static void Logging(string message)
         {
-            if(MenuGlobals.theApplication.debugLogging)
+            if(Globals.theApplication.debugLogging)
             {
                 Game.LogTrivial($"{loggingPrefix}: {message}");
             }

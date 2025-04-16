@@ -77,40 +77,56 @@ namespace JMCalloutsRemastered.Callouts
                 {
                     Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to interact with ~r~Suspect~w~.", 5000);
                 }
+                else
+                {
+                    helpMessages = false;
+                    Game.LogTrivial("[JM Callouts Remastered]: Help messages are disabled in the config file.");
+                    LoggingManager.Logging("[JM Callouts Remastered]: Help messages are disabled in the config file.");
+                    return;
+                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
-
-                    if (counter == 1)
+                    try
                     {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
-                        Game.DisplaySubtitle("~b~You~w~: Excuse me, " + malefemale + ". Can you come talk to me real quick?");
+                        if (counter == 1)
+                        {
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
+                            Game.DisplaySubtitle("~b~You~w~: Excuse me, " + malefemale + ". Can you come talk to me real quick?");
+                        }
+                        if (counter == 2)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~r~Suspect~w~: What now, you motherfucker you, cops?");
+                        }
+                        if (counter == 3)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~You~w~: Why are you asking people for money? Panhandling is ~r~ILLEGAL~w~ in the state.");
+                        }
+                        if (counter == 4)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~r~Suspect~w~: Fuck this, I'm outta here.");
+                        }
+                        if (counter == 5)
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("Conversation Ended!");
+                        }
+                        if (counter == 6)
+                        {
+                            Game.DisplaySubtitle("~r~Suspect~w~: So long, coppers!!");
+                            suspect.Tasks.ReactAndFlee(suspect);
+                        }
                     }
-                    if (counter == 2)
+                    catch (Exception ex)
                     {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~r~Suspect~w~: What now, you motherfucker you, cops?");
-                    }
-                    if (counter == 3)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Why are you asking people for money? Panhandling is ~r~ILLEGAL~w~ in the state.");
-                    }
-                    if (counter == 4)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~r~Suspect~w~: Fuck this, I'm outta here.");
-                    }
-                    if (counter == 5)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("Conversation Ended!");
-                    }
-                    if (counter == 6)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: So long, coppers!!");
-                        suspect.Tasks.ReactAndFlee(suspect);
+                        Game.LogTrivial("JMCallouts Remastered [LOG]: Error has occurred in Soliciting Del Perro Callout. ERROR: " + ex.Message);
+                        Game.LogTrivial("JMCallouts Remastered [LOG]: Error has occurred in Soliciting Del Perro Callout. ERROR: " + ex.StackTrace);
+                        LoggingManager.Logging("JMCallouts Remastered [LOG]: Error has occurred in Soliciting Del Perro Callout. ERROR: " + ex.Message);
+                        LoggingManager.Logging("JMCallouts Remastered [LOG]: Error has occurred in Soliciting Del Perro Callout. ERROR: " + ex.StackTrace);
                     }
                 }
 
