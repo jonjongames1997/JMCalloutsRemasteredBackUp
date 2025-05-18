@@ -13,6 +13,13 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 spawnpoint;
         private static int counter;
         private static string malefemale;
+        private static readonly Random rng = new Random();
+        private static string[] suspectResponses = 
+        {
+            "Oh, shit!",
+            "I didn't do anything!",
+            "Please, don't arrest me!"
+        };
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -45,7 +52,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered Log: Peeping Tom callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Peeping Tom", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_3_Audio", spawnpoint);
 
@@ -55,9 +62,6 @@ namespace JMCalloutsRemastered.Callouts
                 BlockPermanentEvents = true
             };
             suspect.IsValid();
-
-            suspect.Tasks.PlayAnimation(new AnimationDictionary("missarmenian2"), "standing_idle_loop_drunk", -1f, AnimationFlags.Loop);
-            StopThePed.API.Functions.setPedAlcoholOverLimit(suspect, true);
 
             suspectBlip = suspect.AttachBlip();
             suspectBlip.Color = System.Drawing.Color.Chocolate;
@@ -88,29 +92,30 @@ namespace JMCalloutsRemastered.Callouts
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
-                    counter++;
+                    int scenarioType = rng.Next(0, 3); // 0: compliant, 1: drunk, 2: flees
 
-                    if(counter == 1)
+                    switch (scenarioType)
                     {
-                        NativeFunction.Natives.TASK_LOOK_AT_ENTITY(suspect, MainPlayer, -1f);
-                        Game.DisplaySubtitle("~b~Player~w~: LSPD! Stay right where you are, motherfucker!");
-                    }
-                    if(counter == 2)
-                    {
-                        suspect.Tasks.PutHandsUp(500, MainPlayer);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Oh, shit!");
-                    }
-                    if(counter == 3)
-                    {
-                        Game.DisplaySubtitle("Conversation Ended!");
-                        suspect.Tasks.ReactAndFlee(suspect);
+                        case 0:
+                            suspect.Tasks.StandStill(-1);
+                            suspect.Tasks.PutHandsUp(500, MainPlayer);
+                            string response = suspectResponses[rng.Next(suspectResponses.Length)];
+                            Game.DisplaySubtitle($"~y~Suspect~w~: {response}");
+                            break;
+                        case 1:
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("missarmenian2"), "standing_idle_loop_drunk", -1f, AnimationFlags.Loop);
+                            Traffic_Policer.API.Functions.SetPedDrugsLevels(suspect, true, true);
+                            break;
+                        case 2:
+                            suspect.Tasks.ReactAndFlee(MainPlayer);
+                            break;
                     }
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
