@@ -17,6 +17,13 @@ namespace JMCalloutsRemastered.Callouts
         private static string malefemale;
         private static string copgender;
         private static int counter;
+        private static OutcomeType outcome;
+        private enum OutcomeType
+        {
+            SuspectComplies,
+            SuspectRuns,
+            SuspectAttacks
+        }
 
 
         public override bool OnBeforeCalloutDisplayed()
@@ -41,7 +48,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Public Ordinance Easter Egg 1 callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Ordinance Easter Egg 1", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -53,6 +60,9 @@ namespace JMCalloutsRemastered.Callouts
             Suspect.IsValid();
 
             Suspect.Tasks.PlayAnimation(new AnimationDictionary("oddjobs@assassinate@vice@hooker"), "argue_a", -1f, AnimationFlags.Loop);
+
+            var rand = new Random();
+            outcome = (OutcomeType)rand.Next(0, 3);
 
             SuspectBlip = Suspect.AttachBlip();
             SuspectBlip.Color = System.Drawing.Color.Red;
@@ -90,9 +100,9 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
 
@@ -127,16 +137,29 @@ namespace JMCalloutsRemastered.Callouts
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~r~Suspect~w~: Yes, " + copgender + ". I do apologize about this. Gamer rage gets the best of me.");
                     }
-                    if(counter == 7)
+                    if (counter == 7)
                     {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("Ended! Deal with the situation as you see fit.");
-                        Suspect.KeepTasks = true;
+                        switch (outcome)
+                        {
+                            case OutcomeType.SuspectComplies:
+                                Suspect.Tasks.PutHandsUp(-1, MainPlayer);
+                                Game.DisplaySubtitle("Ended! Suspect complied. Deal with the situation as you see fit.");
+                                Suspect.KeepTasks = true;
+                                break;
+                            case OutcomeType.SuspectRuns:
+                                Suspect.Tasks.ReactAndFlee(MainPlayer);
+                                Game.DisplaySubtitle("Suspect is fleeing! Pursue and apprehend.");
+                                break;
+                            case OutcomeType.SuspectAttacks:
+                                Suspect.Tasks.FightAgainst(MainPlayer);
+                                Game.DisplaySubtitle("Suspect is attacking you! Defend yourself.");
+                                break;
+                        }
                     }
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
