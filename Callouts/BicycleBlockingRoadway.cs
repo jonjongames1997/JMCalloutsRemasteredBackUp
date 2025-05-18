@@ -20,10 +20,6 @@ namespace JMCalloutsRemastered.Callouts
                 new(-1146.43f, -1496.17f, 4.37f),
                 new(898.76f, -2458.87f, 28.61f),
                 new(969.30f, -1436.41f, 31.41f),
-                new(),
-                new(),
-                new(),
-                new(),
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
@@ -41,7 +37,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[Adam69 Callouts LOG]: Bicycle Blocking Roadway callout accepted!");
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Bicycle Blocking Roadway", "~b~Dispatch~w~: The vehicle has been spotted! Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
 
@@ -70,7 +66,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (MainPlayer.DistanceTo(thebike) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
+                bool helpMessages = Settings.Messages.HelpMessages;
                 if (helpMessages == true)
                 {
                     Game.DisplayHelp("Deal with the situation as you see fit.", 5000);
@@ -80,11 +76,18 @@ namespace JMCalloutsRemastered.Callouts
                     helpMessages = false;
                     return;
                 }
+
+                if (Game.IsKeyDown(Settings.KeysConfig.CallTowTruckKey))
+                {
+                    Arrest_Manager.API.Functions.RequestTowTruck(true);
+                    Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Bicycle Blocking Roadway", "~b~Dispatch~w~: A tow truck is on the way to remove the bicycle from the roadway.");
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Tow_Truck_Audio");
+                }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
-                bool missionMessages = Settings.MissionMessages;
+                bool missionMessages = Settings.Messages.MissionMessages;
                 if (missionMessages == true)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
@@ -109,7 +112,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            bool missionMessages = Settings.MissionMessages;
+            bool missionMessages = Settings.Messages.MissionMessages;
             if (missionMessages == true)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
