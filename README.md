@@ -29,3 +29,23 @@ Callout Interface API: https://github.com/Immersive-Plugins-Team/CalloutInterfac
 /////////////////////////////////////////////////////////////////////
 
 PLEASE NOTIFY ME AHEAD OF TIME BEFORE MAKING ANY COMMITS FOR APPROVAL
+
+///////////////////////////////////////////////////////////////////
+
+Credits:
+
+Astro
+
+Khorio
+
+Echoo
+
+Sebi3
+
+SuperpyroManiac - Ini write and load code []
+
+Pinx - Dialog help
+
+TAG1534 - Localization template
+
+some of the code belongs to these authors
