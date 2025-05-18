@@ -1,6 +1,10 @@
 ﻿using System.Windows.Forms;
 using System.Xml;
 using Rage;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 
 namespace JMCalloutsRemastered
 {
@@ -57,6 +61,7 @@ namespace JMCalloutsRemastered
             internal static bool UnauthorizedAccessMovieStudio = true;
             internal static bool RefuseToPay = true;
             internal static bool Rocketman = true;
+            internal static bool SexualActsInPublicPatreonExclusive = true;
 
         }
 
