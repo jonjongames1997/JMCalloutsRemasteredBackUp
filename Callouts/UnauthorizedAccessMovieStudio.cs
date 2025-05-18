@@ -44,7 +44,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Unauthorized Access Movie Studio", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
 
             suspect = new Ped(spawnpoint);
@@ -81,7 +81,7 @@ namespace JMCalloutsRemastered.Callouts
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
 
@@ -119,7 +119,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
