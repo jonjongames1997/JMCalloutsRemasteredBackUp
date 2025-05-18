@@ -99,6 +99,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~o~Suspect~w~: Nothing. I'm just an average Twitch streamer just streaming, doing my thang. Having a good time, talking to my chat. Why? Did I do anything wrong?");
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Caseoh_Dialogue_01");
                     }
                     if(counter == 3)
                     {
@@ -109,6 +110,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~o~Suspect~w~: My apologies, " + copMaleFemale + ". My neighbors are always karens. I ignore them while I eat and order DoorDash. My chat roasts me alot.");
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Caseoh_Dialogue_02");
                     }
                     if(counter == 5)
                     {
@@ -119,6 +121,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~o~Suspect~w~: yeah, YOU'RE BANNED BUDDY...... FROM MY PROPERTY!!!!!!");
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Caseoh_Dialogue_03");
                     }
                     if(counter == 7)
                     {
@@ -128,6 +131,7 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 8)
                     {
                         Game.DisplayNotification("mphud", "r_ny", "Alert", "", "CaseOh went to the fridge to get some food.");
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Caseoh_Dialogue_04");
                         Game.DisplaySubtitle("Conversation Ended.");
                         suspect.Tasks.ReactAndFlee(suspect);
                     }
