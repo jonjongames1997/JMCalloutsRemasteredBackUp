@@ -71,6 +71,7 @@ namespace JMCalloutsRemastered
             internal static Keys EndCall = Keys.End;
             internal static Keys Dialog = Keys.Y;
             internal static Keys CallCoronerKey = Keys.Divide;
+            internal static Keys CallTowTruckKey = Keys.Multiply;
         }
 
         internal static class LanguageLocalization
