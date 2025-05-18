@@ -45,7 +45,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Marital Dispute callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~Dispatch: ~w~Victim has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -101,12 +101,13 @@ namespace JMCalloutsRemastered.Callouts
             {
                 try
                 {
-                    if (Game.IsKeyDown(Settings.Dialog))
+                    if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                     {
                         counter++;
 
                         if (counter == 1)
                         {
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1f);
                             Game.DisplaySubtitle("~b~You~w~: Hello, what's seems to be the issue?");
                         }
                         if (counter == 2)
@@ -142,7 +143,7 @@ namespace JMCalloutsRemastered.Callouts
                         if (counter == 8)
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Victim~w~: Ok. No worries, " + Settings.Rank + ".");
+                            Game.DisplaySubtitle("~y~Victim~w~: Ok. No worries, " + Settings.Officer.Rank + ".");
                         }
                         if (counter == 9)
                         {
@@ -166,9 +167,9 @@ namespace JMCalloutsRemastered.Callouts
                     LoggingManager.Log("[LOG]: JM Callouts Remastered - Marital Dispute callout error: " + ex.StackTrace);
                 }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
                 {
-                    bool missionMessages = Settings.MissionMessages;
+                    bool missionMessages = Settings.Messages.MissionMessages;
                     if (missionMessages == true)
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
@@ -196,7 +197,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            bool missionMessages = Settings.MissionMessages;
+            bool missionMessages = Settings.Messages.MissionMessages;
             if(missionMessages == true)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
