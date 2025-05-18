@@ -94,10 +94,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Albo1125.Common">
-      <HintPath>..\..\..\OneDrive\Documentos\references\Albo1125.Common.dll</HintPath>
+      <HintPath>C:\Users\JonJo\OneDrive\Documentos\references\Albo1125.Common.dll</HintPath>
     </Reference>
     <Reference Include="Arrest Manager">
-      <HintPath>..\..\..\OneDrive\Documentos\references\Arrest Manager.dll</HintPath>
+      <HintPath>C:\Users\JonJo\OneDrive\Documentos\references\Arrest Manager.dll</HintPath>
     </Reference>
     <Reference Include="CalloutInterfaceAPI, Version=1.0.3.0, Culture=neutral, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
@@ -114,7 +114,7 @@
       <HintPath>..\..\..\OneDrive\Documentos\references\LSPD First Response.dll</HintPath>
     </Reference>
     <Reference Include="LSPDFR+">
-      <HintPath>..\..\..\OneDrive\Documentos\references\LSPDFR+.dll</HintPath>
+      <HintPath>C:\Users\JonJo\OneDrive\Documentos\references\LSPDFR+.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Win32.Registry, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Win32.Registry.5.0.0\lib\net461\Microsoft.Win32.Registry.dll</HintPath>
@@ -172,7 +172,7 @@
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
     <Reference Include="Traffic Policer">
-      <HintPath>..\..\..\OneDrive\Documentos\references\Traffic Policer.dll</HintPath>
+      <HintPath>C:\Users\JonJo\OneDrive\Documentos\references\Traffic Policer.dll</HintPath>
     </Reference>
     <Reference Include="UltimateBackup">
       <HintPath>..\..\..\OneDrive\Documentos\references\UltimateBackup.dll</HintPath>
@@ -231,6 +231,8 @@
     <Compile Include="Callouts\UnauthorizedAccessMovieStudio.cs" />
     <Compile Include="GlobalUsing.cs" />
     <Compile Include="IniFile.cs" />
+    <Compile Include="Settings.cs" />
+    <Compile Include="Stuff\ArrayManager.cs" />
     <Compile Include="Stuff\Localization.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="Callouts\PersonCarryingAnExplosiveWeapon.cs" />
@@ -242,6 +244,7 @@
     <Compile Include="Stuff\LocationChooser.cs" />
     <Compile Include="Stuff\Vector3Extension.cs" />
     <Compile Include="Utilities\ConsoleCommand.cs" />
+    <Compile Include="Utilities\EnumManager.cs" />
     <Compile Include="Utilities\Globals.cs" />
     <Compile Include="Utilities\TrafficPolicerFunctions.cs" />
     <Compile Include="Utilities\VehicleColor.cs" />
