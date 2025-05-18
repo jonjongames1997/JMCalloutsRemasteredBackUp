@@ -13,6 +13,9 @@ V5.0.22.3 [HotFix 2]:
 - Added 4 new locations for "Abandoned Car on Railroad Tracks" callout
 - Added Support for Sparky's Updated LSPDFR+, Arrest Manager, and Traffic Policer mods.
 - Stop The Ped will now be a conflict due to using Sparky's updated Albo mods.
+- Added a new callout key in the config to call a coroner to the scene. (This is for selected callouts only)
+- Sparky's updated Albo mods will now be required for JM Callouts Remastered to function properly.
+- Ultimate Backup is recommended but not required.
 
 Stop The Ped must be removed and use the updated Albo mods from Sparky.
 
