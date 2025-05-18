@@ -119,7 +119,10 @@ namespace JMCalloutsRemastered
                         return;
                     }
 
-                        VersionChecker.PluginCheck.IsUpdateAvailableAsync().GetAwaiter().GetResult();
+                    // Credit to Astro. Source Code on GitHub: https://github.com/AstroBurgers/RiskierTrafficStops/blob/master/RiskierTrafficStops/Main.cs
+                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", " ~r~by ~o~JM Modifications", $"{LoadText.PickRandom()}");
+
+                    VersionChecker.PluginCheck.IsUpdateAvailableAsync().GetAwaiter().GetResult();
 
                     GameFiber.Wait(300);
                 });
@@ -200,7 +203,7 @@ namespace JMCalloutsRemastered
         public override void Finally()
         {
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~JM Modifications", "Get yourself a cold beer. You deserved it.");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~JM Modifications", $"{unloadText.PickRandom()}");
             BigMessageThread bigMessage = new BigMessageThread();
 
             bigMessage.MessageInstance.ShowColoredShard("MISSION PASSED", "You want a cookie?", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
