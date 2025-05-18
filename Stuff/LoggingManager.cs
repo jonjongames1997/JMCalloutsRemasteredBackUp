@@ -42,5 +42,7 @@ namespace JMCalloutsRemastered.Stuff
                     break;
             }
         }
+
+        internal static void Normal(string msg) => Game.LogTrivial($"[NORMAL] JMCallouts Remasterd: {msg}");
     }
 }
