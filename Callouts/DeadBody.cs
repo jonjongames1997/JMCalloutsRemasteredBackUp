@@ -29,7 +29,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered Log: Dead body callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~y~Dead Body", "~b~Dispatch~w~: The dead body has been spotted! Respond ~r~Code 3~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallotus_DeadBody_Callout_Audio_2");
 
@@ -66,7 +66,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (deadBody.DistanceTo(MainPlayer) < 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
+                bool helpMessages = Settings.Messages.HelpMessages;
                 if (helpMessages == true)
                 {
                     Game.DisplayHelp("Call EMS to attempt CPR or Call a Coroner to pick up the deceased body.", 5000);
@@ -76,11 +76,18 @@ namespace JMCalloutsRemastered.Callouts
                     helpMessages = false;
                     return;
                 }
+
+                if(Game.IsKeyDown(Settings.KeysConfig.CallCoronerKey))
+                {
+                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~y~Dead Body", "~b~Dispatch~w~: Coroner is on the way to pick up the deceased body.");
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallotus_DeadBody_Callout_Audio_3");
+                    Arrest_Manager.API.Functions.CallCoroner(deadBody.Position, deadBody);
+                }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
-                bool missionMessages = Settings.MissionMessages;
+                bool missionMessages = Settings.Messages.MissionMessages;
                 if (missionMessages == true)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
@@ -105,7 +112,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Dead Body", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             
-            bool missionMessages = Settings.MissionMessages;
+            bool missionMessages = Settings.Messages.MissionMessages;
             if (missionMessages == true)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
