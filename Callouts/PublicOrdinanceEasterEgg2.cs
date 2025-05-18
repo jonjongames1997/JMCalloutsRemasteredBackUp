@@ -39,7 +39,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts LOG]: Public Ordinance Easter Egg 2 callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Ordinance Easter Egg 2", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -85,7 +85,7 @@ namespace JMCalloutsRemastered.Callouts
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
 
@@ -127,12 +127,13 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if(counter == 8)
                     {
-                        Game.DisplaySubtitle("Conversation Ended. CaseOh went to the fridge to get some food.");
+                        Game.DisplayNotification("mphud", "r_ny", "Alert", "", "CaseOh went to the fridge to get some food.");
+                        Game.DisplaySubtitle("Conversation Ended.");
                         suspect.Tasks.ReactAndFlee(suspect);
                     }
                 }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
