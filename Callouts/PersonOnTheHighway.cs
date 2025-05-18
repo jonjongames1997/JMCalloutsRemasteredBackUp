@@ -61,7 +61,8 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.LogTrivial("JM Callouts Remastered [LOG]: Person on the highway callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~y~Person On The Highway", "~b~Dispatch~w~: The suspect has been spotted. Respond ~r~Code 2~w~.");
-            
+
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", spawnpoint);
 
@@ -104,11 +105,6 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~suspect~w~. Approach with ~y~CAUTION~w~.", 5000);
-                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {

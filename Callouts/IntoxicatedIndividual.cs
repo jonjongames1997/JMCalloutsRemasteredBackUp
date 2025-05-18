@@ -1,5 +1,4 @@
 ﻿using CalloutInterfaceAPI;
-using StopThePed.API;
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -51,6 +50,8 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Intoxicated Individual callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Intoxicated Individual", "~b~Dispatch~w~: Suspect located. Respond ~r~Code 2~w~.");
 
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
             Suspect = new Ped(Spawnnpoint)
@@ -60,7 +61,7 @@ namespace JMCalloutsRemastered.Callouts
             };
             Suspect.IsValid();
 
-            StopThePed.API.Functions.setPedAlcoholOverLimit(Suspect, true);
+            Traffic_Policer.API.Functions.GetRandomOverTheLimitAlcoholLevel();
 
             Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@drunk_driver_1"), "drunk_driver_stand_loop_dd2", 1f, AnimationFlags.Loop);
 
@@ -92,11 +93,6 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~to talk to Suspect. ~y~Approach with caution.", 5000);
-                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {

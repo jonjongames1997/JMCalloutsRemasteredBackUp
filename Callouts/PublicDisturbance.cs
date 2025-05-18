@@ -60,7 +60,9 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Public Disturbance callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Disturbance", "~b~Dispatch:~w~ Suspect has been spotted!. Respond ~r~Code 2.");
 
-            Game.DisplayNotification("~r~WARNING~w~: Some Players may find this callout controversial or disturbing. Player Discretion is Advised.");
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+
+            Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~y~WARNING~w~", "Some Players may find this callout controversial or disturbing. Player Discretion is Advised.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -97,13 +99,8 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (MainPlayer.DistanceTo(suspect) <= 10f)
+            if (MainPlayer.DistanceTo(suspect) <= 5f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to talk to suspect. ~y~Approach with caution~w~.", 5000);
-                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
@@ -111,42 +108,52 @@ namespace JMCalloutsRemastered.Callouts
 
                     if (counter == 1)
                     {
+                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1f);
                         Game.DisplaySubtitle("~b~You~w~: Excuse me, " + malefemale + ", Can you come talk to me for a second?");
                     }
                     if (counter == 2)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~o~Suspect~w~: What do you want now, you donut eaters?");
                     }
                     if (counter == 3)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: Can you explain to me on what's to be the problem?");
                     }
                     if (counter == 4)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~o~Suspect~w~: I have a bipolar disorder which I can't control and it makes me say offensive things.");
                     }
                     if (counter == 5)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: Do you take any type of medication for your disorder?");
                     }
                     if (counter == 6)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~o~Suspect~w~: Yes, I have forget about it. I do apologize for y'all to be called out here.");
                     }
                     if (counter == 7)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: Why did threat someone's life for when they didn't do anything to you?");
                     }
                     if (counter == 8)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
                         Game.DisplaySubtitle("~o~Suspect~w~: I didn't mean anything by it. I do apologize about it.");
                     }
                     if (counter == 9)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: Next time, take your medicine when you are supposed to take it, " + malefemale + ".");
                     }
                     if (counter == 10)
                     {
+                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~o~Suspect~w~: I understand that loud and clear, Officer.");
                     }
                     if (counter == 11)

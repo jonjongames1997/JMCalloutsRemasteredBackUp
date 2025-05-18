@@ -4,6 +4,7 @@ using LSPD_First_Response.Mod.Utils;
 using IniParser;
 using IniParser.Model;
 using JMCalloutsRemastered.Stuff;
+using Albo1125.Common;
 
 [assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
 namespace JMCalloutsRemastered
@@ -23,26 +24,58 @@ namespace JMCalloutsRemastered
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Settings.LoadSettings();
                 Game.AddConsoleCommands();
-                LoggingManager.Logging("JM Callouts Remastered by JM Modifications has been initialized.");
+                Albo1125.Common.UpdateChecker.VerifyXmlNodeExists(PluginName, FileID, DownloadURL, Path);
+                Albo1125.Common.DependencyChecker.RegisterPluginForDependencyChecks(PluginName);
+
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Game.LogTrivial("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
-                LoggingManager.Logging("An error occurred while initializing the plugin: " + ex.Message);
             }
         }
+
+        // Credit to Albo1125's Open Source code on GitHub: https://github.com/Albo1125/LSPDFRPlus/blob/master/LSPDFR%2B/Main.cs
+
+        internal static Version Albo1125CommonVer = new Version("6.6.4.0");
+        internal static Version MadeForGTAVersion = new Version("1.0.3521.0"); // Checks if User has Latest version of GTA V: Legacy
+        internal const float MinimumRPHVersion = 0.51f;
+        internal static string[] AudioFilesToCheckFor = new string[] { };
+        internal static string[] OtherFilesToCheckFor = new string[] { }; //"Plugins/LSPDFR/LSPDFR+/CourtCases.xml"
+        internal static Version RAGENativeUIVersion = new Version("1.9.3.0"); // Latest Version of RAGENativeUI
+        internal static Version MadeForLSPDFRVersion = new Version("0.4.9"); // Current version of LSPDFR
+
+        internal const string DownloadURL = "https://www.lcpdfr.com/downloads/gta5mods/scripts/50956-traffic-policer-2025/"; // Checks for latest version of Updated LSPDFR+ by Sparky
+
+        internal const string FileID = "50956"; // Updated LSPDFR+ file ID
+
+        // Checks if the user has the updated LSPDFR+ installed in LSPDFR directory
+        internal const string PluginName = "LSPDFR+";
+        internal const string Path = "Plugins/LSPDFR/LSPDFR+.dll";
+
+        // Detects Conflicting Files 
+        internal static string[] ConflictingFiles = new string[] { "Plugins/LSPDFR/AutoPursuitBackupDisabler.dll", "Plugins/LSPDFR/SaferChasesRPH.dll", "Plugins/LSPDFR/StopThePed.dll" };
+
+
 
         private static void Functions_OnOnDutyStateChanged(bool onDuty)
         {
             bool flag = !onDuty;
             if (!flag)
             {
+                // Credit to Albo1125
+
+                Albo1125.Common.UpdateChecker.InitialiseUpdateCheckingProcess();
+                if (Albo1125.Common.DependencyChecker.DependencyCheckMain(PluginName, Albo1125CommonVer, MinimumRPHVersion, MadeForGTAVersion, MadeForLSPDFRVersion, RAGENativeUIVersion, AudioFilesToCheckFor, OtherFilesToCheckFor))
+                {
+                    Albo1125.Common.DependencyChecker.CheckIfThereAreNoConflictingFiles(PluginName, ConflictingFiles);
+                }
+
                 GameFiber.StartNew(delegate
                 {
                     Localization.SetLanguage(Settings.Language);
                     RegisterCallouts();
                     Game.Console.Print();
-                    Game.Console.Print("=============================================== JM Callouts Remastered by OfficerMorrison ================================================");
+                    Game.Console.Print("=============================================== JM Callouts Remastered by JM Modifications ================================================");
                     Game.Console.Print();
                     Game.Console.Print("[LOG]: Callouts and settings were loaded successfully.");
                     Game.Console.Print("[LOG]: The config file was loaded successfully.");
@@ -56,24 +89,33 @@ namespace JMCalloutsRemastered
                     Game.Console.Print("If you're banned from the Discord and want to appeal, file an appeal here: https://appeal.gg/N9KgZx4KUn");
                     Game.Console.Print();
                     Game.Console.Print();
-                    Game.Console.Print("=============================================== JM Callouts Remastered by OfficerMorrison ================================================");
+                    Game.Console.Print("=============================================== JM Callouts Remastered by JM Modifications ================================================");
                     Game.Console.Print();
 
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~g~v" + Assembly.GetExecutingAssembly().GetName().Version.ToString() + " ~r~by ~o~JM Modifications", "~b~successfully loaded!");
 
-                    BigMessageThread bigMessage = new BigMessageThread();
-
-                    bigMessage.MessageInstance.ShowColoredShard("Mission Started!", "Survive Your Shift", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
                     bool helpMessages = Settings.HelpMessages;
-                    if (helpMessages)
+                    if (helpMessages == true)
                     {
-                        Game.DisplayHelp("You can change the settings in the JMCalloutsRemastered.ini at enytime", 5000);
+                        Game.DisplayHelp("You can change the settings in the JMCalloutsRemastered.ini at anytime" + "If you are having issues with the ~y~" + 
+                            Settings.EndCall.ToString() + "~w~ key, You can use the console command 'EndCurrentJMCalloutsRemasteredCallout' to end the current callout.", 5000);
                     }
                     else
                     {
                         helpMessages = false;
-                        LoggingManager.Logging("Help messages are disabled in the config file.");
+                        return;
+                    }
+
+                    bool missionMessages = Settings.MissionMessages;
+                    if(missionMessages == true)
+                    {
+                        BigMessageThread bigMessage = new BigMessageThread();
+                        bigMessage.MessageInstance.ShowColoredShard("MISSION STARTED!", "Goal: Don't Die on the department.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                    }
+                    else
+                    {
+                        missionMessages = false;
                         return;
                     }
 
@@ -95,26 +137,6 @@ namespace JMCalloutsRemastered
             {
                 Game.LogTrivial("User does NOT have CalloutInterface installed. Stopping integration....");
                 CalloutInterface = false;
-            }
-            if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("StopThePed")) == true)
-            {
-                Game.LogTrivial("User has StopThePed by Bejoijo Plugins installed. Starting integration.....");
-                StopThePed = true;
-            }
-            else
-            {
-                Game.LogTrivial("User does not have Stop The Ped by Bejoijo Plugins installed. Stopping integration....");
-                StopThePed = false;
-            }
-            if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("UltimateBackup")) == true)
-            {
-                Game.LogTrivial("User has Ultimate Backup by Bejoijo Plugins installed. Starting integration....");
-                UltimateBackup = true;
-            }
-            else
-            {
-                Game.LogTrivial("User does not have Ultimate Backup by Bejoijo Plugins installed. Stopping integration....");
-                UltimateBackup = false;
             }
             Game.Console.Print();
             Game.Console.Print();
@@ -172,13 +194,14 @@ namespace JMCalloutsRemastered
             Game.Console.Print();
             Game.Console.Print("================================================== JM Callouts Remastered ===================================================");
             Game.Console.Print();
+
+            Game.Console.Print("[LOG]: All callouts of the JMCalloutsRemastered.ini were loaded successfully.");
         }
 
         public override void Finally()
         {
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~OfficerMorrison", "Enjoy your night, officer");
-            LoggingManager.Logging("JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~JM Modifications", "Enjoy your night, officer");
             BigMessageThread bigMessage = new BigMessageThread();
 
             bigMessage.MessageInstance.ShowColoredShard("MISSION PASSED", "You want a cookie?", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
@@ -188,7 +211,37 @@ namespace JMCalloutsRemastered
         {
             // Load the configuration file
             Settings.LoadSettings();
-            LoggingManager.Logging("Configuration file loaded successfully.");
+        }
+
+        // Credit to Albo1125
+
+        public static Assembly LSPDFRResolveEventHandler(object sender, ResolveEventArgs args)
+        {
+            foreach (Assembly assembly in Functions.GetAllUserPlugins())
+            {
+                if (args.Name.ToLower().Contains(assembly.GetName().Name.ToLower()))
+                {
+                    return assembly;
+                }
+                AppDomain.CurrentDomain.AssemblyResolve += new ResolveEventHandler(LSPDFRResolveEventHandler);
+            }
+            return null;
+        }
+
+        public static bool IsLSPDFRPluginRunning(string Plugin, Version minversion = null)
+        {
+            foreach (Assembly assembly in Functions.GetAllUserPlugins())
+            {
+                AssemblyName an = assembly.GetName();
+                if (an.Name.ToLower() == Plugin.ToLower())
+                {
+                    if (minversion == null || an.Version.CompareTo(minversion) >= 0)
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
     }
 

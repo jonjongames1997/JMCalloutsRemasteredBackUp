@@ -32,6 +32,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered [LOG]: Prank Call callout has been accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prank Call", "~b~Dispatch~w~: Suspect spotted. Respond ~r~Code 2~w~.");
 
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -74,18 +75,13 @@ namespace JMCalloutsRemastered.Callouts
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to talk to the suspect.", 5000);
-                }
-
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
 
                     if(counter == 1)
                     {
+                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1f);
                         Game.DisplaySubtitle("~b~You~w~: Excuse me, " + malefemale + ". Did you call 9-1-1?");
                     }
                     if(counter == 2)
@@ -121,7 +117,10 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 9)
                     {
                         Game.DisplaySubtitle("Conversation Ended. Deal with the situation as you see fit.");
-                        suspect.Tasks.Cower(900);
+                        suspect.Armor = 1500;
+                        suspect.Inventory.GiveNewWeapon("WEAPON_PISTOL", 9999, true);
+                        suspect.Tasks.FightAgainst(MainPlayer);
+                        MainPlayer.Armor = 1800;
                     }
                 }
             }

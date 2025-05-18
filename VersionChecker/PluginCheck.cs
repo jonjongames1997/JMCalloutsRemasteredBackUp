@@ -47,7 +47,6 @@ namespace JMCalloutsRemastered.VersionChecker
             Game.Console.Print();
             Game.Console.Print("==================================================== JM Callouts Remastered ============================================");
             Game.Console.Print();
-            LoggingManager.Logging("JMCallouts [LOG]: Failed to check for an update! Please make sure you are connected to the internet or try to reload the plugin.");
         }
 
         private static void NotifyUpdateAvailable(string curVersion, string newVersion)
@@ -63,13 +62,11 @@ namespace JMCalloutsRemastered.VersionChecker
             Game.Console.Print();
             Game.Console.Print("===================================================== JM Callouts Remastered ===========================================");
             Game.Console.Print();
-            LoggingManager.Logging("JMCallouts [LOG]: A new version of JM Callouts Remastered is available to download! Update to latest build! v5.0.18.2 or lower is NOT SUPPORTED due to LSPDFR API Changes.");
         }
 
         private static void NotifyLatestVersion()
         {
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~o~JM Callouts Notification~w~" ,"~w~Detected the ~g~latest~w~ build of ~o~JM Callouts Remastered~w~! Thank you for downloading! :-)");
-            LoggingManager.Logging("JMCallouts [LOG]: Detected the latest build of JM Callouts Remastered! Thank you for downloading! :-)");
         }
     }
 }

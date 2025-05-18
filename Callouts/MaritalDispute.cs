@@ -45,26 +45,20 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Marital Dispute callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~Dispatch: ~w~Victim has been spotted. Respond ~r~Code 2~w~.");
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.EndCall + "~w~ at anytime to end the callout");
-            }
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
-            victim = new Ped(malePedList[new Random().Next((int)malePedList.Length)], spawnpoint, vicHeading1)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            victim = new Ped(malePedList[new Random().Next((int)malePedList.Length)], spawnpoint, vicHeading1);
+
+            victim.IsPersistent = true;
+            victim.BlockPermanentEvents = true;
+
             victim.IsValid();
 
-            victim2 = new Ped(femalePedList[new Random().Next((int)femalePedList.Length)], spawnpoint2, vicHeading2)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            victim2 = new Ped(femalePedList[new Random().Next((int)femalePedList.Length)], spawnpoint2, vicHeading2);
+            victim2.IsPersistent = true;
+            victim2.BlockPermanentEvents = true;
             victim2.IsValid();
 
             blip1 = victim.AttachBlip();
@@ -103,80 +97,94 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
-            if(MainPlayer.DistanceTo(victim) <= 10f)
+            if (MainPlayer.DistanceTo(victim) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
+                try
                 {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~Victim~w~.", 5000);
+                    if (Game.IsKeyDown(Settings.Dialog))
+                    {
+                        counter++;
+
+                        if (counter == 1)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: Hello, what's seems to be the issue?");
+                        }
+                        if (counter == 2)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
+                            Game.DisplaySubtitle("~y~Victim~w~: The wife and I were arguing about how I keep coming home late drunk and shit. I told her that I'm having a boys night out.");
+                        }
+                        if (counter == 3)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~You~w~: Ok. Go on.");
+                        }
+                        if (counter == 4)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
+                            Game.DisplaySubtitle("~y~Victim~w~: Then she grabbed her chancla and threw punches at me. I got a few bruises here and there but I'm fine.");
+                        }
+                        if (counter == 5)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~You~w~: Would you like to press charges against her?");
+                        }
+                        if (counter == 6)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
+                            Game.DisplaySubtitle("~y~Vicim~w~: HELL YEAH! That woman is psycho crazy.");
+                        }
+                        if (counter == 7)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~You~w~: Ok, I will take it from here. Stay stay tight and we'll go from here.");
+                        }
+                        if (counter == 8)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
+                            Game.DisplaySubtitle("~y~Victim~w~: Ok. No worries, " + Settings.Rank + ".");
+                        }
+                        if (counter == 9)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("Convo ended. Deal with the situation you may see fit.");
+                        }
+                        if (counter == 10)
+                        {
+                            victim2.Inventory.GiveNewWeapon("WEAPON_GUSENBERG", 9999, true);
+                            victim2.Tasks.FightAgainst(victim);
+                            victim2.Armor = 1000;
+                            victim.Tasks.Cower(5000);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Game.LogTrivial("[LOG]: JM Callouts Remastered - Marital Dispute callout error: " + ex.Message);
+                    Game.LogTrivial("[LOG]: JM Callouts Remastered - Marital Dispute callout error: " + ex.StackTrace);
+                    LoggingManager.Log("[LOG]: JM Callouts Remastered - Marital Dispute callout error: " + ex.Message);
+                    LoggingManager.Log("[LOG]: JM Callouts Remastered - Marital Dispute callout error: " + ex.StackTrace);
                 }
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
                 {
-                    counter++;
+                    bool missionMessages = Settings.MissionMessages;
+                    if (missionMessages == true)
+                    {
+                        BigMessageThread bigMessage = new BigMessageThread();
+                        bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    }
+                    else
+                    {
+                        missionMessages = false;
+                        return;
+                    }
 
-                    if(counter == 1)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Hello, what's seems to be the issue?");
-                    }
-                    if(counter == 2)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
-                        Game.DisplaySubtitle("~y~Victim~w~: The wife and I were arguing about how I keep coming home late drunk and shit. I told her that I'm having a boys night out.");
-                    }
-                    if(counter == 3)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Ok. Go on.");
-                    }
-                    if(counter == 4)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
-                        Game.DisplaySubtitle("~y~Victim~w~: Then she grabbed her chancla and threw punches at me. I got a few bruises here and there but I'm fine.");
-                    }
-                    if(counter == 5)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Would you like to press charges against her?");
-                    }
-                    if(counter == 6)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
-                        Game.DisplaySubtitle("~y~Vicim~w~: HELL YEAH! That woman is psycho crazy.");
-                    }
-                    if(counter == 7)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Ok, I will take it from here. Stay stay tight and we'll go from here.");
-                    }
-                    if(counter == 8)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
-                        Game.DisplaySubtitle("~y~Victim~w~: Ok. No worries, " + Settings.Rank + ".");
-                    }
-                    if(counter == 9)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("Convo ended. Deal with the situation you may see fit.");
-                    }
-                    if(counter == 10)
-                    {
-                        victim2.Inventory.GiveNewWeapon("WEAPON_GUSENBERG", 9999, true);
-                        victim2.Tasks.FightAgainst(victim);
-                        victim2.Armor = 1000;
-                        victim.Tasks.Cower(5000);
-                    }
+                    End();
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
-            {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-                End();
-            }
-
-            base.Process();
+               base.Process();
         }
 
         public override void End()
@@ -188,9 +196,18 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            BigMessageThread bigMessage = new BigMessageThread();
+            bool missionMessages = Settings.MissionMessages;
+            if(missionMessages == true)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "You have resolved the situation.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "You have resolved the situation.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                missionMessages = false;
+                return;
+            }
 
             base.End();
 

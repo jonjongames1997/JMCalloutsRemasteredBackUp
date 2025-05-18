@@ -5,16 +5,42 @@ namespace JMCalloutsRemastered.Stuff
 {
     internal static class LoggingManager
     {
-        private const string loggingPrefix = "JMCalloutsRemastered";
+        private const string LoggingPrefix = "JMCalloutsRemastered";
 
-        internal static void Logging(string message)
+        internal enum LogLevel
         {
-            if(Globals.theApplication.debugLogging)
-            {
-                Game.LogTrivial($"{loggingPrefix}: {message}");
-            }
+            Debug,
+            Info,
+            Warning,
+            Error
+        }
 
-            Game.LogTrivial($"{loggingPrefix}: {message}");
+        internal static void Log(string message, LogLevel level = LogLevel.Info)
+        {
+            string logMessage = $"{LoggingPrefix} [{level}]: {message}";
+
+            // Log based on level
+            switch (level)
+            {
+                case LogLevel.Debug:
+                    if (Globals.theApplication.debugLogging)
+                    {
+                        Game.LogTrivial(logMessage);
+                    }
+                    break;
+
+                case LogLevel.Info:
+                    Game.LogTrivial(logMessage);
+                    break;
+
+                case LogLevel.Warning:
+                    Game.LogTrivial(logMessage);
+                    break;
+
+                case LogLevel.Error:
+                    Game.LogTrivial(logMessage);
+                    break;
+            }
         }
     }
 }

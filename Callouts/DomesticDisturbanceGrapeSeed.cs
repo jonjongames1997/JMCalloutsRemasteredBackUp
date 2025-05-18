@@ -39,6 +39,8 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Domestic Disturbance - Grapeseed callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance - Grapeseed", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_DomesticDisturbance_Grapeseed_Callout_Audio_2");
 
             victim = new Ped(spawnPoint, heading)
@@ -89,56 +91,70 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(victim) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~Victim~w~.", 5000);
-                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
-
-                    if (counter == 1)
+                    try
                     {
-                        victim.Face(MainPlayer);
-                        Game.DisplaySubtitle("~b~You~w~: Blaine County Sheriff's Office. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing.");
+                        if (counter == 1)
+                        {
+                            victim.Face(MainPlayer);
+                            Game.DisplaySubtitle("~b~You~w~: Blaine County Sheriff's Office. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing.");
+                        }
+                        if (counter == 2)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~o~Victim~w~: Hello, Officer. I am doing fine.... well, kinda. We are having an argument over headphones and earbuds. My buddy claims that over the head headphones is different from headphones. I told my buddy is stil headphones. I do apologize for you being called out.");
+                        }
+                        if (counter == 3)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~You~w~: Is that why I was being called out here over headphones and earbuds?");
+                        }
+                        if (counter == 4)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: I'll solve this argument right now. Headphones is headphones. The over the ear headphones is considered headphones. Earbuds is earbuds. I swear y'all Gen Z's are being idiotic.");
+                        }
+                        if (counter == 5)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: But I will talk to your buddy and tell them what I said.");
+                        }
+                        if (counter == 6)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~o~Victim~w~: I'm not a Gen Z, officer, my buddy is. But ok officer.");
+                        }
+                        if (counter == 7)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("Conversation Ended. Talk to the ~r~Suspect~w~. Roleplay it out.");
+                        }
                     }
-                    if (counter == 2)
+                    catch (Exception ex)
                     {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~o~Victim~w~: Hello, Officer. I am doing fine.... well, kinda. We are having an argument over headphones and earbuds. My buddy claims that over the head headphones is different from headphones. I told my buddy is stil headphones. I do apologize for you being called out.");
-                    }
-                    if (counter == 3)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Is that why I was being called out here over headphones and earbuds?");
-                    }
-                    if (counter == 4)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: I'll solve this argument right now. Headphones is headphones. The over the ear headphones is considered headphones. Earbuds is earbuds. I swear y'all Gen Z's are being idiotic.");
-                    }
-                    if (counter == 5)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: But I will talk to your buddy and tell them what I said.");
-                    }
-                    if (counter == 6)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~o~Victim~w~: I'm not a Gen Z, officer, my buddy is. But ok officer.");
-                    }
-                    if (counter == 7)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("Conversation Ended. Talk to the ~r~Suspect~w~. Roleplay it out.");
+                        Game.LogTrivial("[LOG]: JM Callouts Remastered - Domestic Disturbance - Grapeseed: " + ex.Message);
+                        Game.LogTrivial("[LOG]: JM Callouts Remastered - Domestic Disturbance - Grapeseed: " + ex.StackTrace);
+                        LoggingManager.Log("[LOG]: JM Callouts Remastered - Domestic Disturbance - Grapeseed: " + ex.Message);
+                        LoggingManager.Log("[LOG]: JM Callouts Remastered - Domestic Disturbance - Grapeseed: " + ex.StackTrace);
                     }
                 }
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                bool missionMessages = Settings.MissionMessages;
+                if (missionMessages == true)
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                }
+                else
+                {
+                    missionMessages = false;
+                    return;
+                }
+
                 End();
             }
 
@@ -154,11 +170,18 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
 
+            bool missionMessages = Settings.MissionMessages;
+            if (missionMessages == true)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
 
-            BigMessageThread bigMessage = new BigMessageThread();
-
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "You have resolved the situation.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "You have resolved the situation.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                missionMessages = false;
+                return;
+            }
 
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Domestic Disturbance - Grapeseed is Code 4!");
         }

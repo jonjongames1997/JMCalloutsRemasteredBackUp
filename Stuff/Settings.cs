@@ -59,17 +59,18 @@ namespace JMCalloutsRemastered
         internal static bool OfficerInvolvedShooting = true;
         internal static bool TrespassingOnCasinoTrack = true;
         internal static bool HelpMessages = true;
+        internal static bool MissionMessages = true;
         internal static Keys EndCall = Keys.End;
         internal static Keys Dialog = Keys.Y;
         internal static string AIOfficerName = "Officer McJackelson"; // Change this to your desired AI offiicer name //
         internal static string Rank = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
         internal static string Language = "English"; // Change this to your desired language. Default: English //
-        internal static string OfficerPlayerName = "Officer ChickenSoup"; // Change this to your desired offiicer name //
+        internal static string OfficerPlayerName = "ChickenSoup"; // Change this to your desired offiicer name //
 
         internal static void LoadSettings()
         {
             Game.Console.Print("[LOG]: Loading config file from JM Callouts Remastered.");
-            var ini = new InitializationFile("/Plugins/LSPDFR/JMCalloutsRemastered/JMCalloutsRemastered.ini");
+            var ini = new InitializationFile("Plugins/LSPDFR/JMCalloutsRemastered/JMCalloutsRemastered.ini");
             ini.Create();
             Game.LogTrivial("Initializing Config for JMCalloutsRemastered....");
 
@@ -121,6 +122,7 @@ namespace JMCalloutsRemastered
             Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", true);
             Settings.TrespassingOnCasinoTrack = ini.ReadBoolean("Callouts", "TrespassingOnCasinoTrack", true);
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true);
+            Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", true);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
             AIOfficerName = ini.ReadString("Callouts", "AIOfficerName", AIOfficerName);
@@ -180,6 +182,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "SupervisorRequested", SupervisorRequested);
             ini.Write("Callouts", "TrespassingOnCasinoTrack", TrespassingOnCasinoTrack);
             ini.Write("Settings", "HelpMessages", HelpMessages);
+            ini.Write("Settings", "MissionMessages", MissionMessages);
             ini.Write("Keys", "EndCall", EndCall);
             ini.Write("Keys", "Dialog", Dialog);
             ini.Write("Settings", "AIOfficerName", AIOfficerName);
@@ -190,6 +193,6 @@ namespace JMCalloutsRemastered
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
 
-        public static readonly string PluginVersion = "5.0.20.0";
+        public static readonly string PluginVersion = "5.0.22.3";
     }
 }

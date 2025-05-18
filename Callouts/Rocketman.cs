@@ -34,6 +34,8 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered Log: Rocketman callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Rocketman", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 3~w~.");
 
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Here_Comes_Rocketman");
 
@@ -74,17 +76,6 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with suspect.", 5000);
-                }
-                else
-                {
-                    helpMessages = false;
-                    LoggingManager.Logging("Help messages are disabled in the JMCalloutsRemastered config");
-                    return;
-                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
@@ -93,7 +84,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            suspect.Face(MainPlayer);
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1f);
                             Game.DisplaySubtitle("~b~You~w~: POLICE! Drop the weapon or you'll be fucking shot!");
                         }
                         if (counter == 2)
@@ -141,13 +132,13 @@ namespace JMCalloutsRemastered.Callouts
                             suspect.Tasks.FightAgainst(MainPlayer);
                             suspect.Inventory.GiveNewWeapon(wepList[new Random().Next((int)wepList.Length)], 500, true);
                             suspect.KeepTasks = true;
-                            suspect.Armor = 1000;
+                            suspect.Armor = 1500;
                         }
                     }
                     catch (Exception ex)
                     {
-                        LoggingManager.Logging("JMCallouts [LOG]: Error located in Rocketman callout: " + ex.Message);
                         Game.LogTrivial("JM Callouts [LOG]: Error located in Rocketman callout: " + ex.StackTrace);
+                        Game.LogTrivial("JM Callouts [LOG]: Error located in Rocketman callout: " + ex.Message);
                     }
                 }
             }

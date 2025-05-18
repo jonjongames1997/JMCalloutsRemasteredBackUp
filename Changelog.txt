@@ -1,5 +1,48 @@
 ﻿Changelog:
 
+[May 20, 2025] 
+
+V5.0.22.3 [HotFix 2]:
+
+- Fixed an issue where the "Marital Dispute" callout will crash from a Rage.Ped is invalid error.
+- other misc fixes that I forgot to mention in the last update.
+- Added a new option in the config to disable/enable mission messages for all callouts (By request by a user on my Discord)
+- Added 4 new locations for "Homeless Person" callout
+- Added 4 new locations for "Public Disturbance" callout
+- Added 1 new location for "911 Hnagup" callout
+- Added 4 new locations for "Abandoned Car on Railroad Tracks" callout
+- Added Support for Sparky's Updated LSPDFR+, Arrest Manager, and Traffic Policer mods.
+- Stop The Ped will now be a conflict due to using Sparky's updated Albo mods.
+
+Stop The Ped must be removed and use the updated Albo mods from Sparky.
+
+[May 8, 2025] 
+
+v5.0.21.2 [Hotfix]:
+
+- Fixed a typo in the console command. (I didn't notice it until I went to record a showcase video for the commands)
+- Fixed a typo in the help notification when the plugin loads on initialization.
+- Added a temporary fix for all help notifications when the plugin loads on initialization. (This is a temporary fix until I can find a better solution to the problem for all callouts.).
+- Minor adjustments to certain callouts
+
+[May 6, 2025]
+
+v5.0.20.1:
+
+- Fixed a bug in "Trespassing On Casino Track" callout that was throwing an Rage.ISpatial error.
+- Modified the console commands [EndCallout and ReloadJMCalloutsRemasteredConfig] for better understanding.
+- Minor adjustments to First Amendment Auditor callout.
+- Minor adjustments to additional callouts.
+- Bug fixes
+- Added the missing callout audio for "Trespassing On Casino Track" callout.
+
+To use the console commands: 
+
+Open your Rage Console then type 'endcurrentjmcalloutscallout' then tab then enter to end the current callout from
+JMCallouts Remastered
+
+If you want to reload the config, type in reloadJMCalloutsRemasteredConfig then tab then enter to reload the config.
+
 [April 15, 2025]
 
 v5.0.20.0:

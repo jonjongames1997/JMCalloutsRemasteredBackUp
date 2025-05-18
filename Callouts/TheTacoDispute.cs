@@ -37,6 +37,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: The Taco Dispute callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~The Taco Dispute", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -75,17 +76,6 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages)
-            {
-                Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with ~r~suspect~w~. ~y~Approach with caution~w~.");
-            }
-            else
-            {
-                helpMessages = false;
-                LoggingManager.Logging("Help messages are disabled in the settings.");
-                return;
-            }
 
             if (Game.IsKeyDown(Settings.Dialog))
             {
@@ -177,7 +167,6 @@ namespace JMCalloutsRemastered.Callouts
                 catch (Exception ex)
                 {
                     Game.LogTrivial("[JM Callouts Remastered Log]: Exception in The Taco Dispute callout: " + ex.Message);
-                    LoggingManager.Logging("Exception in The Taco Dispute callout: " + ex.Message);
                 }
 
                 if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))

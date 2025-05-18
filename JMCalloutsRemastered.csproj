@@ -93,6 +93,12 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Albo1125.Common">
+      <HintPath>..\..\..\OneDrive\Documentos\references\Albo1125.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Arrest Manager">
+      <HintPath>..\..\..\OneDrive\Documentos\references\Arrest Manager.dll</HintPath>
+    </Reference>
     <Reference Include="CalloutInterfaceAPI, Version=1.0.3.0, Culture=neutral, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\OneDrive\Documentos\references\CalloutInterfaceAPI.dll</HintPath>
@@ -106,6 +112,9 @@
     <Reference Include="LSPD First Response, Version=0.4.8943.27879, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\OneDrive\Documentos\references\LSPD First Response.dll</HintPath>
+    </Reference>
+    <Reference Include="LSPDFR+">
+      <HintPath>..\..\..\OneDrive\Documentos\references\LSPDFR+.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Win32.Registry, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Win32.Registry.5.0.0\lib\net461\Microsoft.Win32.Registry.dll</HintPath>
@@ -149,10 +158,6 @@
     <Reference Include="ScriptHookVDotNet3, Version=3.6.0.0, Culture=neutral, processorArchitecture=AMD64">
       <HintPath>packages\ScriptHookVDotNet3.3.6.0\lib\net48\ScriptHookVDotNet3.dll</HintPath>
     </Reference>
-    <Reference Include="StopThePed, Version=4.9.5.2, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\OneDrive\Documentos\references\StopThePed.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
@@ -166,6 +171,9 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
+    <Reference Include="Traffic Policer">
+      <HintPath>..\..\..\OneDrive\Documentos\references\Traffic Policer.dll</HintPath>
+    </Reference>
     <Reference Include="UltimateBackup">
       <HintPath>..\..\..\OneDrive\Documentos\references\UltimateBackup.dll</HintPath>
     </Reference>
@@ -235,6 +243,7 @@
     <Compile Include="Stuff\Vector3Extension.cs" />
     <Compile Include="Utilities\ConsoleCommand.cs" />
     <Compile Include="Utilities\Globals.cs" />
+    <Compile Include="Utilities\TrafficPolicerFunctions.cs" />
     <Compile Include="Utilities\VehicleColor.cs" />
     <Compile Include="Utilities\VehicleExtensions.cs" />
     <Compile Include="VersionChecker\PluginCheck.cs" />

@@ -38,7 +38,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
             Game.LogTrivial("JM Callouts Remastered Log: First Amendment Auditor callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
@@ -106,61 +106,70 @@ namespace JMCalloutsRemastered.Callouts
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
-
-                    if(counter == 1)
+                    try
                     {
-                        suspect.Face(MainPlayer);
-                        Game.DisplaySubtitle("~b~You~w~: Hello, there " + malefemale + ". What seems to be the issue?");
+                        if (counter == 1)
+                        {
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
+                            Game.DisplaySubtitle("~b~You~w~: Hello, there " + malefemale + ". What seems to be the issue?");
+                        }
+                        if (counter == 2)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: This security officer is not letting me film. I have the right of ~y~'Freedom of the Press'~w~ to film anywhere I want.");
+                        }
+                        if (counter == 3)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: You know you are on federal government property, right?");
+                        }
+                        if (counter == 4)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Yeah, so what? I have the right to film. It's called 'Freedom Of The Press', you dumb fuck.");
+                        }
+                        if (counter == 5)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: Ok, " + malefemale + ", I'm not gonna argue with you on this subject. Sit tight here and I'll talk to security and get there side.");
+                        }
+                        if (counter == 6)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Fine!!!");
+                        }
+                        if (counter == 7)
+                        {
+                            Game.DisplaySubtitle("Go talk to ~g~Security~w~ then talk to the suspect again. RP it out.");
+                        }
+                        if (counter == 8)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: Okay, " + malefemale + ", The security officer wants you to leave the premises now.");
+                        }
+                        if (counter == 9)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Are you fucking serious????");
+                        }
+                        if (counter == 10)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: Leave now or you'll be in cuffs and charged with refusing to leave. Your choice, " + malefemale + ".");
+                        }
+                        if (counter == 11)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: I'm not leaving.");
+                        }
+                        if (counter == 12)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: You're under arrest " + malefemale + ".");
+                        }
+                        if (counter == 13)
+                        {
+                            suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
+                            suspect.Tasks.ReactAndFlee(suspect);
+                            Game.DisplaySubtitle("Conversation Ended! Arrest the suspect, Officer.", 5000);
+                        }
                     }
-                    if(counter == 2)
+                    catch (Exception ex)
                     {
-                        Game.DisplaySubtitle("~y~Suspect~w~: This security officer is not letting me film. I have the right of ~y~'Freedom of the Press'~w~ to film anywhere I want.");
-                    }
-                    if(counter == 3)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: You know you are on federal government property, right?");
-                    }
-                    if(counter == 4)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Yeah, so what? I have the right to film. It's called 'Freedom Of The Press', you dumb fuck.");
-                    }
-                    if(counter == 5)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Ok, " + malefemale + ", I'm not gonna argue with you on this subject. Sit tight here and I'll talk to security and get there side.");
-                    }
-                    if(counter == 6)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Fine!!!");
-                    }
-                    if(counter == 7)
-                    {
-                        Game.DisplaySubtitle("Go talk to ~g~Security~w~ then talk to the suspect again. RP it out.");
-                    }
-                    if(counter == 8)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Okay, " + malefemale + ", The security officer wants you to leave the premises now.");
-                    }
-                    if(counter == 9)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Are you fucking serious????");
-                    }
-                    if(counter == 10)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Leave now or you'll be in cuffs and charged with refusing to leave. Your choice, " + malefemale + ".");
-                    }
-                    if(counter == 11)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: I'm not leaving.");
-                    }
-                    if(counter == 12)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: You're under arrest " + malefemale + ".");
-                    }
-                    if(counter == 13)
-                    {
-                        suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
-                        suspect.Tasks.ReactAndFlee(suspect);
-                        Game.DisplaySubtitle("Conversation Ended! Arrest the suspect, Officer.", 5000);
+                        Game.LogTrivial("JM Callouts Remastered Log: Error found: " + ex.Message);
+                        Game.LogTrivial("JM Callouts Remastered Log: Error found: " + ex.StackTrace);
+                        LoggingManager.Log("JM Callouts Remastered Log: Error found: " + ex.Message);
+                        LoggingManager.Log("JM Callouts Remastered Log: Error found: " + ex.StackTrace);
                     }
                 }
             }
@@ -168,8 +177,18 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                bool missionMessages = Settings.MissionMessages;
+                if (missionMessages == true)
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                }
+                else
+                {
+                    missionMessages = false;
+                    return;
+                }
+
                 End();
             }
 
@@ -185,9 +204,18 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            BigMessageThread bigMessage = new BigMessageThread();
+            bool missionMessages = Settings.MissionMessages;
+            if (missionMessages == true)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "First Amendment Auditor is under control.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4", "First Amendment Auditor is under control.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                missionMessages = false;
+                return;
+            }
 
             Game.LogTrivial("[LOG]: JM Callouts Remastered - First Amendment Auditor is Code 4!");
 

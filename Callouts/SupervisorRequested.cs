@@ -46,6 +46,8 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JMCallouts [LOG]: Supervisor Requested callout has been accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~Dispatch: ~w~The officier has been spotted. Respond ~r~Code 2~w~.");
 
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
             suspect = new Ped(spawnpoint, susheading);
@@ -58,6 +60,19 @@ namespace JMCalloutsRemastered.Callouts
             copVehicle = new Vehicle(emergencyVehicleList[new Random().Next((int)emergencyVehicleList.Length)], spawnpoint3, 0f);
             copVehicle.IsPersistent = true;
             copVehicle.IsValid();
+
+            // Ensure the cop vehicle exists and is valid
+            if (copVehicle != null && copVehicle.IsValid())
+            {
+                // Turn on emergency lights
+                copVehicle.IsSirenOn = true; // Activates the siren and emergency lights
+                copVehicle.IsSirenSilent = true; // Keeps the siren silent while lights are active (optional)
+            }
+            else
+            {
+                Game.LogTrivial("copVehicle is null or invalid. Cannot enable emergency lights.");
+                LoggingManager.Log("copVehicle is null or invalid. Cannot enable emergency lights.");
+            }
 
             cop1 = new Ped(copPedList[new Random().Next((int)copPedList.Length)], spawnpoint2, copheading);
             cop1.IsPersistent = true;
@@ -101,17 +116,6 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (MainPlayer.DistanceTo(cop1) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~b~Officer~w~.", 5000);
-                }
-                else
-                {
-                    helpMessages = false;
-                    LoggingManager.Logging("Help messages are disabled in the config file.");
-                    return;
-                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
@@ -151,8 +155,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     catch (Exception ex)
                     {
-                        Game.LogTrivial("JMCallouts [LOG]: Exception in Supervisor Requested callout: " + ex.Message);
-                        LoggingManager.Logging("Exception in Supervisor Requested callout: " + ex.Message);
+                        Game.LogTrivial("JMCallouts [LOG]: Exception in Supervisor Requested callout: " + ex.Message);;
                     }
                 }
 

@@ -36,6 +36,8 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Prostitution", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
             Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered Warning", "Illegal Prostitution Warning", "Some players may find this callout Disturbing/offensive. Player Discretion is advised.");
 
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
             Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 0f);
@@ -73,17 +75,6 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + " ~w~ to talk to Suspect. ~y~Approach with caution.", 5000);
-                }
-                else
-                {
-                    helpMessages = false;
-                    LoggingManager.Logging("Help Messages Disabled");
-                    return;
-                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
@@ -159,8 +150,6 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         Game.LogTrivial("Error: " + ex.Message);
                         Game.LogTrivial("Stack Trace: " + ex.StackTrace);
-                        LoggingManager.Logging("JMCallouts [Error]: " + ex.Message);
-                        LoggingManager.Logging("JMCallouts [Stack Trace]: " + ex.StackTrace);
                     }
                 }
             }

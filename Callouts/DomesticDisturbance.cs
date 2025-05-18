@@ -42,6 +42,8 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Domestic Disturbance callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
             victim = new Ped(spawnPoint, heading)
@@ -93,62 +95,77 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(victim) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~r~Victim~w~.", 5000);
-                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
-
-                    if(counter == 1)
+                    try
                     {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, 5000);
-                        Game.DisplaySubtitle("~b~You~w~: It's the Police. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing about something.");
+                        if (counter == 1)
+                        {
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1);
+                            Game.DisplaySubtitle("~b~You~w~: It's the Police. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing about something.");
+                        }
+                        if (counter == 2)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~o~Victim~w~: Hello, Officer. I am doing fine.... well, kinda. We are having an argument over headphones and earbuds. My buddy claims that over the head headphones is different from headphones. I told my buddy is stil headphones. I do apologize for you being called out.");
+                        }
+                        if (counter == 3)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~You~w~: Is that why I was being called out here over headphones and earbuds?");
+                        }
+                        if (counter == 4)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: I'll solve this argument right now. Headphones is headphones. The over the ear headphones is considered headphones. Earbuds is earbuds. I swear y'all Gen Z's are being idiotic.");
+                        }
+                        if (counter == 5)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: But I will talk to your buddy and tell them what I said.");
+                        }
+                        if (counter == 6)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~o~Victim~w~: I'm not a Gen Z, officer, my buddy is. But ok officer.");
+                        }
+                        if (counter == 7)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("Conversation Ended. Talk to the ~r~Suspect~w~. Roleplay it out.");
+                        }
+                        if (counter == 8)
+                        {
+                            suspect.Tasks.FightAgainst(MainPlayer);
+                            suspect.Inventory.GiveNewWeapon(weaponList[new Random().Next((int)weaponList.Length)], 9999, true);
+                            suspect.Armor = 500;
+                        }
                     }
-                    if(counter == 2)
+                    catch (Exception ex)
                     {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~o~Victim~w~: Hello, Officer. I am doing fine.... well, kinda. We are having an argument over headphones and earbuds. My buddy claims that over the head headphones is different from headphones. I told my buddy is stil headphones. I do apologize for you being called out.");
-                    }
-                    if(counter == 3)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle",  1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Is that why I was being called out here over headphones and earbuds?");
-                    }
-                    if(counter == 4)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: I'll solve this argument right now. Headphones is headphones. The over the ear headphones is considered headphones. Earbuds is earbuds. I swear y'all Gen Z's are being idiotic.");
-                    }
-                    if(counter == 5)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: But I will talk to your buddy and tell them what I said.");
-                    }
-                    if(counter == 6)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~o~Victim~w~: I'm not a Gen Z, officer, my buddy is. But ok officer.");
-                    }
-                    if(counter == 7)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("Conversation Ended. Talk to the ~r~Suspect~w~. Roleplay it out.");
-                    }
-                    if(counter == 8)
-                    {
-                        suspect.Tasks.FightAgainst(MainPlayer);
-                        suspect.Inventory.GiveNewWeapon(weaponList[new Random().Next((int)weaponList.Length)], 9999, true);
-                        suspect.Armor = 500;
+                        Game.LogTrivial("[JM Callouts Remastered Log]: Exception in Domestic Disturbance callout: " + ex.Message);
+                        Game.LogTrivial("[JM Callouts Remastered Log]: Exception in Domestic Disturbance callout: " + ex.StackTrace);
+                        LoggingManager.Log("[JM Callouts Remastered Log]: Exception in Domestic Disturbance callout: " + ex.Message);
+                        LoggingManager.Log("[JM Callouts Remastered Log]: Exception in Domestic Disturbance callout: " + ex.StackTrace);
                     }
                 }
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+
+                bool missionMessages = Settings.MissionMessages;
+                if (missionMessages == true)
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                }
+                else
+                {
+                    missionMessages = false;
+                    return;
+                }
+
                 End();
             }
         }

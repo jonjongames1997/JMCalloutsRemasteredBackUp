@@ -37,6 +37,10 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Casino Track Callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Trespassing On Casino Track", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+
+
+
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_2_Response_Audio");
 
             suspect = new Ped(spawnPoint);
@@ -72,24 +76,11 @@ namespace JMCalloutsRemastered.Callouts
         {
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~~w~ to talk to Suspect. ~y~Approach with caution~w~.");
-                    LoggingManager.Logging("JMCallouts [LOG]: Help messages are enabled in the settings.");
-                }
-                else
-                {
-                    helpMessages = false;
-                    LoggingManager.Logging("JMCallouts [LOG]: Help messages are disabled in the settings.");
-                    return;
-                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
-                    try 
-                    {
+
                         if (counter == 1)
                         {
                             NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
@@ -159,15 +150,7 @@ namespace JMCalloutsRemastered.Callouts
                             Game.DisplaySubtitle("Conversation Ended!");
                             suspect.Tasks.Wander();
                         }
-                        LoggingManager.Logging("JMCallouts [LOG]: Dialog conversation");
-                    }
-                    catch (Exception ex)
-                    {
-                        LoggingManager.Logging("[JM Callouts Remastered Log]: Exception: " + ex.Message);
-                        LoggingManager.Logging("[JM Callouts Remastered Log]: Exception: " + ex.StackTrace);
-                        Game.LogTrivial("[JM Callouts Remastered Log]: Exception: " + ex.Message);
-                        Game.LogTrivial("[JM Callouts Remastered Log]: Exception: " + ex.StackTrace);
-                    }
+
                 }
 
                 if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
@@ -189,7 +172,6 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Casino Track Callout ended!");
 
-            LoggingManager.Logging("Trespassing On Casino Track Callout ended!");
 
             base.End();
         }

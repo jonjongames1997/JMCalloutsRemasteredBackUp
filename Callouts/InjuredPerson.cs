@@ -44,6 +44,8 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured Person", "~b~Dispatch~w~: Victim and Suspect has been spotted. Respond Code 2.");
 
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Injured_Person_Audio_2");
 
             victim = new Ped(spawnpoint, vicHeading);
@@ -106,19 +108,6 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if(helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to interact with the ~r~suspect~w~.", 5000);
-                }
-                else
-                {
-                    helpMessages = false;
-                    LoggingManager.Logging("Help messages are disabled in the settings.");
-                    return;
-                }
-
-
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
@@ -132,6 +121,7 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 2)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_bum_standing@drunk@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: I was driving to Jon Boy's Towing Services to apply for a job. (1/2)");
                         }
                         if (counter == 3)
@@ -144,7 +134,7 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 5)
                         {
-                            Game.DisplaySubtitle("~y~Suspect~w~: Ok.");
+                            Game.DisplaySubtitle("~y~Suspect~w~: Ok, offiker.....offipisser....i mean....officer.");
                         }
                         if (counter == 6)
                         {
@@ -153,8 +143,8 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     catch (Exception ex)
                     {
-                        LoggingManager.Logging("Error: " + ex.Message);
-                        LoggingManager.Logging("Error: " + ex.StackTrace);
+                        Game.LogTrivial("JM Callouts Remastered [LOG]: Exception in Injured Person callout: " + ex.Message);
+                        Game.LogTrivial("JM Callouts Remastered [LOG]: Exception in Injured Person callout: " + ex.StackTrace);
                     }
                 }
             }

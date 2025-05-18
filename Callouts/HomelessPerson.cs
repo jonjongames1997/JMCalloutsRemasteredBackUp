@@ -41,6 +41,8 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Homeless Person Loitering callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person Loitering", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
             suspect = new Ped(spawnpoint)
@@ -80,55 +82,67 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to speak with the ~r~suspect~w~.", 5000);
-                }
 
                 if(Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
-
-                    if(counter == 1)
+                    try
                     {
-                        Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", Come talk to me for a minute.");
+                        if (counter == 1)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", Come talk to me for a minute.");
+                        }
+                        if (counter == 2)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Why? I didn't do anything illegal.");
+                        }
+                        if (counter == 3)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: We have gotten reports of you loitering. You know it's against the law to loiter, right?");
+                        }
+                        if (counter == 4)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Not that I'm aware of, Officer.");
+                        }
+                        if (counter == 5)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: Well, it is the law and can lead to a citation and/or an arrest.");
+                        }
+                        if (counter == 6)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: I call bullshit on that. *spits on you*");
+                        }
+                        if (counter == 7)
+                        {
+                            Game.DisplaySubtitle("~b~You~: Dispatch, suspect is on foot. He's fleeing from me. Show me in pursuit of that suspect.");
+                            suspect.Tasks.ReactAndFlee(suspect);
+                            LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, suspect);
+                            LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
+                            isPursuitCreated = true;
+                        }
                     }
-                    if(counter == 2)
+                    catch (Exception ex)
                     {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Why? I didn't do anything illegal.");
-                    }
-                    if(counter == 3)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: We have gotten reports of you loitering. You know it's against the law to loiter, right?");
-                    }
-                    if(counter == 4)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Not that I'm aware of, Officer.");
-                    }
-                    if(counter == 5)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Well, it is the law and can lead to a citation and/or an arrest.");
-                    }
-                    if(counter == 6)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: I call bullshit on that. *spits on you*");
-                    }
-                    if(counter == 7)
-                    {
-                        Game.DisplaySubtitle("~b~You~: Dispatch, suspect is on foot. He's fleeing from me. Show me in pursuit of that suspect.");
-                        suspect.Tasks.ReactAndFlee(suspect);
-                        LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, suspect);
-                        LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
-                        isPursuitCreated = true;
+                        Game.LogTrivial("[JM Callouts Remastered Log]: Exception in Homeless Person callout: " + ex.Message);
+                        Game.LogTrivial("[JM Callouts Remastered Log]: Exception in Homeless Person callout: " + ex.StackTrace);
                     }
                 }
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                bool missionMessages = Settings.MissionMessages;
+                if (missionMessages == true)
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                }
+                else
+                {
+                    missionMessages = false;
+                    return;
+                }
+
                 End();
             }
         }
@@ -142,9 +156,19 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            BigMessageThread bigMessage = new BigMessageThread();
+            bool missionMessages = Settings.MissionMessages;
+            if (missionMessages == true)
+            {
 
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "Homeless Person is Code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                BigMessageThread bigMessage = new BigMessageThread();
+
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "Homeless Person is Code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                missionMessages = false;
+                return;
+            }
 
             Game.LogTrivial("JM Callouts Remastered - Homeless Person is Code 4!");
         }

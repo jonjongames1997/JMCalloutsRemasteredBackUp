@@ -19,6 +19,7 @@ namespace JMCalloutsRemastered.Callouts
             {
                 new(-1651.26f, -1007.90f, 13.02f),
                 new(),
+                new(),
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
@@ -34,6 +35,8 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("JM Callouts Remastered Log: Reports of an individual soliciting callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Soliciting - Del Perro", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
+
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -72,18 +75,6 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to interact with ~r~Suspect~w~.", 5000);
-                }
-                else
-                {
-                    helpMessages = false;
-                    Game.LogTrivial("[JM Callouts Remastered]: Help messages are disabled in the config file.");
-                    LoggingManager.Logging("[JM Callouts Remastered]: Help messages are disabled in the config file.");
-                    return;
-                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
@@ -125,8 +116,6 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         Game.LogTrivial("JMCallouts Remastered [LOG]: Error has occurred in Soliciting Del Perro Callout. ERROR: " + ex.Message);
                         Game.LogTrivial("JMCallouts Remastered [LOG]: Error has occurred in Soliciting Del Perro Callout. ERROR: " + ex.StackTrace);
-                        LoggingManager.Logging("JMCallouts Remastered [LOG]: Error has occurred in Soliciting Del Perro Callout. ERROR: " + ex.Message);
-                        LoggingManager.Logging("JMCallouts Remastered [LOG]: Error has occurred in Soliciting Del Perro Callout. ERROR: " + ex.StackTrace);
                     }
                 }
 

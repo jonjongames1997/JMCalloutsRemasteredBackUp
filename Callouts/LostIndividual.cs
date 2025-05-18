@@ -95,11 +95,8 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (MainPlayer.DistanceTo(victim) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~y~victim~w~.", 5000);
-                }
+
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {

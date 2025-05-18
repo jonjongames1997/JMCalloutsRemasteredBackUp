@@ -50,6 +50,7 @@ namespace JMCalloutsRemastered.Callouts
                 new(12.80f, 3686.28f, 39.65f), // Stab City
                 new(-255.89f, 6248.51f, 31.49f), // Paleto Bay
                 new(3319.07f, 5175.83f, 18.42f), // Catfish View
+                new(), // Willie's Grocery Store
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
@@ -65,6 +66,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("[JM Callouts Remastered Log]: 9-1-1 Hang Up callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_911HangUp_Callout_Audio_2");
 
@@ -104,17 +106,6 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to speak with the ~r~suspect~w~.", 5000);
-                }
-                else
-                {
-                    helpMessages = false;
-                    LoggingManager.Logging("Help messages are disabled in the settings.");
-                    return;
-                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
@@ -159,17 +150,27 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     catch (Exception ex)
                     {
-                        LoggingManager.Logging("JMCallouts [LOG]: Error found in 9-1-1 Hangup callout: " + ex.Message);
-                        LoggingManager.Logging("JMCallouts [LOG]: Stacktrace Error: " + ex.StackTrace);
+                        Game.LogTrivial("JMCallouts [LOG]: Error found in 9-1-1 Hangup callout: " + ex.Message);
+                        Game.LogTrivial("JMCallouts [LOG]: Stacktrace Error: " + ex.StackTrace);
                     }
                 }
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-                End();
+                bool missionMessages = Settings.MissionMessages;
+                if (missionMessages == true)
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                }
+                else
+                {
+                    missionMessages = false;
+                    return;
+                }
+
+                    End();
             }
         }
 
@@ -180,9 +181,17 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            BigMessageThread bigMessage = new BigMessageThread();
-
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "9-1-1 Hang Up is under control", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            bool missionMessages = Settings.MissionMessages;
+            if(missionMessages == true)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "9-1-1 Hang Up is under control", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                missionMessages = false;
+                return;
+            }
 
             Game.LogTrivial("JM Callouts Remastered [LOG]: 911 Hang Up is Code 4!");
             base.End();

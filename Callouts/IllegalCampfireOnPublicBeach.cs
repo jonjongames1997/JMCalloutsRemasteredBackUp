@@ -58,6 +58,8 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Illegal Campfire On Public Beach callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Campfire On Public Beach", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
             Suspect = new Ped(Spawnpoint)
@@ -98,17 +100,6 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to speak with the ~r~suspect~w~.", 5000);
-                }
-                else
-                {
-                    helpMessages = false;
-                    LoggingManager.Logging("Help messages are disabled in the settings.");
-                    return;
-                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
@@ -165,8 +156,8 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     catch (Exception ex)
                     {
-                        LoggingManager.Logging("JMCallouts [LOG]: Error located in Illegal Campfire On Public Beach: " + ex.Message);
-                        LoggingManager.Logging("JMCallouts [LOG]: Stacktrace Error: " + ex.StackTrace);
+                        Game.LogTrivial("JMCallouts [ERROR]: An error has been detected! Error: " + ex.StackTrace);
+                        Game.LogTrivial("JMCallouts [ERROR]: An error has been detected! Error: " + ex.Message);
                     }
                 }
             }
