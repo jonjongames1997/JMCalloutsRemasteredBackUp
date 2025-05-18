@@ -87,6 +87,45 @@ namespace JMCalloutsRemastered
             internal static string LanguageFile = "English.xml";
         }
 
+        internal static class createLanguageFile
+        {
+            internal static void CreateEnglishXml()
+            {
+                string folderPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Languages", Settings.LanguageLocalization.LanguageFolder);
+                Directory.CreateDirectory(folderPath);
+
+                string filePath = Path.Combine(folderPath, Settings.LanguageLocalization.LanguageFile);
+
+                using (XmlWriter writer = XmlWriter.Create(filePath, new XmlWriterSettings { Indent = true }))
+                {
+                    writer.WriteStartDocument();
+                    writer.WriteStartElement("Language");
+                    writer.WriteAttributeString("name", Settings.LanguageLocalization.LanguageName);
+                    writer.WriteAttributeString("code", Settings.LanguageLocalization.LanguageCode);
+
+                    // Example entries
+                    writer.WriteStartElement("Messages");
+                    writer.WriteElementString("Welcome", "Welcome to JMCallouts Remastered!");
+                    writer.WriteElementString("Goodbye", "Thank you for playing!");
+                    writer.WriteEndElement(); // Messages
+
+                    writer.WriteEndElement(); // Language
+                    writer.WriteEndDocument();
+                }
+            }
+        }
+
+
+        internal static class PatreonMembersAccess
+        {
+            internal static bool AccessToPatreonExclusiveCallouts = true;
+            internal static bool AccessToPatreonExclusiveCallouts2 = true;
+            internal static bool AccessToPatreonExclusiveCallouts3 = true;
+            internal static bool AccessToPatreonExclusiveCallouts4 = true;
+            internal static bool AccessToPatreonExclusiveCallouts5 = true;
+            internal static bool AccessToPatreonExclusiveCallouts6 = true;
+        }
+
         internal static void LoadSettings()
         {
             var ini = new InitializationFile("Plugins/LSPDFR/JMCalloutsRemastered/JMCalloutsRemastered.ini");
@@ -96,6 +135,7 @@ namespace JMCalloutsRemastered
             LoadSectionSettings(typeof(Messages), ini, "Settings");
             LoadSectionSettings(typeof(KeysConfig), ini, "Keys");
             LoadSectionSettings(typeof(Officer), ini, "Settings");
+            LoadSectionSettings(typeof(PatreonMembersAccess), ini, "PatreonMembers");
             LoadSectionSettings(typeof(LanguageLocalization), ini, "Localization");
         }
 
@@ -128,6 +168,7 @@ namespace JMCalloutsRemastered
             WriteSectionSettings(typeof(KeysConfig), ini, "Keys");
             WriteSectionSettings(typeof(Officer), ini, "Settings");
             WriteSectionSettings(typeof(LanguageLocalization), ini, "Localization");
+            WriteSectionSettings(typeof(PatreonMembersAccess), ini, "PatreonMembers");
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
