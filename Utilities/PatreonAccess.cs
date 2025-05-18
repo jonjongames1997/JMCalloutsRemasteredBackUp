@@ -21,9 +21,9 @@ namespace JMCalloutsRemastered.Utilities
             var lines = File.ReadAllLines("JMCalloutsRemastered.ini");
             foreach (var line in lines)
             {
-                if (line.StartsWith("Members=", StringComparison.OrdinalIgnoreCase))
+                if (line.StartsWith("Members =", StringComparison.OrdinalIgnoreCase))
                 {
-                    var members = line.Substring("Members=".Length)
+                    var members = line.Substring("Members =".Length)
                         .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
                         .Select(m => m.Trim())
                         .ToList();
