@@ -13,7 +13,7 @@ namespace JMCalloutsRemastered
             internal static bool IntoxicatedIndividual = true;
             internal static bool DomesticDisturbanceGrapeseed = true;
             internal static bool DomesticDisturbanceHarmony = true;
-            internal static bool DomesticDisturbancePaletoBay = true;
+            internal static bool DomesticDistrubancePaletoBay = true;
             internal static bool DomesticDisturbanceSandyShores = true;
             internal static bool _911Hangup = true;
             internal static bool SuspiciousPerson = true;
@@ -31,7 +31,7 @@ namespace JMCalloutsRemastered
             internal static bool OfficerInvolvedShooting = true;
             internal static bool PeepingTom = true;
             internal static bool PersonCarryingAnExplosiveWeapon = true;
-            internal static bool PeronOnTheHighway = true;
+            internal static bool PersonOnTheHighway = true;
             internal static bool PersonWithAKnife = true;
             internal static bool PossibleProstitution = true;
             internal static bool PrankCall = true;
@@ -39,7 +39,7 @@ namespace JMCalloutsRemastered
             internal static bool PublicOrdinanceEasterEgg1 = true;
             internal static bool PublicOrdinanceEasterEgg2 = true;
             internal static bool PurpleAlert = true;
-            internal static bool RefusalToLeave = true;
+            internal static bool RefuseToLeave = true;
             internal static bool Soliciting = true;
             internal static bool SolicitingDelPerro = true;
             internal static bool Stalking = true;
@@ -55,6 +55,8 @@ namespace JMCalloutsRemastered
             internal static bool TrespassingOnRailRoadProperty = true;
             internal static bool TrespassingOnSchoolGrounds = true;
             internal static bool UnauthorizedAccessMovieStudio = true;
+            internal static bool RefuseToPay = true;
+            internal static bool Rocketman = true;
 
         }
 
@@ -70,6 +72,14 @@ namespace JMCalloutsRemastered
             internal static Keys Dialog = Keys.Y;
         }
 
+        internal static class LanguageLocalization
+        {
+            internal static string LanguageName = "English";
+            internal static string LanguageCode = "en";
+            internal static string LanguageFolder = "English";
+            internal static string LanguageFile = "English.xml";
+        }
+
         internal static void LoadSettings()
         {
             var ini = new InitializationFile("Plugins/LSPDFR/JMCalloutsRemastered/JMCalloutsRemastered.ini");
@@ -79,6 +89,7 @@ namespace JMCalloutsRemastered
             LoadSectionSettings(typeof(Messages), ini, "Settings");
             LoadSectionSettings(typeof(KeysConfig), ini, "Keys");
             LoadSectionSettings(typeof(Officer), ini, "Settings");
+            LoadSectionSettings(typeof(LanguageLocalization), ini, "Localization");
         }
 
         private static void LoadSectionSettings(Type sectionType, InitializationFile ini, string sectionName)
@@ -109,6 +120,7 @@ namespace JMCalloutsRemastered
             WriteSectionSettings(typeof(Messages), ini, "Settings");
             WriteSectionSettings(typeof(KeysConfig), ini, "Keys");
             WriteSectionSettings(typeof(Officer), ini, "Settings");
+            WriteSectionSettings(typeof(LanguageLocalization), ini, "Localization");
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
