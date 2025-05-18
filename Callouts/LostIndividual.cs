@@ -52,6 +52,8 @@ namespace JMCalloutsRemastered.Callouts
             };
             victim.IsValid();
 
+            Traffic_Policer.API.Functions.GetRandomOverTheLimitAlcoholLevel();
+
             victim.Tasks.PlayAnimation(new AnimationDictionary("anim_heist@arcade@fortune@male@"), "reaction_confused", -1f, AnimationFlags.Loop);
 
             // Michael Spawns and equips a gun //
@@ -96,15 +98,15 @@ namespace JMCalloutsRemastered.Callouts
             if (MainPlayer.DistanceTo(victim) <= 10f)
             {
 
-                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
 
                     if (counter == 1)
                     {
-                        suspect.Face(MainPlayer);
+                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1f);
                         victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you tell me what happened?");
                     }
@@ -138,7 +140,7 @@ namespace JMCalloutsRemastered.Callouts
 
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
