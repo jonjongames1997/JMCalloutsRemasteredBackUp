@@ -15,6 +15,15 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 Spawnpoint;
         private static int counter;
         private static string malefemale;
+        private enum ScenarioType
+        {
+            Compliant,
+            Aggressive,
+            Fleeing,
+            Armed
+        }
+        private static ScenarioType scenario;
+        private static bool scenarioInitialized = false;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -49,9 +58,13 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Private Property Callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Trespassing On Private Property", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+
+            var values = Enum.GetValues(typeof(ScenarioType));
+            scenario = (ScenarioType)values.GetValue(new Random().Next(values.Length));
+            scenarioInitialized = false;
 
             Suspect = new Ped(Spawnpoint)
             {
@@ -88,68 +101,103 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
+            if (!scenarioInitialized)
+            {
+                // Scenario-specific setup
+                switch (scenario)
+                {
+                    case ScenarioType.Armed:
+                        Suspect.Inventory.GiveNewWeapon(wepList[new Random().Next(wepList.Length)], 999, true);
+                        break;
+                    case ScenarioType.Fleeing:
+                        // Optionally set up for fleeing
+                        break;
+                        // Add more as needed
+                }
+                scenarioInitialized = true;
+            }
+
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (Settings.HelpMessages == true)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to talk to Suspect. ~y~Approach with caution~w~.");
-                }
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
 
+                    switch (scenario)
+                    {
+                        case ScenarioType.Compliant:
+                            // Original dialogue, or make it more compliant
+                            if (counter == 1)
+                            {
+                                Suspect.Face(MainPlayer);
+                                Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can I talk to you for a moment?");
+                            }
+                            if (counter == 2)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Sorry officer, I didn't realize I was trespassing.");
+                            }
+                            if (counter == 3)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Please leave the property.");
+                                Suspect.Tasks.Wander();
+                                Game.DisplayNotification("Suspect is leaving the property.");
+                            }
+                            break;
 
-                    if (counter == 1)
-                    {
-                        Suspect.Face(MainPlayer);
-                        Game.DisplaySubtitle("~b~Player~w~: Hello there " + malefemale + ", Can I talk to you for a moment?");
-                    }
-                    if (counter == 2)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: What do you want now pigs?");
-                    }
-                    if (counter == 3)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: Can you tell me what's going on here? We gotten a call about you being on this property when you are trespassed.");
-                    }
-                    if (counter == 4)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Trying to work things out with my ex. Is that a problem?");
-                    }
-                    if (counter == 5)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: No but you're ex doesn't want you here. I need you to leave the property cause your ex is requesting a restraining order against you.");
-                    }
-                    if (counter == 6)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: That mothafucka!");
-                    }
-                    if (counter == 7)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: Leave now, " + malefemale + "! Refusing to leave the property will have you in handcuffs. You will be charged with criminal mischief and disobeying a lawful order.");
-                    }
-                    if (counter == 8)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Fine! That dick tickler is making a big mistake.");
-                    }
-                    if (counter == 9)
-                    {
-                        Game.DisplayNotification("Conversation has ended.");
-                        Suspect.Tasks.ReactAndFlee(Suspect);
+                        case ScenarioType.Aggressive:
+                            if (counter == 1)
+                            {
+                                Suspect.Face(MainPlayer);
+                                Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can I talk to you for a moment?");
+                            }
+                            if (counter == 2)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Get lost, cop! I go where I want.");
+                            }
+                            if (counter == 3)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: You need to leave now.");
+                            }
+                            if (counter == 4)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Make me, bitch!");
+                                Suspect.Tasks.FightAgainst(MainPlayer);
+                            }
+                            break;
+
+                        case ScenarioType.Fleeing:
+                            if (counter == 1)
+                            {
+                                Suspect.Face(MainPlayer);
+                                Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can I talk to you for a moment?");
+                            }
+                            if (counter == 2)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Oh no, I'm not going back to jail!");
+                                Suspect.Tasks.ReactAndFlee(MainPlayer);
+                                Game.DisplayNotification("Suspect is fleeing!");
+                            }
+                            break;
+
+                        case ScenarioType.Armed:
+                            if (counter == 1)
+                            {
+                                NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1);
+                                Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can I talk to you for a moment?");
+                            }
+                            if (counter == 2)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Stay back! I'm armed!");
+                                Suspect.Tasks.FightAgainst(MainPlayer);
+                                Game.DisplayNotification("Suspect is armed and hostile!");
+                            }
+                            break;
                     }
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
