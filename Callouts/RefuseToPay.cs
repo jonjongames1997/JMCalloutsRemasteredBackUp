@@ -1,4 +1,5 @@
 ﻿using CalloutInterfaceAPI;
+using System;
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -13,6 +14,8 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 Spawnpoint;
         private static int counter;
         private static string malefemale;
+        private enum ScenarioType { Cooperative, Aggressive, Intoxicated }
+        private static ScenarioType scenarioType;
 
 
         public override bool OnBeforeCalloutDisplayed()
@@ -45,7 +48,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Refuse To Pay callout Accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Refuse To Pay", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -67,6 +70,9 @@ namespace JMCalloutsRemastered.Callouts
 
                 counter = 0;
 
+            Random rand = new Random();
+            scenarioType = (ScenarioType)rand.Next(0, 3);
+
             return base.OnCalloutAccepted();
         }
 
@@ -84,77 +90,71 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
 
-                    if (counter == 1)
+                    switch (scenarioType)
                     {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
-                        Game.DisplaySubtitle("~b~Player~w~: Hello there " + malefemale + ", can you come talk to me for a minute?");
-                    }
-                    if (counter == 2)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: About fucking time you showed up, officer!");
-                    }
-                    if (counter == 3)
-                    {
-                        Game.DisplayNotification("Tip: Try to calm the suspect down before it gets out of control.");
-                    }
-                    if (counter == 4)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: " + malefemale + ", I need you to calm down and tell me what happened.");
-                    }
-                    if (counter == 5)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: I was coming to get my necessities and I forgot to grab my wallet. I asked the cashier if I can go grab my wallet real quick and said that I'm lying.");
-                    }
-                    if (counter == 6)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: Go on.");
-                    }
-                    if (counter == 7)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: I told them, 'I'm not lying, I really need to grab so I can fucking pay you for this stuff'. Then they called the cops and now I'm talking to you.");
-                    }
-                    if (counter == 8)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: Alright, I will review the CCTV footage and see what happened. Can you have a sit for me on the ground until I have more info?");
-                    }
-                    if (counter == 9)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Yeah, fine. I'm in a hurry to record my tv show called ~y~'THE DOWNFALL OF LAZLOW'~w~.");
-                    }
-                    if (counter == 10)
-                    {
-                        Game.DisplayHelp("Go up to the shopkeeper and review the CCTV footage then click 'E' to continue the investigation.");
-                    }
-                    if (counter == 11)
-                    {
-                        Game.DisplayNotification("You reviewed the CCTV footage. Suspect tried to stuff merchandise into a duffle bag. Refused to pay for the merchandise.");
-                    }
-                    if (counter == 12)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: Alright " + malefemale + ", I reviewed the footage and your story DIDN'T match. The footage never lies.");
-                    }
-                    if (counter == 13)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Fuck this shit, I'm outta here!");
-                    }
-                    if (counter == 14)
-                    {
-                        Game.DisplaySubtitle("Conversation ended!");
-                        Suspect.Tasks.ReactAndFlee(Suspect);
-                        Suspect.Armor = 1500;
-                        Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
+                        case ScenarioType.Cooperative:
+                            if (counter == 1)
+                                Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can you tell me what's going on?");
+                            if (counter == 2)
+                                Game.DisplaySubtitle("~y~Suspect~w~: I'm so sorry, officer. I forgot my wallet and the cashier wouldn't let me leave to get it.");
+                            if (counter == 3)
+                                Game.DisplaySubtitle("~b~Player~w~: Alright, let's sort this out calmly.");
+                            if (counter == 4)
+                                Game.DisplaySubtitle("~y~Suspect~w~: Thank you, officer. I really didn't mean any trouble.");
+                            if (counter == 5)
+                            {
+                                Game.DisplayNotification("You resolved the situation peacefully. The suspect is cooperative.");
+                                End();
+                            }
+                            break;
+
+                        case ScenarioType.Aggressive:
+                            if (counter == 1)
+                                Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can you come talk to me?");
+                            if (counter == 2)
+                                Game.DisplaySubtitle("~y~Suspect~w~: About time you showed up! This is bullshit!");
+                            if (counter == 3)
+                                Game.DisplaySubtitle("~b~Player~w~: Calm down, I just want to hear your side.");
+                            if (counter == 4)
+                                Game.DisplaySubtitle("~y~Suspect~w~: I'm not talking to you. I'm outta here!");
+                            if (counter == 5)
+                            {
+                                Game.DisplaySubtitle("Suspect is fleeing!");
+                                Suspect.Tasks.ReactAndFlee(Suspect);
+                                Suspect.Armor = 1500;
+                                Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
+                                GameFiber.Yield();
+                                Suspect.Tasks.FightAgainst(MainPlayer);
+
+                            }
+                            break;
+
+                        case ScenarioType.Intoxicated:
+                            if (counter == 1)
+                                Game.DisplaySubtitle("~b~Player~w~: Hey " + malefemale + ", what's going on?");
+                            if (counter == 2)
+                                Game.DisplaySubtitle("~y~Suspect~w~: Officer... hic... I just wanted some chips. The room is spinning...");
+                            if (counter == 3)
+                                Game.DisplaySubtitle("~b~Player~w~: Have you been drinking?");
+                            if (counter == 4)
+                                Game.DisplaySubtitle("~y~Suspect~w~: Maybe a little... I can't remember if I paid or not.");
+                            if (counter == 5)
+                            {
+                                Game.DisplayNotification("The suspect appears intoxicated. Consider calling EMS or detaining.");
+                                // Optionally trigger further actions or end
+                            }
+                            break;
                     }
                 }
             }
 
 
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
