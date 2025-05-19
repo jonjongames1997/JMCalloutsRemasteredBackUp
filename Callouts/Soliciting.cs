@@ -16,7 +16,8 @@ namespace JMCalloutsRemastered.Callouts
         private static string malefemale;
         private static LHandle pursuit;
         private static bool isPursuitEnabled = false;
-
+        private enum ScenarioType { Flee, Cooperative, Aggressive }
+        private static ScenarioType scenario;
         public override bool OnBeforeCalloutDisplayed()
         {
             List<Vector3> list = new()
@@ -35,7 +36,6 @@ namespace JMCalloutsRemastered.Callouts
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
-            AddMinimumDistanceCheck(100f, Spawnpoint);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Soliciting_Callout_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "An individual is asking people for money and harassing them.");
             CalloutMessage = "An Individual asking people for money.";
@@ -49,7 +49,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Soliciting Callout accaepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Soliciting", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -60,7 +60,9 @@ namespace JMCalloutsRemastered.Callouts
                 IsPersistent = true,
                 BlockPermanentEvents = true
             };
-            Suspect.IsMeleeProof = true;
+
+            Random rand = new Random();
+            scenario = (ScenarioType)rand.Next(0, 3);
 
             SuspectBlip = Suspect.AttachBlip();
             SuspectBlip.Color = System.Drawing.Color.Indigo;
@@ -90,34 +92,75 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
 
-                    if (counter == 1)
+                    switch (scenario)
                     {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
-                        Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you stop and talk to me please?");
-                    }
-                    if (counter == 2)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect:~w~ Oh, Shit!! The po po is here!");
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@team_idles@male_a"), "idle", -1f, AnimationFlags.Loop);
-                    }
-                    if (counter == 3)
-                    {
-                        Game.DisplaySubtitle("Conversation ended!");
-                        Suspect.Tasks.ReactAndFlee(Suspect);
-                        pursuit = LSPD_First_Response.Mod.API.Functions.CreatePursuit();
-                        LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, Suspect);
-                        LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
-                        isPursuitEnabled = true;
+                        case ScenarioType.Flee:
+                            if (counter == 1)
+                            {
+                                NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                                Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you stop and talk to me please?");
+                            }
+                            if (counter == 2)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect:~w~ Oh, Shit!! The po po is here!");
+                                Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@team_idles@male_a"), "idle", -1f, AnimationFlags.Loop);
+                            }
+                            if (counter == 3)
+                            {
+                                Game.DisplaySubtitle("Conversation ended!");
+                                Suspect.Tasks.ReactAndFlee(Suspect);
+                                pursuit = LSPD_First_Response.Mod.API.Functions.CreatePursuit();
+                                LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, Suspect);
+                                LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
+                                isPursuitEnabled = true;
+                            }
+                            break;
+
+                        case ScenarioType.Cooperative:
+                            if (counter == 1)
+                            {
+                                NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                                Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". You need to leave. Soliciting is against the law.");
+                            }
+                            if (counter == 2)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect:~w~ Sorry officer, I won't do it again. I'll leave now.");
+                                Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@male@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
+                            }
+                            if (counter == 3)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Thank you for cooperating. Move along.");
+                                Suspect.Tasks.Wander();
+                                End();
+                            }
+                            break;
+
+                        case ScenarioType.Aggressive:
+                            if (counter == 1)
+                            {
+                                NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                                Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you stop and talk to me please?");
+                            }
+                            if (counter == 2)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect:~w~ Mind your own business!");
+                                Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@mp_player_intcelebrationmale@finger"), "finger", -1f, AnimationFlags.Loop);
+                            }
+                            if (counter == 3)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect:~w~ You want trouble? I'll give you trouble!");
+                                Suspect.Tasks.FightAgainst(MainPlayer);
+                            }
+                            break;
                     }
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
