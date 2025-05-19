@@ -49,7 +49,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JMCallouts [LOG]: Supervisor Requested callout has been accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~Dispatch: ~w~The officier has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -134,7 +134,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (MainPlayer.DistanceTo(cop1) <= 10f)
             {
-                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
+                if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
                     try
@@ -150,13 +150,13 @@ namespace JMCalloutsRemastered.Callouts
                             {
                                 case 1:
                                     cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
-                                    Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: I stopped this guy for harassing people. He seems impaired.");
+                                    Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: I stopped this guy for harassing people. He seems impaired.");
                                     break;
                                 case 2:
-                                    Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: The suspect became aggressive and threatened me.");
+                                    Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: The suspect became aggressive and threatened me.");
                                     break;
                                 case 3:
-                                    Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: I ran his name and he has an outstanding warrant.");
+                                    Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: I ran his name and he has an outstanding warrant.");
                                     break;
                             }
                         }
@@ -169,13 +169,13 @@ namespace JMCalloutsRemastered.Callouts
                             switch (scenarioType)
                             {
                                 case 1:
-                                    Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: He refused to show me his I.D., " + Settings.Officer.Rank.ToString() + ".");
+                                    Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: He refused to show me his I.D., " + Settings.Rank.ToString() + ".");
                                     break;
                                 case 2:
-                                    Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: He tried to attack me when I asked for his I.D.");
+                                    Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: He tried to attack me when I asked for his I.D.");
                                     break;
                                 case 3:
-                                    Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: He denied having a warrant and refused to cooperate.");
+                                    Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: He denied having a warrant and refused to cooperate.");
                                     break;
                             }
                         }
@@ -185,7 +185,7 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 6)
                         {
-                            Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: 10-4, I got your back " + Settings.Officer.Rank.ToString() + ".");
+                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: 10-4, I got your back " + Settings.Rank.ToString() + ".");
                         }
                         if (counter == 7)
                         {
@@ -198,7 +198,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                 }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
+                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
