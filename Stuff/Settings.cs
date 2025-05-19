@@ -62,6 +62,8 @@ namespace JMCalloutsRemastered
         internal static bool MissionMessages = true;
         internal static Keys EndCall = Keys.End;
         internal static Keys Dialog = Keys.Y;
+        internal static Keys CallCoronerKey = Keys.Multiply;
+        internal static Keys CallTowTruckKey = Keys.Divide;
         internal static string AIOfficerName = "Officer McJackelson"; // Change this to your desired AI offiicer name //
         internal static string Rank = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
         internal static string Language = "English"; // Change this to your desired language. Default: English //
@@ -125,6 +127,8 @@ namespace JMCalloutsRemastered
             Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", true);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
+            Settings.CallCoronerKey = ini.ReadEnum<Keys>("Keys", "CallCoronerKey", Keys.Multiply);
+            Settings.CallTowTruckKey = ini.ReadEnum<Keys>("Keys", "CallTowTruckKey", Keys.Divide);
             AIOfficerName = ini.ReadString("Callouts", "AIOfficerName", AIOfficerName);
             Rank = ini.ReadString("Callouts", "Rank", Rank);
             Language = ini.ReadString("Settings", "Language", Language);
@@ -185,6 +189,8 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "MissionMessages", MissionMessages);
             ini.Write("Keys", "EndCall", EndCall);
             ini.Write("Keys", "Dialog", Dialog);
+            ini.Write("Keys", "CallCoronerKey", CallCoronerKey);
+            ini.Write("Keys", "CallTowTruckKey", CallTowTruckKey);
             ini.Write("Settings", "AIOfficerName", AIOfficerName);
             ini.Write("Settings", "Rank", Rank);
             ini.Write("Settings", "Language", Language);
