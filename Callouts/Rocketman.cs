@@ -15,7 +15,8 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 spawnpoint;
         private static int counter;
         private static string malefemale;
-
+        private enum ScenarioType { Aggressive, Surrender, Flee }
+        private static ScenarioType scenario;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -34,10 +35,12 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered Log: Rocketman callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Rocketman", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 3~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Here_Comes_Rocketman");
+
+            scenario = (ScenarioType)new Random().Next(0, 3);
 
             suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], spawnpoint, 0f)
             {
@@ -76,11 +79,10 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
-
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
-                    try 
+                    try
                     {
                         if (counter == 1)
                         {
@@ -125,14 +127,29 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 11)
                         {
-                            Game.DisplaySubtitle("~r~Suspect~w~: Fuck you! Take your last breath of fresh air, motherfuckers!");
+                            Game.DisplaySubtitle("~r~Suspect~w~: Fuck you!");
                         }
                         if (counter == 12)
                         {
-                            suspect.Tasks.FightAgainst(MainPlayer);
-                            suspect.Inventory.GiveNewWeapon(wepList[new Random().Next((int)wepList.Length)], 500, true);
-                            suspect.KeepTasks = true;
-                            suspect.Armor = 1500;
+                            switch (scenario)
+                            {
+                                case ScenarioType.Aggressive:
+                                    suspect.Tasks.FightAgainst(MainPlayer);
+                                    suspect.Inventory.GiveNewWeapon(wepList[new Random().Next((int)wepList.Length)], 500, true);
+                                    suspect.KeepTasks = true;
+                                    suspect.Armor = 1500;
+                                    Game.DisplaySubtitle("~r~Suspect~w~: You asked for it!");
+                                    break;
+                                case ScenarioType.Surrender:
+                                    suspect.Tasks.PutHandsUp(500, MainPlayer);
+                                    suspect.Inventory.Weapons.Clear();
+                                    Game.DisplaySubtitle("~r~Suspect~w~: Okay, okay! I give up!");
+                                    break;
+                                case ScenarioType.Flee:
+                                    suspect.Tasks.ReactAndFlee(MainPlayer);
+                                    Game.DisplaySubtitle("~r~Suspect~w~: You'll never catch me!");
+                                    break;
+                            }
                         }
                     }
                     catch (Exception ex)
@@ -143,7 +160,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
