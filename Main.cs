@@ -4,7 +4,6 @@ using LSPD_First_Response.Mod.Utils;
 using IniParser;
 using IniParser.Model;
 using JMCalloutsRemastered.Stuff;
-using Albo1125.Common;
 
 [assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
 namespace JMCalloutsRemastered
@@ -24,36 +23,12 @@ namespace JMCalloutsRemastered
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Settings.LoadSettings();
                 Game.AddConsoleCommands();
-                Albo1125.Common.UpdateChecker.VerifyXmlNodeExists(PluginName, FileID, DownloadURL, Path);
-                Albo1125.Common.DependencyChecker.RegisterPluginForDependencyChecks(PluginName);
-
             }
             catch (Exception ex)
             {
                 Game.LogTrivial("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
             }
         }
-
-        // Credit to Albo1125's Open Source code on GitHub: https://github.com/Albo1125/LSPDFRPlus/blob/master/LSPDFR%2B/Main.cs
-
-        internal static Version Albo1125CommonVer = new Version("6.6.4.0");
-        internal static Version MadeForGTAVersion = new Version("1.0.3521.0"); // Checks if User has Latest version of GTA V: Legacy
-        internal const float MinimumRPHVersion = 0.51f;
-        internal static string[] AudioFilesToCheckFor = new string[] { };
-        internal static string[] OtherFilesToCheckFor = new string[] { }; //"Plugins/LSPDFR/LSPDFR+/CourtCases.xml"
-        internal static Version RAGENativeUIVersion = new Version("1.9.3.0"); // Latest Version of RAGENativeUI
-        internal static Version MadeForLSPDFRVersion = new Version("0.4.9"); // Current version of LSPDFR
-
-        internal const string DownloadURL = "https://www.lcpdfr.com/downloads/gta5mods/scripts/50956-traffic-policer-2025/"; // Checks for latest version of Updated LSPDFR+ by Sparky
-
-        internal const string FileID = "50956"; // Updated LSPDFR+ file ID
-
-        // Checks if the user has the updated LSPDFR+ installed in LSPDFR directory
-        internal const string PluginName = "LSPDFR+";
-        internal const string Path = "Plugins/LSPDFR/LSPDFR+.dll";
-
-        // Detects Conflicting Files 
-        internal static string[] ConflictingFiles = new string[] { "Plugins/LSPDFR/AutoPursuitBackupDisabler.dll", "Plugins/LSPDFR/SaferChasesRPH.dll", "Plugins/LSPDFR/StopThePed.dll" };
 
 
 
@@ -62,13 +37,6 @@ namespace JMCalloutsRemastered
             bool flag = !onDuty;
             if (!flag)
             {
-                // Credit to Albo1125
-
-                Albo1125.Common.UpdateChecker.InitialiseUpdateCheckingProcess();
-                if (Albo1125.Common.DependencyChecker.DependencyCheckMain(PluginName, Albo1125CommonVer, MinimumRPHVersion, MadeForGTAVersion, MadeForLSPDFRVersion, RAGENativeUIVersion, AudioFilesToCheckFor, OtherFilesToCheckFor))
-                {
-                    Albo1125.Common.DependencyChecker.CheckIfThereAreNoConflictingFiles(PluginName, ConflictingFiles);
-                }
 
                 GameFiber.StartNew(delegate
                 {
@@ -243,37 +211,6 @@ namespace JMCalloutsRemastered
         {
             // Load the configuration file
             Settings.LoadSettings();
-        }
-
-        // Credit to Albo1125
-
-        public static Assembly LSPDFRResolveEventHandler(object sender, ResolveEventArgs args)
-        {
-            foreach (Assembly assembly in Functions.GetAllUserPlugins())
-            {
-                if (args.Name.ToLower().Contains(assembly.GetName().Name.ToLower()))
-                {
-                    return assembly;
-                }
-                AppDomain.CurrentDomain.AssemblyResolve += new ResolveEventHandler(LSPDFRResolveEventHandler);
-            }
-            return null;
-        }
-
-        public static bool IsLSPDFRPluginRunning(string Plugin, Version minversion = null)
-        {
-            foreach (Assembly assembly in Functions.GetAllUserPlugins())
-            {
-                AssemblyName an = assembly.GetName();
-                if (an.Name.ToLower() == Plugin.ToLower())
-                {
-                    if (minversion == null || an.Version.CompareTo(minversion) >= 0)
-                    {
-                        return true;
-                    }
-                }
-            }
-            return false;
         }
     }
 
