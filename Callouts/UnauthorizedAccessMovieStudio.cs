@@ -13,6 +13,8 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 spawnpoint;
         private static string malefemale;
         private static int counter;
+        private enum ScenarioType { Aggressive, Flee, Comply }
+        private static ScenarioType scenario;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -46,6 +48,8 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
+            Random rand = new Random();
+            scenario = (ScenarioType)rand.Next(0, 3); // Randomly pick a scenario
 
             suspect = new Ped(spawnpoint);
             suspect.IsPersistent = true;
@@ -81,49 +85,67 @@ namespace JMCalloutsRemastered.Callouts
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (MainPlayer.DistanceTo(suspect) <= 10f)
                 {
-                    counter++;
+                    if (Game.IsKeyDown(Settings.Dialog))
+                    {
+                        counter++;
 
-                    if (counter == 1)
-                    {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
-                        Game.DisplaySubtitle("~b~You~w~: Excuse me, " + malefemale + ". Talk to me real quick.");
-                    }
-                    if (counter == 2)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: Well, hello, Officer, what seems to be the problem?");
-                    }
-                    if (counter == 3)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: I have received a call from the security officer that you were trespassing without proper authorization. Explain to me about that.");
-                    }
-                    if (counter == 4)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: I have the right to be here. It's public property. I am here to film my new movie called '~y~Deranged Bank Robbers of San Andreas~w~' I don't need proper authorization.");
-                    }
-                    if (counter == 5)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Well, the secuirty officer said by the owner's policy that you are required to have some type of authorization to be here. So, you are looking at a trespassing citation/charge.");
-                    }
-                    if (counter == 6)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: F**k this! Death to Los Santos!");
-                    }
-                    if (counter == 7)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: ~r~KIFFLOM MOTHERF**KAS~w~!");
-                        suspect.Tasks.FightAgainst(MainPlayer);
-                        suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
+                        switch (scenario)
+                        {
+                            case ScenarioType.Aggressive:
+                                if (counter == 1)
+                                    Game.DisplaySubtitle("~b~You~w~: Excuse me, " + malefemale + ". Talk to me real quick.");
+                                else if (counter == 2)
+                                    Game.DisplaySubtitle("~r~Suspect~w~: What do you want, Officer?");
+                                else if (counter == 3)
+                                    Game.DisplaySubtitle("~b~You~w~: You're trespassing. I need you to leave.");
+                                else if (counter == 4)
+                                    Game.DisplaySubtitle("~r~Suspect~w~: I'm not going anywhere!");
+                                else if (counter == 5)
+                                {
+                                    Game.DisplaySubtitle("~r~Suspect~w~: Take this!");
+                                    suspect.Tasks.FightAgainst(MainPlayer);
+                                    suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
+                                }
+                                break;
+
+                            case ScenarioType.Flee:
+                                if (counter == 1)
+                                    Game.DisplaySubtitle("~b~You~w~: Excuse me, " + malefemale + ". Can I talk to you?");
+                                else if (counter == 2)
+                                    Game.DisplaySubtitle("~r~Suspect~w~: Uh... I didn't do anything!");
+                                else if (counter == 3)
+                                {
+                                    Game.DisplaySubtitle("~r~Suspect~w~: I'm out of here!");
+                                    suspect.Tasks.ReactAndFlee(MainPlayer);
+                                }
+                                break;
+
+                            case ScenarioType.Comply:
+                                if (counter == 1)
+                                    Game.DisplaySubtitle("~b~You~w~: Excuse me, " + malefemale + ". Can I see your authorization?");
+                                else if (counter == 2)
+                                    Game.DisplaySubtitle("~r~Suspect~w~: Sorry, Officer. I didn't know I needed one.");
+                                else if (counter == 3)
+                                    Game.DisplaySubtitle("~b~You~w~: Please leave the premises.");
+                                else if (counter == 4)
+                                {
+                                    Game.DisplaySubtitle("~r~Suspect~w~: Of course, I'm leaving now.");
+                                    suspect.Tasks.Wander();
+                                }
+                                break;
+                        }
                     }
                 }
-            }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
-            {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-                End();
+
+                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    End();
+                }
             }
         }
 
