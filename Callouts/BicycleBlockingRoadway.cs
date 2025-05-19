@@ -37,7 +37,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[Adam69 Callouts LOG]: Bicycle Blocking Roadway callout accepted!");
             Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Bicycle Blocking Roadway", "~b~Dispatch~w~: The vehicle has been spotted! Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
 
@@ -66,7 +66,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (MainPlayer.DistanceTo(thebike) <= 10f)
             {
-                bool helpMessages = Settings.Messages.HelpMessages;
+                bool helpMessages = Settings.HelpMessages;
                 if (helpMessages == true)
                 {
                     Game.DisplayHelp("Deal with the situation as you see fit.", 5000);
@@ -77,7 +77,7 @@ namespace JMCalloutsRemastered.Callouts
                     return;
                 }
 
-                if (Game.IsKeyDown(Settings.KeysConfig.CallTowTruckKey))
+                if (Game.IsKeyDown(Settings.CallTowTruckKey))
                 {
                     Arrest_Manager.API.Functions.RequestTowTruck(true);
                     Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Bicycle Blocking Roadway", "~b~Dispatch~w~: A tow truck is on the way to remove the bicycle from the roadway.");
@@ -85,9 +85,9 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                bool missionMessages = Settings.Messages.MissionMessages;
+                bool missionMessages = Settings.MissionMessages;
                 if (missionMessages == true)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
@@ -112,7 +112,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            bool missionMessages = Settings.Messages.MissionMessages;
+            bool missionMessages = Settings.MissionMessages;
             if (missionMessages == true)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
