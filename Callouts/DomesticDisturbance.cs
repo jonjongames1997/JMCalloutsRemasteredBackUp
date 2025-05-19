@@ -42,7 +42,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Domestic Disturbance callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -98,7 +98,7 @@ namespace JMCalloutsRemastered.Callouts
             if(MainPlayer.DistanceTo(victim) <= 10f)
             {
 
-                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
+                if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
                     try
@@ -153,10 +153,10 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
 
-                bool missionMessages = Settings.Messages.MissionMessages;
+                bool missionMessages = Settings.MissionMessages;
                 if (missionMessages == true)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
