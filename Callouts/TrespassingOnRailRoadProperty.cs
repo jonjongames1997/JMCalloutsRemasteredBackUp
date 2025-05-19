@@ -16,6 +16,16 @@ namespace JMCalloutsRemastered.Callouts
         private static int counter;
         private static string malefemale;
 
+        private enum ScenarioType
+        {
+            Paranoid,
+            FilmingTrains,
+            Homeless,
+            Aggressive
+        }
+
+        private static ScenarioType scenario;
+
         public override bool OnBeforeCalloutDisplayed()
         {
             List<Vector3> list = new()
@@ -46,7 +56,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Railroad Property callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Trespassing On Railroad Property", "~b~Dispatch~w~: Suspect Spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
 
@@ -71,6 +81,11 @@ namespace JMCalloutsRemastered.Callouts
 
             counter = 0;
 
+            // Randomly select a scenario
+            Array values = Enum.GetValues(typeof(ScenarioType));
+            Random rand = new Random();
+            scenario = (ScenarioType)values.GetValue(rand.Next(values.Length));
+
             return base.OnCalloutAccepted();
         }
 
@@ -88,80 +103,182 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with Suspect.");
-                }
-
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
-
-                    if (counter == 1)
+                    switch (scenario)
                     {
-                        Suspect.Face(MainPlayer);
-                        Game.DisplaySubtitle("~b~Player~w~: Hello there " + malefemale + ". Can I speak to you for a moment?");
-                    }
-                    if (counter == 2)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: ALIENS! ALIENS! They're here! RUN FOR YOUR LIVES!");
-                    }
-                    if (counter == 3)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: " + malefemale + ", Calm down for me please.");
-                    }
-                    if (counter == 4)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Oh, I thought you were an alien. Sorry, Officer. What's up? Want to smoke some crack? Smoke some weed?");
-                    }
-                    if (counter == 5)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: Did you do any illegal drugs that I should know about? and why are you on railroad property?");
-                    }
-                    if (counter == 6)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Yeah, drugs are the 2nd best medicine cause laughter is the #1 best medicine. I'm trying to record some videos of the trains coming through. Why?");
-                    }
-                    if (counter == 7)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: Well " + malefemale + ", that's fine but you can't be on the tracks cause people have been comitting suicde by train almost every year. As long as you're on the other side of the crossing, that's fine. Can I see some identification from you if it's in your posession?");
-                    }
-                    if (counter == 8)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: What's a indentification again?");
-                    }
-                    if (counter == 9)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: " + malefemale + ", you're under arrest.");
-                    }
-                    if (counter == 10)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: I'm not going back to prison to drop the soap!");
-                    }
-                    if (counter == 11)
-                    {
-                        Game.DisplaySubtitle("Conversation ended.");
-                        Suspect.Tasks.FightAgainst(MainPlayer);
-                        Suspect.Inventory.GiveNewWeapon("WEAPON_KNFIE", 500, true);
+                        case ScenarioType.Paranoid:
+                            HandleParanoidScenario();
+                            break;
+                        case ScenarioType.FilmingTrains:
+                            HandleFilmingTrainsScenario();
+                            break;
+                        case ScenarioType.Homeless:
+                            HandleHomelessScenario();
+                            break;
+                        case ScenarioType.Aggressive:
+                            HandleAggressiveScenario();
+                            break;
                     }
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 End();
+            }
+        }
+
+        private void HandleParanoidScenario()
+        {
+            if (counter == 1)
+            {
+                Suspect.Face(MainPlayer);
+                Game.DisplaySubtitle("~b~Player~w~: Hello there " + malefemale + ". Can I speak to you for a moment?");
+            }
+            else if (counter == 2)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~y~Suspect~w~: ALIENS! ALIENS! They're here! RUN FOR YOUR LIVES!");
+            }
+            else if (counter == 3)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~b~Player~w~: " + malefemale + ", Calm down for me please.");
+            }
+            else if (counter == 4)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~y~Suspect~w~: Oh, I thought you were an alien. Sorry, Officer. What's up? Want to smoke some crack? Smoke some weed?");
+            }
+            else if (counter == 5)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~b~Player~w~: Did you do any illegal drugs that I should know about? and why are you on railroad property?");
+            }
+            else if (counter == 6)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~y~Suspect~w~: Yeah, drugs are the 2nd best medicine cause laughter is the #1 best medicine. I'm trying to record some videos of the trains coming through. Why?");
+            }
+            else if (counter == 7)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~b~Player~w~: Well " + malefemale + ", that's fine but you can't be on the tracks cause people have been comitting suicide by train almost every year. As long as you're on the other side of the crossing, that's fine. Can I see some identification from you if it's in your possession?");
+            }
+            else if (counter == 8)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~y~Suspect~w~: What's a identification again?");
+            }
+            else if (counter == 9)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~b~Player~w~: " + malefemale + ", you're under arrest.");
+            }
+            else if (counter == 10)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~y~Suspect~w~: I'm not going back to prison to drop the soap!");
+            }
+            else if (counter == 11)
+            {
+                Game.DisplaySubtitle("Conversation ended.");
+                Suspect.Tasks.FightAgainst(MainPlayer);
+                Suspect.Inventory.GiveNewWeapon("WEAPON_KNIFE", 500, true);
+            }
+        }
+
+        private void HandleFilmingTrainsScenario()
+        {
+            if (counter == 1)
+            {
+                Suspect.Face(MainPlayer);
+                Game.DisplaySubtitle("~b~Player~w~: Excuse me " + malefemale + ", can I ask what you're doing here?");
+            }
+            else if (counter == 2)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~y~Suspect~w~: Oh hey, Officer! I'm just filming trains for my YouTube channel.");
+            }
+            else if (counter == 3)
+            {
+                Game.DisplaySubtitle("~b~Player~w~: You know it's dangerous to be on the tracks, right?");
+            }
+            else if (counter == 4)
+            {
+                Game.DisplaySubtitle("~y~Suspect~w~: Yeah, but I always watch out! I promise I won't get in the way.");
+            }
+            else if (counter == 5)
+            {
+                Game.DisplaySubtitle("~b~Player~w~: Please move to a safe area. Can I see your ID?");
+            }
+            else if (counter == 6)
+            {
+                Game.DisplaySubtitle("~y~Suspect~w~: Sure, here you go.");
+            }
+            else if (counter == 7)
+            {
+                Game.DisplaySubtitle("~b~Player~w~: Thank you. You're free to go, but stay off the tracks.");
+            }
+        }
+
+        private void HandleHomelessScenario()
+        {
+            if (counter == 1)
+            {
+                Suspect.Face(MainPlayer);
+                Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", are you alright?");
+            }
+            else if (counter == 2)
+            {
+                Game.DisplaySubtitle("~y~Suspect~w~: I'm just looking for a place to sleep, Officer. I didn't mean any harm.");
+            }
+            else if (counter == 3)
+            {
+                Game.DisplaySubtitle("~b~Player~w~: It's not safe here. There are shelters nearby. Can I help you get there?");
+            }
+            else if (counter == 4)
+            {
+                Game.DisplaySubtitle("~y~Suspect~w~: That would be nice, thank you.");
+            }
+            else if (counter == 5)
+            {
+                Game.DisplaySubtitle("~b~Player~w~: Let's get you some help.");
+            }
+        }
+
+        private void HandleAggressiveScenario()
+        {
+            if (counter == 1)
+            {
+                Suspect.Face(MainPlayer);
+                Game.DisplaySubtitle("~b~Player~w~: Excuse me " + malefemale + ", you can't be here.");
+            }
+            else if (counter == 2)
+            {
+                Game.DisplaySubtitle("~y~Suspect~w~: Mind your own business, cop!");
+            }
+            else if (counter == 3)
+            {
+                Game.DisplaySubtitle("~b~Player~w~: I'm going to have to ask you to leave the tracks.");
+            }
+            else if (counter == 4)
+            {
+                Game.DisplaySubtitle("~y~Suspect~w~: Make me!");
+            }
+            else if (counter == 5)
+            {
+                Game.DisplaySubtitle("~b~Player~w~: Last warning.");
+            }
+            else if (counter == 6)
+            {
+                Game.DisplaySubtitle("~y~Suspect~w~: You're not taking me in!");
+                Suspect.Tasks.FightAgainst(MainPlayer);
+                Suspect.Inventory.GiveNewWeapon("WEAPON_BAT", 1, true);
             }
         }
 
