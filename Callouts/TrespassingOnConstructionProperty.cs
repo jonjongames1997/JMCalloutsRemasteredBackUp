@@ -13,7 +13,7 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 Spawnpoint;
         private static string malefemale;
         private static int counter;
-
+        private static int scenarioType; // 1 = Flee, 2 = Compliant, 3 = Aggressive
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -43,7 +43,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remasteed Log]: Trespassing On Construction Property Callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Trespassing On Construction Property", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
 
@@ -67,6 +67,8 @@ namespace JMCalloutsRemastered.Callouts
 
             counter = 0;
 
+            scenarioType = new Random().Next(1, 4); // 1 to 3
+
             return base.OnCalloutAccepted();
         }
 
@@ -84,56 +86,82 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~~w~ to talk to Suspect. ~y~Approach with caution~w~.");
-                }
-
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
 
-                    if (counter == 1)
+                    switch (scenarioType)
                     {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1);
-                        Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you come talk to me for a minute?");
-                    }
-                    if (counter == 2)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: What do you want? I'm filming here.");
-                    }
-                    if (counter == 3)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: You can't be on constrcution property. It's against the law. Are you an employee of the construction company?");
-                    }
-                    if (counter == 4)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Yes. I'm surveying the site to write down important information for the mayor. Is that a problem?");
-                    }
-                    if (counter == 5)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: No. Just need to verify. Do you mind if I run your information real quick? It's a procedure I have to follow.");
-                    }
-                    if (counter == 6)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Oh, shit! They know!");
-                        Suspect.Tasks.ReactAndFlee(Suspect);
+                        case 1: // Suspect flees immediately
+                            if (counter == 1)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you come talk to me for a minute?");
+                            }
+                            if(counter == 2)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: I'm not talking to you!");
+                                Suspect.Tasks.ReactAndFlee(Suspect);
+                            }
+                            break;
+
+                        case 2: // Suspect is compliant
+                            if (counter == 1)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you come talk to me for a minute?");
+                            }
+                            if (counter == 2)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Sure, officer. Is there a problem?");
+                            }
+                            if (counter == 3)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: You can't be on construction property. Are you an employee?");
+                            }
+                            if (counter == 4)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Yes, here's my ID.");
+                            }
+                            if (counter == 5)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Thank you, " + malefemale + ". Standby.");
+                            }
+                            if (counter == 6)
+                            {
+                                Game.DisplayHelp("Run the suspect's name then deal the situation you see fit.");
+                            }
+                            break;
+
+                        case 3: // Suspect becomes aggressive
+                            if (counter == 1)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you come talk to me for a minute?");
+                            }
+                            if (counter == 2)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Get lost! I don't have to talk to you.");
+                            }
+                            if (counter == 3)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: " + malefemale + ", I need you to cooperate.");
+                            }
+                            if (counter == 4)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Make me!");
+                                Suspect.Tasks.FightAgainst(MainPlayer);
+                            }
+                            break;
                     }
                 }
-            }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
-            {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-                End();
+                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    End();
+                }
             }
         }
+        
 
         public override void End()
         {
