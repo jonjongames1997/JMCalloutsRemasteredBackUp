@@ -13,6 +13,14 @@ namespace JMCalloutsRemastered.Callouts
         private static string malefemale;
         private static Blip susBlip;
         private static string copGender;
+        private static ScenarioType scenario;
+
+        private enum ScenarioType
+        {
+            Compliant,
+            Aggressive,
+            Fleeing
+        }
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -31,7 +39,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Suspicious Person callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remasterd", "~w~Suspicious Person", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -58,6 +66,9 @@ namespace JMCalloutsRemastered.Callouts
 
             counter = 0;
 
+            // Randomly select a scenario
+            scenario = (ScenarioType)new Random().Next(0, 3);
+
             return base.OnCalloutAccepted();
         }
 
@@ -73,80 +84,123 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if(MainPlayer.DistanceTo(suspect) <= 10f)
+            if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with the ~y~Suspect~w~.");
-                }
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
-
-                    if(counter == 1)
+                    switch (scenario)
                     {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Police! Stop right there, " + malefemale + ". Better not reach for anything.");
-                    }
-                    if(counter == 2)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Oh, Shit. What's going on here, officer?");
-                    }
-                    if(counter == 3)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: We have gotten reports of suspicious activity. What's going on here?");
-                    }
-                    if(counter == 4)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("oddjobs@assassinate@vice@hooker"), "argue_b", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Suspicious Activity? Nothing suspicious here, " + copGender + ".");
-                    }
-                    if(counter == 5)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: What's your name, " + malefemale + "?");
-                    }
-                    if(counter == 6)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: None of your fucking business, bitch!");
-                    }
-                    if(counter == 7)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Identify yourself or you're gonna go to jail. This is your only opportunity to identify yourself.");
-                    }
-                    if(counter == 8)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@mp_player_intupperfinger"), "idle_a_fp", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: I'm outta here, playa!");
-                    }
-                    if(counter == 9)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: You're under arrest, " + malefemale + ", for failing to indentify yourself to a law enforcement officer.");
-                    }
-                    if(counter == 10)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@mp_player_intcelebrationmale@finger"), "finger", -1f, AnimationFlags.UpperBodyOnly);
-                        Game.DisplaySubtitle("~y~Suspect~w~: I'm not going back to that hell hole. KIFFLOM!!!!!");
-                    }
-                    if(counter == 11)
-                    {
-                        Game.DisplaySubtitle("END OF CONVERSATION!");
-                        suspect.Tasks.ReactAndFlee(suspect);
+                        case ScenarioType.Compliant:
+                            ProcessCompliantScenario();
+                            break;
+                        case ScenarioType.Aggressive:
+                            ProcessAggressiveScenario();
+                            break;
+                        case ScenarioType.Fleeing:
+                            ProcessFleeingScenario();
+                            break;
                     }
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                End();
+            }
+        }
+
+        private void ProcessCompliantScenario()
+        {
+            if (counter == 1)
+            {
+                suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~b~You~w~: Police! Stop right there, " + malefemale + ". Please keep your hands visible.");
+            }
+            else if (counter == 2)
+            {
+                suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@world_human_cop_idles@male@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~y~Suspect~w~: Of course, officer. Is there a problem?");
+            }
+            else if (counter == 3)
+            {
+                suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~b~You~w~: We received reports of suspicious activity. Can you tell me what you're doing here?");
+            }
+            else if (counter == 4)
+            {
+                suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@world_human_cop_idles@male@idle_b"), "idle_b", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~y~Suspect~w~: I'm just waiting for a friend, that's all.");
+            }
+            else if (counter == 5)
+            {
+                Game.DisplaySubtitle("~b~You~w~: Thank you for your cooperation. You're free to go.");
+                suspect.Tasks.Wander();
+            }
+            else if (counter == 6)
+            {
+                Game.DisplaySubtitle("END OF CONVERSATION!");
+                End();
+            }
+        }
+
+        private void ProcessAggressiveScenario()
+        {
+            if (counter == 1)
+            {
+                suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~b~You~w~: Police! Stop right there, " + malefemale + ". Don't move.");
+            }
+            else if (counter == 2)
+            {
+                suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~y~Suspect~w~: What the hell do you want?");
+            }
+            else if (counter == 3)
+            {
+                suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~b~You~w~: We have reports of suspicious activity. Identify yourself.");
+            }
+            else if (counter == 4)
+            {
+                suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~y~Suspect~w~: I'm not telling you anything!");
+            }
+            else if (counter == 5)
+            {
+                suspect.Tasks.FightAgainst(MainPlayer);
+                Game.DisplaySubtitle("~y~Suspect~w~: You wanna go? Let's go!");
+            }
+            else if (counter == 6)
+            {
+                Game.DisplaySubtitle("END OF CONVERSATION!");
+                End();
+            }
+        }
+
+        private void ProcessFleeingScenario()
+        {
+            if (counter == 1)
+            {
+                suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~b~You~w~: Police! Stop right there, " + malefemale + ". Don't move.");
+            }
+            else if (counter == 2)
+            {
+                suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~y~Suspect~w~: I didn't do anything, leave me alone!");
+            }
+            else if (counter == 3)
+            {
+                suspect.Tasks.ReactAndFlee(MainPlayer);
+                Game.DisplaySubtitle("~y~Suspect~w~: I'm outta here!");
+            }
+            else if (counter == 4)
+            {
+                Game.DisplaySubtitle("END OF CONVERSATION!");
                 End();
             }
         }
