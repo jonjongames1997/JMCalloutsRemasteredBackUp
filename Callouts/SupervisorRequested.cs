@@ -1,6 +1,8 @@
 ﻿using CalloutInterfaceAPI;
 using LSPD_First_Response.Engine;
 using static RAGENativeUI.Elements.UIMenuStatsPanel;
+using LSPDFR_.API;
+using CalloutInterfaceAPI.Records;
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -24,6 +26,7 @@ namespace JMCalloutsRemastered.Callouts
         private static int counter;
         private static string malefemale;
         private static string copGender;
+        private static int scenarioType;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -46,16 +49,31 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JMCallouts [LOG]: Supervisor Requested callout has been accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~Dispatch: ~w~The officier has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+
+            // Randomly select a scenario
+            scenarioType = new Random().Next(1, 4); // 1, 2, or 3
 
             suspect = new Ped(spawnpoint, susheading);
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
             suspect.IsValid();
 
-            StopThePed.API.Functions.setPedAlcoholOverLimit(suspect, true);
+            // Scenario-specific setup
+            switch (scenarioType)
+            {
+                case 1: // Impaired suspect
+                    Traffic_Policer.API.Functions.GetRandomOverTheLimitAlcoholLevel();
+                    break;
+                case 2: // Aggressive suspect
+                    suspect.Tasks.FightAgainst(MainPlayer);
+                    break;
+                case 3: // Suspect with warrant
+                        // You can set a custom flag or variable here if you have a warrant system
+                    break;
+            }
 
             copVehicle = new Vehicle(emergencyVehicleList[new Random().Next((int)emergencyVehicleList.Length)], spawnpoint3, 0f);
             copVehicle.IsPersistent = true;
@@ -116,11 +134,10 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (MainPlayer.DistanceTo(cop1) <= 10f)
             {
-
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
-                    try 
+                    try
                     {
                         if (counter == 1)
                         {
@@ -129,8 +146,19 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 2)
                         {
-                            cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: Hey, " + Settings.Rank.ToString() + " " + Settings.OfficerPlayerName.ToString() + ". I stopped this guy for harassing other people and when I showed up, he looked to be impaired.");
+                            switch (scenarioType)
+                            {
+                                case 1:
+                                    cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: I stopped this guy for harassing people. He seems impaired.");
+                                    break;
+                                case 2:
+                                    Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: The suspect became aggressive and threatened me.");
+                                    break;
+                                case 3:
+                                    Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: I ran his name and he has an outstanding warrant.");
+                                    break;
+                            }
                         }
                         if (counter == 3)
                         {
@@ -138,7 +166,18 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 4)
                         {
-                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: I tried to run his name but he refused to show me his I.D., " + Settings.Rank.ToString() + ".");
+                            switch (scenarioType)
+                            {
+                                case 1:
+                                    Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: He refused to show me his I.D., " + Settings.Officer.Rank.ToString() + ".");
+                                    break;
+                                case 2:
+                                    Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: He tried to attack me when I asked for his I.D.");
+                                    break;
+                                case 3:
+                                    Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: He denied having a warrant and refused to cooperate.");
+                                    break;
+                            }
                         }
                         if (counter == 5)
                         {
@@ -146,27 +185,25 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 6)
                         {
-                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: 10-4, I got your back " + Settings.Rank.ToString() + ".");
+                            Game.DisplaySubtitle("~b~" + Settings.Officer.AIOfficerName.ToString() + "~w~: 10-4, I got your back " + Settings.Officer.Rank.ToString() + ".");
                         }
                         if (counter == 7)
                         {
-                            Game.DisplaySubtitle("Convo ended. Talk to the driver (RP it out like you do in FiveM).");
+                            Game.DisplaySubtitle("Convo ended. Handle the situation as you see fit.");
                         }
                     }
                     catch (Exception ex)
                     {
-                        Game.LogTrivial("JMCallouts [LOG]: Exception in Supervisor Requested callout: " + ex.Message);;
+                        Game.LogTrivial("JMCallouts [LOG]: Exception in Supervisor Requested callout: " + ex.Message);
                     }
                 }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                     End();
                 }
-
-
             }
 
             base.Process();
