@@ -107,7 +107,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(cop) <= 30f)
             {
-                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
                 cop.Tasks.FightAgainst(suspect);
                 cop.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
@@ -116,7 +116,7 @@ namespace JMCalloutsRemastered.Callouts
                 suspect.Tasks.FightAgainst(MainPlayer);
                 suspect.Tasks.FightAgainst(cop);
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
+                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
