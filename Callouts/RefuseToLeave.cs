@@ -15,6 +15,14 @@ namespace JMCalloutsRemastered.Callouts
         private static int counter;
         private static string malefemale;
 
+        private enum ScenarioType
+        {
+            Argumentative,
+            Compliant,
+            Aggressive
+        }
+        private static ScenarioType scenario;
+
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -51,7 +59,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Refuse To Leave callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Refuse To Leave", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 1~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
 
@@ -73,6 +81,9 @@ namespace JMCalloutsRemastered.Callouts
 
             counter = 0;
 
+            var values = Enum.GetValues(typeof(ScenarioType));
+            scenario = (ScenarioType)values.GetValue(new Random().Next(values.Length));
+
             return base.OnCalloutAccepted();
         }
 
@@ -90,80 +101,114 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
 
-                    if (counter == 1)
+                    switch (scenario)
                     {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@shop_tattoo"), "_idle_a", -1f, AnimationFlags.UpperBodyOnly);
-                        Game.DisplaySubtitle("~b~Player~w~: Hello there " + malefemale + ", Can I talk to you for a second?");
-                    }
-                    if (counter == 2)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: What now donut pigs?");
-                    }
-                    if (counter == 3)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@shop_tattoo"), "_idle_a", -1f, AnimationFlags.UpperBodyOnly);
-                        Game.DisplaySubtitle("~b~Player~w~: Can you tell me what's going on?");
-                    }
-                    if (counter == 4)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: That bitch over there told me I can't come in here.");
-                    }
-                    if (counter == 5)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@shop_tattoo"), "_idle_a", -1f, AnimationFlags.UpperBodyOnly);
-                        Game.DisplaySubtitle("~b~Player~w~: Is there a reason why they can't let you come in here?");
-                    }
-                    if (counter == 6)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: I was outside the door asking people for money. They called the cops and they told me that I was trespassed from the property.");
-                    }
-                    if (counter == 7)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@shop_tattoo"), "_idle_a", -1f, AnimationFlags.UpperBodyOnly);
-                        Game.DisplayNotification("~y~Tip~w~: If the suspect was trespassed from the property before, that's an arrestable offense.");
-                    }
-                    if (counter == 8)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: Ok. Well, you know you can be arrested and/or cited for trespassing, right?");
-                    }
-                    if (counter == 9)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: WHAT?! Are you f***ing with me?");
-                    }
-                    if (counter == 10)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@shop_tattoo"), "_idle_a", -1f, AnimationFlags.UpperBodyOnly);
-                        Game.DisplaySubtitle("~b~Player~w~: No, I'm not. Don't try anything stupid, you'll make things worse on yourself.");
-                    }
-                    if (counter == 11)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: F**k you and f**k them! I'm outta here, playa!");
-                    }
-                    if (counter == 12)
-                    {
-                        Game.DisplaySubtitle("Conversation ended!");
-                        Suspect.Tasks.ReactAndFlee(Suspect);
-                        Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
+                        case ScenarioType.Argumentative:
+                            HandleArgumentativeScenario();
+                            break;
+                        case ScenarioType.Compliant:
+                            HandleCompliantScenario();
+                            break;
+                        case ScenarioType.Aggressive:
+                            HandleAggressiveScenario();
+                            break;
                     }
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 End();
+            }
+        }
+
+        private void HandleArgumentativeScenario()
+        {
+            if(counter == 1)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@shop_tattoo"), "_idle_a", -1f, AnimationFlags.UpperBodyOnly);
+                Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can I talk to you for a second?");
+            }
+            if(counter == 2)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
+                Game.DisplaySubtitle("~y~Suspect~w~: What do you want, officer? I'm not doing anything wrong!");
+            }
+            if(counter == 3)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@shop_tattoo"), "_idle_a", -1f, AnimationFlags.UpperBodyOnly);
+                Game.DisplaySubtitle("~b~Player~w~: I need you to leave this property immediately.");
+            }
+            if(counter == 4)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
+                Game.DisplaySubtitle("~y~Suspect~w~: I'm not going anywhere! You can't make me!");
+            }
+            if(counter == 5)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@shop_tattoo"), "_idle_a", -1f, AnimationFlags.UpperBodyOnly);
+                Game.DisplaySubtitle("~b~Player~w~: If you don't leave, I'll have to arrest you.");
+            }
+            if (counter == 6)
+            {
+                Game.DisplaySubtitle("~y~Suspect~w~: You think you can scare me? Bring it on!");
+                Suspect.Tasks.FightAgainst(MainPlayer);
+            }
+        }
+
+        private void HandleCompliantScenario()
+        {
+            if (counter == 1)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@shop_tattoo"), "_idle_a", -1f, AnimationFlags.UpperBodyOnly);
+                Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can I talk to you for a second?");
+            }
+            else if (counter == 2)
+            {
+                Game.DisplaySubtitle("~y~Suspect~w~: Yes, officer. I know I shouldn't be here. I'll leave now.");
+            }
+            else if (counter == 3)
+            {
+                Game.DisplaySubtitle("~b~Player~w~: Thank you for cooperating. Please don't come back.");
+            }
+            else if (counter == 4)
+            {
+                Game.DisplaySubtitle("Conversation ended!");
+                Suspect.Tasks.Clear();
+                Suspect.Tasks.Wander();
+            }
+        }
+
+        private void HandleAggressiveScenario()
+        {
+            if (counter == 1)
+            {
+                Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
+                Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can I talk to you for a second?");
+            }
+            else if (counter == 2)
+            {
+                Game.DisplaySubtitle("~y~Suspect~w~: Get lost, cop! You can't tell me what to do!");
+            }
+            else if (counter == 3)
+            {
+                Game.DisplaySubtitle("~b~Player~w~: I'm asking you to leave the property.");
+            }
+            else if (counter == 4)
+            {
+                Game.DisplaySubtitle("~y~Suspect~w~: I've had enough of this!");
+                Suspect.Tasks.FightAgainst(MainPlayer);
+                Suspect.Inventory.GiveNewWeapon("WEAPON_KNIFE", 1, true);
+            }
+            else if (counter == 5)
+            {
+                Game.DisplaySubtitle("Suspect is attacking!");
             }
         }
 
