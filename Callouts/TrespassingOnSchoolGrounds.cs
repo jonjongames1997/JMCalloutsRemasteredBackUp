@@ -13,6 +13,8 @@ namespace JMCalloutsRemastered.Callouts
         private static Ped suspect;
         private static int counter;
         private static string malefemale;
+        private enum ScenarioType { Compliant, Aggressive, Fleeing }
+        private static ScenarioType scenario;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -37,9 +39,11 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On School Grounds callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Trespassing On School Property", "~b~Dispatch~w~: Suspect has been spotted! Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+
+            scenario = (ScenarioType)new Random().Next(0, 3); // Randomly pick a scenario
 
             suspect = new Ped(spawnpoint);
             suspect.IsPersistent = true;
@@ -70,56 +74,93 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
-            if(MainPlayer.DistanceTo(suspect) <= 10f)
+            if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if(helpMessages)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.Dialog + "~w~ to interact with ~r~Suspect~w~.");
-                }
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
                 {
                     counter++;
 
-                    if(counter == 1)
+                    switch (scenario)
                     {
-                        suspect.Face(MainPlayer);
-                        Game.DisplaySubtitle("~b~You~w~: Police Departmant. Stop where I can see you " + malefemale + ". I want to talk to you.");
-                    }
-                    if(counter == 2)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: What now?");
-                    }
-                    if(counter == 3)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: I have gotten reports of you trespassing on the school grounds without a vistor's pass. Why you refusing a vistor's pass from the school staff?");
-                    }
-                    if(counter == 4)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: I am a student here at ULSA. Why you come up with that marlarkey?");
-                    }
-                    if(counter == 5)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: Are you sure? I will review the CCTV Footage, you better tell me the truth and be honest.");
-                    }
-                    if(counter == 6)
-                    {
-                        Game.DisplaySubtitle("~r~Suspect~w~: Shit! They know I am not a student here. Take your last breath of fresh air, Motherfucker!");
-                        suspect.Inventory.GiveNewWeapon(wepList[new Random().Next((int)wepList.Length)], 500, true);
-                        suspect.Tasks.FightAgainst(MainPlayer);
+                        case ScenarioType.Compliant:
+                            if (counter == 1)
+                            {
+                                suspect.Face(MainPlayer);
+                                Game.DisplaySubtitle("~b~You~w~: Police Department. Stop where I can see you " + malefemale + ". I want to talk to you.");
+                            }
+                            if (counter == 2)
+                            {
+                                Game.DisplaySubtitle("~r~Suspect~w~: Sorry officer, I didn't mean any trouble.");
+                            }
+                            if (counter == 3)
+                            {
+                                Game.DisplaySubtitle("~b~You~w~: Please leave the premises and don't return without permission.");
+                            }
+                            if (counter == 4)
+                            {
+                                Game.DisplaySubtitle("~r~Suspect~w~: Understood, I'm leaving now.");
+                                suspect.Tasks.Wander();
+                                End();
+                            }
+                            break;
+
+                        case ScenarioType.Aggressive:
+                            if (counter == 1)
+                            {
+                                suspect.Face(MainPlayer);
+                                Game.DisplaySubtitle("~b~You~w~: Police Department. Stop where I can see you " + malefemale + ". I want to talk to you.");
+                            }
+                            if (counter == 2)
+                            {
+                                Game.DisplaySubtitle("~r~Suspect~w~: What now?");
+                            }
+                            if (counter == 3)
+                            {
+                                Game.DisplaySubtitle("~b~You~w~: I have gotten reports of you trespassing on the school grounds without a visitor's pass. Why are you refusing a visitor's pass from the school staff?");
+                            }
+                            if (counter == 4)
+                            {
+                                Game.DisplaySubtitle("~r~Suspect~w~: I am a student here at ULSA. Why you come up with that malarkey?");
+                            }
+                            if (counter == 5)
+                            {
+                                Game.DisplaySubtitle("~b~You~w~: Are you sure? I will review the CCTV Footage, you better tell me the truth and be honest.");
+                            }
+                            if (counter == 6)
+                            {
+                                Game.DisplaySubtitle("~r~Suspect~w~: Shit! They know I am not a student here. Take your last breath of fresh air, Motherfucker!");
+                                suspect.Inventory.GiveNewWeapon(wepList[new Random().Next(wepList.Length)], 500, true);
+                                suspect.Tasks.FightAgainst(MainPlayer);
+                            }
+                            break;
+
+                        case ScenarioType.Fleeing:
+                            if (counter == 1)
+                            {
+                                suspect.Face(MainPlayer);
+                                Game.DisplaySubtitle("~b~You~w~: Police Department. Stop where I can see you " + malefemale + ". I want to talk to you.");
+                            }
+                            if (counter == 2)
+                            {
+                                Game.DisplaySubtitle("~r~Suspect~w~: I... I can't talk right now!");
+                                suspect.Tasks.ReactAndFlee(MainPlayer);
+                                End();
+                            }
+                            break;
                     }
                 }
+
+                base.Process();
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            else if (suspect.IsDead)
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                suspect.Dismiss();
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Trespassing On School Property", "~b~You~w~: Dispatch, we are ~r~CODE 4~w~. Show me back 10-8.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
                 End();
             }
-
-            base.Process();
         }
 
         public override void End()
