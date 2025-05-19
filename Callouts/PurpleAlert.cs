@@ -45,7 +45,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered Log: Purple Alert callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Purple Alert", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.KeysConfig.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -86,7 +86,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                if (Game.IsKeyDown(Settings.KeysConfig.Dialog))
+                if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
 
@@ -134,9 +134,9 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.KeysConfig.EndCall))
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                bool helpMessages = Settings.Messages.HelpMessages;
+                bool helpMessages = Settings.HelpMessages;
                 if (helpMessages == true)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
@@ -160,7 +160,7 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
 
-            bool helpMessages = Settings.Messages.HelpMessages;
+            bool helpMessages = Settings.HelpMessages;
             if (helpMessages == true)
             {
 
