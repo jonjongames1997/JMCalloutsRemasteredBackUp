@@ -28,5 +28,4 @@ global using RAGENativeUI.Elements;
 global using static JMCalloutsRemastered.Utilities.ConsoleCommand;
 global using static JMCalloutsRemastered.Utilities.EnumManager;
 global using static JMCalloutsRemastered.Stuff.ArrayManager;
-global using static JMCalloutsRemastered.Utilities.AudioPlayer;
 #endregion
