@@ -99,7 +99,6 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~o~Suspect~w~: Nothing. I'm just an average Twitch streamer just streaming, doing my thang. Having a good time, talking to my chat. Why? Did I do anything wrong?");
-                        JMCalloutsRemastered.Utilities.AudioPlayer.PlayDialogue(@"Plugins/LSPDFR/JMCalloutsRemastered/dialogs/Caseoh_Dialogue_01");
                     }
                     if(counter == 3)
                     {
@@ -110,7 +109,6 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~o~Suspect~w~: My apologies, " + copMaleFemale + ". My neighbors are always karens. I ignore them while I eat and order DoorDash. My chat roasts me alot.");
-                        JMCalloutsRemastered.Utilities.AudioPlayer.PlayDialogue(@"Plugins/LSPDFR/JMCalloutsRemastered/dialogs/Caseoh_Dialogue_02");
                     }
                     if(counter == 5)
                     {
@@ -121,7 +119,6 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~o~Suspect~w~: yeah, YOU'RE BANNED BUDDY...... FROM MY PROPERTY!!!!!!");
-                        JMCalloutsRemastered.Utilities.AudioPlayer.PlayDialogue(@"Plugins/LSPDFR/JMCalloutsRemastered/dialogs/Caseoh_Dialogue_03");
                     }
                     if(counter == 7)
                     {
@@ -131,7 +128,6 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 8)
                     {
                         Game.DisplaySubtitle("~o~Suspect~w~: Hold up, officer. Just let me just get food from fridge. Sike!");
-                        JMCalloutsRemastered.Utilities.AudioPlayer.PlayDialogue(@"Plugins/LSPDFR/JMCalloutsRemastered/dialogs/Caseoh_Dialogue_04");
                     }
                     if(counter == 9)
                     {
