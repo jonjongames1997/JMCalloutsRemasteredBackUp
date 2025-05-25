@@ -16,6 +16,16 @@ namespace JMCalloutsRemastered.Callouts
         private static int counter;
         private static string malefemale;
 
+        // Add at the top of the class
+        private enum ProstitutionScenario
+        {
+            Cooperative,
+            Hostile,
+            Fleeing
+        }
+        private ProstitutionScenario currentScenario;
+
+
         public override bool OnBeforeCalloutDisplayed()
         {
             Spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
@@ -54,6 +64,8 @@ namespace JMCalloutsRemastered.Callouts
             else
                 malefemale = "Ma'am";
 
+            // In OnCalloutAccepted(), after setting up the suspect, add:
+            currentScenario = (ProstitutionScenario)new Random().Next(0, 3);
             counter = 0;
 
             return base.OnCalloutAccepted();
@@ -71,71 +83,104 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (MainPlayer.DistanceTo(Suspect) <= 10f)
+            if (Game.IsKeyDown(Settings.Dialog))
             {
+                counter++;
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                switch (currentScenario)
                 {
-                    counter++;
+                    case ProstitutionScenario.Cooperative:
+                        if (counter == 1)
+                        {
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                            Game.DisplaySubtitle("~b~You~w~: Hello " + malefemale + ", Can I ask you some questions?");
+                        }
+                        else if (counter == 2)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
+                        }
+                        else if (counter == 3)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: We've had reports of possible solicitation. Is that true?");
+                        }
+                        else if (counter == 4)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Yes, I admit it. I just need the money.");
+                        }
+                        else if (counter == 5)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: Thank you for your honesty. Please turn around, you're under arrest.");
+                        }
+                        else if (counter == 6)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: I understand, Officer.");
+                        }
+                        else if (counter == 7)
+                        {
+                            Game.DisplaySubtitle("Conversation ended.");
+                        }
+                        break;
 
-                    if (counter == 1)
-                    {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
-                        Game.DisplaySubtitle("~b~You~w~: Hello " + malefemale + ", Can I ask you some questions?");
-                    }
-                    if (counter == 2)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Sure. What seems to be the problem, Officer?");
-                    }
-                    if (counter == 3)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: I have gotten reports of you possibly selling your body for money. Is it true?");
-                    }
-                    if (counter == 4)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Yes. I need the money to pay off my college debt.");
-                    }
-                    if (counter == 5)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: You know that's illegal in the state of San Andreas. Which I can arrest you for that.");
-                    }
-                    if (counter == 6)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: What you gonna do? I'm not going anywhere!");
-                    }
-                    if (counter == 7)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", You can get a job anywhere here in the city. We can help you get a job through a vocational school.");
-                    }
-                    if (counter == 8)
-                    {
-                        Game.DisplayNotification("Chief: What the fuck is going on out there, Deputy?!");
-                    }
-                    if (counter == 9)
-                    {
-                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("mini@strip_club@idles@stripper"), "stripper_idle_06", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Come on, Officer. First time is free.");
-                    }
-                    if (counter == 10)
-                    {
-                        Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", You're under arrest for prostitution.");
-                    }
-                    if (counter == 11)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Fuck you then, pigs.");
-                    }
-                    if (counter == 12)
-                    {
-                        Game.DisplaySubtitle("Conversation ended.");
-                        Suspect.Tasks.ReactAndFlee(Suspect);
-                    }
+                    case ProstitutionScenario.Hostile:
+                        if (counter == 1)
+                        {
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                            Game.DisplaySubtitle("~b~You~w~: Hello " + malefemale + ", Can I ask you some questions?");
+                        }
+                        else if (counter == 2)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: What do you want, cop?");
+                        }
+                        else if (counter == 3)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: We've had reports of possible solicitation. Is that true?");
+                        }
+                        else if (counter == 4)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Mind your own business!");
+                        }
+                        else if (counter == 5)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: I'm going to need you to cooperate.");
+                        }
+                        else if (counter == 6)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Not a chance!");
+                        }
+                        else if (counter == 7)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: Last warning.");
+                        }
+                        else if (counter == 8)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Screw you!");
+                        }
+                        else if (counter == 9)
+                        {
+                            Game.DisplaySubtitle("Conversation ended.");
+                            Suspect.Tasks.ReactAndFlee(Suspect);
+                        }
+                        break;
+
+                    case ProstitutionScenario.Fleeing:
+                        if (counter == 1)
+                        {
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                            Game.DisplaySubtitle("~b~You~w~: Excuse me, can I talk to you for a moment?");
+                        }
+                        else if (counter == 2)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Uh... I have to go!");
+                            Suspect.Tasks.ReactAndFlee(Suspect);
+                        }
+                        else if (counter == 3)
+                        {
+                            Game.DisplaySubtitle("The suspect is fleeing!");
+                        }
+                        break;
                 }
+                
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
