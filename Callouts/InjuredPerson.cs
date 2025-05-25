@@ -21,9 +21,24 @@ namespace JMCalloutsRemastered.Callouts
         private static float suspectHeading;
         private static Vector3 vehicleSpawn;
         private static Vehicle suspectVehicle;
+        private static LHandle pursuitHandle;
+        private static bool isPursuitEnabled = false;
+
+        // Scenario support
+        private enum ScenarioType
+        {
+            HitAndRun,
+            DomesticDispute,
+            RobberyGoneWrong
+        }
+        private ScenarioType selectedScenario;
+        private static Random rng = new Random();
 
         public override bool OnBeforeCalloutDisplayed()
         {
+            // Randomly select a scenario
+            selectedScenario = (ScenarioType)rng.Next(Enum.GetValues(typeof(ScenarioType)).Length);
+
             spawnpoint = new(98.48f, -1331.91f, 29.31f);
             vicHeading = 93.56f;
             suspectSpawn = new(113.21f, -1343.09f, 29.25f);
@@ -34,6 +49,34 @@ namespace JMCalloutsRemastered.Callouts
             CalloutInterfaceAPI.Functions.SendMessage(this, "A civilian injured by a attacker.");
             CalloutMessage = "Injured Person Reported";
             CalloutPosition = spawnpoint;
+
+            switch (selectedScenario)
+            {
+                case ScenarioType.HitAndRun:
+                    spawnpoint = new Vector3(98.48f, -1331.91f, 29.31f);
+                    vicHeading = 93.56f;
+                    suspectSpawn = new Vector3(113.21f, -1343.09f, 29.25f);
+                    suspectHeading = 126.79f;
+                    vehicleSpawn = new Vector3(105.19f, -1345.49f, 29.31f);
+                    CalloutMessage = "Injured Person: Possible Hit and Run";
+                    break;
+                case ScenarioType.DomesticDispute:
+                    spawnpoint = new Vector3(250.12f, -1450.55f, 29.35f);
+                    vicHeading = 180.0f;
+                    suspectSpawn = new Vector3(252.00f, -1452.00f, 29.35f);
+                    suspectHeading = 0.0f;
+                    vehicleSpawn = Vector3.Zero; // No vehicle
+                    CalloutMessage = "Injured Person: Domestic Dispute";
+                    break;
+                case ScenarioType.RobberyGoneWrong:
+                    spawnpoint = new Vector3(400.00f, -980.00f, 29.43f);
+                    vicHeading = 270.0f;
+                    suspectSpawn = new Vector3(402.00f, -982.00f, 29.43f);
+                    suspectHeading = 90.0f;
+                    vehicleSpawn = Vector3.Zero; // No vehicle
+                    CalloutMessage = "Injured Person: Robbery Gone Wrong";
+                    break;
+            }
 
             return base.OnBeforeCalloutDisplayed();
         }
@@ -88,6 +131,28 @@ namespace JMCalloutsRemastered.Callouts
 
             counter = 0;
 
+            // Scenario-specific setup
+            switch (selectedScenario)
+            {
+                case ScenarioType.HitAndRun:
+                    suspectVehicle = new Vehicle(vehicleSpawn);
+                    suspectVehicle.IsPersistent = true;
+                    NativeFunction.Natives.SET_PED_INJURED_ON_GROUND_BEHAVIOUR(victim, -1);
+                    victim.Tasks.PlayAnimation(new AnimationDictionary("misschinese2_crystalmaze"), "2int_loop_a_taocheng", -1f, AnimationFlags.Loop);
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("missarmenian2"), "standing_idle_loop_drunk", -1f, AnimationFlags.Loop);
+                    break;
+                case ScenarioType.DomesticDispute:
+                    NativeFunction.Natives.SET_PED_INJURED_ON_GROUND_BEHAVIOUR(victim, -1);
+                    victim.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_bum_standing@drunk@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@male_b@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
+                    break;
+                case ScenarioType.RobberyGoneWrong:
+                    NativeFunction.Natives.SET_PED_INJURED_ON_GROUND_BEHAVIOUR(victim, -1);
+                    victim.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_bum_standing@drunk@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("random@arrests"), "idle_2_hands_up", -1f, AnimationFlags.Loop);
+                    break;
+            }
+
             return base.OnCalloutAccepted();
         }
 
@@ -106,39 +171,56 @@ namespace JMCalloutsRemastered.Callouts
             base.Process();
 
 
-            if(MainPlayer.DistanceTo(suspect) <= 10f)
+            if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
-
                     try
                     {
-                        if (counter == 1)
+                        switch (selectedScenario)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
-                            Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", tell me what happened and how did this occurred.");
-                        }
-                        if (counter == 2)
-                        {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_bum_standing@drunk@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: I was driving to Jon Boy's Towing Services to apply for a job. (1/2)");
-                        }
-                        if (counter == 3)
-                        {
-                            Game.DisplaySubtitle("~y~Suspect~w~: The light was green in my favor then this jackass decided to cross the street. They even have the right of way. I have witnesses. (2/2)");
-                        }
-                        if (counter == 4)
-                        {
-                            Game.DisplaySubtitle("~b~You~w~: Ok, I will talk to the witnesses and we'll go from there. Sit tight for me.");
-                        }
-                        if (counter == 5)
-                        {
-                            Game.DisplaySubtitle("~y~Suspect~w~: Ok, offiker.....offipisser....i mean....officer.");
-                        }
-                        if (counter == 6)
-                        {
-                            Game.DisplaySubtitle("Conversation Ended. Talk to the victim. *RP it out* and Deal with the situation you may see fit.");
+                            case ScenarioType.HitAndRun:
+                                if (counter == 1)
+                                    Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", tell me what happened.");
+                                else if (counter == 2)
+                                    Game.DisplaySubtitle("~y~Suspect~w~: I was driving and someone ran in front of my car!");
+                                else if (counter == 3)
+                                    Game.DisplaySubtitle("~b~You~w~: Did you stop to help?");
+                                else if (counter == 4)
+                                    Game.DisplaySubtitle("~y~Suspect~w~: I panicked and stopped here.");
+                                else if (counter == 5)
+                                    suspect.WarpIntoVehicle(suspectVehicle, -1);
+                                    suspect.RandomizeVariation();
+                                    pursuitHandle = LSPD_First_Response.Mod.API.Functions.CreatePursuit();
+                                    LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuitHandle, true);
+                                    LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuitHandle, suspect);
+                                    isPursuitEnabled = true;
+                                break;
+                            case ScenarioType.DomesticDispute:
+                                if (counter == 1)
+                                    Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", what happened here?");
+                                else if (counter == 2)
+                                    Game.DisplaySubtitle("~y~Suspect~w~: We had an argument, things got out of hand.");
+                                else if (counter == 3)
+                                    Game.DisplaySubtitle("~b~You~w~: Did you hurt anyone?");
+                                else if (counter == 4)
+                                    Game.DisplaySubtitle("~y~Suspect~w~: I didn't mean to, it was an accident.");
+                                else if (counter == 5)
+                                    Game.DisplaySubtitle("Conversation Ended. Deal the situation as you see fit");
+                                break;
+                            case ScenarioType.RobberyGoneWrong:
+                                if (counter == 1)
+                                    Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", what's going on?");
+                                else if (counter == 2)
+                                    Game.DisplaySubtitle("~y~Suspect~w~: I tried to rob them, but it went wrong.");
+                                else if (counter == 3)
+                                    Game.DisplaySubtitle("~b~You~w~: Are you armed?");
+                                else if (counter == 4)
+                                    Game.DisplaySubtitle("~y~Suspect~w~: No, I dropped my weapon.");
+                                else if (counter == 5)
+                                    Game.DisplaySubtitle("Conversation Ended");
+                                break;
                         }
                     }
                     catch (Exception ex)
@@ -147,13 +229,6 @@ namespace JMCalloutsRemastered.Callouts
                         Game.LogTrivial("JM Callouts Remastered [LOG]: Exception in Injured Person callout: " + ex.StackTrace);
                     }
                 }
-            }
-
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
-            {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-                End();
             }
         }
 
