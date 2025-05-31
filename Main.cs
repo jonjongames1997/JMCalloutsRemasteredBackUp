@@ -12,9 +12,6 @@ namespace JMCalloutsRemastered
     public class Main : Plugin
     {
         public static bool CalloutInterface;
-        public static bool TrafficPolicer;
-        public static bool LSPDFRPlus;
-        public static bool ArrestManager;
 
         public override void Initialize()
         {
@@ -87,9 +84,6 @@ namespace JMCalloutsRemastered
                         return;
                     }
 
-                    // Credit to Astro. Source Code on GitHub: https://github.com/AstroBurgers/RiskierTrafficStops/blob/master/RiskierTrafficStops/Main.cs
-                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", " ~r~by ~o~JM Modifications", $"{LoadText.PickRandom()}");
-
                     VersionChecker.PluginCheck.IsUpdateAvailableAsync().GetAwaiter().GetResult();
 
                     GameFiber.Wait(300);
@@ -108,36 +102,6 @@ namespace JMCalloutsRemastered
             {
                 Game.LogTrivial("User does NOT have CalloutInterface installed. Stopping integration....");
                 CalloutInterface = false;
-            }
-            if(Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("TrafficPolicer")) == true)
-            {
-                Game.LogTrivial("User has Traffic Policer by Albo1125 (Sparky Edition) INSTALLED. Starting integration....");
-                TrafficPolicer = true;
-            }
-            else
-            {
-                Game.LogTrivial("User does NOT have Traffic Policer installed. Stopping integration....");
-                TrafficPolicer = false;
-            }
-            if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("LSPDFR+")) == true)
-            {
-                Game.LogTrivial("User has LSPDFR+ by Albo1125 (Sparky Edition) INSTALLED. Starting integration....");
-                LSPDFRPlus = true;
-            }
-            else
-            {
-                Game.LogTrivial("User does NOT have LSPDFR+ installed. Stopping integration....");
-                LSPDFRPlus = false;
-            }
-            if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("ArrestManager")) == true)
-            {
-                Game.LogTrivial("User has Arrest Manager by Albo1125 (Sparky Edition) INSTALLED. Starting integration....");
-                ArrestManager = true;
-            }
-            else
-            {
-                Game.LogTrivial("User does NOT have Arrest Manager installed. Stopping integration....");
-                ArrestManager = false;
             }
             Game.Console.Print();
             Game.Console.Print();
@@ -201,7 +165,6 @@ namespace JMCalloutsRemastered
         public override void Finally()
         {
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "By ~o~JM Modifications", $"{unloadText.PickRandom()}");
             BigMessageThread bigMessage = new BigMessageThread();
 
             bigMessage.MessageInstance.ShowColoredShard("MISSION PASSED", "You want a cookie?", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
