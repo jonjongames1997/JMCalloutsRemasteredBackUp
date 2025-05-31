@@ -81,7 +81,7 @@ namespace JMCalloutsRemastered.Callouts
                 {
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~y~Dead Body", "~b~Dispatch~w~: Coroner is on the way to pick up the deceased body.");
                     LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallotus_DeadBody_Callout_Audio_3");
-                    Arrest_Manager.API.Functions.CallCoroner(deadBody.Position, deadBody);
+                    UltimateBackup.API.Functions.getCoronerUnit(spawnpoint, 2);
                 }
             }
 
