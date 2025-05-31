@@ -68,6 +68,7 @@ namespace JMCalloutsRemastered
         internal static string Rank = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
         internal static string Language = "English"; // Change this to your desired language. Default: English //
         internal static string OfficerPlayerName = "ChickenSoup"; // Change this to your desired offiicer name //
+        internal static string SuspectArmor = "500"; // Change this to your desired suspect armor. Default: 500 //
 
         internal static void LoadSettings()
         {
@@ -132,6 +133,7 @@ namespace JMCalloutsRemastered
             AIOfficerName = ini.ReadString("Callouts", "AIOfficerName", AIOfficerName);
             Rank = ini.ReadString("Callouts", "Rank", Rank);
             Language = ini.ReadString("Settings", "Language", Language);
+            SuspectArmor = ini.ReadString("Settings", "SuspectArmor", "500");
         }
 
         internal static void WriteConfig()
@@ -195,6 +197,7 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "Rank", Rank);
             ini.Write("Settings", "Language", Language);
             ini.Write("Settings", "OfficerPlayerName", OfficerPlayerName);
+            ini.Write("Settings", "SuspectArmor", SuspectArmor);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
