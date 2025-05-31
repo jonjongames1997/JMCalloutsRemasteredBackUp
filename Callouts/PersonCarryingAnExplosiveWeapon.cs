@@ -15,8 +15,17 @@ namespace JMCalloutsRemastered
         private static Blip suspectBlip;
         private static int counter;
         private static string malefemale;
+        private int negotiationStep = 0;
+        private bool negotiationActive = false;
+        private bool negotiationResolved = false;
 
-        private enum SuspectScenario { Attack, Flee, Surrender }
+        private enum SuspectScenario 
+        { 
+            Attack, 
+            Flee, 
+            Surrender,
+            Negotiate
+        }
         private static SuspectScenario currentScenario;
 
 
@@ -43,7 +52,7 @@ namespace JMCalloutsRemastered
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_3_Audio", spawnpoint);
 
             var rand = new Random();
-            currentScenario = (SuspectScenario)rand.Next(0, 3);
+            currentScenario = (SuspectScenario)rand.Next(0, 4);
             Game.LogTrivial($"[DEBUG] Scenario: {currentScenario}");
 
             suspect = new Ped(spawnpoint)
@@ -81,34 +90,76 @@ namespace JMCalloutsRemastered
         {
             base.Process();
 
-            if(MainPlayer.DistanceTo(suspect) <= 10f)
+            if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
-
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (currentScenario == SuspectScenario.Negotiate && !negotiationResolved)
+                {
+                    if (!negotiationActive)
+                    {
+                        Game.DisplaySubtitle("~b~You~w~: Let's talk this out. You don't have to do this.");
+                        negotiationActive = true;
+                        negotiationStep = 1;
+                    }
+                    else if (Game.IsKeyDown(Settings.Dialog))
+                    {
+                        negotiationStep++;
+                        switch (negotiationStep)
+                        {
+                            case 2:
+                                Game.DisplaySubtitle("~r~Suspect~w~: Stay back! I don't want to hurt anyone, but I will!");
+                                break;
+                            case 3:
+                                Game.DisplaySubtitle("~b~You~w~: I understand you're upset. Let me help you. Put the weapon down and we can talk.");
+                                break;
+                            case 4:
+                                Game.DisplaySubtitle("~r~Suspect~w~: ...You promise I won't get hurt?");
+                                break;
+                            case 5:
+                                // Random chance of success/failure
+                                var rand = new Random();
+                                if (rand.NextDouble() < 0.6) // 60% chance to surrender
+                                {
+                                    Game.DisplaySubtitle("~r~Suspect~w~: Okay... I'm putting it down.");
+                                    suspect.Tasks.PutHandsUp(-1, MainPlayer);
+                                    negotiationResolved = true;
+                                }
+                                else
+                                {
+                                    Game.DisplaySubtitle("~r~Suspect~w~: No! I can't trust you!");
+                                    suspect.Tasks.FightAgainst(MainPlayer);
+                                    suspect.Inventory.GiveNewWeapon(wepList[new Random().Next(wepList.Length)], 500, true);
+                                    suspect.Armor = 1500;
+                                    negotiationResolved = true;
+                                }
+                                break;
+                        }
+                    }
+                }
+                else if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
 
-                    if(counter == 1)
+                    if (counter == 1)
                     {
                         Game.DisplaySubtitle("~b~You~w~: Police! Drop that weapon right now!");
                     }
-                    if(counter == 2)
+                    if (counter == 2)
                     {
                         Game.DisplaySubtitle("~r~Suspect~w~: No. Back off! I will use this!");
                     }
-                    if(counter == 3)
+                    if (counter == 3)
                     {
                         Game.DisplaySubtitle("~b~You~w~: If you aim that weapon at us, we will shoot you graveyard dead.");
                     }
-                    if(counter == 4)
+                    if (counter == 4)
                     {
                         Game.DisplaySubtitle("~r~Suspect~w~: BET!");
                     }
-                    if(counter == 5)
+                    if (counter == 5)
                     {
                         Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", Don't do it!");
                     }
-                    if(counter == 6)
+                    if (counter == 6)
                     {
                         Game.DisplaySubtitle("~r~Suspect~w~: I said, 'BET!'. What part of that don't you understand? You speak English?");
                     }
