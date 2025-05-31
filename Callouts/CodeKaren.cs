@@ -16,6 +16,52 @@ namespace JMCalloutsRemastered.Callouts
         private static string malefemale;
         private static int counter;
 
+        private class KarenScenario
+        {
+            public string[] Dialogues { get; set; }
+            public Action<Ped, int> ScenarioAction { get; set; }
+        }
+
+        private static List<KarenScenario> Scenarios = new()
+        {
+            new KarenScenario
+            {
+                 Dialogues = new[]
+                 {
+                    "~b~Player~w~: Excuse me, " + malefemale +". I'm gonna have to ask you to leave the premises.",
+                    "~y~Suspect~w~: No way! I have every right to be here.",
+                    "~b~Player~w~: It's private property, please cooperate.",
+                    "~y~Suspect~w~: Not until I get my refund!",
+                    "~b~Player~w~: Please calm down.",
+                    "~y~Suspect~w~: I'm calling corporate!",
+                     "Arrest the suspect!"
+                 },
+                 ScenarioAction = (suspect, step) =>
+                {
+                    // Example: Different animation or behavior per step
+                    if (step == 6) suspect.Tasks.ReactAndFlee(suspect);
+                 }           
+            },
+            new KarenScenario
+            {
+                Dialogues = new[]
+                {
+                    "~b~Player~w~: " + malefemale + ", you need to leave.",
+                    "~y~Suspect~w~: I demand to speak to the manager!",
+                    "~b~Player~w~: The manager isn't available.",
+                    "~y~Suspect~w~: This is unacceptable!",
+                    "~b~Player~w~: Please step outside.",
+                    "~y~Suspect~w~: I'm never shopping here again!",
+                    "Arrest the suspect!"
+                },
+                ScenarioAction = (suspect, step) =>
+                {
+                    if (step == 6) suspect.Tasks.ReactAndFlee(suspect);
+                }
+            }
+        };
+
+        private KarenScenario currentScenario;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -71,6 +117,9 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_CodeKaren_Callout_Audio_2");
 
+            currentScenario = Scenarios[new Random().Next(Scenarios.Count)];
+            counter = 0;
+
             Suspect = new Ped(Spawnpoint)
             {
                 IsPersistent = true,
@@ -116,40 +165,11 @@ namespace JMCalloutsRemastered.Callouts
                     counter++;
                     try
                     {
-                        if (counter == 1)
+                        if (counter <= currentScenario.Dialogues.Length)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
-                            Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". I'm gonna have to ask you to leave the premises cause the employee doesn't want you here.");
-                        }
-                        if (counter == 2)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Fuck no! I can come into this business anytime I want. It's public property!");
-                        }
-                        if (counter == 3)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@shop_tattoo"), "_idle_a", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~b~Player~w~: No it's not, " + malefemale + ". It's private property and they can trespass you anytime they want. Come talk to me real quick.");
-                        }
-                        if (counter == 4)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: I'm not talking you until I receive my fucking merchandise that I paid for! I want to speak with the Manager!!!");
-                        }
-                        if (counter == 5)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@shop_tattoo"), "_idle_a", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~b~Player~w~: " + malefemale + ", I need you to calm down and please don't cuss, there's children in the store.");
-                        }
-                        if (counter == 6)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: FUCK YOU AND FUCK THIS STORE! I'll be back with 'my little friend' I'll show y'all.");
-                        }
-                        if (counter == 7)
-                        {
-                            Game.DisplayNotification("Arrest the suspect!");
-                            Suspect.Tasks.ReactAndFlee(Suspect);
+                            string dialogue = string.Format(currentScenario.Dialogues[counter - 1], malefemale);
+                            Game.DisplaySubtitle(dialogue);
+                            currentScenario.ScenarioAction?.Invoke(Suspect, counter - 1);
                         }
                     }
                     catch (Exception ex)
