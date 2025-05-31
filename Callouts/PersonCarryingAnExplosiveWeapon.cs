@@ -16,6 +16,9 @@ namespace JMCalloutsRemastered
         private static int counter;
         private static string malefemale;
 
+        private enum SuspectScenario { Attack, Flee, Surrender }
+        private static SuspectScenario currentScenario;
+
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -38,6 +41,10 @@ namespace JMCalloutsRemastered
             Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_3_Audio", spawnpoint);
+
+            var rand = new Random();
+            currentScenario = (SuspectScenario)rand.Next(0, 3);
+            Game.LogTrivial($"[DEBUG] Scenario: {currentScenario}");
 
             suspect = new Ped(spawnpoint)
             {
@@ -105,11 +112,22 @@ namespace JMCalloutsRemastered
                     {
                         Game.DisplaySubtitle("~r~Suspect~w~: I said, 'BET!'. What part of that don't you understand? You speak English?");
                     }
-                    if(counter == 7)
+                    if (counter == 7)
                     {
-                        suspect.Tasks.FightAgainst(MainPlayer);
-                        suspect.Inventory.GiveNewWeapon(wepList[new Random().Next((int)wepList.Length)], 500, true);
-                        suspect.Armor = 500;
+                        switch (currentScenario)
+                        {
+                            case SuspectScenario.Attack:
+                                suspect.Tasks.FightAgainst(MainPlayer);
+                                suspect.Inventory.GiveNewWeapon(wepList[new Random().Next(wepList.Length)], 500, true);
+                                suspect.Armor = 1500;
+                                break;
+                            case SuspectScenario.Flee:
+                                suspect.Tasks.ReactAndFlee(MainPlayer);
+                                break;
+                            case SuspectScenario.Surrender:
+                                suspect.Tasks.PutHandsUp(-1, MainPlayer);
+                                break;
+                        }
                     }
                 }
             }
