@@ -17,6 +17,14 @@ namespace JMCalloutsRemastered.Callouts
         private static int counter;
         private static string malefemale;
 
+        private enum ScenarioType
+        {
+            Cooperative,
+            Hostile,
+            Fleeing
+        }
+        private ScenarioType scenarioType;
+
         public override bool OnBeforeCalloutDisplayed()
         {
             Spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(500f));
@@ -44,6 +52,10 @@ namespace JMCalloutsRemastered.Callouts
             Suspect.IsPersistent = true;
             Suspect.BlockPermanentEvents = true;
             Suspect.IsValid();
+
+            // Randomly select a scenario
+            var values = Enum.GetValues(typeof(ScenarioType));
+            scenarioType = (ScenarioType)values.GetValue(new Random().Next(values.Length));
 
             Suspect.Tasks.PlayAnimation(new AnimationDictionary("mp_safehouse"), "lap_dance_girl", -1f, AnimationFlags.Loop);
 
@@ -79,72 +91,126 @@ namespace JMCalloutsRemastered.Callouts
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
+
+
                     try
                     {
-                        if (counter == 1)
+                        switch (scenarioType)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you talk to me for a minute?");
-                        }
-                        if (counter == 2)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", 1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Sure. What seems to be the problem, Officer?");
-                        }
-                        if (counter == 3)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", 1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: We've gotten reports of you selling your body for money. Can you explain why for me please? I want to remind you that you're under oath.");
-                        }
-                        if (counter == 4)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("oddjobs@taxi@argument"), "hooker_loop_a_hooker_b", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Well, cutie.....");
-                        }
-                        if (counter == 5)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Please don't call me 'cutie', " + malefemale + ". I am happily married and I got kids.");
-                        }
-                        if (counter == 6)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Sorry, Officer. I need money for food. You know, with inflation being out of control. I can't afford like a box of Cap'n Crunch which is $4.95 a box. Nobody is hiring and this is my only option.");
-                        }
-                        if (counter == 7)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", 1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: You know you can apply for Food Stamps and get benefits to help you get food. Selling your body is not the way to go. My job as an officer of the law is to prevent you from doing this. (1/2)");
-                        }
-                        if (counter == 8)
-                        {
-                            Game.DisplaySubtitle("~b~Player~w~: Because I'm concerned for your safety. There are people out here that can rape, kidnap, or kill you. You know how many women were victims because of prostituting? (2/2)");
-                        }
-                        if (counter == 9)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: I see where you're coming from.");
-                        }
-                        if (counter == 10)
-                        {
-                            Game.DisplayNotification("Chief: Good Job, Officer. You're getting a promotion.");
-                        }
-                        if (counter == 11)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: " + malefemale + ", I'm trying to do my job and prevent you from doing this. I'm giving you the opportunity to walk home or I'll have to place you in cuffs and charge you with prostitution.");
-                        }
-                        if (counter == 12)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", 1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Yes, Officer. I promise I won't be back here again.");
-                        }
-                        if (counter == 13)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("Conversation ended. Deal with the situation you may see fit.");
-                            Suspect.Tasks.StandStill(500);
+                            case ScenarioType.Cooperative:
+                                if (counter == 1)
+                                {
+                                    NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you talk to me for a minute?");
+                                }
+                                if (counter == 2)
+                                {
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", 1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~y~Suspect~w~: Sure. What seems to be the problem, Officer?");
+                                }
+                                if (counter == 3)
+                                {
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", 1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~b~Player~w~: We've gotten reports of you selling your body for money. Can you explain why for me please? I want to remind you that you're under oath.");
+                                }
+                                if (counter == 4)
+                                {
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("oddjobs@taxi@argument"), "hooker_loop_a_hooker_b", -1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~y~Suspect~w~: Well, cutie.....");
+                                }
+                                if (counter == 5)
+                                {
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~b~Player~w~: Please don't call me 'cutie', " + malefemale + ". I am happily married and I got kids.");
+                                }
+                                if (counter == 6)
+                                {
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~y~Suspect~w~: Sorry, Officer. I need money for food. You know, with inflation being out of control. I can't afford like a box of Cap'n Crunch which is $4.95 a box. Nobody is hiring and this is my only option.");
+                                }
+                                if (counter == 7)
+                                {
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", 1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~b~Player~w~: You know you can apply for Food Stamps and get benefits to help you get food. Selling your body is not the way to go. My job as an officer of the law is to prevent you from doing this. (1/2)");
+                                }
+                                if (counter == 8)
+                                {
+                                    Game.DisplaySubtitle("~b~Player~w~: Because I'm concerned for your safety. There are people out here that can rape, kidnap, or kill you. You know how many women were victims because of prostituting? (2/2)");
+                                }
+                                if (counter == 9)
+                                {
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~y~Suspect~w~: I see where you're coming from.");
+                                }
+                                if (counter == 10)
+                                {
+                                    Game.DisplayNotification("Chief: Good Job, Officer. You're getting a promotion.");
+                                }
+                                if (counter == 11)
+                                {
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~b~Player~w~: " + malefemale + ", I'm trying to do my job and prevent you from doing this. I'm giving you the opportunity to walk home or I'll have to place you in cuffs and charge you with prostitution.");
+                                }
+                                if (counter == 12)
+                                {
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_hang_out_street@female_arms_crossed@idle_a"), "idle_a", 1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~y~Suspect~w~: Yes, Officer. I promise I won't be back here again.");
+                                }
+                                if (counter == 13)
+                                {
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("Conversation ended. Deal with the situation you may see fit.");
+                                    Suspect.Tasks.StandStill(500);
+                                }
+                                break;
+
+                            case ScenarioType.Hostile:
+                                if (counter == 1)
+                                {
+                                    NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~y~Suspect~w~: What do you want, Officer? Leave me alone!");
+                                }
+                                if (counter == 2)
+                                {
+                                    Game.DisplaySubtitle("~b~Player~w~: We've received complaints about your activity here.");
+                                }
+                                if (counter == 3)
+                                {
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("move_m@brave"), "idle", -1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~y~Suspect~w~: I don't have to talk to you. Am I being detained?");
+                                }
+                                if (counter == 4)
+                                {
+                                    Game.DisplaySubtitle("~b~Player~w~: Please cooperate, or I will have to detain you.");
+                                }
+                                if (counter == 5)
+                                {
+                                    Game.DisplaySubtitle("~y~Suspect~w~: Fine, whatever. Just hurry up.");
+                                }
+                                if (counter == 6)
+                                {
+                                    Game.DisplaySubtitle("Conversation ended. Handle as you see fit.");
+                                }
+                                break;
+
+                            case ScenarioType.Fleeing:
+                                if (counter == 1)
+                                {
+                                    Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can I talk to you for a minute?");
+                                }
+                                if (counter == 2)
+                                {
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("move_m@hurry@a"), "run", -1f, AnimationFlags.Loop);
+                                    Game.DisplaySubtitle("~y~Suspect~w~: Nope! I'm out of here!");
+                                    Suspect.Tasks.ReactAndFlee(MainPlayer);
+                                }
+                                if (counter == 3)
+                                {
+                                    Game.DisplaySubtitle("~b~Player~w~: Suspect is fleeing!");
+                                }
+                                break;
                         }
                     }
                     catch (Exception ex)
