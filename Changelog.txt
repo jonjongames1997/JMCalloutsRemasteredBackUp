@@ -16,6 +16,8 @@ V5.0.22.3 [HotFix 2]:
 - Added a new callout key in the config to call a coroner to the scene. (This is for selected callouts only)
 - Ultimate Backup is recommended but not required.
 
+Some callouts will have multiple scenarios for more variety. This was requested by a user on my Discord.
+
 Stop The Ped must be removed and use the updated Albo mods from Sparky.
 
 [May 8, 2025] 
