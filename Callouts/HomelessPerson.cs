@@ -52,6 +52,8 @@ namespace JMCalloutsRemastered.Callouts
             };
             suspect.IsValid();
 
+            suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_leaning@male@wall@back@foot_up@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
+
             susBlip = suspect.AttachBlip();
             suspect.Tasks.PutHandsUp(500, MainPlayer);
             susBlip.Color = System.Drawing.Color.Yellow;
@@ -90,10 +92,13 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_drinking@coffee@male@idle_a"), "idle_c", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", Come talk to me for a minute.");
                         }
                         if (counter == 2)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: Why? I didn't do anything illegal.");
                         }
                         if (counter == 3)
