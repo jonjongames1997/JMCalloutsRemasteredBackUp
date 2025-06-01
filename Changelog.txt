@@ -15,6 +15,7 @@ V5.0.22.3 [HotFix 2]:
 - Stop The Ped will now be a conflict due to using Sparky's updated Albo mods.
 - Added a new callout key in the config to call a coroner to the scene. (This is for selected callouts only)
 - Ultimate Backup is recommended but not required.
+- Added 1 new callout "Disabled Parking Without A Permit"
 
 Some callouts will have multiple scenarios for more variety. This was requested by a user on my Discord.
 
