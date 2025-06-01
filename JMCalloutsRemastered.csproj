@@ -184,8 +184,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Callouts\BicycleBlockingRoadway.cs" />
+    <Compile Include="Callouts\DisabledParkingWithoutAPermit.cs" />
     <Compile Include="Callouts\MaritalDispute.cs" />
     <Compile Include="Callouts\OfficerInvolvedShooting.cs" />
+    <Compile Include="Callouts\OfficerNotResponding.cs" />
     <Compile Include="Callouts\PersonWithAKnife.cs" />
     <Compile Include="Callouts\SolicitingDelPerro.cs" />
     <Compile Include="Callouts\StolenMoneyTruck.cs" />
@@ -235,7 +237,6 @@
     <Compile Include="GlobalUsing.cs" />
     <Compile Include="IniFile.cs" />
     <Compile Include="Settings.cs" />
-    <Compile Include="Stuff\ArrayManager.cs" />
     <Compile Include="Stuff\Localization.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="Callouts\PersonCarryingAnExplosiveWeapon.cs" />
@@ -246,10 +247,8 @@
     <Compile Include="Stuff\LocationChooser.cs" />
     <Compile Include="Stuff\Vector3Extension.cs" />
     <Compile Include="Utilities\ConsoleCommand.cs" />
-    <Compile Include="Utilities\EnumManager.cs" />
     <Compile Include="Utilities\Globals.cs" />
     <Compile Include="Utilities\PatreonAccess.cs" />
-    <Compile Include="Utilities\TrafficPolicerFunctions.cs" />
     <Compile Include="Utilities\VehicleColor.cs" />
     <Compile Include="Utilities\VehicleExtensions.cs" />
     <Compile Include="VersionChecker\PluginCheck.cs" />
