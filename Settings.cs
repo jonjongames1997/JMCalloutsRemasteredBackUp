@@ -58,6 +58,7 @@ namespace JMCalloutsRemastered
         internal static bool SupervisorRequested = true;
         internal static bool OfficerInvolvedShooting = true;
         internal static bool TrespassingOnCasinoTrack = true;
+        internal static bool DisabledParkingWithoutAPermit = true;
         internal static bool HelpMessages = true;
         internal static bool MissionMessages = true;
         internal static Keys EndCall = Keys.End;
@@ -68,7 +69,6 @@ namespace JMCalloutsRemastered
         internal static string Rank = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
         internal static string Language = "English"; // Change this to your desired language. Default: English //
         internal static string OfficerPlayerName = "ChickenSoup"; // Change this to your desired offiicer name //
-        internal static string SuspectArmor = "500"; // Change this to your desired suspect armor. Default: 500 //
 
         internal static void LoadSettings()
         {
@@ -124,6 +124,7 @@ namespace JMCalloutsRemastered
             Settings.MaritalDispute = ini.ReadBoolean("Callouts", "MaritalDispute", true);
             Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", true);
             Settings.TrespassingOnCasinoTrack = ini.ReadBoolean("Callouts", "TrespassingOnCasinoTrack", true);
+            Settings.DisabledParkingWithoutAPermit = ini.ReadBoolean("Callouts", "DisabledParkingWithoutAPermit", true);
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true);
             Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", true);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
@@ -133,7 +134,6 @@ namespace JMCalloutsRemastered
             AIOfficerName = ini.ReadString("Callouts", "AIOfficerName", AIOfficerName);
             Rank = ini.ReadString("Callouts", "Rank", Rank);
             Language = ini.ReadString("Settings", "Language", Language);
-            SuspectArmor = ini.ReadString("Settings", "SuspectArmor", "500");
         }
 
         internal static void WriteConfig()
@@ -187,6 +187,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "MaritalDispute", MaritalDispute);
             ini.Write("Callouts", "SupervisorRequested", SupervisorRequested);
             ini.Write("Callouts", "TrespassingOnCasinoTrack", TrespassingOnCasinoTrack);
+            ini.Write("Callouts", "DisabledParkingWithoutAPermit", DisabledParkingWithoutAPermit);
             ini.Write("Settings", "HelpMessages", HelpMessages);
             ini.Write("Settings", "MissionMessages", MissionMessages);
             ini.Write("Keys", "EndCall", EndCall);
@@ -197,7 +198,6 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "Rank", Rank);
             ini.Write("Settings", "Language", Language);
             ini.Write("Settings", "OfficerPlayerName", OfficerPlayerName);
-            ini.Write("Settings", "SuspectArmor", SuspectArmor);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
