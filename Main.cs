@@ -154,6 +154,7 @@ namespace JMCalloutsRemastered
             if (Settings.SupervisorRequested) { Functions.RegisterCallout(typeof(SupervisorRequested)); }
             if (Settings.OfficerInvolvedShooting) { Functions.RegisterCallout(typeof(OfficerInvolvedShooting)); }
             if (Settings.TrespassingOnCasinoTrack) { Functions.RegisterCallout(typeof(TrespassingOnCasinoTrack)); }
+            if (Settings.DisabledParkingWithoutAPermit) { Functions.RegisterCallout(typeof(DisabledParkingWithoutAPermit)); }
             Game.Console.Print("[LOG]: All callouts of the JMCalloutsRemastered.ini were loaded successfully.");
             Game.Console.Print();
             Game.Console.Print("================================================== JM Callouts Remastered ===================================================");
