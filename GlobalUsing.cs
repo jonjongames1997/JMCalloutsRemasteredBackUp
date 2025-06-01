@@ -26,6 +26,4 @@ global using NAudio.Wasapi;
 global using static JMCalloutsRemastered.Stuff.Localization;
 global using RAGENativeUI.Elements;
 global using static JMCalloutsRemastered.Utilities.ConsoleCommand;
-global using static JMCalloutsRemastered.Utilities.EnumManager;
-global using static JMCalloutsRemastered.Stuff.ArrayManager;
 #endregion
