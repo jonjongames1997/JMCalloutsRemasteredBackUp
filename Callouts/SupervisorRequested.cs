@@ -65,7 +65,7 @@ namespace JMCalloutsRemastered.Callouts
             switch (scenarioType)
             {
                 case 1: // Impaired suspect
-                    Traffic_Policer.API.Functions.GetRandomOverTheLimitAlcoholLevel();
+                    StopThePed.API.Functions.setPedAlcoholOverLimit(suspect, false);
                     break;
                 case 2: // Aggressive suspect
                     suspect.Tasks.FightAgainst(MainPlayer);
