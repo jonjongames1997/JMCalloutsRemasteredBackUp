@@ -11,7 +11,6 @@ namespace JMCalloutsRemastered.Callouts
         private static string[] pedList = new string[] { "A_F_M_SouCent_01", "A_F_M_SouCent_02", "A_M_Y_Skater_01", "A_M_M_FatLatin_01", "A_M_M_EastSA_01", "A_M_Y_Latino_01", "G_M_Y_FamDNF_01", "G_M_Y_FamCA_01", "G_M_Y_BallaSout_01", "G_M_Y_BallaOrig_01", "G_M_Y_BallaEast_01", "G_M_Y_StrPunk_02", "S_M_Y_Dealer_01", "A_M_M_RurMeth_01", "A_M_M_Skidrow_01", "A_M_Y_MexThug_01", "G_M_Y_MexGoon_03", "G_M_Y_MexGoon_02", "G_M_Y_MexGoon_01", "G_M_Y_SalvaGoon_01", "G_M_Y_SalvaGoon_02", "G_M_Y_SalvaGoon_03", "G_M_Y_Korean_01", "G_M_Y_Korean_02", "G_M_Y_StrPunk_01" };
         private static Ped suspect;
         private static Vector3 spawnpoint;
-        private static Vector3 searchArea;
         private static Blip suspectBlip;
         private static int scenerio = 0;
         private static LHandle pursuit;
@@ -50,8 +49,6 @@ namespace JMCalloutsRemastered.Callouts
             suspect.IsValid();
             suspect.Tasks.Wander();
 
-            searchArea = spawnpoint.Around2D(1f, 2f);
-            suspectBlip = new Blip(searchArea, 80f);
             suspectBlip.Color = Color.Red;
             suspectBlip.EnableRoute(Color.Yellow);
             suspectBlip.Alpha = 0.5f;
