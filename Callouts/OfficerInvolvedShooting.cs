@@ -72,6 +72,17 @@ namespace JMCalloutsRemastered.Callouts
             };
             LawEnforcementVehicle.IsValid();
 
+            if(LawEnforcementVehicle != null && LawEnforcementVehicle.IsValid())
+            {
+                LawEnforcementVehicle.IsSirenOn = false;
+                LawEnforcementVehicle.IsSirenSilent = true;
+            }
+            else
+            {
+                Game.LogTrivial("LawEnforcementVehicle is null or invalid. Cannot enable emergency lights.");
+                LoggingManager.Log("LawEnforcementVehicle is null or invalid. Cannot enable emergency lights.");
+            }
+
             copBlip = cop.AttachBlip();
             copBlip.Color = System.Drawing.Color.Blue;
             copBlip.IsFriendly = true;
