@@ -28,8 +28,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            Spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
-            ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
+            Spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(500f));
+            ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 50f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Possible_Prostitution_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "A prostitute on the streets");
             CalloutMessage = "Possible Prostitute reported";
@@ -53,6 +53,8 @@ namespace JMCalloutsRemastered.Callouts
             Suspect.BlockPermanentEvents = true;
             Suspect.IsValid();
 
+            currentScenario = (ProstitutionScenario)new Random().Next(0, 3);
+
             SuspectBlip = Suspect.AttachBlip();
             SuspectBlip.Color = System.Drawing.Color.Yellow;
             SuspectBlip.IsRouteEnabled = true;
@@ -64,8 +66,6 @@ namespace JMCalloutsRemastered.Callouts
             else
                 malefemale = "Ma'am";
 
-            // In OnCalloutAccepted(), after setting up the suspect, add:
-            currentScenario = (ProstitutionScenario)new Random().Next(0, 3);
             counter = 0;
 
             return base.OnCalloutAccepted();
