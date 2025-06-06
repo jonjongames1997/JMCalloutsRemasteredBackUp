@@ -90,11 +90,9 @@ namespace JMCalloutsRemastered.Callouts
 
             suspectBlip = suspect.AttachBlip();
             suspectBlip.Color = System.Drawing.Color.Red;
-            suspectBlip.IsFriendly = false;
 
             vehicleBlip = LawEnforcementVehicle.AttachBlip();
             vehicleBlip.Color = System.Drawing.Color.LightBlue;
-            vehicleBlip.IsFriendly = true;
 
 
             return base.OnCalloutAccepted();
