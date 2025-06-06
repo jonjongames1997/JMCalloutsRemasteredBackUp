@@ -44,7 +44,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             if(suspectVehicle != null && suspectVehicle.Exists())
             {
-                suspectVehicle.Delete();
+                suspectVehicle.Delete();  
             }
 
             base.OnCalloutNotAccepted();
