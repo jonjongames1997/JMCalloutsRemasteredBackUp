@@ -79,7 +79,7 @@ namespace JMCalloutsRemastered.Callouts
 
                 if (Game.IsKeyDown(Settings.CallTowTruckKey))
                 {
-                    Arrest_Manager.API.Functions.RequestTowTruck(true);
+                    StopThePed.API.Functions.callTowService();
                     Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Bicycle Blocking Roadway", "~b~Dispatch~w~: A tow truck is on the way to remove the bicycle from the roadway.");
                     LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Tow_Truck_Audio");
                 }
