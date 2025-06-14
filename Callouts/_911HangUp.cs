@@ -115,10 +115,12 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1);
                             Game.DisplaySubtitle("~b~Player~w~: Excuse me " + malefemale + ", Can I speak to you for a moment?");
                         }
                         if (counter == 2)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: Sure, Officer. What seems to be the problem?");
                         }
                         if (counter == 3)
