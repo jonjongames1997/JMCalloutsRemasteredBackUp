@@ -29,7 +29,7 @@ namespace JMCalloutsRemastered.Callouts
         {
 
             // Spawn a random vehicle at the parking spot
-            suspectVehicle = new Vehicle("BLISTA", parkingSpot, 0f);
+            suspectVehicle = new Vehicle(parkingSpot, 0f);
             suspectVehicle.IsPersistent = true;
 
             // Optionally, add a blip to the vehicle
