@@ -98,27 +98,31 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 2)
                         {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1, AnimationFlags.Loop);
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle("~y~Suspect~w~: Why? I didn't do anything illegal.");
                         }
                         if (counter == 3)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_leaning@male@wall@back@foot_up@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: We have gotten reports of you loitering. You know it's against the law to loiter, right?");
                         }
                         if (counter == 4)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle("~y~Suspect~w~: Not that I'm aware of, Officer.");
                         }
                         if (counter == 5)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_leaning@male@wall@back@foot_up@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: Well, it is the law and can lead to a citation and/or an arrest.");
                         }
                         if (counter == 6)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle("~y~Suspect~w~: I call bullshit on that. *spits on you*");
                         }
                         if (counter == 7)
-                        {
+                        { 
                             Game.DisplaySubtitle("~b~You~: Dispatch, suspect is on foot. He's fleeing from me. Show me in pursuit of that suspect.");
                             suspect.Tasks.ReactAndFlee(suspect);
                             LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, suspect);
