@@ -61,9 +61,11 @@ namespace JMCalloutsRemastered.Callouts
             };
             Suspect.IsValid();
 
-            Traffic_Policer.API.Functions.GetRandomOverTheLimitAlcoholLevel();
+            StopThePed.API.Functions.setPedUnderDrugsInfluence(Suspect, true);
+            StopThePed.API.Functions.setPedAlcoholOverLimit(Suspect, true);
 
-            Suspect.Tasks.PlayAnimation(new AnimationDictionary("random@drunk_driver_1"), "drunk_driver_stand_loop_dd2", 1f, AnimationFlags.Loop);
+            Suspect.Tasks.PlayAnimation(new AnimationDictionary("move_m@drunk@verydrunk"), "idle", 1f, AnimationFlags.Idle);
+            Suspect.KeepTasks = true;
 
             SuspectBlip = Suspect.AttachBlip();
             SuspectBlip.Color = System.Drawing.Color.CadetBlue;
