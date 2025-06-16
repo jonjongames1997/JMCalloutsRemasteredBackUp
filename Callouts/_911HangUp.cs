@@ -129,23 +129,32 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 4)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle("~y~Suspect~w~: Oh, shit. I think Siri misheard what I've said. Oh, my lord, I do apologize about thi... Am I getting arrested?");
                         }
                         if (counter == 5)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~Player~w~: Ok, let me see some identification from you and we'll go from there. Do you have any warrants that I should know about?");
                         }
                         if (counter == 6)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle("~y~Suspect~w~: Sure, here's my ID and no, officer, no warrants. I never been arrested before.");
                         }
                         if (counter == 7)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~Player~w~: Ok, let me run your information real quick and we'll go from there.");
                         }
                         if (counter == 8)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle("~y~Suspect~w~: Take your last breath of fresh air, motherfucker.");
+                        }
+                        if(counter == 9)
+                        {
+                            Game.DisplaySubtitle("Convo ended.");
                             Suspect.Tasks.FightAgainst(MainPlayer);
                             Suspect.Armor = 500;
                         }
