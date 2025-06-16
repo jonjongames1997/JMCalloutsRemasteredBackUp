@@ -55,7 +55,7 @@ namespace JMCalloutsRemastered.Callouts
 
             victim.Tasks.PlayAnimation(new AnimationDictionary("friends@frj@ig_1"), "wave_a", -1f, AnimationFlags.Loop);
 
-            Traffic_Policer.API.Functions.DoesPedHaveDrugsInSystem(suspect);
+            StopThePed.API.Functions.setPedUnderDrugsInfluence(suspect, true);
 
             suspect = new Ped(suspectSpawnpoint, suspectHeading)
             {
