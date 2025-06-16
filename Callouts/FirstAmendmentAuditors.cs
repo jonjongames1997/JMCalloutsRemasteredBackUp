@@ -62,6 +62,7 @@ namespace JMCalloutsRemastered.Callouts
             };
             securityOfficer.KeepTasks = true;
             securityOfficer.IsValid();
+            securityOfficer.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@male@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
 
             securityBlip = securityOfficer.AttachBlip();
             securityBlip.Color = System.Drawing.Color.Green;
@@ -115,26 +116,32 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 2)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle("~y~Suspect~w~: This security officer is not letting me film. I have the right of ~y~'Freedom of the Press'~w~ to film anywhere I want.");
                         }
                         if (counter == 3)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: You know you are on federal government property, right?");
                         }
                         if (counter == 4)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle("~y~Suspect~w~: Yeah, so what? I have the right to film. It's called 'Freedom Of The Press', you dumb fuck.");
                         }
                         if (counter == 5)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: Ok, " + malefemale + ", I'm not gonna argue with you on this subject. Sit tight here and I'll talk to security and get there side.");
                         }
                         if (counter == 6)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle("~y~Suspect~w~: Fine!!!");
                         }
                         if (counter == 7)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("Go talk to ~g~Security~w~ then talk to the suspect again. RP it out.");
                         }
                         if (counter == 8)
@@ -143,18 +150,22 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 9)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle("~y~Suspect~w~: Are you fucking serious????");
                         }
                         if (counter == 10)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: Leave now or you'll be in cuffs and charged with refusing to leave. Your choice, " + malefemale + ".");
                         }
                         if (counter == 11)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle("~y~Suspect~w~: I'm not leaving.");
                         }
                         if (counter == 12)
                         {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: You're under arrest " + malefemale + ".");
                         }
                         if (counter == 13)
