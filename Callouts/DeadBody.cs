@@ -66,16 +66,8 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (deadBody.DistanceTo(MainPlayer) < 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages == true)
-                {
-                    Game.DisplayHelp("Call EMS to attempt CPR or Call a Coroner to pick up the deceased body.", 5000);
-                }
-                else
-                {
-                    helpMessages = false;
-                    return;
-                }
+
+                Game.DisplayHelp("Call EMS to attempt CPR or Call a Coroner to pick up the deceased body.", 1500);
 
                 if(Game.IsKeyDown(Settings.CallCoronerKey))
                 {
