@@ -127,8 +127,6 @@ namespace JMCalloutsRemastered.Callouts
             };
             Suspect.Inventory.GiveNewWeapon("WEAPON_UNARMED", 500, true);
 
-            Traffic_Policer.API.Functions.SetPedDrugsLevels(Suspect, false, true);
-
             Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
 
             SuspectBlip = Suspect.AttachBlip();
