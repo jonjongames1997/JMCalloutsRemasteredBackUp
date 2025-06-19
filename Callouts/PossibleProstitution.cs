@@ -102,22 +102,27 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         else if (counter == 3)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: We've had reports of possible solicitation. Is that true?");
                         }
                         else if (counter == 4)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: Yes, I admit it. I just need the money.");
                         }
                         else if (counter == 5)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: Thank you for your honesty. Please turn around, you're under arrest.");
                         }
                         else if (counter == 6)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: I understand, Officer.");
                         }
                         else if (counter == 7)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("Conversation ended.");
                         }
                         break;
@@ -130,36 +135,44 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         else if (counter == 2)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: What do you want, cop?");
                         }
                         else if (counter == 3)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: We've had reports of possible solicitation. Is that true?");
                         }
                         else if (counter == 4)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: Mind your own business!");
                         }
                         else if (counter == 5)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: I'm going to need you to cooperate.");
                         }
                         else if (counter == 6)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: Not a chance!");
                         }
                         else if (counter == 7)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: Last warning.");
                         }
                         else if (counter == 8)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: Screw you!");
                         }
                         else if (counter == 9)
                         {
+                            Game.DisplaySubtitle("~b~You~w~: Alright, you're under arrest for solicitation.");
+                            Suspect.Tasks.FightAgainst(MainPlayer);
                             Game.DisplaySubtitle("Conversation ended.");
-                            Suspect.Tasks.ReactAndFlee(Suspect);
                         }
                         break;
 
@@ -171,11 +184,13 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         else if (counter == 2)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: Uh... I have to go!");
                             Suspect.Tasks.ReactAndFlee(Suspect);
                         }
                         else if (counter == 3)
                         {
+                            Suspect.Tasks.ReactAndFlee(Suspect);
                             Game.DisplaySubtitle("The suspect is fleeing!");
                         }
                         break;
