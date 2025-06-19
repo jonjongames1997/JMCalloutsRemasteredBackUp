@@ -59,12 +59,15 @@ namespace JMCalloutsRemastered
         internal static bool OfficerInvolvedShooting = true;
         internal static bool TrespassingOnCasinoTrack = true;
         internal static bool DisabledParkingWithoutAPermit = true;
+        internal static bool OfficerNotResponding = true;
         internal static bool HelpMessages = true;
         internal static bool MissionMessages = true;
         internal static Keys EndCall = Keys.End;
         internal static Keys Dialog = Keys.Y;
         internal static Keys CallCoronerKey = Keys.Multiply;
         internal static Keys CallTowTruckKey = Keys.Divide;
+        internal static Keys CallAmbulanceKey = Keys.Add; // Key to call an ambulance, default is Add key on the numpad //
+        internal static Keys CallBackUpUnitKey = Keys.OemMinus; // Key to call a backup unit, default is OemMinus key on the numpad //
         internal static string AIOfficerName = "Officer McJackelson"; // Change this to your desired AI offiicer name //
         internal static string Rank = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
         internal static string Language = "English"; // Change this to your desired language. Default: English //
@@ -125,12 +128,15 @@ namespace JMCalloutsRemastered
             Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", true);
             Settings.TrespassingOnCasinoTrack = ini.ReadBoolean("Callouts", "TrespassingOnCasinoTrack", true);
             Settings.DisabledParkingWithoutAPermit = ini.ReadBoolean("Callouts", "DisabledParkingWithoutAPermit", true);
+            Settings.OfficerNotResponding = ini.ReadBoolean("Callouts", "OfficerNotResponding", true);
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true);
             Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", true);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
             Settings.CallCoronerKey = ini.ReadEnum<Keys>("Keys", "CallCoronerKey", Keys.Multiply);
             Settings.CallTowTruckKey = ini.ReadEnum<Keys>("Keys", "CallTowTruckKey", Keys.Divide);
+            Settings.CallAmbulanceKey = ini.ReadEnum<Keys>("Keys", "CallAmbulanceKey", Keys.Add);
+            Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.OemMinus);
             AIOfficerName = ini.ReadString("Callouts", "AIOfficerName", AIOfficerName);
             Rank = ini.ReadString("Callouts", "Rank", Rank);
             Language = ini.ReadString("Settings", "Language", Language);
@@ -188,12 +194,15 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "SupervisorRequested", SupervisorRequested);
             ini.Write("Callouts", "TrespassingOnCasinoTrack", TrespassingOnCasinoTrack);
             ini.Write("Callouts", "DisabledParkingWithoutAPermit", DisabledParkingWithoutAPermit);
+            ini.Write("Callouts", "OfficerNotResponding", OfficerNotResponding);
             ini.Write("Settings", "HelpMessages", HelpMessages);
             ini.Write("Settings", "MissionMessages", MissionMessages);
             ini.Write("Keys", "EndCall", EndCall);
             ini.Write("Keys", "Dialog", Dialog);
             ini.Write("Keys", "CallCoronerKey", CallCoronerKey);
             ini.Write("Keys", "CallTowTruckKey", CallTowTruckKey);
+            ini.Write("Keys", "CallAmbulanceKey", CallAmbulanceKey);
+            ini.Write("Keys", "CallBackUpUnitKey", CallBackUpUnitKey);
             ini.Write("Settings", "AIOfficerName", AIOfficerName);
             ini.Write("Settings", "Rank", Rank);
             ini.Write("Settings", "Language", Language);
@@ -202,6 +211,6 @@ namespace JMCalloutsRemastered
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
 
-        public static readonly string PluginVersion = "5.0.22.3";
+        public static readonly string PluginVersion = "5.0.23.0";
     }
 }
