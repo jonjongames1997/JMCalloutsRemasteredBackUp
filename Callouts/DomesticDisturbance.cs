@@ -97,6 +97,14 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(victim) <= 10f)
             {
+                Game.DisplayHelp("Call for back up at anytime by pressing ~y~" + Settings.CallBackUpUnitKey.ToString() + "~w~.", 5000);
+
+                if(Game.IsKeyDown(Settings.CallBackUpUnitKey))
+                {
+                    LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance", "~b~You~w~: Dispatch, I have a ~g~Code 2~w~ Domestic Disturbance in progress. Requesting backup.");
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+                }
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
