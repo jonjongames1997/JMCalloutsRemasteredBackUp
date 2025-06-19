@@ -70,8 +70,12 @@ namespace JMCalloutsRemastered.Callouts
                 case 2: // Aggressive suspect
                     suspect.Tasks.FightAgainst(MainPlayer);
                     break;
-                case 3: // Suspect with warrant
-                        // You can set a custom flag or variable here if you have a warrant system
+                case 3:
+                    suspect.Tasks.ReactAndFlee(suspect);
+                    suspect.Inventory.GiveNewWeapon("WEAPON_PISTOL", 9999, true);
+                    GameFiber.Wait(1000); // Wait a moment to ensure the weapon is ready
+                    suspect.Tasks.FightAgainst(MainPlayer);
+                    suspect.Armor = 1500; // Set high armor for the suspect
                     break;
             }
 
