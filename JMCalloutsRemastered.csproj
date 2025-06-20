@@ -103,12 +103,9 @@
     <Reference Include="LemonUI.RagePluginHook, Version=2.1.2.0, Culture=neutral, processorArchitecture=AMD64">
       <HintPath>packages\LemonUI.RagePluginHook.2.1.2\lib\net472\LemonUI.RagePluginHook.dll</HintPath>
     </Reference>
-    <Reference Include="LSPD First Response, Version=0.4.8943.27879, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="LSPD First Response, Version=0.4.9231.15468, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\OneDrive\Documentos\references\LSPD First Response.dll</HintPath>
-    </Reference>
-    <Reference Include="LSPDFR+">
-      <HintPath>C:\Users\JonJo\OneDrive\Documentos\references\LSPDFR+.dll</HintPath>
+      <HintPath>C:\Users\JonJo\OneDrive\Documentos\references\LSPD First Response.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Win32.Registry, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Win32.Registry.5.0.0\lib\net461\Microsoft.Win32.Registry.dll</HintPath>
@@ -140,9 +137,6 @@
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="PoliceSmartRadio">
-      <HintPath>C:\Users\JonJo\OneDrive\Documentos\references\PoliceSmartRadio.dll</HintPath>
-    </Reference>
     <Reference Include="RAGENativeUI, Version=1.9.3.0, Culture=neutral, processorArchitecture=AMD64">
       <HintPath>packages\RAGENativeUI.1.9.3\lib\net472\RAGENativeUI.dll</HintPath>
     </Reference>
@@ -172,9 +166,6 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
-    <Reference Include="Traffic Policer">
-      <HintPath>C:\Users\JonJo\OneDrive\Documentos\references\Traffic Policer.dll</HintPath>
-    </Reference>
     <Reference Include="UltimateBackup">
       <HintPath>..\..\..\OneDrive\Documentos\references\UltimateBackup.dll</HintPath>
     </Reference>
