@@ -1,7 +1,6 @@
 ﻿using CalloutInterfaceAPI;
 using LSPD_First_Response.Engine;
 using static RAGENativeUI.Elements.UIMenuStatsPanel;
-using LSPDFR_.API;
 using CalloutInterfaceAPI.Records;
 
 namespace JMCalloutsRemastered.Callouts
