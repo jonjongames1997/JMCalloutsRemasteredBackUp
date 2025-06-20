@@ -52,7 +52,13 @@ namespace JMCalloutsRemastered.Callouts
             };
             victim.IsValid();
 
-            Traffic_Policer.API.Functions.GetRandomOverTheLimitAlcoholLevel();
+            StopThePed.API.Functions.setPedAlcoholOverLimit(victim, false); // Set the victim to be drunk
+
+            StopThePed.API.Functions.setPedUnderDrugsInfluence(victim, true); // Set the victim to be under the influence of drugs
+
+            StopThePed.API.Functions.setPedUnderDrugsInfluence(suspect, true);
+
+            StopThePed.API.Functions.setPedAlcoholOverLimit(suspect, true);
 
             victim.Tasks.PlayAnimation(new AnimationDictionary("anim_heist@arcade@fortune@male@"), "reaction_confused", -1f, AnimationFlags.Loop);
 
