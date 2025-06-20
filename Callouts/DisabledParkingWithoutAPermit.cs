@@ -16,7 +16,7 @@ namespace JMCalloutsRemastered.Callouts
         public override bool OnBeforeCalloutDisplayed()
         {
             // Example: Set a disabled parking spot location
-            parkingSpot = new(440.0f, -981.0f, 30.7f); // Replace with actual disabled parking spot coordinates
+            parkingSpot = new(-597.36f, -886.32f, 25.09f); // Replace with actual disabled parking spot coordinates
             ShowCalloutAreaBlipBeforeAccepting(parkingSpot, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JM_Callouts_Disabled_Parking_Without_Permit", parkingSpot);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A vehicle is parked in a disabled parking space without a permit. Please respond to the location.");
@@ -29,7 +29,7 @@ namespace JMCalloutsRemastered.Callouts
         {
 
             // Spawn a random vehicle at the parking spot
-            suspectVehicle = new Vehicle(parkingSpot, 0f);
+            suspectVehicle = new Vehicle(parkingSpot, 275.74f);
             suspectVehicle.IsPersistent = true;
 
             // Optionally, add a blip to the vehicle
@@ -89,10 +89,6 @@ namespace JMCalloutsRemastered.Callouts
             {
                 Game.DisplaySubtitle("~b~You have investigated the vehicle. Permit was found.");
                 _displayPermit = true;
-            }
-            else
-            {
-                _displayPermit = false;
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
