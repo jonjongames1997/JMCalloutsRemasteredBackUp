@@ -106,7 +106,7 @@ namespace JMCalloutsRemastered.Callouts
                             break;
                         case 1:
                             suspect.Tasks.PlayAnimation(new AnimationDictionary("missarmenian2"), "standing_idle_loop_drunk", -1f, AnimationFlags.Loop);
-                            Traffic_Policer.API.Functions.SetPedDrugsLevels(suspect, true, true);
+                            StopThePed.API.Functions.setPedAlcoholOverLimit(suspect, true);
                             break;
                         case 2:
                             suspect.Tasks.ReactAndFlee(MainPlayer);
