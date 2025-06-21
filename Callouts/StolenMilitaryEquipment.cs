@@ -1,4 +1,5 @@
 ﻿using CalloutInterfaceAPI;
+using GTA.Native;
 using System.Threading;
 
 namespace JMCalloutsRemastered.Callouts
@@ -81,6 +82,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
+                LSPD_First_Response.Mod.API.Functions.ForceEndPursuit(pursuit);
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 End();
