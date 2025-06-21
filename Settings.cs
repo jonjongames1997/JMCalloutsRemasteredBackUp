@@ -1,6 +1,7 @@
 ﻿using System.Windows.Forms;
 using System.Xml;
 using Rage;
+using Newtonsoft.Json;
 
 namespace JMCalloutsRemastered
 {
