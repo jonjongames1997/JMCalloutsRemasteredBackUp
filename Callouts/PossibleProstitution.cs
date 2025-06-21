@@ -170,8 +170,11 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         else if (counter == 9)
                         {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: Alright, you're under arrest for solicitation.");
+                            GameFiber.Wait(3000);
                             Suspect.Tasks.FightAgainst(MainPlayer);
+                            Suspect.PlayAmbientSpeech("CHALLENGE_ACCEPTED_GENERIC_01", false);
                             Game.DisplaySubtitle("Conversation ended.");
                         }
                         break;
