@@ -140,6 +140,10 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
                         suspect.Tasks.FightAgainst(MainPlayer);
+                        GameFiber.Wait(3000);
+                        victim.Tasks.FightAgainst(MainPlayer);
+                        victim.Inventory.GiveNewWeapon("WEAPON_PISTOL", 500, true);
+                        victim.PlayAmbientSpeech("GENERIC_FUCK_YOU_DRUNK_01", false);
                     }
 
                 }
