@@ -52,7 +52,7 @@ namespace JMCalloutsRemastered.VersionChecker
         private static void NotifyUpdateAvailable(string curVersion, string newVersion)
         {
             Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered Warning", "~y~A new update is available!", $"Current Version: ~r~{curVersion}~w~<br>New Version: ~y~{newVersion}<br>~w~Please Update to the latest build for new ~p~callouts~w~ and ~g~improvements~w~!:-)");
-            Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered Warning", "~y~Important Info", "v5.0.18.2 or lower is ~r~NO LONGER SUPPORTED~w~. Please update for guaranteed support.");
+            Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered Warning", "~y~Important Info", "v5.0.21.2 and lower is ~r~NO LONGER SUPPORTED~w~. Please update for guaranteed support.");
             Game.Console.Print();
             Game.Console.Print("===================================================== JM Callouts Remastered ===========================================");
             Game.Console.Print();
