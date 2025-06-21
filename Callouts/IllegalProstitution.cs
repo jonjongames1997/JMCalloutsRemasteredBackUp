@@ -202,12 +202,12 @@ namespace JMCalloutsRemastered.Callouts
                                 }
                                 if (counter == 2)
                                 {
-                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("move_m@hurry@a"), "run", -1f, AnimationFlags.Loop);
+                                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                                     Game.DisplaySubtitle("~y~Suspect~w~: Nope! I'm out of here!");
-                                    Suspect.Tasks.ReactAndFlee(MainPlayer);
                                 }
                                 if (counter == 3)
                                 {
+                                    Suspect.Tasks.ReactAndFlee(Suspect);
                                     Game.DisplaySubtitle("~b~Player~w~: Suspect is fleeing!");
                                 }
                                 break;
