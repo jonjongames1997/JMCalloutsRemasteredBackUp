@@ -103,7 +103,7 @@
     <Reference Include="LemonUI.RagePluginHook, Version=2.1.2.0, Culture=neutral, processorArchitecture=AMD64">
       <HintPath>packages\LemonUI.RagePluginHook.2.1.2\lib\net472\LemonUI.RagePluginHook.dll</HintPath>
     </Reference>
-    <Reference Include="LSPD First Response, Version=0.4.9231.15468, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="LSPD First Response, Version=0.4.9299.20427, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Users\JonJo\OneDrive\Documentos\references\LSPD First Response.dll</HintPath>
     </Reference>
@@ -140,8 +140,9 @@
     <Reference Include="RAGENativeUI, Version=1.9.3.0, Culture=neutral, processorArchitecture=AMD64">
       <HintPath>packages\RAGENativeUI.1.9.3\lib\net472\RAGENativeUI.dll</HintPath>
     </Reference>
-    <Reference Include="RagePluginHookSDK">
-      <HintPath>..\..\..\OneDrive\Documentos\references\RagePluginHookSDK.dll</HintPath>
+    <Reference Include="RagePluginHookSDK, Version=0.0.0.0, Culture=neutral, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\JonJo\OneDrive\Documentos\references\RagePluginHookSDK.dll</HintPath>
     </Reference>
     <Reference Include="SceneManager">
       <HintPath>..\..\..\OneDrive\Documentos\references\SceneManager.dll</HintPath>
@@ -173,7 +174,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Callouts\BicycleBlockingRoadway.cs" />
-    <Compile Include="Callouts\DisabledParkingWithoutAPermit.cs" />
     <Compile Include="Callouts\MaritalDispute.cs" />
     <Compile Include="Callouts\OfficerInvolvedShooting.cs" />
     <Compile Include="Callouts\OfficerNotResponding.cs" />
