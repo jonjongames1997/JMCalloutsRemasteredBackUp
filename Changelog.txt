@@ -4,7 +4,7 @@
 
 V5.0.23.0:
 
-- Updated to the latest LSPDFR API
+- Updated to the latest LSPDFR API and RAGE SDK
 - Fixed an issue where the "Marital Dispute" callout will crash from a Rage.Ped is invalid error.
 - other misc fixes that I forgot to mention in the last update.
 - Added a new option in the config to disable/enable mission messages for all callouts (By request by a user on my Discord)
@@ -12,8 +12,7 @@ V5.0.23.0:
 - Added 4 new locations for "Public Disturbance" callout
 - Added 1 new location for "911 Hnagup" callout
 - Added 4 new locations for "Abandoned Car on Railroad Tracks" callout
-- Added a new callout key in the config to call a coroner to the scene. (This is for selected callouts only)
-- Added 1 new callout "Disabled Parking Without A Permit"
+- Added a new callout key in the config to call a coroner to the scene. (This is for selected callouts only. May expand to more callouts)
 
 Some callouts will have multiple scenarios for more variety. This was requested by a user on my Discord.
 
