@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.Resources;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 [assembly: AssemblyTitle("JMCalloutsRemastered")]
@@ -13,3 +14,4 @@ using System.Runtime.InteropServices;
 [assembly: Guid("a0b80041-3dd3-4086-9fd7-05326b5edf76")]
 [assembly: AssemblyVersion("5.0.23.0")]
 [assembly: AssemblyFileVersion("5.0.23.0")]
+[assembly: NeutralResourcesLanguage("en")]
