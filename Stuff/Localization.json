@@ -1,5 +1,6 @@
 ﻿{
   "en": {
+    "MISSION_PASSED_Unload": "Mission Passed: You want a cookie?",
     "_911HangUp_Dialog_Intro": "~b~Player~w~: Excuse me, Citizen, Can I speak to you for a moment?",
     "_911HangUp_Dialog_Response1": "~y~Suspect~w~: Of course, Officer. What's going on?",
     "_911HangUp_Dialog_OfficerResponse1": "~b~Player~w~: We received a call from your cell phone ping. Did you call 9-1-1?",
@@ -21,6 +22,7 @@
     "_911HangUp_Dialog_Response9": "~y~Suspect~w~: I will, thank you. Goodbye."
   },
   "es": {
+    "MISSION_PASSED_Unload": "Misión Completada: ¿Quieres una galleta?",
     "_911HangUp_Dialog_Intro": "~b~Jugador~w~: Disculpe, ciudadano, ¿puedo hablar con usted un momento?",
     "_911HangUp_Dialog_Response1": "~y~Sospechoso~w~: Por supuesto, oficial. ¿Qué sucede?",
     "_911HangUp_Dialog_OfficerResponse1": "~b~Jugador~w~: Recibimos una llamada desde el ping de su teléfono celular. ¿Llamó al 9-1-1?",
@@ -42,6 +44,7 @@
     "_911HangUp_Dialog_Response9": "~y~Sospechoso~w~: Lo haré, gracias. Adiós."
   },
   "fr": {
+    "MISSION_PASSED_Unload": "Mission réussie : Vous voulez un cookie ?",
     "_911HangUp_Dialog_Intro": "~b~Joueur~w~: Excusez-moi, citoyen, puis-je vous parler un moment ?",
     "_911HangUp_Dialog_Response1": "~y~Suspect~w~: Bien sûr, officier. Que se passe-t-il ?",
     "_911HangUp_Dialog_OfficerResponse1": "~b~Joueur~w~: Nous avons reçu un appel de votre téléphone portable. Avez-vous appelé le 9-1-1 ?",
