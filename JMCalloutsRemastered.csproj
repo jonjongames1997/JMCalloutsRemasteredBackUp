@@ -253,6 +253,7 @@
     <None Include=".editorconfig" />
     <None Include="app.config" />
     <None Include="packages.config" />
+    <None Include="Stuff\Localization.json" />
     <None Include="SupportedLSPDFRVersions.md" />
   </ItemGroup>
   <ItemGroup>
