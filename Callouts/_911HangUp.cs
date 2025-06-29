@@ -116,26 +116,26 @@ namespace JMCalloutsRemastered.Callouts
                         if (counter == 1)
                         {
                             NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1);
-                            Game.DisplaySubtitle("~b~Player~w~: Excuse me " + malefemale + ", Can I speak to you for a moment?");
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_Intro"));
                         }
                         if (counter == 2)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Sure, Officer. What seems to be the problem?");
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_Response1"));
                         }
                         if (counter == 3)
                         {
-                            Game.DisplaySubtitle("~b~Player~w~: We received a call from your cell phone ping. Did you call 9-1-1?");
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_OfficerResponse1"));
                         }
                         if (counter == 4)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Oh, shit. I think Siri misheard what I've said. Oh, my lord, I do apologize about thi... Am I getting arrested?");
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_Response2"));
                         }
                         if (counter == 5)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Ok, let me see some identification from you and we'll go from there. Do you have any warrants that I should know about?");
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_OfficerResponse2"));
                         }
                         if (counter == 6)
                         {
