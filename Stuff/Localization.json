@@ -42,7 +42,25 @@
     "_911HangUp_Dialog_Response9": "~y~Sospechoso~w~: Lo haré, gracias. Adiós."
   },
   "fr": {
-
+    "_911HangUp_Dialog_Intro": "~b~Joueur~w~: Excusez-moi, citoyen, puis-je vous parler un moment ?",
+    "_911HangUp_Dialog_Response1": "~y~Suspect~w~: Bien sûr, officier. Que se passe-t-il ?",
+    "_911HangUp_Dialog_OfficerResponse1": "~b~Joueur~w~: Nous avons reçu un appel de votre téléphone portable. Avez-vous appelé le 9-1-1 ?",
+    "_911HangUp_Dialog_Response2": "~y~Suspect~w~: Non, je n'ai pas appelé le 9-1-1, pourquoi pensez-vous cela ?",
+    "_911HangUp_Dialog_OfficerResponse2": "~b~Joueur~w~: Nous avons reçu un appel au 9-1-1 de votre téléphone, mais il a été déconnecté. Êtes-vous sûr de ne pas avoir appelé ?",
+    "_911HangUp_Dialog_Response3": "~y~Suspect~w~: Je n'ai pas appelé le 9-1-1, je ne sais pas pourquoi vous pensez cela.",
+    "_911HangUp_Dialog_OfficerResponse3": "~b~Joueur~w~: Eh bien, nous devons vérifier. Puis-je voir votre pièce d'identité ?",
+    "_911HangUp_Dialog_Response4": "~y~Suspect~w~: Bien sûr, la voici. C'est tout ?",
+    "_911HangUp_Dialog_OfficerResponse4": "~b~Joueur~w~: Oui, merci. Veuillez rester ici un moment.",
+    "_911HangUp_Dialog_Response5": "~y~Suspect~w~: Pas de problème, officier. Je serai ici.",
+    "_911HangUp_Dialog_OfficerResponse5": "~b~Joueur~w~: Merci pour votre coopération.",
+    "_911HangUp_Dialog_OfficerResponse6": "~b~Joueur~w~: Si vous n'avez pas appelé le 9-1-1, pourquoi avons-nous reçu un appel de votre téléphone ?",
+    "_911HangUp_Dialog_Response6": "~y~Suspect~w~: Je ne sais pas, peut-être que c'était une erreur ou un appel accidentel.",
+    "_911HangUp_Dialog_OfficerResponse7": "~b~Joueur~w~: D'accord, si vous n'avez pas appelé le 9-1-1, alors nous devons vous laisser partir. Mais s'il vous plaît, faites attention avec votre téléphone.",
+    "_911HangUp_Dialog_Response7": "~y~Suspect~w~: Je le ferai, officier. Merci de vérifier.",
+    "_911HangUp_Dialog_OfficerResponse8": "~b~Joueur~w~: Pas de problème, passez une bonne journée.",
+    "_911HangUp_Dialog_Response8": "~y~Suspect~w~: Vous aussi, officier. Prenez soin de vous.",
+    "_911HangUp_Dialog_OfficerResponse9": "~b~Joueur~w~: Si vous avez d'autres questions, n'hésitez pas à nous rappeler.",
+    "_911HangUp_Dialog_Response9": "~y~Suspect~w~: Je le ferai, merci. Au revoir."
   },
   "de": {
    
