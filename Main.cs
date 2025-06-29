@@ -4,6 +4,7 @@ using LSPD_First_Response.Mod.Utils;
 using IniParser;
 using IniParser.Model;
 using JMCalloutsRemastered.Stuff;
+using Newtonsoft.Json;
 
 [assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
 namespace JMCalloutsRemastered
@@ -37,7 +38,8 @@ namespace JMCalloutsRemastered
 
                 GameFiber.StartNew(delegate
                 {
-                    Localization.SetLanguage(Settings.Language);
+                    Localization.Load("localization.json");
+                    Localization.CurrentLanguage = Settings.Language;
                     RegisterCallouts();
                     Game.Console.Print();
                     Game.Console.Print("=============================================== JM Callouts Remastered by JM Modifications ================================================");
@@ -83,6 +85,14 @@ namespace JMCalloutsRemastered
                         missionMessages = false;
                         return;
                     }
+
+                    Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered", "~w~Version Checker", "~b~Checking for updates...");
+
+                    Game.LogTrivial("[JMCalloutsRemastered LOG]: Checking for updates...");
+
+                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Localization Support Info", "~b~Looking for testers to test out localization for different languages. If interested, go to my Discord and fill out a ticket");
+
+                    Game.LogTrivial("[JMCalloutsRemastered LOG]: Looking for localization testers. If interested, go to the Discord and fill out a ticket.");
 
                     VersionChecker.PluginCheck.IsUpdateAvailableAsync().GetAwaiter().GetResult();
 
