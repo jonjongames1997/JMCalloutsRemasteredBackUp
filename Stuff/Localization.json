@@ -1,0 +1,32 @@
+﻿{
+  "en": {
+    "_911HangUp_Dialog_Intro": "~b~Player~w~: Excuse me, Citizen, Can I speak to you for a moment?",
+    "_911HangUp_Dialog_Response1": "~y~Suspect~w~: Of course, Officer. What's going on?",
+    "_911HangUp_Dialog_OfficerResponse1": "~b~Player~w~: We received a call from your cell phone ping. Did you call 9-1-1?",
+    "_911HangUp_Dialog_Response2": "~y~Suspect~w~: No I didn't call 9-1-1, what made you think that?",
+    "_911HangUp_Dialog_OfficerResponse2": "~b~Player~w~: We received a 9-1-1 call from your phone, but it was disconnected. Are you sure you didn't call?",
+    "_911HangUp_Dialog_Response3": "~y~Suspect~w~: I didn't call 9-1-1, I don't know why you would think that.",
+    "_911HangUp_Dialog_OfficerResponse3": "~b~Player~w~: Well, we have to check it out. Can I see your ID?",
+    "_911HangUp_Dialog_Response4": "~y~Suspect~w~: Sure, here it is. Is that all?",
+    "_911HangUp_Dialog_OfficerResponse4": "~b~Player~w~: Yes, thank you. Just stand by for me, please.",
+    "_911HangUp_Dialog_Response5": "~y~Suspect~w~: No problem, Officer. I'll be right here.",
+    "_911HangUp_Dialog_OfficerResponse5": "~b~Player~w~: Thank you for your cooperation.",
+    "_911HangUp_Dialog_OfficerResponse6": "~b~Player~w~: If you didn't call 9-1-1, then why did we receive a call from your phone?",
+    "_911HangUp_Dialog_Response6": "~y~Suspect~w~: I don't know, maybe it was a mistake or a pocket dial.",
+    "_911HangUp_Dialog_OfficerResponse7": "~b~Player~w~: Alright, well, if you didn't call 9-1-1, then we have to let you go. But please be careful with your phone.",
+    "_911HangUp_Dialog_Response7": "~y~Suspect~w~: I will, Officer. Thank you for checking.",
+    "_911HangUp_Dialog_OfficerResponse8": "~b~Player~w~: No problem, have a good day.",
+    "_911HangUp_Dialog_Response8": "~y~Suspect~w~: You too, Officer. Take care.",
+    "_911HangUp_Dialog_OfficerResponse9": "~b~Player~w~: If you have any further questions, feel free to call us back.",
+    "_911HangUp_Dialog_Response9": "~y~Suspect~w~: I will, thank you. Goodbye."
+  },
+  "es": {
+
+  },
+  "fr": {
+
+  },
+  "de": {
+   
+  }
+}
