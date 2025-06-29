@@ -178,7 +178,7 @@ namespace JMCalloutsRemastered
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
             BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard("MISSION PASSED", "You want a cookie?", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("MISSION_PASSED_Unload"), Localization.Translate("MISSION_PASSED_Unload_Question"), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
         }
 
         private static void LoadConfig()
