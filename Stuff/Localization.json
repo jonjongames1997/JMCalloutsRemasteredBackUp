@@ -21,7 +21,25 @@
     "_911HangUp_Dialog_Response9": "~y~Suspect~w~: I will, thank you. Goodbye."
   },
   "es": {
-
+    "_911HangUp_Dialog_Intro": "~b~Jugador~w~: Disculpe, ciudadano, ¿puedo hablar con usted un momento?",
+    "_911HangUp_Dialog_Response1": "~y~Sospechoso~w~: Por supuesto, oficial. ¿Qué sucede?",
+    "_911HangUp_Dialog_OfficerResponse1": "~b~Jugador~w~: Recibimos una llamada desde el ping de su teléfono celular. ¿Llamó al 9-1-1?",
+    "_911HangUp_Dialog_Response2": "~y~Sospechoso~w~: No, no llamé al 9-1-1, ¿por qué pensaría eso?",
+    "_911HangUp_Dialog_OfficerResponse2": "~b~Jugador~w~: Recibimos una llamada al 9-1-1 desde su teléfono, pero se desconectó. ¿Está seguro de que no llamó?",
+    "_911HangUp_Dialog_Response3": "~y~Sospechoso~w~: No llamé al 9-1-1, no sé por qué pensarían eso.",
+    "_911HangUp_Dialog_OfficerResponse3": "~b~Jugador~w~: Bueno, tenemos que verificarlo. ¿Puedo ver su identificación?",
+    "_911HangUp_Dialog_Response4": "~y~Sospechoso~w~: Claro, aquí está. ¿Es todo?",
+    "_911HangUp_Dialog_OfficerResponse4": "~b~Jugador~w~: Sí, gracias. Por favor, quédese aquí un momento.",
+    "_911HangUp_Dialog_Response5": "~y~Sospechoso~w~: No hay problema, oficial. Estaré aquí.",
+    "_911HangUp_Dialog_OfficerResponse5": "~b~Jugador~w~: Gracias por su cooperación.",
+    "_911HangUp_Dialog_OfficerResponse6": "~b~Jugador~w~: Si no llamó al 9-1-1, ¿por qué recibimos una llamada desde su teléfono?",
+    "_911HangUp_Dialog_Response6": "~y~Sospechoso~w~: No lo sé, tal vez fue un error o una llamada accidental.",
+    "_911HangUp_Dialog_OfficerResponse7": "~b~Jugador~w~: Está bien, si no llamó al 9-1-1, entonces tenemos que dejarlo ir. Pero por favor, tenga cuidado con su teléfono.",
+    "_911HangUp_Dialog_Response7": "~y~Sospechoso~w~: Lo haré, oficial. Gracias por verificar.",
+    "_911HangUp_Dialog_OfficerResponse8": "~b~Jugador~w~: No hay problema, que tenga un buen día.",
+    "_911HangUp_Dialog_Response8": "~y~Sospechoso~w~: Igualmente, oficial. Cuídese.",
+    "_911HangUp_Dialog_OfficerResponse9": "~b~Jugador~w~: Si tiene más preguntas, no dude en llamarnos de nuevo.",
+    "_911HangUp_Dialog_Response9": "~y~Sospechoso~w~: Lo haré, gracias. Adiós."
   },
   "fr": {
 
