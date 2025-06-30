@@ -140,23 +140,77 @@ namespace JMCalloutsRemastered.Callouts
                         if (counter == 6)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Sure, here's my ID and no, officer, no warrants. I never been arrested before.");
+                            Game.DisplaySubtitle("_911HangUp_Dialog_Response3");
                         }
                         if (counter == 7)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Ok, let me run your information real quick and we'll go from there.");
+                            Game.DisplaySubtitle("_911HangUp_Dialog_OfficerResponse3");
                         }
                         if (counter == 8)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Take your last breath of fresh air, motherfucker.");
+                            Game.DisplaySubtitle("_911HangUp_Dialog_Response4");
                         }
                         if(counter == 9)
                         {
-                            Game.DisplaySubtitle("Convo ended.");
-                            Suspect.Tasks.FightAgainst(MainPlayer);
-                            Suspect.Armor = 500;
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("_911HangUp_Dialog_OfficerResponse4");
+                        }
+                        if(counter == 10)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_Response5"));
+                        }
+                        if(counter == 11)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_OfficerResponse5"));
+                        }
+                        if(counter == 12)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_Response6"));
+                        }
+                        if(counter == 13)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_OfficerResponse6"));
+                        }
+                        if(counter == 14)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_Response7"));
+                        }
+                        if(counter == 15)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_OfficerResponse7"));
+                        }
+                        if(counter == 16)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_Response8"));
+                        }
+                        if(counter == 17)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_OfficerResponse8"));
+                        }
+                        if(counter == 18)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_Response9"));
+                        }
+                        if(counter == 19)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_OfficerResponse9"));
+                        }
+                        if(counter == 20)
+                        {
+                            Suspect.Tasks.Wander();
+                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_Ending"));
                         }
                     }
                     catch (Exception ex)
@@ -173,7 +227,7 @@ namespace JMCalloutsRemastered.Callouts
                 if (missionMessages == true)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("MISSION_FAILED_CALLOUT1"), Localization.Translate("MISSION_FAILED_CALLOUT2"), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
@@ -196,7 +250,7 @@ namespace JMCalloutsRemastered.Callouts
             if(missionMessages == true)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "9-1-1 Hang Up is under control", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("MISSION_PASSED_Callout_Completed"), Localization.Translate("MISSION_PASSED_Callout_Completed"), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
             }
             else
             {
