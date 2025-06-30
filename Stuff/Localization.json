@@ -41,7 +41,24 @@
     "CodeKaren_Callout_OfficerResponse2": "~b~Player~w~: Alright, well, we just wanted to check it out. Can I see your ID?",
     "CodeKaren_Callout_Response3": "~y~Suspect~w~: Sure, here it is. Is that all?",
     "CodeKaren_Callout_OfficerResponse3": "~b~Player~w~: Yes, thank you. Just stand by for me, please.",
-    "CodeKaren_Callout_Response4": "~y~Suspect~w~: No problem, Officer. I'll be right here."
+    "CodeKaren_Callout_Response4": "~y~Suspect~w~: No problem, Officer. I'll be right here.",
+    "DomesticDisturbance_Callout_Intro": "~b~Player~w~: Excuse me, can I speak to you for a moment?",
+    "DomesticDisturbance_Callout_Response1": "~y~Suspect~w~: Of course, Officer. What's going on?",
+    "DomesticDisturbance_Callout_OfficerResponse1": "~b~Player~w~: We received a call about a domestic disturbance in this area. Is everything okay here?",
+    "DomesticDisturbance_Callout_Response2": "~y~Suspect~w~: Yes, Officer. We're just having a disagreement.",
+    "DomesticDisturbance_Callout_OfficerResponse2": "~b~Player~w~: Alright, well, we just wanted to check it out. Can I see your ID?",
+    "DomesticDisturbance_Callout_Response3": "~y~Suspect~w~: Sure, here it is.",
+    "DomesticDisturbance_Callout_OfficerResponse3": "~b~Player~w~: Yes, thank you. Just stand by for me, please.",
+    "DomesticDisturbance_Callout_Response4": "~y~Suspect~w~: No problem, Officer. I'll be right here.",
+    "FirstAmendmentAuditor_Callout_Intro": "~b~Player~w~: Excuse me, Citizen. Can I speak to you for a moment?",
+    "FirstAmendmentAuditor_Callout_Response1": "~y~Suspect~w~: Of course, Officer. What's going on?",
+    "FirstAmendmentAuditor_Callout_OfficerResponse1": "~b~Player~w~: We received a call about someone filming in this area. Are you the one doing that?",
+    "FirstAmendmentAuditor_Callout_Response2": "~y~Suspect~w~: Yes, Officer. I'm just exercising my First Amendment rights.",
+    "FirstAmendmentAuditor_Callout_OfficerResponse2": "~b~Player~w~: Alright, well, unfortunately, you can't be filming on government property. That's Illegal.",
+    "FirstAmendmentAuditor_Callout_Response3": "~y~Suspect~w~: I didn't know that, Officer. I'm sorry.",
+    "FirstAmendmentAuditor_Callout_OfficerResponse3": "~b~Player~w~: It's okay. Just please stop filming and leave the area.",
+    "FirstAmendmentAuditor_Callout_Response4": "~y~Suspect~w~: Alright, Officer. I'll stop filming.",
+    "FirstAmendmentAuditor_Callout_OfficerResponse4": "~b~Player~w~: Thank you for your cooperation."
 
   },
   "es": {
@@ -86,7 +103,24 @@
     "CodeKaren_Callout_OfficerResponse2": "~b~Jugador~w~: Está bien, solo queríamos verificarlo. ¿Puedo ver su identificación?",
     "CodeKaren_Callout_Response3": "~y~Sospechoso~w~: Claro, aquí está. ¿Es todo?",
     "CodeKaren_Callout_OfficerResponse3": "~b~Jugador~w~: Sí, gracias. Por favor, quédese aquí un momento.",
-    "CodeKaren_Callout_Response4": "~y~Sospechoso~w~: No hay problema, oficial. Estaré aquí."
+    "CodeKaren_Callout_Response4": "~y~Sospechoso~w~: No hay problema, oficial. Estaré aquí.",
+    "DomesticDisturbance_Callout_Intro": "~b~Jugador~w~: Disculpe, ¿puedo hablar con usted un momento?",
+    "DomesticDisturbance_Callout_Response1": "~y~Sospechoso~w~: Por supuesto, oficial. ¿Qué sucede?",
+    "DomesticDisturbance_Callout_OfficerResponse1": "~b~Jugador~w~: Recibimos una llamada sobre una alteración doméstica en esta área. ¿Todo está bien aquí?",
+    "DomesticDisturbance_Callout_Response2": "~y~Sospechoso~w~: Sí, oficial. Solo estamos teniendo un desacuerdo.",
+    "DomesticDisturbance_Callout_OfficerResponse2": "~b~Jugador~w~: Está bien, solo queríamos verificarlo. ¿Puedo ver su identificación?",
+    "DomesticDisturbance_Callout_Response3": "~y~Sospechoso~w~: Claro, aquí está.",
+    "DomesticDisturbance_Callout_OfficerResponse3": "~b~Jugador~w~: Sí, gracias. Por favor, quédese aquí un momento.",
+    "DomesticDisturbance_Callout_Response4": "~y~Sospechoso~w~: No hay problema, oficial. Estaré aquí.",
+    "FirstAmendmentAuditor_Callout_Intro": "~b~Jugador~w~: Disculpe, ciudadano. ¿Puedo hablar con usted un momento?",
+    "FirstAmendmentAuditor_Callout_Response1": "~y~Sospechoso~w~: Por supuesto, oficial. ¿Qué sucede?",
+    "FirstAmendmentAuditor_Callout_OfficerResponse1": "~b~Jugador~w~: Recibimos una llamada sobre alguien filmando en esta área. ¿Eres tú quien lo está haciendo?",
+    "FirstAmendmentAuditor_Callout_Response2": "~y~Sospechoso~w~: Sí, oficial. Solo estoy ejerciendo mis derechos de la Primera Enmienda.",
+    "FirstAmendmentAuditor_Callout_OfficerResponse2": "~b~Jugador~w~: Está bien, desafortunadamente, no puedes filmar en propiedad gubernamental. Eso es ilegal.",
+    "FirstAmendmentAuditor_Callout_Response3": "~y~Sospechoso~w~: No lo sabía, oficial. Lo siento.",
+    "FirstAmendmentAuditor_Callout_OfficerResponse3": "~b~Jugador~w~: Está bien. Solo por favor deja de filmar y sal del área.",
+    "FirstAmendmentAuditor_Callout_Response4": "~y~Sospechoso~w~: Está bien, oficial. Dejaré de filmar.",
+    "FirstAmendmentAuditor_Callout_OfficerResponse4": "~b~Jugador~w~: Gracias por su cooperación."
 
   },
   "fr": {
