@@ -1,4 +1,6 @@
-﻿using Rage;
+﻿using System;
+using System.IO;
+using Rage;
 using JMCalloutsRemastered.Utilities;
 
 namespace JMCalloutsRemastered.Stuff
@@ -6,6 +8,7 @@ namespace JMCalloutsRemastered.Stuff
     internal static class LoggingManager
     {
         private const string LoggingPrefix = "JMCalloutsRemastered";
+        private static readonly string LogFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "JMCalloutsRemastered.log");
 
         internal enum LogLevel
         {
@@ -19,6 +22,16 @@ namespace JMCalloutsRemastered.Stuff
         {
             string logMessage = $"{LoggingPrefix} [{level}]: {message}";
 
+            // Log to file
+            try
+            {
+                File.AppendAllText(LogFilePath, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {logMessage}{Environment.NewLine}");
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial($"{LoggingPrefix} [Error]: Failed to write to log file: {ex.Message}");
+            }
+
             // Log based on level
             switch (level)
             {
@@ -30,19 +43,25 @@ namespace JMCalloutsRemastered.Stuff
                     break;
 
                 case LogLevel.Info:
-                    Game.LogTrivial(logMessage);
-                    break;
-
                 case LogLevel.Warning:
-                    Game.LogTrivial(logMessage);
-                    break;
-
                 case LogLevel.Error:
                     Game.LogTrivial(logMessage);
                     break;
             }
         }
 
-        internal static void Normal(string msg) => Game.LogTrivial($"[NORMAL] JMCallouts Remasterd: {msg}");
+        internal static void Normal(string msg)
+        {
+            string logMessage = $"[NORMAL] JMCallouts Remasterd: {msg}";
+            try
+            {
+                File.AppendAllText(LogFilePath, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {logMessage}{Environment.NewLine}");
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial($"{LoggingPrefix} [Error]: Failed to write to log file: {ex.Message}");
+            }
+            Game.LogTrivial(logMessage);
+        }
     }
 }
