@@ -34,14 +34,14 @@
     "PossibleProstitution_Callout_Dialog_Response3": "~y~Suspect~w~: Sure, here it is. Is that all?",
     "PossibleProstitution_Callout_Dialog_OfficerResponse3": "~b~Player~w~: Yes, thank you. Just stand by for me, please.",
     "PossibleProstitution_Callout_Dialog_Response4": "~y~Suspect~w~: No problem, Officer. I'll be right here.",
-    "CodeKaren_Callout_Intro": "~b~Player~w~: Excuse me, ma'am. Can I speak to you for a moment?",
+    "CodeKaren_Callout_Intro": "~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?",
     "CodeKaren_Callout_Response1": "~y~Suspect~w~: Of course, Officer. What's going on?",
     "CodeKaren_Callout_OfficerResponse1": "~b~Player~w~: We received a call about a disturbance in this area. Can you tell me what's going on?",
     "CodeKaren_Callout_Response2": "~y~Suspect~w~: I'm just trying to get some service here, and this place is terrible!",
     "CodeKaren_Callout_OfficerResponse2": "~b~Player~w~: Alright, well, we just wanted to check it out. Can I see your ID?",
     "CodeKaren_Callout_Response3": "~y~Suspect~w~: Sure, here it is. Is that all?",
     "CodeKaren_Callout_OfficerResponse3": "~b~Player~w~: Yes, thank you. Just stand by for me, please.",
-    "CodeKaren_Callout_Response4": "~y~Suspect~w~: No problem, Officer. I'll be right here.",
+    "CodeKaren_Callout_Response4": "~y~Suspect~w~: No problem, Officer. I'll be right here."
 
   },
   "es": {
@@ -71,6 +71,23 @@
     "_911HangUp_Dialog_OfficerResponse9": "~b~Jugador~w~: Si tiene más preguntas, no dude en llamarnos de nuevo.",
     "_911HangUp_Dialog_Response9": "~y~Sospechoso~w~: Lo haré, gracias. Adiós.",
     "_911HangUp_Dialog_Ending": "Conversación Terminada",
+    "PossibleProstitution_Callout_Dialog_Intro": "~b~Jugador~w~: Disculpe, señorita. ¿Puedo hablar con usted un momento?",
+    "PossibleProstitution_Callout_Dialog_Response1": "~y~Sospechoso~w~: Por supuesto, oficial. ¿Qué sucede?",
+    "PossibleProstitution_Callout_Dialog_OfficerResponse1": "~b~Jugador~w~: Recibimos una llamada sobre posible actividad de prostitución en esta área. ¿Está involucrada en eso?",
+    "PossibleProstitution_Callout_Dialog_Response2": "~y~Sospechoso~w~: No, oficial. Solo estoy esperando a un amigo.",
+    "PossibleProstitution_Callout_Dialog_OfficerResponse2": "~b~Jugador~w~: Está bien, solo queríamos verificarlo. ¿Puedo ver su identificación?",
+    "PossibleProstitution_Callout_Dialog_Response3": "~y~Sospechoso~w~: Claro, aquí está. ¿Es todo?",
+    "PossibleProstitution_Callout_Dialog_OfficerResponse3": "~b~Jugador~w~: Sí, gracias. Por favor, quédese aquí un momento.",
+    "PossibleProstitution_Callout_Dialog_Response4": "~y~Sospechoso~w~: No hay problema, oficial. Estaré aquí.",
+    "CodeKaren_Callout_Intro": "~b~Jugador~w~: Disculpe, ciudadano. ¿Puedo hablar con usted un momento?",
+    "CodeKaren_Callout_Response1": "~y~Sospechoso~w~: Por supuesto, oficial. ¿Qué sucede?",
+    "CodeKaren_Callout_OfficerResponse1": "~b~Jugador~w~: Recibimos una llamada sobre una alteración en esta área. ¿Puede decirme qué está pasando?",
+    "CodeKaren_Callout_Response2": "~y~Sospechoso~w~: Solo estoy tratando de obtener servicio aquí, ¡y este lugar es terrible!",
+    "CodeKaren_Callout_OfficerResponse2": "~b~Jugador~w~: Está bien, solo queríamos verificarlo. ¿Puedo ver su identificación?",
+    "CodeKaren_Callout_Response3": "~y~Sospechoso~w~: Claro, aquí está. ¿Es todo?",
+    "CodeKaren_Callout_OfficerResponse3": "~b~Jugador~w~: Sí, gracias. Por favor, quédese aquí un momento.",
+    "CodeKaren_Callout_Response4": "~y~Sospechoso~w~: No hay problema, oficial. Estaré aquí."
+
   },
   "fr": {
     "MISSION_PASSED_Unload": "Mission réussie : Vous voulez un cookie ?",
