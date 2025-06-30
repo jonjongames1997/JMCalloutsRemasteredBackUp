@@ -16,53 +16,6 @@ namespace JMCalloutsRemastered.Callouts
         private static string malefemale;
         private static int counter;
 
-        private class KarenScenario
-        {
-            public string[] Dialogues { get; set; }
-            public Action<Ped, int> ScenarioAction { get; set; }
-        }
-
-        private static List<KarenScenario> Scenarios = new()
-        {
-            new KarenScenario
-            {
-                 Dialogues = new[]
-                 {
-                    "~b~Player~w~: Excuse me, " + malefemale +". I'm gonna have to ask you to leave the premises.",
-                    "~y~Suspect~w~: No way! I have every right to be here.",
-                    "~b~Player~w~: It's private property, please cooperate.",
-                    "~y~Suspect~w~: Not until I get my refund!",
-                    "~b~Player~w~: Please calm down.",
-                    "~y~Suspect~w~: I'm calling corporate!",
-                     "Arrest the suspect!"
-                 },
-                 ScenarioAction = (suspect, step) =>
-                {
-                    // Example: Different animation or behavior per step
-                    if (step == 6) suspect.Tasks.ReactAndFlee(suspect);
-                 }           
-            },
-            new KarenScenario
-            {
-                Dialogues = new[]
-                {
-                    "~b~Player~w~: " + malefemale + ", you need to leave.",
-                    "~y~Suspect~w~: I demand to speak to the manager!",
-                    "~b~Player~w~: The manager isn't available.",
-                    "~y~Suspect~w~: This is unacceptable!",
-                    "~b~Player~w~: Please step outside.",
-                    "~y~Suspect~w~: I'm never shopping here again!",
-                    "Arrest the suspect!"
-                },
-                ScenarioAction = (suspect, step) =>
-                {
-                    if (step == 6) suspect.Tasks.ReactAndFlee(suspect);
-                }
-            }
-        };
-
-        private KarenScenario currentScenario;
-
         public override bool OnBeforeCalloutDisplayed()
         {
             List<Vector3> list = new()
@@ -117,9 +70,6 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_CodeKaren_Callout_Audio_2");
 
-            currentScenario = Scenarios[new Random().Next(Scenarios.Count)];
-            counter = 0;
-
             Suspect = new Ped(Spawnpoint)
             {
                 IsPersistent = true,
@@ -132,11 +82,6 @@ namespace JMCalloutsRemastered.Callouts
             SuspectBlip = Suspect.AttachBlip();
             SuspectBlip.Color = System.Drawing.Color.Coral;
             SuspectBlip.IsRouteEnabled = true;
-
-            if (Suspect.IsMale)
-                malefemale = "Sir";
-            else
-                malefemale = "Ma'am";
 
             counter = 0;
 
@@ -163,11 +108,9 @@ namespace JMCalloutsRemastered.Callouts
                     counter++;
                     try
                     {
-                        if (counter <= currentScenario.Dialogues.Length)
+                        if(counter == 1)
                         {
-                            string dialogue = string.Format(currentScenario.Dialogues[counter - 1], malefemale);
-                            Game.DisplaySubtitle(dialogue);
-                            currentScenario.ScenarioAction?.Invoke(Suspect, counter - 1);
+
                         }
                     }
                     catch (Exception ex)
