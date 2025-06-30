@@ -74,38 +74,74 @@ namespace JMCalloutsRemastered.CalloutRewrites
                 if(counter == 2)
                 {
                     Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("PossibleProstitution_Callout_Dialog_Response1");
+                    Game.DisplaySubtitle(Localization.Translate("PossibleProstitution_Callout_Dialog_Response1"));
                 }
 
                 if(counter == 3)
                 {
                     Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("~b~You~w~: We've had reports of possible solicitation. Is that true?");
+                    Game.DisplaySubtitle(Localization.Translate("PossibleProstitution_Callout_Dialog_OfficerResponse1"));
                 }
 
                 if(counter == 4)
                 {
                     Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("~y~Suspect~w~: Yes, I admit it. I just need the money.");
+                    Game.DisplaySubtitle(Localization.Translate("PossibleProstitution_Callout_Dialog_Response2"));
                 }
 
                 if(counter == 5)
                 {
                     Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("~b~You~w~: Thank you for your honesty. Let me check your information and we'll go from there.");
+                    Game.DisplaySubtitle(Localization.Translate("PossibleProstitution_Callout_Dialog_OfficerResponse2"));
                 }
 
                 if(counter == 6)
                 {
                     Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("~y~Suspect~w~: I understand, Officer.");
+                    Game.DisplaySubtitle(Localization.Translate("PossibleProstitution_Callout_Dialog_Response3"));
                 }
 
                 if(counter == 7)
                 {
-
+                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
+                    Game.DisplaySubtitle(Localization.Translate("PossibleProstitution_Callout_Dialog_OfficerResponse3"));
+                }
+                if(counter == 8)
+                {
+                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
+                    Game.DisplaySubtitle(Localization.Translate("PossibleProstitution_Callout_Dialog_Response4"));
+                }
+                if (counter == 9)
+                {
+                    GameFiber.Wait(5000);
+                    Suspect.Tasks.FightAgainst(MainPlayer);
+                    Suspect.Inventory.GiveNewWeapon("WEAPON_KNIFE", 500, true);
+                    Suspect.Armor = 1500;
                 }
             }
+
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("MISSION_FAILED_CALLOUT1"), Localization.Translate("MISSION_FAILED_CALLOUT2"), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                End();
+            }
+        }
+
+        public override void End()
+        {
+            base.End();
+
+            if (Suspect) Suspect.Dismiss();
+            if (SuspectBlip) SuspectBlip.Delete();
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            BigMessageThread bigMessage = new BigMessageThread();
+
+            bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("MISSION_PASSED_Callout_Completed"), Localization.Translate("MISSION_PASSED_Callout_Completed2"), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+            Game.LogTrivial("JM Callouts Remastered - Possible Prostitution is Code 4!");
         }
 
     }
