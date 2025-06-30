@@ -18,7 +18,7 @@ namespace JMCalloutsRemastered
         internal static bool Soliciting = true;
         internal static bool TrespassingOnPrivateProperty = true;
         internal static bool TrespassingOnRailRoadProperty = true;
-        internal static bool CodeKaren = true;
+        internal static bool CodeKaren = false;
         internal static bool TrespassingOnConstructionProperty = true;
         internal static bool LostIndividual = true;
         internal static bool UnauthorizedAccessMovieStudio = true;
@@ -81,7 +81,7 @@ namespace JMCalloutsRemastered
             ini.Create();
             Game.LogTrivial("Initializing Config for JMCalloutsRemastered....");
 
-            Settings.CodeKaren = ini.ReadBoolean("Callouts", "CodeKaren", true);
+            Settings.CodeKaren = ini.ReadBoolean("Callouts", "CodeKaren", false);
             Settings.IllegalCampfireOnPublicBeach = ini.ReadBoolean("Callouts", "IllegalCampfireOnPublicBeach", true);
             Settings.IllegalProstitution = ini.ReadBoolean("Callouts", "IllegalProstitution", true);
             Settings.IntoxicatedIndividual = ini.ReadBoolean("Callouts", "IntoxicatedIndividual", true);
