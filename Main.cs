@@ -5,6 +5,7 @@ using IniParser;
 using IniParser.Model;
 using JMCalloutsRemastered.Stuff;
 using Newtonsoft.Json;
+using JMCalloutsRemastered.CalloutRewrites;
 
 [assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
 namespace JMCalloutsRemastered
@@ -122,7 +123,7 @@ namespace JMCalloutsRemastered
             if (Settings.IllegalCampfireOnPublicBeach) { Functions.RegisterCallout(typeof(IllegalCampfireOnPublicBeach)); }
             if (Settings.IllegalProstitution) { Functions.RegisterCallout(typeof(IllegalProstitution)); }
             if (Settings.IntoxicatedIndividual) { Functions.RegisterCallout(typeof(IntoxicatedIndividual)); }
-            if (Settings.PossibleProstitution) { Functions.RegisterCallout(typeof(PossibleProstitution)); }
+            if (Settings.PossibleProstitutionRewrite) { Functions.RegisterCallout(typeof(PossibleProstitutionRewrite)); }
             if (Settings.PublicDisturbance) { Functions.RegisterCallout(typeof(PublicDisturbance)); }
             if (Settings.RefuseToLeave) { Functions.RegisterCallout(typeof(RefuseToLeave)); }
             if (Settings.RefuseToPay) { Functions.RegisterCallout(typeof(RefuseToPay)); }
