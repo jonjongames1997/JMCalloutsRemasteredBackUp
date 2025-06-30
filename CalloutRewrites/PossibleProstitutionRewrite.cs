@@ -44,11 +44,6 @@ namespace JMCalloutsRemastered.CalloutRewrites
 
             Suspect.Tasks.PlayAnimation(new AnimationDictionary("switch@michael@prostitute"), "base_hooker", -1f, AnimationFlags.Loop);
 
-            if (Suspect.IsMale)
-                malefemale = "Sir";
-            else
-                malefemale = "Ma'am";
-
             counter = 0;
 
             return base.OnCalloutAccepted();
@@ -73,13 +68,13 @@ namespace JMCalloutsRemastered.CalloutRewrites
                 if (counter == 1)
                 {
                     NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
-                    Game.DisplaySubtitle("~b~You~w~: Hello " + malefemale + ", Can I ask you some questions?");
+                    Game.DisplaySubtitle("PossibleProstitution_Callout_Dialog_Intro");
                 }
 
                 if(counter == 2)
                 {
                     Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
+                    Game.DisplaySubtitle("PossibleProstitution_Callout_Dialog_Response1");
                 }
 
                 if(counter == 3)
