@@ -23,7 +23,6 @@ global using System.Threading;
 global using NAudio;
 global using NAudio.Wave;
 global using NAudio.Wasapi;
-global using static JMCalloutsRemastered.Stuff.Localization;
 global using RAGENativeUI.Elements;
 global using static JMCalloutsRemastered.Utilities.ConsoleCommand;
 #endregion
