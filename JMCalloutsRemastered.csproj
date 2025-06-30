@@ -208,7 +208,6 @@
     <Compile Include="Callouts\MovieHopping.cs" />
     <Compile Include="Callouts\PeepingTom.cs" />
     <Compile Include="Callouts\PersonOnTheHighway.cs" />
-    <Compile Include="Callouts\PossibleProstitution.cs" />
     <Compile Include="Callouts\PrankCall.cs" />
     <Compile Include="Callouts\PublicDisturbance.cs" />
     <Compile Include="Callouts\PublicOrdinanceEasterEgg1.cs" />
@@ -253,7 +252,7 @@
     <None Include=".editorconfig" />
     <None Include="app.config" />
     <None Include="packages.config" />
-    <None Include="Stuff\Localization.json" />
+    <None Include="Localization\Localization.json" />
     <None Include="SupportedLSPDFRVersions.md" />
   </ItemGroup>
   <ItemGroup>
