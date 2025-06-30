@@ -119,7 +119,6 @@ namespace JMCalloutsRemastered
             Game.Console.Print("================================================== JM Callouts Remastered ===================================================");
             Game.Console.Print();
             if (Settings._911HangUp) { Functions.RegisterCallout(typeof(_911HangUp)); }
-            if (Settings.CodeKaren) { Functions.RegisterCallout(typeof(CodeKaren)); }
             if (Settings.IllegalCampfireOnPublicBeach) { Functions.RegisterCallout(typeof(IllegalCampfireOnPublicBeach)); }
             if (Settings.IllegalProstitution) { Functions.RegisterCallout(typeof(IllegalProstitution)); }
             if (Settings.IntoxicatedIndividual) { Functions.RegisterCallout(typeof(IntoxicatedIndividual)); }
