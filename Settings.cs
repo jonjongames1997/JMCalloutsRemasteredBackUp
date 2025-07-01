@@ -11,7 +11,7 @@ namespace JMCalloutsRemastered
         internal static bool IllegalProstitution = true;
         internal static bool IntoxicatedIndividual = true;
         internal static bool _911HangUp = true;
-        internal static bool PossibleProstitutionRewrite = true;
+        internal static bool PossibleProstitution = true;
         internal static bool PublicDisturbance = true;
         internal static bool RefuseToPay = true;
         internal static bool RefuseToLeave = true;
@@ -85,7 +85,7 @@ namespace JMCalloutsRemastered
             Settings.IllegalCampfireOnPublicBeach = ini.ReadBoolean("Callouts", "IllegalCampfireOnPublicBeach", true);
             Settings.IllegalProstitution = ini.ReadBoolean("Callouts", "IllegalProstitution", true);
             Settings.IntoxicatedIndividual = ini.ReadBoolean("Callouts", "IntoxicatedIndividual", true);
-            Settings.PossibleProstitutionRewrite = ini.ReadBoolean("Callouts", "PossibleProstitution", true);
+            Settings.PossibleProstitution = ini.ReadBoolean("Callouts", "PossibleProstitution", true);
             Settings.PublicDisturbance = ini.ReadBoolean("Callouts", "PublicDisturbance", true);
             Settings.RefuseToLeave = ini.ReadBoolean("Callouts", "RefuseToLeave", true);
             Settings.Soliciting = ini.ReadBoolean("Callouts", "Soliciting", true);
@@ -151,7 +151,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "IllegalCampfireOnPublicBeach", IllegalCampfireOnPublicBeach);
             ini.Write("Callouts", "IllegalProstitution", IllegalProstitution);
             ini.Write("Callouts", "IntoxicatedIndividual", IntoxicatedIndividual);
-            ini.Write("Callouts", "PossibleProstitution", PossibleProstitutionRewrite);
+            ini.Write("Callouts", "PossibleProstitution", PossibleProstitution);
             ini.Write("Callouts", "PublicDisturbance", PublicDisturbance);
             ini.Write("Callouts", "RefuseToLeave", RefuseToLeave);
             ini.Write("Callouts", "Soliciting", Soliciting);
