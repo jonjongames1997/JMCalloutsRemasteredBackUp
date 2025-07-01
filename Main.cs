@@ -5,7 +5,6 @@ using IniParser;
 using IniParser.Model;
 using JMCalloutsRemastered.Stuff;
 using Newtonsoft.Json;
-using JMCalloutsRemastered.CalloutRewrites;
 
 [assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
 namespace JMCalloutsRemastered
@@ -87,10 +86,6 @@ namespace JMCalloutsRemastered
                         return;
                     }
 
-                    Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered", "~w~Version Checker", "~b~Checking for updates...");
-
-                    Game.LogTrivial("[JMCalloutsRemastered LOG]: Checking for updates...");
-
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Localization Support Info", "~b~Looking for testers to test out localization for different languages. If interested, go to my Discord and fill out a ticket");
 
                     Game.LogTrivial("[JMCalloutsRemastered LOG]: Looking for localization testers. If interested, go to the Discord and fill out a ticket.");
@@ -122,7 +117,7 @@ namespace JMCalloutsRemastered
             if (Settings.IllegalCampfireOnPublicBeach) { Functions.RegisterCallout(typeof(IllegalCampfireOnPublicBeach)); }
             if (Settings.IllegalProstitution) { Functions.RegisterCallout(typeof(IllegalProstitution)); }
             if (Settings.IntoxicatedIndividual) { Functions.RegisterCallout(typeof(IntoxicatedIndividual)); }
-            if (Settings.PossibleProstitutionRewrite) { Functions.RegisterCallout(typeof(PossibleProstitutionRewrite)); }
+            if (Settings.PossibleProstitution) { Functions.RegisterCallout(typeof(PossibleProstitution)); }
             if (Settings.PublicDisturbance) { Functions.RegisterCallout(typeof(PublicDisturbance)); }
             if (Settings.RefuseToLeave) { Functions.RegisterCallout(typeof(RefuseToLeave)); }
             if (Settings.RefuseToPay) { Functions.RegisterCallout(typeof(RefuseToPay)); }
@@ -178,7 +173,7 @@ namespace JMCalloutsRemastered
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
             BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("MISSION_PASSED_Unload"), Localization.Translate("MISSION_PASSED_Unload_Question"), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("Mission Passed:"), Localization.Translate("Would you like a cookie?"), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
         }
 
         private static void LoadConfig()
