@@ -178,12 +178,12 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CalloutRewrites\PossibleProstitutionRewrite.cs" />
     <Compile Include="Callouts\BicycleBlockingRoadway.cs" />
     <Compile Include="Callouts\MaritalDispute.cs" />
     <Compile Include="Callouts\OfficerInvolvedShooting.cs" />
     <Compile Include="Callouts\OfficerNotResponding.cs" />
     <Compile Include="Callouts\PersonWithAKnife.cs" />
+    <Compile Include="Callouts\PossibleProstitution.cs" />
     <Compile Include="Callouts\SolicitingDelPerro.cs" />
     <Compile Include="Callouts\StolenMoneyTruck.cs" />
     <Compile Include="Callouts\SupervisorRequested.cs" />
