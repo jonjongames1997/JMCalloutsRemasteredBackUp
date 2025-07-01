@@ -13,14 +13,14 @@ public static class Localization
         _translations = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(json);
     }
 
-    public static string Translate(string key)
+    public static string Translate(string text)
     {
         if (_translations != null &&
             _translations.TryGetValue(CurrentLanguage, out var langDict) &&
-            langDict.TryGetValue(key, out var value))
+            langDict.TryGetValue(text, out var value))
         {
             return value;
         }
-        return key; // fallback to key if not found
+        return text; // fallback to key if not found
     }
 }
