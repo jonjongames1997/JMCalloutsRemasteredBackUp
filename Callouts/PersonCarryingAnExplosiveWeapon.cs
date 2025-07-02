@@ -85,6 +85,43 @@ namespace JMCalloutsRemastered
                         NativeFunction.Natives.TASK_LOOK_AT_ENTITY(suspect, MainPlayer, -1);
                         Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?"));
                     }
+                    if(counter == 2)
+                    {
+                        Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?"));
+                    }
+                    if(counter == 3)
+                    {
+                        Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: Stay back! I warn you. I will harm somone!"));
+                    }
+                    if(counter == 4)
+                    {
+                        Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: I understand you are carrying an explosive weapon. Please put it down and we can talk about this."));
+                    }
+                    if(counter == 5)
+                    {
+                        Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: I don't want to hurt anyone, but I need to get out of here!"));
+                    }
+                    if(counter == 6)
+                    {
+                        Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: I understand, but we need to resolve this peacefully. Please put down the weapon and we can talk about it."));
+                    }
+                    if(counter == 7)
+                    {
+                        Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: Okay, okay. I'll put it down. Just don't hurt me."));
+                    }
+                    if(counter == 8)
+                    {
+                        Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Thank you for cooperating. Let's talk about what we can do to help you."));
+                    }
+                    if(counter == 9)
+                    {
+                        suspect.Tasks.FightAgainst(MainPlayer);
+                        suspect.Armor = 1500;
+                        suspect.Health = 1500;
+                        MainPlayer.Armor = 1500;
+                        GameFiber.Sleep(1000);
+                        UltimateBackup.API.Functions.callPanicButtonBackup(true);
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -109,11 +146,19 @@ namespace JMCalloutsRemastered
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             Game.LogTrivial("JM Callouts Remastered [LOG]: Person Carrying An Explosive Weapon callout is Code 4!");
 
-            BigMessageThread bigMessage = new BigMessageThread();
+            bool missionMessages = Settings.MissionMessages;
+            if (missionMessages == true)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Neutralized!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-
-            base.End();
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Neutralized!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                missionMessages = false;
+                return;
+            }
+                base.End();
         }
     }
 }
