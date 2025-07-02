@@ -91,6 +91,44 @@ namespace JMCalloutsRemastered.Callouts
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1, AnimationFlags.Loop);
                             Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: We received a call about illegal prostitution activity in this area. Are you involved in that?"));
                         }
+                        if(counter == 4)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-11"), "cs_josh_dual-11", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: No, Officer. I'm just waiting for my boyfriend"));
+                        }
+                        if(counter == 5)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1, AnimationFlags.Loop);
+                            Game.DisplaySubtitle(Localization.Translate("b~Player~w~: Alright, well, I just wanted to check it out. Can I see your ID?"));
+                        }
+                        if(counter == 6)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-11"), "cs_josh_dual-11", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: Sure, here it is."));
+                            GameFiber.Wait(1000);
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("mini@atm_femaleenter"), "enter", 1f, AnimationFlags.UpperBodyOnly);
+                        }
+                        if(counter == 7)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Yes, thank you. Just stand by for me, please."));
+                        }
+                        if(counter == 8)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-11"), "cs_josh_dual-11", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: No problem, Officer. I'll be right here."));
+                        }
+                        if(counter == 9)
+                        {
+                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Thank you for your cooperation."));
+                        }
+                        if(counter == 10)
+                        {
+                            Game.DisplaySubtitle(Localization.Translate("Conversation Ended."));
+                            GameFiber.Wait(1000);
+                            Suspect.Tasks.ReactAndFlee(Suspect);
+                        }
                     }
                     catch (Exception ex)
                     {
@@ -103,7 +141,7 @@ namespace JMCalloutsRemastered.Callouts
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("~r~Callout Failed!", "~w~You'll get 'em next time, bro.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("~r~Callout Failed!"), Localization.Translate("~w~You'll get 'em next time, bro."), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
 
                 End();
             }
@@ -117,10 +155,18 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Illegal Prostitution is Code 4!");
 
-            BigMessageThread bigMessage = new BigMessageThread();
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Illegal Prostitution is under control", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-
-            base.End();
+            bool missionMessages = Settings.MissionMessages;
+            if (missionMessages == true)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("CODE 4"), Localization.Translate("Illegal Prostitution is under control"), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                missionMessages = false;
+                return;
+            }
+                base.End();
         }
     }
 }
