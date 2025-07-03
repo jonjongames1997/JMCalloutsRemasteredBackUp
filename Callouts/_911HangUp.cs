@@ -227,7 +227,7 @@ namespace JMCalloutsRemastered.Callouts
                 if (missionMessages == true)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("MISSION_FAILED_CALLOUT1"), Localization.Translate("MISSION_FAILED_CALLOUT2"), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("Mission Failed"), Localization.Translate("MISSION_FAILED_CALLOUT2"), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
@@ -250,7 +250,7 @@ namespace JMCalloutsRemastered.Callouts
             if(missionMessages == true)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("MISSION_PASSED_Callout_Completed"), Localization.Translate("MISSION_PASSED_Callout_Completed"), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("Code 4"), Localization.Translate("No further assistance needed."), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
             }
             else
             {
