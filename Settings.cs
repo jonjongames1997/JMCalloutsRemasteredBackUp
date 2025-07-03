@@ -18,12 +18,12 @@ namespace JMCalloutsRemastered
         internal static bool Soliciting = true;
         internal static bool TrespassingOnPrivateProperty = true;
         internal static bool TrespassingOnRailRoadProperty = true;
-        internal static bool CodeKaren = false;
+        internal static bool CodeKaren = true;
         internal static bool TrespassingOnConstructionProperty = true;
         internal static bool LostIndividual = true;
         internal static bool UnauthorizedAccessMovieStudio = true;
         internal static bool DeadBody = true;
-        internal static bool SolicitingDelPerro = true;
+        internal static bool SolicitingDelPerro = false;
         internal static bool WrecklessDriving = true;
         internal static bool StolenEmergencyVehicle = true;
         internal static bool TrespassingOnSchoolGrounds = true;
@@ -37,7 +37,7 @@ namespace JMCalloutsRemastered
         internal static bool PurpleAlert = true;
         internal static bool PeepingTom = true;
         internal static bool TheTacoDispute = true;
-        internal static bool SuspiciousPerson = true;
+        internal static bool SuspiciousPerson = false;
         internal static bool FirstAmendmentAuditors = true;
         internal static bool Rocketman = true;
         internal static bool PrankCall = true;
@@ -59,7 +59,6 @@ namespace JMCalloutsRemastered
         internal static bool SupervisorRequested = true;
         internal static bool OfficerInvolvedShooting = true;
         internal static bool TrespassingOnCasinoTrack = true;
-        internal static bool DisabledParkingWithoutAPermit = true;
         internal static bool OfficerNotResponding = true;
         internal static bool HelpMessages = true;
         internal static bool MissionMessages = true;
@@ -81,7 +80,7 @@ namespace JMCalloutsRemastered
             ini.Create();
             Game.LogTrivial("Initializing Config for JMCalloutsRemastered....");
 
-            Settings.CodeKaren = ini.ReadBoolean("Callouts", "CodeKaren", false);
+            Settings.CodeKaren = ini.ReadBoolean("Callouts", "CodeKaren", true);
             Settings.IllegalCampfireOnPublicBeach = ini.ReadBoolean("Callouts", "IllegalCampfireOnPublicBeach", true);
             Settings.IllegalProstitution = ini.ReadBoolean("Callouts", "IllegalProstitution", true);
             Settings.IntoxicatedIndividual = ini.ReadBoolean("Callouts", "IntoxicatedIndividual", true);
@@ -96,7 +95,7 @@ namespace JMCalloutsRemastered
             Settings.LostIndividual = ini.ReadBoolean("Callouts", "LostIndividual", true);
             Settings.UnauthorizedAccessMovieStudio = ini.ReadBoolean("Callouts", "UnauthorizedAccessMovieStudio", true);
             Settings.DeadBody = ini.ReadBoolean("Callouts", "DeadBody", true);
-            Settings.SolicitingDelPerro = ini.ReadBoolean("Callouts", "SolicitingDelPerro", true);
+            Settings.SolicitingDelPerro = ini.ReadBoolean("Callouts", "SolicitingDelPerro", false);
             Settings.StolenEmergencyVehicle = ini.ReadBoolean("Callouts", "StolenEmergencyVehicle", true);
             Settings.TrespassingOnSchoolGrounds = ini.ReadBoolean("Callouts", "TrespassingOnSchoolGrounds", true);
             Settings.PersonOnTheHighway = ini.ReadBoolean("Callouts", "PersonOnTheHighway", true);
@@ -108,7 +107,7 @@ namespace JMCalloutsRemastered
             Settings.PurpleAlert = ini.ReadBoolean("Callouts", "PurpleAlert", true);
             Settings.PeepingTom = ini.ReadBoolean("Callouts", "PeepingTom", true);
             Settings.TheTacoDispute = ini.ReadBoolean("Callouts", "TheTacoDispute", true);
-            Settings.SuspiciousPerson = ini.ReadBoolean("Callouts", "SuspiciousPerson", true);
+            Settings.SuspiciousPerson = ini.ReadBoolean("Callouts", "SuspiciousPerson", false);
             Settings.Rocketman = ini.ReadBoolean("Callouts", "Rocketman", true); ;
             Settings.PrankCall = ini.ReadBoolean("Callouts", "PrankCall", true);
             Settings.InjuredPerson = ini.ReadBoolean("Callouts", "InjuredPerson", true);
@@ -128,7 +127,6 @@ namespace JMCalloutsRemastered
             Settings.MaritalDispute = ini.ReadBoolean("Callouts", "MaritalDispute", true);
             Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", true);
             Settings.TrespassingOnCasinoTrack = ini.ReadBoolean("Callouts", "TrespassingOnCasinoTrack", true);
-            Settings.DisabledParkingWithoutAPermit = ini.ReadBoolean("Callouts", "DisabledParkingWithoutAPermit", true);
             Settings.OfficerNotResponding = ini.ReadBoolean("Callouts", "OfficerNotResponding", true);
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true);
             Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", true);
@@ -194,7 +192,6 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "MaritalDispute", MaritalDispute);
             ini.Write("Callouts", "SupervisorRequested", SupervisorRequested);
             ini.Write("Callouts", "TrespassingOnCasinoTrack", TrespassingOnCasinoTrack);
-            ini.Write("Callouts", "DisabledParkingWithoutAPermit", DisabledParkingWithoutAPermit);
             ini.Write("Callouts", "OfficerNotResponding", OfficerNotResponding);
             ini.Write("Settings", "HelpMessages", HelpMessages);
             ini.Write("Settings", "MissionMessages", MissionMessages);
