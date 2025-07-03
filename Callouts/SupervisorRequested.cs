@@ -1,6 +1,5 @@
 ﻿using CalloutInterfaceAPI;
 using LSPD_First_Response.Engine;
-using static RAGENativeUI.Elements.UIMenuStatsPanel;
 using CalloutInterfaceAPI.Records;
 
 namespace JMCalloutsRemastered.Callouts
@@ -25,7 +24,6 @@ namespace JMCalloutsRemastered.Callouts
         private static int counter;
         private static string malefemale;
         private static string copGender;
-        private static int scenarioType;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -52,31 +50,11 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
-            // Randomly select a scenario
-            scenarioType = new Random().Next(1, 4); // 1, 2, or 3
 
             suspect = new Ped(spawnpoint, susheading);
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
             suspect.IsValid();
-
-            // Scenario-specific setup
-            switch (scenarioType)
-            {
-                case 1: // Impaired suspect
-                    StopThePed.API.Functions.setPedAlcoholOverLimit(suspect, false);
-                    break;
-                case 2: // Aggressive suspect
-                    suspect.Tasks.FightAgainst(MainPlayer);
-                    break;
-                case 3:
-                    suspect.Tasks.ReactAndFlee(suspect);
-                    suspect.Inventory.GiveNewWeapon("WEAPON_PISTOL", 9999, true);
-                    GameFiber.Wait(1000); // Wait a moment to ensure the weapon is ready
-                    suspect.Tasks.FightAgainst(MainPlayer);
-                    suspect.Armor = 1500; // Set high armor for the suspect
-                    break;
-            }
 
             copVehicle = new Vehicle(emergencyVehicleList[new Random().Next((int)emergencyVehicleList.Length)], spawnpoint3, 0f);
             copVehicle.IsPersistent = true;
@@ -149,19 +127,8 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 2)
                         {
-                            switch (scenarioType)
-                            {
-                                case 1:
-                                    cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
-                                    Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: I stopped this guy for harassing people. He seems impaired.");
-                                    break;
-                                case 2:
-                                    Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: The suspect became aggressive and threatened me.");
-                                    break;
-                                case 3:
-                                    Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: I ran his name and he has an outstanding warrant.");
-                                    break;
-                            }
+                           cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
+                           Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: I stopped this guy for harassing people. He seems impaired.");
                         }
                         if (counter == 3)
                         {
@@ -169,18 +136,7 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 4)
                         {
-                            switch (scenarioType)
-                            {
-                                case 1:
-                                    Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: He refused to show me his I.D., " + Settings.Rank.ToString() + ".");
-                                    break;
-                                case 2:
-                                    Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: He tried to attack me when I asked for his I.D.");
-                                    break;
-                                case 3:
-                                    Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: He denied having a warrant and refused to cooperate.");
-                                    break;
-                            }
+                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: He refused to show me his I.D., " + Settings.Rank.ToString() + ".");
                         }
                         if (counter == 5)
                         {
