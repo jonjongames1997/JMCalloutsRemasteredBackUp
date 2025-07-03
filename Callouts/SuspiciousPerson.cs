@@ -13,14 +13,7 @@ namespace JMCalloutsRemastered.Callouts
         private static string malefemale;
         private static Blip susBlip;
         private static string copGender;
-        private static ScenarioType scenario;
 
-        private enum ScenarioType
-        {
-            Compliant,
-            Aggressive,
-            Fleeing
-        }
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -66,9 +59,6 @@ namespace JMCalloutsRemastered.Callouts
 
             counter = 0;
 
-            // Randomly select a scenario
-            scenario = (ScenarioType)new Random().Next(0, 3);
-
             return base.OnCalloutAccepted();
         }
 
@@ -90,17 +80,9 @@ namespace JMCalloutsRemastered.Callouts
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
-                    switch (scenario)
+                    if(counter == 1)
                     {
-                        case ScenarioType.Compliant:
-                            ProcessCompliantScenario();
-                            break;
-                        case ScenarioType.Aggressive:
-                            ProcessAggressiveScenario();
-                            break;
-                        case ScenarioType.Fleeing:
-                            ProcessFleeingScenario();
-                            break;
+                        Game.DisplaySubtitle(Localization.Translate(""));
                     }
                 }
             }
