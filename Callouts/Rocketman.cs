@@ -15,8 +15,7 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 spawnpoint;
         private static int counter;
         private static string malefemale;
-        private enum ScenarioType { Aggressive, Surrender, Flee }
-        private static ScenarioType scenario;
+        private static int armorCount = 1500;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -40,7 +39,6 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Here_Comes_Rocketman");
 
-            scenario = (ScenarioType)new Random().Next(0, 3);
 
             suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], spawnpoint, 0f)
             {
@@ -129,27 +127,14 @@ namespace JMCalloutsRemastered.Callouts
                         {
                             Game.DisplaySubtitle("~r~Suspect~w~: Fuck you!");
                         }
-                        if (counter == 12)
+                        if(counter == 12)
                         {
-                            switch (scenario)
-                            {
-                                case ScenarioType.Aggressive:
-                                    suspect.Tasks.FightAgainst(MainPlayer);
-                                    suspect.Inventory.GiveNewWeapon(wepList[new Random().Next((int)wepList.Length)], 500, true);
-                                    suspect.KeepTasks = true;
-                                    suspect.Armor = 1500;
-                                    Game.DisplaySubtitle("~r~Suspect~w~: You asked for it!");
-                                    break;
-                                case ScenarioType.Surrender:
-                                    suspect.Tasks.PutHandsUp(500, MainPlayer);
-                                    suspect.Inventory.Weapons.Clear();
-                                    Game.DisplaySubtitle("~r~Suspect~w~: Okay, okay! I give up!");
-                                    break;
-                                case ScenarioType.Flee:
-                                    suspect.Tasks.ReactAndFlee(MainPlayer);
-                                    Game.DisplaySubtitle("~r~Suspect~w~: You'll never catch me!");
-                                    break;
-                            }
+                            suspect.Tasks.FightAgainst(MainPlayer);
+                            suspect.Armor = armorCount;
+                            MainPlayer.Armor = armorCount;
+                            UltimateBackup.API.Functions.callCode3SwatBackup(false, true);
+                            GameFiber.Sleep(1000);
+                            UltimateBackup.API.Functions.callPanicButtonBackup(false);
                         }
                     }
                     catch (Exception ex)
@@ -176,10 +161,19 @@ namespace JMCalloutsRemastered.Callouts
             if (susBlip) susBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Rocketman", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+            
+            bool missionMessages = Settings.MissionMessages;
+            if (missionMessages == true)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
 
-            BigMessageThread bigMessage = new BigMessageThread();
-
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "Rocketman callout is now clear.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "Rocketman callout is now clear.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                missionMessages = false;
+                return;
+            }
 
             base.End();
 
