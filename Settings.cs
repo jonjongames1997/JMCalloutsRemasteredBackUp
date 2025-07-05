@@ -24,7 +24,6 @@ namespace JMCalloutsRemastered
         internal static bool UnauthorizedAccessMovieStudio = true;
         internal static bool DeadBody = true;
         internal static bool SolicitingDelPerro = false;
-        internal static bool WrecklessDriving = true;
         internal static bool StolenEmergencyVehicle = true;
         internal static bool TrespassingOnSchoolGrounds = true;
         internal static bool PersonOnTheHighway = true;
@@ -33,7 +32,7 @@ namespace JMCalloutsRemastered
         internal static bool StolenMilitaryEquipment = true;
         internal static bool MovieHopping = true;
         internal static bool AbandonedVehicleOnRailRoadTracks = true;
-        internal static bool Stalking = true;
+        internal static bool Stalking = false;
         internal static bool PurpleAlert = true;
         internal static bool PeepingTom = true;
         internal static bool TheTacoDispute = true;
@@ -103,7 +102,7 @@ namespace JMCalloutsRemastered
             Settings.DomesticDisturbance = ini.ReadBoolean("Callouts", "DomesticDisturbance", true);
             Settings.StolenMilitaryEquipment = ini.ReadBoolean("Callouts", "StolenMilitaryEquipment", true);
             Settings.MovieHopping = ini.ReadBoolean("Callouts", "MovieHopping", true);
-            Settings.Stalking = ini.ReadBoolean("Callouts", "Stalking", true);
+            Settings.Stalking = ini.ReadBoolean("Callouts", "Stalking", false);
             Settings.PurpleAlert = ini.ReadBoolean("Callouts", "PurpleAlert", true);
             Settings.PeepingTom = ini.ReadBoolean("Callouts", "PeepingTom", true);
             Settings.TheTacoDispute = ini.ReadBoolean("Callouts", "TheTacoDispute", true);
