@@ -15,7 +15,7 @@ V5.0.23.0:
 - Added a new callout key in the config to call a coroner to the scene. (This is for selected callouts only. May expand to more callouts)
 - Some callouts will have new dialog lines for more variety
 - Code Karen callout has been disabled for a complete rewrite. (No ETA on when it will be done)
-- Disabled 2 callouts for a complete rewrite/adding locations.
+- Disabled 3 callouts for a complete rewrite/adding locations.
 
 Some callouts will have multiple scenarios for more variety. This was requested by a user on my Discord.
 
