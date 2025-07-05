@@ -140,22 +140,22 @@ namespace JMCalloutsRemastered.Callouts
                         if (counter == 6)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: I didn't call 9-1-1, I don't know why you would think that.");
+                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: I didn't call 9-1-1, I don't know why you would think that."));
                         }
                         if (counter == 7)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Well, we have to check it out. Can I see your ID?");
+                            Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Well, we have to check it out. Can I see your ID?"));
                         }
                         if (counter == 8)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is. Is that all?");
+                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: Sure, here it is. Is that all?"));
                         }
                         if(counter == 9)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
+                            Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Yes, thank you. Just stand by for me, please."));
                         }
                         if(counter == 10)
                         {
@@ -164,65 +164,50 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if(counter == 11)
                         {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_OfficerResponse5"));
-                        }
-                        if(counter == 12)
-                        {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Thank you for your cooperation."));
                         }
-                        if(counter == 13)
+                        if(counter == 12)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: If you didn't call 9-1-1, then why did we receive a call from your phone?"));
                         }
-                        if(counter == 14)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_Response7"));
-                        }
-                        if(counter == 15)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(Localization.Translate("_911HangUp_Dialog_OfficerResponse7"));
-                        }
-                        if(counter == 16)
+                        if(counter == 13)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: I don't know, maybe it was a mistake or a pocket dial."));
                         }
-                        if(counter == 17)
+                        if(counter == 14)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Alright, well, if you didn't call 9-1-1, then we have to let you go. But please be careful with your phone."));
                         }
-                        if(counter == 18)
+                        if(counter == 15)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: I will, Officer. Thank you for checking."));
                         }
-                        if(counter == 19)
+                        if(counter == 16)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: No problem, have a good day."));
                         }
-                        if(counter == 20)
+                        if(counter == 17)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: You too, Officer. Take care."));
                         }
-                        if(counter == 21)
+                        if(counter == 18)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: If you have any further questions, feel free to call us back."));
                         }
-                        if(counter == 22)
+                        if(counter == 19)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: I will, thank you. Goodbye."));
                         }
-                        if(counter == 23)
+                        if(counter == 20)
                         {
                             Suspect.Tasks.Wander();
                             Game.DisplaySubtitle(Localization.Translate("Conversation Ended"));
