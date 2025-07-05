@@ -132,9 +132,6 @@ namespace JMCalloutsRemastered.Callouts
                             suspect.Tasks.FightAgainst(MainPlayer);
                             suspect.Armor = armorCount;
                             MainPlayer.Armor = armorCount;
-                            UltimateBackup.API.Functions.callCode3SwatBackup(false, true);
-                            GameFiber.Sleep(1000);
-                            UltimateBackup.API.Functions.callPanicButtonBackup(false);
                         }
                     }
                     catch (Exception ex)
