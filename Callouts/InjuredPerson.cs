@@ -85,11 +85,6 @@ namespace JMCalloutsRemastered.Callouts
             suspectVehicle = new Vehicle(vehicleSpawn);
             suspectVehicle.IsPersistent = true;
 
-            if (suspect.IsMale)
-                malefemale = "Sir";
-            else
-                malefemale = "Ma'am";
-
             counter = 0;
 
             return base.OnCalloutAccepted();
@@ -163,8 +158,11 @@ namespace JMCalloutsRemastered.Callouts
                        {
                             Game.DisplaySubtitle("Convo ended");
                             suspect.Tasks.ReactAndFlee(suspect);
+                            LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuitHandle, suspect);
+                            LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuitHandle, true);
                             UltimateBackup.API.Functions.callPursuitBackup();
-                       }
+                            isPursuitEnabled = true;
+                        }
                     }
                     catch (Exception ex)
                     {
