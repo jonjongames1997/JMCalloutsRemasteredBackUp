@@ -39,7 +39,7 @@ namespace JMCalloutsRemastered
                 GameFiber.StartNew(delegate
                 {
                     Localization.Load("plugins\\LSPDFR\\JMCalloutsRemastered\\Localization\\localization.json");
-                    Localization.CurrentLanguage = Settings.Language;
+                    Localization.CurrentLanguage = Settings.Localization;
                     RegisterCallouts();
                     Game.Console.Print();
                     Game.Console.Print("=============================================== JM Callouts Remastered by JM Modifications ================================================");
