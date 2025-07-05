@@ -50,7 +50,6 @@ namespace JMCalloutsRemastered.Callouts
                 new(12.80f, 3686.28f, 39.65f), // Stab City
                 new(-255.89f, 6248.51f, 31.49f), // Paleto Bay
                 new(3319.07f, 5175.83f, 18.42f), // Catfish View
-                new(), // Willie's Grocery Store
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
@@ -81,11 +80,6 @@ namespace JMCalloutsRemastered.Callouts
             Suspect.Tasks.PutHandsUp(500, MainPlayer);
             SuspectBlip.Color = System.Drawing.Color.Yellow;
             SuspectBlip.IsRouteEnabled = true;
-
-            if (Suspect.IsMale)
-                malefemale = "Sir";
-            else
-                malefemale = "Ma'am";
 
             counter = 0;
 
@@ -217,6 +211,8 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         Game.LogTrivial("JMCallouts [LOG]: Error found in 9-1-1 Hangup callout: " + ex.Message);
                         Game.LogTrivial("JMCallouts [LOG]: Stacktrace Error: " + ex.StackTrace);
+                        LoggingManager.Log("JMCallouts [LOG]: Error found in 9-1-1 Hangup callout: " + ex.Message);
+                        LoggingManager.Log("JMCallouts [LOG]: Error found in 9-1-1 Hangup callout: " + ex.StackTrace);
                     }
                 }
             }
@@ -235,7 +231,8 @@ namespace JMCalloutsRemastered.Callouts
                     return;
                 }
 
-                    End();
+                LoggingManager.Log("JM Callouts Remastered [LOG]: 9-1-1 Hang Up callout failed due to player death or call end key pressed.");
+                End();
             }
         }
 
@@ -257,6 +254,8 @@ namespace JMCalloutsRemastered.Callouts
                 missionMessages = false;
                 return;
             }
+
+            LoggingManager.Log("JM Callouts Remastered [LOG]: 9-1-1 Hang Up callout ended successfully.");
 
             Game.LogTrivial("JM Callouts Remastered [LOG]: 911 Hang Up is Code 4!");
             base.End();
