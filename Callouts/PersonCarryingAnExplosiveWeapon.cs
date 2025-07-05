@@ -119,8 +119,6 @@ namespace JMCalloutsRemastered
                         suspect.Armor = 1500;
                         suspect.Health = 1500;
                         MainPlayer.Armor = 1500;
-                        GameFiber.Sleep(1000);
-                        UltimateBackup.API.Functions.callPanicButtonBackup(true);
                     }
                 }
                 catch (Exception ex)
