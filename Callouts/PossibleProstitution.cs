@@ -68,7 +68,7 @@ namespace JMCalloutsRemastered.Callouts
                 if (counter == 1)
                 {
                     NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
-                    Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
+                    Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?"));
                 }
 
                 if (counter == 2)
