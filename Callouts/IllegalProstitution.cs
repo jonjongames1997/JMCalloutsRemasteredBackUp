@@ -10,12 +10,14 @@ namespace JMCalloutsRemastered.Callouts
     {
 
         // General Variables //
-        private static readonly string[] pedList = new string[] { "IG_AMANDATOWNLEY", "CSB_ANITA", "S_F_Y_BARTENDER_01", "S_F_Y_BAYWATCH_01", "A_F_M_BEACH_01", "A_F_Y_BEACH01", "U_F_Y_BIKERCHIC", "S_F_Y_HOOKER_01", "S_F_Y_HOOKER_02", "S_F_Y_HOOKER_03", "IG_MOLLY", "A_F_Y_TOPLESS_01", "IG_TRACEYDISANTO", "cs_debra", "a_f_y_eastsa_03", "a_f_y_eastsa_02", "g_f_y_families_01", "a_f_m_bevhills_01", "a_f_y_bevhills_01", "mp_f_boatstaff_01", "u_f_y_comjane", "s_f_y_airhostess_01", "ig_ashley", "g_f_y_ballas_01", "a_f_y_beach_01", "a_f_m_bevhills_01", "a_f_y_bevhills_03", "a_f_y_bevhills_02" };
+        private static readonly string[] pedList = new string[] { "IG_AMANDATOWNLEY", "CSB_ANITA", "S_F_Y_BARTENDER_01", "S_F_Y_BAYWATCH_01", "A_F_M_BEACH_01", "A_F_Y_BEACH01", "U_F_Y_BIKERCHIC", "S_F_Y_HOOKER_01", "S_F_Y_HOOKER_02", "S_F_Y_HOOKER_03", "IG_MOLLY", "A_F_Y_TOPLESS_01", "IG_TRACEYDISANTO", "cs_debra", "a_f_y_eastsa_03", "a_f_y_eastsa_02", "g_f_y_families_01", "a_f_m_bevhills_01", "a_f_y_bevhills_01", "mp_f_boatstaff_01", "u_f_y_comjane", "s_f_y_airhostess_01", "ig_ashley", "g_f_y_ballas_01", "a_f_y_beach_01" };
         private static Ped Suspect;
         private static Blip SuspectBlip;
         private static Vector3 Spawnpoint;
         private static int counter;
-        private static string malefemale; 
+        private static string malefemale;
+        private static LHandle pursuit;
+        private static bool isPursuitActive = false;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -103,10 +105,8 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if(counter == 6)
                         {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-11"), "cs_josh_dual-11", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: Sure, here it is."));
-                            GameFiber.Wait(1000);
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("mini@atm_femaleenter"), "enter", 1f, AnimationFlags.UpperBodyOnly);
+                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: Sure, here it is."));
                         }
                         if(counter == 7)
                         {
@@ -126,8 +126,10 @@ namespace JMCalloutsRemastered.Callouts
                         if(counter == 10)
                         {
                             Game.DisplaySubtitle(Localization.Translate("Conversation Ended."));
-                            GameFiber.Wait(1000);
                             Suspect.Tasks.ReactAndFlee(Suspect);
+                            LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
+                            LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, Suspect);
+                            isPursuitActive = true;
                         }
                     }
                     catch (Exception ex)
