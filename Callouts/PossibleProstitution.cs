@@ -117,6 +117,7 @@ namespace JMCalloutsRemastered.Callouts
                     Suspect.Tasks.FightAgainst(MainPlayer);
                     Suspect.Inventory.GiveNewWeapon("WEAPON_KNIFE", 500, true);
                     Suspect.Armor = 1500;
+                    MainPlayer.Armor = 1500;
                 }
             }
 
