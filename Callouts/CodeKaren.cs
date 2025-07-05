@@ -46,9 +46,6 @@ namespace JMCalloutsRemastered.Callouts
                 new(1167.31f, 2708.48f, 38.16f), // Route 68
                 new(1959.95f, 3743.31f, 32.34f), // Sandy Shores
                 new(1706.72f, 4928.24f, 42.06f), // GrapeSeed
-                new(), // Willie's Supermarket in Paleto Bay
-                new(), // Convienence Store in Mirror Park
-                new(), // Convienence Store kiddy corner of the Gorment Factory
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
@@ -146,7 +143,7 @@ namespace JMCalloutsRemastered.Callouts
                         if(counter == 8)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: No problem, Officer. I'll be right here."));
+                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: No problem, Officer. I'll be right here"));
                         }
                         if(counter == 9)
                         {
