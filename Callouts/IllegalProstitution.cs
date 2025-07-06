@@ -135,7 +135,7 @@ namespace JMCalloutsRemastered.Callouts
                     catch (Exception ex)
                     {
                         Game.LogTrivial($"[ERROR]: {ex.Message}");
-                        Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered Error", "~r~An error occurred while processing the callout.", "Please check the game console for more details.");
+                        Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered", "~r~ERROR", "An error occurred while processing the callout. Please check the game console for more details.");
                         LoggingManager.Log("[ERROR]: Illegal Prostitution: " + ex.Message);
                         LoggingManager.Log("[ERROR]: Illegal Prostitution: " + ex.StackTrace);
                     }
