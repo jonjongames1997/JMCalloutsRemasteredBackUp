@@ -147,7 +147,6 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if(counter == 9)
                         {
-                            GameFiber.Wait(1000);
                             Suspect.Tasks.FightAgainstClosestHatedTarget(100f, 1000);
                             Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
                             Suspect.Armor = 1500;
