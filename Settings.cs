@@ -69,7 +69,7 @@ namespace JMCalloutsRemastered
         internal static Keys CallBackUpUnitKey = Keys.OemMinus; // Key to call a backup unit, default is OemMinus key on the numpad //
         internal static string AIOfficerName = "Officer McJackelson"; // Change this to your desired AI offiicer name //
         internal static string Rank = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
-        internal static string Localization { get; set; } = "English"; // Change this to your desired language. Default: English //
+        internal static string Localization { get; set; }
         internal static string OfficerPlayerName = "ChickenSoup"; // Change this to your desired offiicer name //
 
         internal static void LoadSettings()
