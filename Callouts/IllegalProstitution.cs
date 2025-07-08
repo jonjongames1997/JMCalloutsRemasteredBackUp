@@ -16,8 +16,6 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 Spawnpoint;
         private static int counter;
         private static string malefemale;
-        private static LHandle pursuit;
-        private static bool isPursuitActive = false;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -127,9 +125,6 @@ namespace JMCalloutsRemastered.Callouts
                         {
                             Game.DisplaySubtitle(Localization.Translate("Conversation Ended."));
                             Suspect.Tasks.ReactAndFlee(Suspect);
-                            LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
-                            LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, Suspect);
-                            isPursuitActive = true;
                         }
                     }
                     catch (Exception ex)
@@ -144,9 +139,18 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("~r~Callout Failed!"), Localization.Translate("~w~You'll get 'em next time, bro."), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-
+                bool missionMessages = Settings.MissionMessages;
+                if (missionMessages == true)
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("~r~Callout Failed!"), Localization.Translate("~w~You'll get 'em next time, bro."), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                }
+                else
+                {
+                    missionMessages = false;
+                    return;
+                }
+                    
                 End();
             }
         }
