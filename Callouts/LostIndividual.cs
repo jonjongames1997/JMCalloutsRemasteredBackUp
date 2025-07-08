@@ -52,10 +52,6 @@ namespace JMCalloutsRemastered.Callouts
             };
             victim.IsValid();
 
-            StopThePed.API.Functions.setPedUnderDrugsInfluence(suspect, true);
-
-            StopThePed.API.Functions.setPedAlcoholOverLimit(suspect, true);
-
             victim.Tasks.PlayAnimation(new AnimationDictionary("anim_heist@arcade@fortune@male@"), "reaction_confused", -1f, AnimationFlags.Loop);
 
             // Michael Spawns and equips a gun //
