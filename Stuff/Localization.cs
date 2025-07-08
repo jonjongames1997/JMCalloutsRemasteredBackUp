@@ -5,7 +5,7 @@ using Newtonsoft.Json;
 public static class Localization
 {
     private static Dictionary<string, Dictionary<string, string>> _translations;
-    public static string CurrentLanguage { get; set; } = "en";
+    public static string CurrentLanguage { get; set; }
 
     public static void Load(string path)
     {
