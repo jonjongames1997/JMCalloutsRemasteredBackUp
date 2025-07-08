@@ -25,6 +25,7 @@ namespace JMCalloutsRemastered
             catch (Exception ex)
             {
                 Game.LogTrivial("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
+                LoggingManager.Log("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
             }
         }
 
@@ -38,7 +39,7 @@ namespace JMCalloutsRemastered
 
                 GameFiber.StartNew(delegate
                 {
-                    Localization.Load("plugins\\LSPDFR\\JMCalloutsRemastered\\Localization\\localization.json");
+                    Localization.Load("plugins/LSPDFR/JMCalloutsRemastered/Localization/localization.json");
                     Localization.CurrentLanguage = Settings.Localization;
                     RegisterCallouts();
                     Game.Console.Print();
@@ -66,7 +67,7 @@ namespace JMCalloutsRemastered
                     if (helpMessages == true)
                     {
                         Game.DisplayHelp("You can change the settings in the JMCalloutsRemastered.ini at anytime" + "If you are having issues with the ~y~" + 
-                            Settings.EndCall.ToString() + "~w~ key, You can use the console command 'EndCurrentJMCalloutsRemasteredCallout' to end the current callout.", 5000);
+                        Settings.EndCall.ToString() + "~w~ key, You can use the console command 'EndCurrentJMCalloutsRemasteredCallout' to end the current callout.", 5000);
                     }
                     else
                     {
