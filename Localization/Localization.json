@@ -102,7 +102,12 @@
     "Injured_Person_Callout_OfficerResponse3": "~b~Player~w~: Alright, well, we just wanted to check it out. Can I see your ID?",
     "Injured_Person_Callout_Response4": "~y~Suspect~w~: ok, fine.... officker. I have no warrants and never been arrested",
     "Injured_Person_Callout_OfficerResponse4": "~b~Player~w~: Just stand by for me, please.",
-    "Injured_Person_Callout_Response5": "~y~Suspect~w~: Whatever......officker....*hiccups*."
+    "Injured_Person_Callout_Response5": "~y~Suspect~w~: Whatever......officker....*hiccups*.",
+    "Lost_Individual_Callout_Intro": "~b~Player~w~: Excuse me, citizen. Can you tell me what happened?",
+    "Lost_Individual_Callout_Response1": "~y~Victim~w~: Well, I was doing my grocery shopping for my family, somehow I managed to hit my head on a pole. I was knocked out for a few minutes. I don't remember the rest",
+    "Lost_Individual_Callout_OfficerResponse1": "~b~Player~w~: Okay. Do you need any medical attention?",
+    "Lost_Individual_Callout_Response2": "~y~Victim~w~: No, I'll be fine. I'll just take some Tylenol and get some rest. I'll be okay.",
+    "Lost_Individual_Callout_ConvoEnd": "Conversation Ended!"
   },
   "fr": {
     "MISSION_PASSED_Unload": "Mission réussie : Vous voulez un cookie ?",
@@ -206,7 +211,12 @@
     "Injured_Person_Callout_OfficerResponse3": "~b~Joueur~w~: D'accord, nous voulions juste vérifier. Puis-je voir votre pièce d'identité ?",
     "Injured_Person_Callout_Response4": "~y~Suspect~w~: D'accord, officier. Je n'ai pas d'ordres d'arrestation et je n'ai jamais été arrêté",
     "Injured_Person_Callout_OfficerResponse4": "~b~Joueur~w~: D'accord, restez ici un moment, s'il vous plaît.",
-    "Injured_Person_Callout_Response5": "~y~Suspect~w~: Quoi que ce soit......officier....*rôt*."
+    "Injured_Person_Callout_Response5": "~y~Suspect~w~: Quoi que ce soit......officier....*rôt*.",
+    "Lost_Individual_Callout_Intro": "~b~Joueur~w~: Excusez-moi, citoyen. Pouvez-vous me dire ce qui s'est passé ?",
+    "Lost_Individual_Callout_Response1": "~y~Victime~w~: Eh bien, je faisais mes courses pour ma famille, j'ai réussi à me cogner la tête contre un poteau. J'ai été assommé pendant quelques minutes. Je ne me souviens pas du reste",
+    "Lost_Individual_Callout_OfficerResponse1": "~b~Joueur~w~: D'accord. Avez-vous besoin de soins médicaux ?",
+    "Lost_Individual_Callout_Response2": "~y~Victime~w~: Non, ça ira. Je vais juste prendre de l'ibuprofène et me reposer. Je vais aller bien.",
+    "Lost_Individual_Callout_ConvoEnd": "Conversation terminée !"
   },
   "de": {
     "MISSION_PASSED_Unload": "Mission abgeschlossen: Möchten Sie einen Keks?",
@@ -310,6 +320,11 @@
     "Injured_Person_Callout_OfficerResponse3": "~b~Spieler~w~: Okay, wir wollten nur sicherstellen, dass alles in Ordnung ist. Kann ich Ihren Ausweis sehen?",
     "Injured_Person_Callout_Response4": "~y~Verdächtiger~w~: Okay, Officer. Ich habe keine Haftbefehle und wurde noch nie verhaftet",
     "Injured_Person_Callout_OfficerResponse4": "~b~Spieler~w~: Okay, bitte bleiben Sie einen Moment hier.",
-    "Injured_Person_Callout_Response5": "~y~Verdächtiger~w~: Was auch immer es ist......Officer....*rülps*."
+    "Injured_Person_Callout_Response5": "~y~Verdächtiger~w~: Was auch immer es ist......Officer....*rülps*.",
+    "Lost_Individual_Callout_Intro": "~b~Spieler~w~: Entschuldigung, Bürger. Können Sie mir sagen, was passiert ist?",
+    "Lost_Individual_Callout_Response1": "~y~Opfer~w~: Nun, ich war für meine Familie einkaufen, habe mir den Kopf an einem Pfosten gestoßen. Ich wurde ein paar Minuten lang ohnmächtig. Ich erinnere mich nicht an den Rest.",
+    "Lost_Individual_Callout_OfficerResponse1": "~b~Spieler~w~: Okay. Brauchen Sie medizinische Hilfe?",
+    "Lost_Individual_Callout_Response2": "~y~Opfer~w~: Nein, es wird schon gehen. Ich werde nur Ibuprofen nehmen und mich ausruhen. Ich werde in Ordnung sein.",
+    "Lost_Individual_Callout_ConvoEnd": "Gespräch beendet!"
   }
 }
