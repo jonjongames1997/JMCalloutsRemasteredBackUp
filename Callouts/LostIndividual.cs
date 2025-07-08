@@ -71,11 +71,6 @@ namespace JMCalloutsRemastered.Callouts
             susBlip = suspect.AttachBlip();
             susBlip.Color = System.Drawing.Color.DarkRed;
 
-            if (victim.IsMale)
-                malefemale = "Sir";
-            else
-                malefemale = "Ma'am";
-
             counter = 0;
 
             return base.OnCalloutAccepted();
