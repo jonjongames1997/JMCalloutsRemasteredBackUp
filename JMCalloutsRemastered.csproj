@@ -243,11 +243,13 @@
     <Compile Include="Stuff\Helper.cs" />
     <Compile Include="Stuff\LocationChooser.cs" />
     <Compile Include="Stuff\Vector3Extension.cs" />
+    <Compile Include="Utilities\ArrayManager.cs" />
     <Compile Include="Utilities\ConsoleCommand.cs" />
     <Compile Include="Utilities\Globals.cs" />
     <Compile Include="Utilities\PatreonAccess.cs" />
     <Compile Include="Utilities\VehicleColor.cs" />
     <Compile Include="Utilities\VehicleExtensions.cs" />
+    <Compile Include="Utilities\ArrayExtensionManager.cs" />
     <Compile Include="VersionChecker\PluginCheck.cs" />
   </ItemGroup>
   <ItemGroup>
