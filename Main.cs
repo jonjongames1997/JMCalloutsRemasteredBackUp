@@ -85,10 +85,6 @@ namespace JMCalloutsRemastered
                         return;
                     }
 
-                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Localization Support Info", "~b~Looking for testers to test out localization for different languages. If interested, go to my Discord and fill out a ticket");
-
-                    Game.LogTrivial("[JMCalloutsRemastered LOG]: Looking for localization testers. If interested, go to the Discord and fill out a ticket.");
-
                     VersionChecker.PluginCheck.IsUpdateAvailableAsync().GetAwaiter().GetResult();
 
                     GameFiber.Wait(300);
