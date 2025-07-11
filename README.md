@@ -34,7 +34,7 @@ PLEASE NOTIFY ME AHEAD OF TIME BEFORE MAKING ANY COMMITS FOR APPROVAL
 
 ///////////////////////////////////////////////////////////////////
 
-Credits:
+#Credits:
 
 Astro
 
@@ -44,7 +44,7 @@ Echoo
 
 Sebi3
 
-SuperpyroManiac - Ini write and load code []
+SuperpyroManiac - Ini write and load code
 
 Pinx - Dialog help
 
