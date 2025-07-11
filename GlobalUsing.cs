@@ -29,5 +29,9 @@ global using static Localization;
 global using static RAGENativeUI.Localization;
 global using static JMCalloutsRemastered.Stuff.LoggingManager;
 global using static JMCalloutsRemastered.Stuff.DialogManager;
-
+global using CalloutToolbox;
+global using static CalloutToolbox.Mission;
+global using static CalloutToolbox.Dialog;
+global using static CalloutToolbox.Randomizer;
+global using static CalloutToolbox.SimpleTimer;
 #endregion
