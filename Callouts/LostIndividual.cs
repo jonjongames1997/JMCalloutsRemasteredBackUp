@@ -29,7 +29,14 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawnpoint = new(-623.54f, -230.25f, 38.06f); // Second Suspect will spawn at this location 
             suspectHeading = 131.09f;
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Lost_Individual_Audio_1");
+            if (Settings.BlueLineDispatch)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_CIVILIAN_REQUIRING_ASSISTANCE", spawnPoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Lost_Individual_Audio_1");
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "Michael DeSanta reported his wife missing. Locate and help her get home safely, Officer.");
             CalloutMessage = "Lost Individual Reported";
             CalloutPosition = spawnPoint;
@@ -147,7 +154,6 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    missionMessages = false;
                     return;
                 }
                 
@@ -175,7 +181,6 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
                 return;
             }
 
