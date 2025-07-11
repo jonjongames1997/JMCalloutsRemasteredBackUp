@@ -69,7 +69,6 @@ namespace JMCalloutsRemastered
                     }
                     else
                     {
-                        helpMessages = false;
                         return;
                     }
 
@@ -81,7 +80,6 @@ namespace JMCalloutsRemastered
                     }
                     else
                     {
-                        missionMessages = false;
                         return;
                     }
 
