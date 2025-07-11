@@ -8,7 +8,7 @@ namespace JMCalloutsRemastered.Stuff
     internal static class LoggingManager
     {
         private const string LoggingPrefix = "JMCalloutsRemastered";
-        private static readonly string LogFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "JMCalloutsRemastered.log");
+        private static readonly string LogFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "plugins/LSPDFR/JMCalloutsRemastered/Log/JMCalloutsRemastered.log");
 
         internal enum LogLevel
         {
