@@ -77,7 +77,7 @@ namespace JMCalloutsRemastered
                     if (missionMessages == true)
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
-                        bigMessage.MessageInstance.ShowColoredShard("MISSION STARTED!", "Goal: Don't Die on the department.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                        bigMessage.MessageInstance.ShowColoredShard("MISSION STARTED!", $"{OnDutyMessage.PickRandom()}", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
                     }
                     else
                     {
@@ -184,7 +184,7 @@ namespace JMCalloutsRemastered
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
             BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard("Mission Passed:", "Would you like a cookie?", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            bigMessage.MessageInstance.ShowColoredShard("Mission Passed:", $"{OffDutyMessage.PickRandom()}", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
         }
 
         private static void LoadConfig()
