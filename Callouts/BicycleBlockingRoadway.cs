@@ -23,7 +23,15 @@ namespace JMCalloutsRemastered.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Bicycle_Blocking_Roadway_Callout_Audio_1");
+            if (Settings.BlueLineDispatch)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_ROAD_BLOCKADE_02", spawnpoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Bicycle_Blocking_Roadway_Callout_Audio_1");
+            }
+
             CalloutInterfaceAPI.Functions.SendMessage(this, "Bicycle left on the street.");
             CalloutMessage = "Abandoned Bicycle Reported";
             CalloutPosition = spawnpoint;
@@ -85,7 +93,6 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    missionMessages = false;
                     return;
                 }
 
@@ -111,7 +118,6 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
                 return;
             }
 
