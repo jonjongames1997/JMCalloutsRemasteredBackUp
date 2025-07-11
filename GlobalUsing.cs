@@ -34,4 +34,7 @@ global using static CalloutToolbox.Mission;
 global using static CalloutToolbox.Dialog;
 global using static CalloutToolbox.Randomizer;
 global using static CalloutToolbox.SimpleTimer;
+global using static JMCalloutsRemastered.Utilities.PatreonMembersAccess;
+global using JMCalloutsRemastered.VersionChecker;
+global using static JMCalloutsRemastered.Utilities.ArrayManager;
 #endregion
