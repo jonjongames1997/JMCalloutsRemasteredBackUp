@@ -61,6 +61,7 @@ namespace JMCalloutsRemastered
         internal static bool OfficerNotResponding = true;
         internal static bool HelpMessages = true;
         internal static bool MissionMessages = true;
+        internal static bool BlueLineDispatch = true; // Enable or disable Blue Line Dispatch, default is true //
         internal static Keys EndCall = Keys.End;
         internal static Keys Dialog = Keys.Y;
         internal static Keys CallCoronerKey = Keys.Multiply;
@@ -128,6 +129,7 @@ namespace JMCalloutsRemastered
             Settings.OfficerNotResponding = ini.ReadBoolean("Callouts", "OfficerNotResponding", true);
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true);
             Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", true);
+            Settings.BlueLineDispatch = ini.ReadBoolean("Settings", "BlueLineDispatch", true);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
             Settings.CallCoronerKey = ini.ReadEnum<Keys>("Keys", "CallCoronerKey", Keys.Multiply);
@@ -201,6 +203,7 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "AIOfficerName", AIOfficerName);
             ini.Write("Settings", "Rank", Rank);
             ini.Write("Settings", "OfficerPlayerName", OfficerPlayerName);
+            ini.Write("Settings", "BlueLineDispatch", BlueLineDispatch);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
