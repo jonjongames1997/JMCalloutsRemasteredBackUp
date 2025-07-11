@@ -115,44 +115,44 @@ namespace JMCalloutsRemastered.Callouts
                        if(counter == 1)
                        {
                             NativeFunction.Natives.TASK_LOOK_AT_ENTITY(suspect, MainPlayer, -1);
-                            Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Excuse me, citizen. Can you talk to me for a moment?"));
+                            Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can you talk to me for a moment?");
                        }
                        if(counter == 2)
                        {
                             suspect.Tasks.PlayAnimation(new AnimationDictionary("missarmenian2"), "standing_idle_loop_drunk", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: Of.... *hiccups* course, Offiker."));
+                            Game.DisplaySubtitle("~y~Suspect~w~: Of.... *hiccups* course, Offiker.");
                        }
                        if(counter == 3)
                        {
-                            Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: We received a call about an injured person in this area. Are you the one they're talking about?"));
+                            Game.DisplaySubtitle("~b~Player~w~: We received a call about an injured person in this area. Are you the one they're talking about?");
                        }
                        if(counter == 4)
                        {
-                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: No....Officker, I'm....*burps* fine...I.....*laughs* sorry."));
+                            Game.DisplaySubtitle("~y~Suspect~w~: No....Officker, I'm....*burps* fine...I.....*laughs* sorry.");
                        }
                        if(counter == 5)
                        {
-                            Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Are you under the influence of any illegal substances or alcohol?"));
+                            Game.DisplaySubtitle("~b~Player~w~: Are you under the influence of any illegal substances or alcohol?");
                        }
                        if (counter == 6)
                        {
-                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: No, no, I'm not under the influence of anything. I just had a few drinks."));
+                            Game.DisplaySubtitle("~y~Suspect~w~: No, no, I'm not under the influence of anything. I just had a few drinks.");
                        }
                        if(counter == 7)
                        {
-                            Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Alright, well, we just wanted to check it out. Can I see your ID?"));
+                            Game.DisplaySubtitle("~b~Player~w~: Alright, well, we just wanted to check it out. Can I see your ID?");
                        }
                        if(counter == 8)
                        {
-                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: ok, fine.... officker. I have no warrants and never been arrested"));
+                            Game.DisplaySubtitle("~y~Suspect~w~: ok, fine.... officker. I have no warrants and never been arrested");
                        }
                        if(counter == 9)
                        {
-                            Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Just stand by for me, please."));
+                            Game.DisplaySubtitle("~b~Player~w~: Just stand by for me, please.");
                        }
                        if(counter == 10)
                        {
-                            Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: Whatever......officker....*hiccups*."));
+                            Game.DisplaySubtitle("~y~Suspect~w~: Whatever......officker....*hiccups*.");
                        }
                        if(counter == 11)
                        {
@@ -177,7 +177,7 @@ namespace JMCalloutsRemastered.Callouts
                     if (missionMessages == true)
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
-                        bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("Mission Failed"), Localization.Translate("You'll get 'em next time"), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                        bigMessage.MessageInstance.ShowColoredShard("Mission Failed", "You'll get 'em next time", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                     }
                     else
                     {
@@ -206,7 +206,7 @@ namespace JMCalloutsRemastered.Callouts
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
-                bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("Code 4"), Localization.Translate("No further assistance needed."), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard("Code 4", "No further assistance needed.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
             }
             else
             {
