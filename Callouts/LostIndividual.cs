@@ -101,27 +101,27 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1f);
                         victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Excuse me, citizen. Can you tell me what happened?"));
+                        Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can you tell me what happened?");
                     }
                     if (counter == 2)
                     {
                         victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Localization.Translate("~y~Victim~w~: Well, I was doing my grocery shopping for my family, somehow I managed to hit my head on a pole. I was knocked out for a few minutes. I don't remember the rest"));
+                        Game.DisplaySubtitle("~y~Victim~w~: Well, I was doing my grocery shopping for my family, somehow I managed to hit my head on a pole. I was knocked out for a few minutes. I don't remember the rest");
                     }
                     if (counter == 3)
                     {
                         victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Okay. Do you need any medical attention?"));
+                        Game.DisplaySubtitle("~b~Player~w~: Okay. Do you need any medical attention?");
                     }
                     if (counter == 4)
                     {
                         victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Localization.Translate("~y~Victim~w~: No, I'll be fine. I'll just take some Tylenol and get some rest. I'll be okay."));
+                        Game.DisplaySubtitle("~y~Victim~w~: No, I'll be fine. I'll just take some Tylenol and get some rest. I'll be okay.");
                     }
                     if (counter == 5)
                     {
                         victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Localization.Translate("Conversation Ended!"));
+                        Game.DisplaySubtitle("Conversation Ended!");
                     }
                     if (counter == 6)
                     {
