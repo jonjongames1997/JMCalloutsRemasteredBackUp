@@ -39,8 +39,6 @@ namespace JMCalloutsRemastered
 
                 GameFiber.StartNew(delegate
                 {
-                    Localization.Load("plugins/LSPDFR/JMCalloutsRemastered/Localization/localization.json");
-                    Localization.CurrentLanguage = Settings.Localization;
                     RegisterCallouts();
                     Game.Console.Print();
                     Game.Console.Print("=============================================== JM Callouts Remastered by JM Modifications ================================================");
@@ -174,7 +172,7 @@ namespace JMCalloutsRemastered
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
             BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("Mission Passed:"), Localization.Translate("Would you like a cookie?"), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            bigMessage.MessageInstance.ShowColoredShard("Mission Passed:", "Would you like a cookie?", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
         }
 
         private static void LoadConfig()
