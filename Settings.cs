@@ -69,7 +69,6 @@ namespace JMCalloutsRemastered
         internal static Keys CallBackUpUnitKey = Keys.OemMinus; // Key to call a backup unit, default is OemMinus key on the numpad //
         internal static string AIOfficerName = "Officer McJackelson"; // Change this to your desired AI offiicer name //
         internal static string Rank = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
-        internal static string Localization { get; set; }
         internal static string OfficerPlayerName = "ChickenSoup"; // Change this to your desired offiicer name //
 
         internal static void LoadSettings()
@@ -137,7 +136,6 @@ namespace JMCalloutsRemastered
             Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.OemMinus);
             AIOfficerName = ini.ReadString("Callouts", "AIOfficerName", AIOfficerName);
             Rank = ini.ReadString("Callouts", "Rank", Rank);
-            Localization = ini.ReadString("Settings", "Language", Localization);
         }
 
         internal static void WriteConfig()
@@ -202,7 +200,6 @@ namespace JMCalloutsRemastered
             ini.Write("Keys", "CallBackUpUnitKey", CallBackUpUnitKey);
             ini.Write("Settings", "AIOfficerName", AIOfficerName);
             ini.Write("Settings", "Rank", Rank);
-            ini.Write("Settings", "Localization", Localization);
             ini.Write("Settings", "OfficerPlayerName", OfficerPlayerName);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
