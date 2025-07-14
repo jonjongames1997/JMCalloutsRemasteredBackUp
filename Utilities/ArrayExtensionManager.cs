@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JMCalloutsRemastered.VersionChecker
+namespace JMCalloutsRemastered.Utilities
 {
     internal static class ArrayExtensionManager
     {
