@@ -37,4 +37,5 @@ global using static CalloutToolbox.SimpleTimer;
 global using static JMCalloutsRemastered.Utilities.PatreonMembersAccess;
 global using JMCalloutsRemastered.VersionChecker;
 global using static JMCalloutsRemastered.Utilities.ArrayManager;
+global using JMCalloutsRemastered.Utilities;
 #endregion
