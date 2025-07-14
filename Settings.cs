@@ -63,7 +63,7 @@ namespace JMCalloutsRemastered
         internal static bool MissionMessages = true;
         internal static bool BlueLineDispatch = true; // Enable or disable Blue Line Dispatch, default is true //
         internal static Keys EndCall = Keys.End;
-        internal static Keys Dialog { get; set; } = Keys.Y;
+        internal static Keys Dialog { get; set; }
         internal static Keys CallCoronerKey = Keys.Multiply;
         internal static Keys CallTowTruckKey = Keys.Divide;
         internal static Keys CallAmbulanceKey = Keys.Add; // Key to call an ambulance, default is Add key on the numpad //
