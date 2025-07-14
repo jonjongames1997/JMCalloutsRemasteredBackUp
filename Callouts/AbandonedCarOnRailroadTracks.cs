@@ -77,7 +77,6 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    helpMessages = false;
                     return;
                 }
             }
@@ -92,7 +91,6 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    missionMessages = false;
                     return;
                 }
 
@@ -119,7 +117,6 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
                 return;
             }
 
