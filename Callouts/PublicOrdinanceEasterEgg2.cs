@@ -25,7 +25,14 @@ namespace JMCalloutsRemastered.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Public_Ordinance_Easter_Egg_2_Audio_1");
+            if (Settings.BlueLineDispatch)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("", spawnpoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Public_Ordinance_Easter_Egg_2_Audio_1");
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "Twitch streamer being loud as fuck");
             CalloutMessage = "A loud twitch streamer yelling and screaming.";
             CalloutPosition = spawnpoint;
@@ -41,7 +48,8 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+
 
             suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], spawnpoint, 0f)
             {
@@ -131,8 +139,6 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if(counter == 9)
                     {
-                        Game.DisplayNotification("mphud", "r_ny", "Alert", "", "CaseOh went to the fridge to get some food.");
-                        Game.DisplaySubtitle("Conversation Ended.");
                         suspect.Tasks.ReactAndFlee(suspect);
                     }
                 }
