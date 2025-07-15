@@ -255,7 +255,6 @@
   <ItemGroup>
     <AdditionalFiles Include="JMCalloutsRemastered.ini" />
     <None Include="packages.config" />
-    <None Include="Localization\Localization.json" />
     <None Include="SupportedLSPDFRVersions.md" />
   </ItemGroup>
   <ItemGroup>
