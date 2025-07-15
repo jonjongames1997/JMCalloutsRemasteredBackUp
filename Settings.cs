@@ -63,14 +63,14 @@ namespace JMCalloutsRemastered
         internal static bool MissionMessages = true;
         internal static bool BlueLineDispatch = true; // Enable or disable Blue Line Dispatch, default is true //
         internal static Keys EndCall = Keys.End;
-        internal static Keys Dialog { get; set; }
+        internal static Keys Dialog { get; set; } = Keys.Y; // Key to open the dialog menu, default is Y key //
         internal static Keys CallCoronerKey = Keys.Multiply;
         internal static Keys CallTowTruckKey = Keys.Divide;
         internal static Keys CallAmbulanceKey = Keys.Add; // Key to call an ambulance, default is Add key on the numpad //
         internal static Keys CallBackUpUnitKey = Keys.OemMinus; // Key to call a backup unit, default is OemMinus key on the numpad //
-        internal static string AIOfficerName = "Officer McJackelson"; // Change this to your desired AI offiicer name //
-        internal static string Rank = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
-        internal static string OfficerPlayerName = "ChickenSoup"; // Change this to your desired offiicer name //
+        internal static string AIOfficerName { get; set; } = "Officer McJackelson"; // Change this to your desired AI offiicer name //
+        internal static string Rank { get; set; } = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
+        internal static string OfficerPlayerName { get; set; } = "Chickensoup"; // Change this to your desired player officer name. Default: Officer Player //
 
         internal static void LoadSettings()
         {
@@ -142,7 +142,7 @@ namespace JMCalloutsRemastered
 
         internal static void WriteConfig()
         {
-            var ini = new InitializationFile("/Plugins/LSPDFR/JMCalloutsRemastered/JMCalloutsRemastered.ini");
+            var ini = new InitializationFile("Plugins/LSPDFR/JMCalloutsRemastered/JMCalloutsRemastered.ini");
             ini.Create();
             ini.Write("Callouts", "CodeKaren", CodeKaren);
             ini.Write("Callouts", "IllegalCampfireOnPublicBeach", IllegalCampfireOnPublicBeach);
