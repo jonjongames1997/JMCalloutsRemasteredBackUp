@@ -78,7 +78,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Settings.BlueLineDispatch == true)
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("A_CIVILIAN_REQUIRING_ASSISTANCE_01", Spawnpoint);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", Spawnpoint);
             }
             else
             {
@@ -243,7 +243,6 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    missionMessages = false;
                     return;
                 }
 
@@ -267,7 +266,6 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
                 return;
             }
 
