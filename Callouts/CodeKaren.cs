@@ -72,7 +72,14 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_CodeKaren_Callout_Audio_2");
+            if (Settings.BlueLineDispatch)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", Spawnpoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_CodeKaren_Callout_Audio_2");
+            }
 
             Suspect = new Ped(Spawnpoint)
             {
