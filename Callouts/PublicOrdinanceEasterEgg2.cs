@@ -145,8 +145,17 @@ namespace JMCalloutsRemastered.Callouts
 
                 if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
                 {
-                    BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    bool missionMessages = Settings.MissionMessages;
+                    if (missionMessages == true)
+                    {
+                        BigMessageThread bigMessage = new BigMessageThread();
+                        bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    }
+                    else
+                    {
+                        return;
+                    }
+
                     End();
                 }
             } 
@@ -162,10 +171,19 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Public Ordinance Easter Egg 2 is Code 4!");
 
-            BigMessageThread bigMessage = new BigMessageThread();
+            bool missionMessages = Settings.MissionMessages;
+            if (missionMessages == true)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Situation is under control!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-            
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Situation is under control!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                return;
+            }
+
+
             base.End();
 
         }
