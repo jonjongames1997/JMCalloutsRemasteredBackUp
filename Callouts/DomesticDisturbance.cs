@@ -28,7 +28,14 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawnpoint = new(-18.09f, -1432.39f, 31.10f);
             suspectHeading = 236.09f;
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Callout_Audio_1", spawnPoint);
+            if (Settings.BlueLineDispatch)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DOMESTIC_DISTURBANCE_01", spawnPoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Callout_Audio_1", spawnPoint);
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "A Domestic Disturbance In Progress");
             CalloutMessage = "Reports of a domestic disturbance";
             CalloutPosition = spawnPoint;
@@ -44,7 +51,14 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+            if (Settings.BlueLineDispatch)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnPoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+            }
 
             victim = new Ped(spawnPoint, heading)
             {
@@ -71,7 +85,17 @@ namespace JMCalloutsRemastered.Callouts
             vicBlip.Color = System.Drawing.Color.DodgerBlue;
             vicBlip.IsRouteEnabled = true;
 
-            counter = 0;
+            if (suspect.IsMale)
+                malefemale = "Sir";
+            else
+                malefemale = "Ma'am";
+
+            if (victim.IsMale)
+                malefemale = "Sir";
+            else
+                malefemale = "Ma'am";
+
+                counter = 0;
 
             return base.OnCalloutAccepted();
         }
@@ -109,49 +133,38 @@ namespace JMCalloutsRemastered.Callouts
                         if (counter == 1)
                         {
                             NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1);
-                            Game.DisplaySubtitle(Localization.Translate("DomesticDisturbance_Callout_Intro"));
+                            Game.DisplaySubtitle("~b~You~w~: It's the Police. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing about something.");
                         }
                         if (counter == 2)
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(Localization.Translate("DomesticDisturbance_Callout_Response1"));
+                            Game.DisplaySubtitle("~o~Victim~w~: Hello, Officer. I am doing fine.... well, kinda. We are having an argument over headphones and earbuds. My buddy claims that over the head headphones is different from headphones. I told my buddy is stil headphones. I do apologize for you being called out.");
                         }
                         if (counter == 3)
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(Localization.Translate("DomesticDisturbance_Callout_OfficerResponse1"));
+                            Game.DisplaySubtitle("~b~You~w~: Is that why I was being called out here over headphones and earbuds?");
                         }
                         if (counter == 4)
                         {
-                            Game.DisplaySubtitle(Localization.Translate("DomesticDisturbance_Callout_Response2"));
+                            Game.DisplaySubtitle("~b~You~w~: I'll solve this argument right now. Headphones is headphones. The over the ear headphones is considered headphones. Earbuds is earbuds. I swear y'all Gen Z's are being idiotic.");
                         }
                         if (counter == 5)
                         {
-                            Game.DisplaySubtitle(Localization.Translate("DomesticDisturbance_Callout_OfficerResponse2"));
+                            Game.DisplaySubtitle("~b~You~w~: But I will talk to your buddy and tell them what I said.");
                         }
                         if (counter == 6)
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(Localization.Translate("DomesticDisturbance_Callout_Response3"));
+                            Game.DisplaySubtitle("~o~Victim~w~: I'm not a Gen Z, officer, my buddy is. But ok officer.");
                         }
                         if (counter == 7)
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(Localization.Translate("DomesticDisturbance_Callout_OfficerResponse3"));
+                            Game.DisplaySubtitle("Conversation Ended. Talk to the ~r~Suspect~w~. Roleplay it out.");
                         }
                         if(counter == 8)
                         {
-                            victim.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(Localization.Translate("DomesticDisturbance_Callout_Response4"));
-                        }
-                        if(counter == 9)
-                        {
-                            victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(Localization.Translate("DomesticDisturbance_Callout_OfficerResponse4"));
-                        }
-                        if(counter == 10)
-                        {
-                            GameFiber.Wait(1000);
                             suspect.Tasks.FightAgainst(MainPlayer);
                             suspect.Inventory.GiveNewWeapon(weaponList[new Random().Next(weaponList.Length)], 500, true);
                             suspect.Armor = 1500;
@@ -179,7 +192,6 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    missionMessages = false;
                     return;
                 }
 
@@ -196,9 +208,17 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            BigMessageThread bigMessage = new BigMessageThread();
-            bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("MISSION_PASSED_Callout_Completed"), Localization.Translate("MISSION_PASSED_Callout_Completed2"), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-
+            bool missionMessages = Settings.MissionMessages;
+            if (missionMessages == true)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("MISSION_PASSED_Callout_Completed", "MISSION_PASSED_Callout_Completed2", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                return;
+            }
+                
             base.End();
 
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Domestic Disturbance is Code 4!");
