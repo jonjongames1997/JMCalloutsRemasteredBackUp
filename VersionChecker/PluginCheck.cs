@@ -45,6 +45,7 @@ namespace JMCalloutsRemastered.VersionChecker
             Game.Console.Print("[LOG]: Please make sure you are connected to the internet or try to reload the plugin.");
             Game.Console.Print("[ERROR]: " + ex.Message);
             Game.Console.Print();
+            Game.Console.Print();
             Game.Console.Print("==================================================== JM Callouts Remastered ============================================");
             Game.Console.Print();
         }
@@ -56,7 +57,7 @@ namespace JMCalloutsRemastered.VersionChecker
             Game.Console.Print();
             Game.Console.Print("===================================================== JM Callouts Remastered ===========================================");
             Game.Console.Print();
-            Game.Console.Print("[WARNING!]: A new version of JM Callouts Remastered is ~y~NOW AVAILABLE~w~ to download! Update to latest build! v5.0.18.2 or lower is NOT SUPPORTED due to LSPDFR API Changes.");
+            Game.Console.Print("[WARNING!]: A new version of JM Callouts Remastered is ~y~NOW AVAILABLE~w~ to download! Update to latest build! v5.0.21.2 or lower is NOT SUPPORTED due to LSPDFR API Changes.");
             Game.Console.Print($"[LOG]: Current Version: {curVersion}");
             Game.Console.Print($"[LOG]: New Version: {newVersion}");
             Game.Console.Print();
