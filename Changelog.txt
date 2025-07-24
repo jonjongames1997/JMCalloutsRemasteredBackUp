@@ -16,7 +16,7 @@ V5.0.23.0:
 - Some callouts will have new dialog lines for more variety
 - Code Karen callout has been disabled for a complete rewrite. (No ETA on when it will be done)
 - Disabled 3 callouts for a complete rewrite/adding locations.
-- Added Blueline Dispatch compatibility.
+- Added Blueline Dispatch compatibility. (Expanding to more callouts in the future :-) )
 
 Some callouts will have multiple scenarios for more variety. This was requested by a user on my Discord.
 
