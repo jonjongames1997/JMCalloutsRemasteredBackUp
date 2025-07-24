@@ -23,7 +23,7 @@ namespace JMCalloutsRemastered.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            if (Settings.BlueLineDispatch == true)
+            if (Settings.DisableBlueLineDispatch == true)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_ROAD_BLOCKADE_02", spawnpoint);
             }
@@ -47,7 +47,7 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-            if (Settings.BlueLineDispatch == true)
+            if (Settings.DisableBlueLineDispatch == true)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnpoint);
             }
