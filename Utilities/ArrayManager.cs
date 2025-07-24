@@ -72,6 +72,15 @@
             "I am always watching, Deputy. Don't do anything stupid.",
             "I am always watching, Officer. Don't do anything I wouldn't do.",
             "I am always watching, Deputy. Don't do anything I wouldn't do.",
+            #region // Easter Eggs //            
+            "DammnitDave was here!",
+            "BayAreaBuggs was here!",
+            "Jeff Favignano was here!",
+            "Zach Houseknecht was here!",
+            "CivRyan was here!",
+            "BlueLineVibes was here!",
+            "SteveTheGamer55 was here!"
+            #endregion
         ];
     }
 }
