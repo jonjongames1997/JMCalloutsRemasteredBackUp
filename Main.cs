@@ -17,8 +17,8 @@ namespace JMCalloutsRemastered
             try
             {
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
-                Settings.LoadSettings();
                 Game.AddConsoleCommands();
+                Settings.LoadSettings();
             }
             catch (Exception ex)
             {
@@ -62,8 +62,7 @@ namespace JMCalloutsRemastered
                     bool helpMessages = Settings.HelpMessages;
                     if (helpMessages == true)
                     {
-                        Game.DisplayHelp("You can change the settings in the JMCalloutsRemastered.ini at anytime" + "If you are having issues with the ~y~" +
-                        Settings.EndCall.ToString() + "~w~ key, You can use the console command 'EndCurrentJMCalloutsRemasteredCallout' to end the current callout.", 5000);
+                        Game.DisplayHelp("You can change the settings in the JMCalloutsRemastered.ini at anytime", 5000);
                     }
                     else
                     {
@@ -78,6 +77,17 @@ namespace JMCalloutsRemastered
                     }
                     else
                     {
+                        return;
+                    }
+
+                    bool consoleCommandHelp = Settings.ConsoleCommandHelp;
+                    if(consoleCommandHelp == true)
+                    {
+                        Game.DisplayHelp("If you are having issues with the ~y~" + Settings.EndCall.ToString() + "~w~ key, You can use the console command 'EndCurrentJMCalloutsRemasteredCallout' to end the current callout.");
+                    }
+                    else
+                    {
+                        LoggingManager.Log("Console command help is disabled. You can enable it in the JMCalloutsRemastered.ini file.");
                         return;
                     }
 
@@ -101,19 +111,20 @@ namespace JMCalloutsRemastered
                 CalloutInterface = false;
             }
 
-            if (Settings.BlueLineDispatch)
+            if (Settings.DisableBlueLineDispatch)
             {
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Blue Line Dispatch", "Registering callouts with Blue Line Dispatch.");
-                Game.LogTrivial("[JM Callouts Remastered Log]: Blue Line Dispatch is enabled. Registering callouts with Blue Line Dispatch.");
-                LoggingManager.Normal("[JM Callouts Remastered Log]: Blue Line Dispatch is enabled. Registering callouts with Blue Line Dispatch.");
-                LoggingManager.Log("Blue Line Dispatch is enabled. Registering callouts without custom audio from JMCallouts Remastered.");
-            }
-            else
-            {
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~r~Blue Line Dispatch Disabled", "Using custom dispatch audio from JM Callouts Remastered");
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Blueline Dispatch Integration", "~r~Disabled");
                 Game.LogTrivial("[JM Callouts Remastered Log]: Blue Line Dispatch is disabled. Registering callouts without Blue Line Dispatch.");
                 LoggingManager.Normal("[JM Callouts Remastered Log]: Blue Line Dispatch is disabled. Registering callouts without Blue Line Dispatch.");
                 LoggingManager.Log("Blue Line Dispatch is disabled. Registering callouts with custom audio from JMCallouts Remastered.");
+
+            }
+            else
+            {
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Blueline Dispatch Integration", "~g~Enabled");
+                Game.LogTrivial("[JM Callouts Remastered Log]: Blue Line Dispatch is enabled. Registering callouts with Blue Line Dispatch.");
+                LoggingManager.Normal("[JM Callouts Remastered Log]: Blue Line Dispatch is enabled. Registering callouts with Blue Line Dispatch.");
+                LoggingManager.Log("Blue Line Dispatch is enabled. Registering callouts without custom audio from JMCallouts Remastered.");
             }
 
             Game.Console.Print();
