@@ -28,7 +28,7 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawnpoint = new(-18.09f, -1432.39f, 31.10f);
             suspectHeading = 236.09f;
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
-            if (Settings.BlueLineDispatch)
+            if (Settings.BlueLineDispatch == true)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DOMESTIC_DISTURBANCE_01", spawnPoint);
             }
@@ -51,7 +51,7 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-            if (Settings.BlueLineDispatch)
+            if (Settings.BlueLineDispatch == true)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnPoint);
             }
