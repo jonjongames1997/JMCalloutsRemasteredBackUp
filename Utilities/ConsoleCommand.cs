@@ -8,9 +8,9 @@ namespace JMCalloutsRemastered.Utilities
     {
         // Credit to Rich for the original code for this command. Source: https://www.lcpdfr.com/forums/topic/148138-lspdfr-plugin-visual-studio-project-template/#comment-797893
 
-        [ConsoleCommand("EndCurrentJMCalloutsRemasteredCallout", Description = "End the current callout from JMCallouts Remastered")]
+        [ConsoleCommand("EndCurrentJMCalloutsCallout", Description = "End the current callout from JMCallouts Remastered")]
         
-        internal static void Command_EndCurrentJMCalloutsRemasteredCallout([ConsoleCommandParameter(AutoCompleterType = typeof(ConsoleCommandAutoCompleterBoolean))] bool endCallout = true)
+        internal static void Command_EndCurrentJMCalloutsCallout([ConsoleCommandParameter(AutoCompleterType = typeof(ConsoleCommandAutoCompleterBoolean))] bool endCallout = true)
         {
             if (!endCallout)
             {
@@ -39,6 +39,7 @@ namespace JMCalloutsRemastered.Utilities
             // Reload the configuration file
             Settings.LoadSettings();
             Game.DisplayNotification("~g~JMCalloutsRemastered~s~: Configuration reloaded successfully.");
+            LoggingManager.Log("[JM Callouts Remastered Log]: Configuration reloaded successfully.");
         }
     }
 }
