@@ -25,7 +25,6 @@ global using NAudio.Wave;
 global using NAudio.Wasapi;
 global using RAGENativeUI.Elements;
 global using static JMCalloutsRemastered.Utilities.ConsoleCommand;
-global using static Localization;
 global using static RAGENativeUI.Localization;
 global using static JMCalloutsRemastered.Stuff.LoggingManager;
 global using static JMCalloutsRemastered.Stuff.DialogManager;
