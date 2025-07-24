@@ -61,7 +61,7 @@ namespace JMCalloutsRemastered
         internal static bool OfficerNotResponding = true;
         internal static bool HelpMessages = true;
         internal static bool MissionMessages = true;
-        internal static bool BlueLineDispatch { get; set; } = true; // Enable or disable Blue Line Dispatch, default is true //
+        internal static bool BlueLineDispatch { get; set; }
         internal static Keys EndCall = Keys.End;
         internal static Keys Dialog { get; set; } = Keys.Y; // Key to open the dialog menu, default is Y key //
         internal static Keys CallCoronerKey = Keys.Multiply;
