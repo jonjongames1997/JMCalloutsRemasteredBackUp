@@ -71,6 +71,7 @@ namespace JMCalloutsRemastered
         internal static string AIOfficerName { get; set; } = "Officer McJackelson"; // Change this to your desired AI offiicer name //
         internal static string Rank { get; set; } = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
         internal static string OfficerPlayerName { get; set; } = "Chickensoup"; // Change this to your desired player officer name. Default: Officer Player //
+        internal static bool ConsoleCommandHelp { get; set; }
 
         internal static void LoadSettings()
         {
@@ -138,6 +139,7 @@ namespace JMCalloutsRemastered
             Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.OemMinus);
             AIOfficerName = ini.ReadString("Callouts", "AIOfficerName", AIOfficerName);
             Rank = ini.ReadString("Callouts", "Rank", Rank);
+            Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", true);
         }
 
         internal static void WriteConfig()
@@ -204,6 +206,7 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "Rank", Rank);
             ini.Write("Settings", "OfficerPlayerName", OfficerPlayerName);
             ini.Write("Settings", "BlueLineDispatchDisabled", DisableBlueLineDispatch);
+            ini.Write("Settings", "ConsoleCommandHelp", ConsoleCommandHelp);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
