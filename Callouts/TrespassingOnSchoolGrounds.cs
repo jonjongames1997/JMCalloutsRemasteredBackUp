@@ -26,9 +26,16 @@ namespace JMCalloutsRemastered.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Trespassing_On_School_Grounds_Callout_Audio_1");
+            if (Settings.DisableBlueLineDispatch == true)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Trespassing_On_School_Grounds_Callout_Audio_1");
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_TRESPASSING_01", spawnpoint);
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "An unknown individual trespassing on school property");
-            CalloutMessage = "Reports of an unknown person trespassing";
+            CalloutMessage = "Suspicious Individual On School Grounds Reported";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -51,7 +58,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect.IsValid();
 
             blip = suspect.AttachBlip();
-            blip.Color = System.Drawing.Color.Orange;
+            blip.Color = System.Drawing.Color.Red;
             blip.IsRouteEnabled = true;
 
             if (suspect.IsMale)
@@ -86,7 +93,7 @@ namespace JMCalloutsRemastered.Callouts
                         case ScenarioType.Compliant:
                             if (counter == 1)
                             {
-                                suspect.Face(MainPlayer);
+                                NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
                                 Game.DisplaySubtitle("~b~You~w~: Police Department. Stop where I can see you " + malefemale + ". I want to talk to you.");
                             }
                             if (counter == 2)
@@ -108,7 +115,7 @@ namespace JMCalloutsRemastered.Callouts
                         case ScenarioType.Aggressive:
                             if (counter == 1)
                             {
-                                suspect.Face(MainPlayer);
+                                NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
                                 Game.DisplaySubtitle("~b~You~w~: Police Department. Stop where I can see you " + malefemale + ". I want to talk to you.");
                             }
                             if (counter == 2)
@@ -138,7 +145,7 @@ namespace JMCalloutsRemastered.Callouts
                         case ScenarioType.Fleeing:
                             if (counter == 1)
                             {
-                                suspect.Face(MainPlayer);
+                                NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
                                 Game.DisplaySubtitle("~b~You~w~: Police Department. Stop where I can see you " + malefemale + ". I want to talk to you.");
                             }
                             if (counter == 2)
