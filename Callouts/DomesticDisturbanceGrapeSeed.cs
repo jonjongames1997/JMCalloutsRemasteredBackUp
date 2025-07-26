@@ -5,7 +5,7 @@ namespace JMCalloutsRemastered.Callouts
 
     [CalloutInterface("[JM Callouts] Domestic Disturbance - Grapeseed", CalloutProbability.Medium, "A couple of people arguing", "Code 2", "BCSO")]
 
-    public  class DomesticDisturbanceGrapeSeed : Callout
+    public class DomesticDisturbanceGrapeSeed : Callout
     {
 
         private static Ped victim;
@@ -26,7 +26,14 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawnpoint = new(1651.86f, 4744.29f, 42.02f);
             suspectHeading = 208.55f;
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Grapeseed_Callout_Audio_1", spawnPoint);
+            if (Settings.DisableBlueLineDispatch == true)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Grapeseed_Callout_Audio_1", spawnPoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DISTURBANCE_01", spawnPoint);
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "A neighbor's reporting a loud argument next door.");
             CalloutMessage = "Reports of a domestic disturbance";
             CalloutPosition = spawnPoint;
@@ -41,7 +48,14 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_DomesticDisturbance_Grapeseed_Callout_Audio_2");
+            if (Settings.DisableBlueLineDispatch == true)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_DomesticDisturbance_Grapeseed_Callout_Audio_2");
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnPoint);
+            }
 
             victim = new Ped(spawnPoint, heading)
             {
@@ -99,7 +113,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1f);
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1);
                             Game.DisplaySubtitle("~b~You~w~: Blaine County Sheriff's Office. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing.");
                         }
                         if (counter == 2)
@@ -151,7 +165,6 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    missionMessages = false;
                     return;
                 }
 
@@ -179,7 +192,6 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
                 return;
             }
 
