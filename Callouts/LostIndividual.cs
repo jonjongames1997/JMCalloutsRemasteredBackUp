@@ -20,6 +20,7 @@ namespace JMCalloutsRemastered.Callouts
         private static float heading;
         private static int counter;
         private static string malefemale;
+        private static string[] weplist = new string[] {"WEAPON_PISTOL", "WEAPON_COMBATPISTOL", "WEAPON_SNSPISTOL", "WEAPON_APPISTOL", "WEAPON_STUNGUN" };
 
 
         public override bool OnBeforeCalloutDisplayed()
@@ -137,11 +138,13 @@ namespace JMCalloutsRemastered.Callouts
                     }
                     if (counter == 6)
                     {
-                        suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
+                        suspect.Inventory.GiveNewWeapon(weplist[new Random().Next((int)weplist.Length)], 500, true);
                         suspect.Tasks.FightAgainst(MainPlayer);
                         victim.Tasks.FightAgainst(MainPlayer);
-                        victim.Inventory.GiveNewWeapon("WEAPON_PISTOL", 500, true);
-                        victim.PlayAmbientSpeech("GENERIC_FUCK_YOU_DRUNK_01", false);
+                        victim.Armor = 1500;
+                        MainPlayer.Armor = 1500;
+                        victim.Inventory.GiveNewWeapon(weplist[new Random().Next((int)weplist.Length)], 500, true);
+                        NativeFunction.Natives.PLAY_AMBIENT_SPEECH_WITH_VOICE(victim, "GENERIC_CURSE_HIGH_DRUNK_01", "AMANDA_DRUNK", "GENERIC_CURSE_HIGH_DRUNK", 1);
                     }
 
                 }
