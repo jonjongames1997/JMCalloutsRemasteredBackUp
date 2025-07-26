@@ -28,7 +28,14 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawnpoint = new(-357.98f, 6347.29f, 29.75f);
             suspectHeading = 290.51f;
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Paleto_Bay_Callout_Audio_1", spawnPoint);
+            if (Settings.DisableBlueLineDispatch == true)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Paleto_Bay_Callout_Audio_1", spawnPoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DISTURBANCE_03", spawnPoint);
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "A neighbor's reporting a loud argument next door.");
             CalloutMessage = "Reports of a domestic disturbance";
             CalloutPosition = spawnPoint;
@@ -117,7 +124,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1f);
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1);
                             Game.DisplaySubtitle("~b~You~w~: Blaine County Sheriff's Office. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing.");
                         }
                         if (counter == 2)
@@ -153,6 +160,8 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         Game.LogTrivial("[LOG]: JM Callouts Remastered - Domestic Disturbance - Paleto Bay callout error: " + ex.Message);
                         Game.LogTrivial("[LOG]: JM Callouts Remastered - Domestic Disturbance - Paleto Bay callout error: " + ex.StackTrace);
+                        LoggingManager.Log("[LOG]: JM Callouts Remastered - Domestic Disturbance - Paleto Bay callout error: " + ex.Message);
+                        LoggingManager.Log("[LOG]: JM Callouts Remastered - Domestic Disturbance - Paleto Bay callout error: " + ex.StackTrace);
                     }
                 }
             }
@@ -167,7 +176,6 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    missionMessages = false;
                     return;
                 }
                 
@@ -195,7 +203,6 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
                 return;
             }
 
