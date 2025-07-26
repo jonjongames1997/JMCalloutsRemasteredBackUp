@@ -27,7 +27,14 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawnpoint = new(1818.70f, 3908.09f, 33.76f);
             suspectHeading = 113.21f;
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Sandy_Shores_Callout_Audio_1", spawnPoint);
+            if (Settings.DisableBlueLineDispatch == true)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Sandy_Shores_Callout_Audio_1", spawnPoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DISTURBANCE_04", spawnPoint);
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "A neighbor's reporting a loud argument next door.");
             CalloutMessage = "Domestic Disturbance Reported";
             CalloutPosition = spawnPoint;
@@ -96,7 +103,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1f);
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1);
                             Game.DisplaySubtitle("~b~You~w~: Blaine County Sheriff's Office. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing.");
                         }
                         if (counter == 2)
@@ -124,6 +131,8 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         Game.LogTrivial("[JM Callouts Remastered Log]: Domestic Disturbance - Sandy Shores callout error: " + ex.Message);
                         Game.LogTrivial("[JM Callouts Remastered Log]: Domestic Disturbance - Sandy Shores callout error: " + ex.StackTrace);
+                        LoggingManager.Log("[JM Callouts Remastered Log]: Domestic Disturbance - Sandy Shores callout error: " + ex.Message);
+                        LoggingManager.Log("[JM Callouts Remastered Log]: Domestic Disturbance - Sandy Shores callout error: " + ex.StackTrace);
                     }
                 }
             }
@@ -138,7 +147,6 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    missionMessages = false;
                     return;
                 }
 
@@ -165,7 +173,6 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
                 return;
             }
 
