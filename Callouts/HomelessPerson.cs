@@ -28,7 +28,14 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A homeless person loitering");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Homeless_Person_Callout_Audio_1", spawnpoint);
+            if (Settings.DisableBlueLineDispatch == true)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Homeless_Person_Callout_Audio_1", spawnpoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("SUSPICIOUS_PERSON", spawnpoint);
+            }
             CalloutMessage = "Homeless Person Reported";
             CalloutPosition = spawnpoint;
 
@@ -41,14 +48,20 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Homeless Person Loitering callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person Loitering", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+            if (Settings.DisableBlueLineDispatch == true)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("UNITS_RESPOND_CODE_02_01");
+            }
 
             suspect = new Ped(spawnpoint)
             {
-                IsPersistent = true,
-                BlockPermanentEvents = true
+               IsPersistent = true,
+               BlockPermanentEvents = true
             };
             suspect.IsValid();
 
@@ -134,7 +147,12 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         Game.LogTrivial("[JM Callouts Remastered Log]: Exception in Homeless Person callout: " + ex.Message);
                         Game.LogTrivial("[JM Callouts Remastered Log]: Exception in Homeless Person callout: " + ex.StackTrace);
+                        LoggingManager.Log("[JM Callouts Remastered Log]: Exception in Homeless Person callout: " + ex.Message);
+                        LoggingManager.Log("[JM Callouts Remastered Log]: Exception in Homeless Person callout: " + ex.StackTrace);
                     }
+
+                    LoggingManager.Log("[JM Callouts Remastered Log]: " + LogLevel.Info);
+                    LoggingManager.Log("[JM Callouts Remastered Log]: " + LogLevel.Debug);
                 }
             }
 
@@ -148,7 +166,6 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    missionMessages = false;
                     return;
                 }
 
@@ -175,7 +192,6 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
                 return;
             }
 
