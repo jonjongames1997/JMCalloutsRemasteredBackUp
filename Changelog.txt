@@ -4,8 +4,9 @@
 
 v5.0.23.1:
 
-- Added Blueline Dispatch compatibility for "Injured Person" callout
+- Added Blueline Dispatch compatibility for "Injured Person" and "RocketMan" callouts
 - Misc fixes to console commands.
+- Disabled "Movie Hopping" and "Trespassing On Construction Property" callouts for a complete rewrite.
 
 [July 24, 2025] 
 
