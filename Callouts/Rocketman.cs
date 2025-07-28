@@ -15,13 +15,20 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 spawnpoint;
         private static int counter;
         private static string malefemale;
-        private static int armorCount = 1500;
+        private static readonly int armorCount = 2500;
 
         public override bool OnBeforeCalloutDisplayed()
         {
             spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(1000f));
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Rocketman_Callout_Audio_1", spawnpoint);
+            if (Settings.DisableBlueLineDispatch == true)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Rocketman_Callout_Audio_1", spawnpoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_BRANDISHING_WEAPON_02", spawnpoint);
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "Citizen's reporting a individual carrying an explosive weapon.");
             CalloutMessage = "Rocketman Reported";
             CalloutPosition = spawnpoint;
@@ -131,7 +138,7 @@ namespace JMCalloutsRemastered.Callouts
                         {
                             suspect.Tasks.FightAgainst(MainPlayer);
                             suspect.Armor = armorCount;
-                            MainPlayer.Armor = armorCount;
+                            MainPlayer.Armor = 2500;
                         }
                     }
                     catch (Exception ex)
