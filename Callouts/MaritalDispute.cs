@@ -30,7 +30,15 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint2 = new(1249.22f, -654.97f, 67.72f);
             vicHeading2 = 209.94f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 1000f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_MaritalDispute_Audio_01", spawnpoint);
+            if (Settings.DisableBlueLineDispatch == true)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_MaritalDispute_Audio_01", spawnpoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("", spawnpoint);
+            }
+
             CalloutInterfaceAPI.Functions.SendMessage(this, "Marital Dispute in progress");
             CalloutMessage = "Marital Dispute In Progress";
             CalloutPosition = spawnpoint;
