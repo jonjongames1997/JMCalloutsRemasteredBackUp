@@ -4,7 +4,7 @@ using LSPD_First_Response.Mod.Utils;
 using IniParser;
 using IniParser.Model;
 using JMCalloutsRemastered.Stuff;
-
+[assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
 namespace JMCalloutsRemastered
 {
 
