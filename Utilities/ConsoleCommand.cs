@@ -39,7 +39,8 @@ namespace JMCalloutsRemastered.Utilities
             // Reload the configuration file
             Settings.LoadSettings();
             Game.DisplayNotification("~g~JMCalloutsRemastered~s~: Configuration reloaded successfully.");
-            LoggingManager.Log("[JM Callouts Remastered Log]: Configuration reloaded successfully.");
+            LoggingManager.Log("[JM Callouts Remastered Log]: " + LogLevel.Debug);
+            LoggingManager.Log("[JM Callouts Remastered Log]: " + LogLevel.Info);
         }
     }
 }
