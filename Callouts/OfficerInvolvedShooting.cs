@@ -74,7 +74,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if(LawEnforcementVehicle != null && LawEnforcementVehicle.IsValid())
             {
-                LawEnforcementVehicle.IsSirenOn = false;
+                LawEnforcementVehicle.IsSirenOn = true;
                 LawEnforcementVehicle.IsSirenSilent = true;
             }
             else
@@ -124,6 +124,12 @@ namespace JMCalloutsRemastered.Callouts
 
                 suspect.Tasks.FightAgainst(MainPlayer);
                 suspect.Tasks.FightAgainst(cop);
+
+                if (Game.IsKeyDown(Settings.CallAmbulanceKey))
+                {
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Call_Ambulance_Audio");
+                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~b~Dispatch Center~w~", "~b~Dispatch~w~: An ambulance has been called to the scene.");
+                }
 
                 if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
                 {
