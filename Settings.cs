@@ -211,6 +211,6 @@ namespace JMCalloutsRemastered
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
 
-        public static readonly string PluginVersion = "5.0.23.0";
+        public static readonly string PluginVersion = "5.0.23.1";
     }
 }
