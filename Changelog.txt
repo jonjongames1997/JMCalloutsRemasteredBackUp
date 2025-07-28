@@ -1,5 +1,12 @@
 ﻿Changelog:
 
+[July 28, 2025]
+
+v5.0.23.1:
+
+- Added Blueline Dispatch compatibility for "Injured Person" callout
+- Misc fixes to console commands.
+
 [July 24, 2025] 
 
 V5.0.23.0:
