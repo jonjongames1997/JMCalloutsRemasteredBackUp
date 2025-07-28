@@ -19,7 +19,7 @@ namespace JMCalloutsRemastered
         internal static bool TrespassingOnPrivateProperty = true;
         internal static bool TrespassingOnRailRoadProperty = true;
         internal static bool CodeKaren = true;
-        internal static bool TrespassingOnConstructionProperty = true;
+        internal static bool TrespassingOnConstructionProperty = false;
         internal static bool LostIndividual = true;
         internal static bool UnauthorizedAccessMovieStudio = true;
         internal static bool DeadBody = true;
@@ -30,7 +30,7 @@ namespace JMCalloutsRemastered
         internal static bool StolenConstructionEquipment = true;
         internal static bool DomesticDisturbance = true;
         internal static bool StolenMilitaryEquipment = true;
-        internal static bool MovieHopping = true;
+        internal static bool MovieHopping = false;
         internal static bool AbandonedVehicleOnRailRoadTracks = true;
         internal static bool Stalking = false;
         internal static bool PurpleAlert = true;
@@ -63,14 +63,14 @@ namespace JMCalloutsRemastered
         internal static bool MissionMessages = true;
         internal static bool DisableBlueLineDispatch { get; set; }
         internal static Keys EndCall = Keys.End;
-        internal static Keys Dialog { get; set; } = Keys.Y; // Key to open the dialog menu, default is Y key //
+        internal static Keys Dialog { get; set; }
         internal static Keys CallCoronerKey = Keys.Multiply;
         internal static Keys CallTowTruckKey = Keys.Divide;
         internal static Keys CallAmbulanceKey = Keys.Add; // Key to call an ambulance, default is Add key on the numpad //
         internal static Keys CallBackUpUnitKey = Keys.OemMinus; // Key to call a backup unit, default is OemMinus key on the numpad //
-        internal static string AIOfficerName { get; set; } = "Officer McJackelson"; // Change this to your desired AI offiicer name //
-        internal static string Rank { get; set; } = "Sergeant"; // Change this to your current or desired rank. Default: Sergeant //
-        internal static string OfficerPlayerName { get; set; } = "Chickensoup"; // Change this to your desired player officer name. Default: Officer Player //
+        internal static string AIOfficerName { get; set; }
+        internal static string Rank { get; set; }
+        internal static string OfficerPlayerName { get; set; }
         internal static bool ConsoleCommandHelp { get; set; }
 
         internal static void LoadSettings()
@@ -91,7 +91,7 @@ namespace JMCalloutsRemastered
             Settings.TrespassingOnPrivateProperty = ini.ReadBoolean("Callouts", "TrespassingOnPrivateProperty", true);
             Settings.TrespassingOnRailRoadProperty = ini.ReadBoolean("Callouts", "TrespassingOnRailRoadProperty", true);
             Settings._911HangUp = ini.ReadBoolean("Callouts", "_911HangUp", true);
-            Settings.TrespassingOnConstructionProperty = ini.ReadBoolean("Callouts", "TrespassingOnConstructionProperty", true);
+            Settings.TrespassingOnConstructionProperty = ini.ReadBoolean("Callouts", "TrespassingOnConstructionProperty", false);
             Settings.LostIndividual = ini.ReadBoolean("Callouts", "LostIndividual", true);
             Settings.UnauthorizedAccessMovieStudio = ini.ReadBoolean("Callouts", "UnauthorizedAccessMovieStudio", true);
             Settings.DeadBody = ini.ReadBoolean("Callouts", "DeadBody", true);
@@ -102,7 +102,7 @@ namespace JMCalloutsRemastered
             Settings.StolenConstructionEquipment = ini.ReadBoolean("Callouts", "StolenConstructionEquipment", true);
             Settings.DomesticDisturbance = ini.ReadBoolean("Callouts", "DomesticDisturbance", true);
             Settings.StolenMilitaryEquipment = ini.ReadBoolean("Callouts", "StolenMilitaryEquipment", true);
-            Settings.MovieHopping = ini.ReadBoolean("Callouts", "MovieHopping", true);
+            Settings.MovieHopping = ini.ReadBoolean("Callouts", "MovieHopping", false);
             Settings.Stalking = ini.ReadBoolean("Callouts", "Stalking", false);
             Settings.PurpleAlert = ini.ReadBoolean("Callouts", "PurpleAlert", true);
             Settings.PeepingTom = ini.ReadBoolean("Callouts", "PeepingTom", true);
