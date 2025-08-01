@@ -27,7 +27,7 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawnpoint = new(982.19f, 2648.61f, 40.16f);
             suspectHeading = 73.00f;
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
-            if (Settings.DisableBlueLineDispatch == true)
+            if (Settings.BlueLineDispatch)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Harmony_Callout_Audio_1", spawnPoint);
             }
@@ -49,7 +49,7 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-            if (Settings.DisableBlueLineDispatch == true)
+            if (Settings.BlueLineDispatch)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
             }
