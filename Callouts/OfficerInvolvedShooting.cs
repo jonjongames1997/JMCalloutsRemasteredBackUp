@@ -34,7 +34,14 @@ namespace JMCalloutsRemastered.Callouts
             susHeading = 110.051826f;
             vehicleSpawn = new(1101.583f, -3107.8103f, 5.900779f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("CRIME_SHOTS_FIRED_AT_AN_OFFICER_03 JMCallouts_Officer_Involved_Shooting_Audio_01");
+            if (Settings.BlueLineDispatch)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("", spawnpoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("CRIME_SHOTS_FIRED_AT_AN_OFFICER_03 JMCallouts_Officer_Involved_Shooting_Audio_01");
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "Officer Involved Shooting Reported");
             CalloutMessage = "Shooting occurred";
             CalloutPosition = spawnpoint;
@@ -114,9 +121,15 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if(MainPlayer.DistanceTo(cop) <= 30f)
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
             {
-                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Officer Involved Sooting", "~b~You~w~: Dispatch, I need an additional unit to my location.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+            }
+
+            if (MainPlayer.DistanceTo(cop) <= 100f)
+            {
 
                 cop.Tasks.FightAgainst(suspect);
                 cop.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
