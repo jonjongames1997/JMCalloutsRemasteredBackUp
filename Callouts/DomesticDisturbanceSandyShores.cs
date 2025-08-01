@@ -27,7 +27,7 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawnpoint = new(1818.70f, 3908.09f, 33.76f);
             suspectHeading = 113.21f;
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
-            if (Settings.DisableBlueLineDispatch == true)
+            if (Settings.BlueLineDispatch)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Sandy_Shores_Callout_Audio_1", spawnPoint);
             }
