@@ -109,11 +109,10 @@ namespace JMCalloutsRemastered
                 CalloutInterface = false;
             }
 
-            if (Settings.DisableBlueLineDispatch)
+            if (Settings.BlueLineDispatch)
             {
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Blueline Dispatch Integration", "~r~Disabled");
                 Game.LogTrivial("[JM Callouts Remastered Log]: Blue Line Dispatch is disabled. Registering callouts without Blue Line Dispatch.");
-                LoggingManager.Normal("[JM Callouts Remastered Log]: Blue Line Dispatch is disabled. Registering callouts without Blue Line Dispatch.");
                 LoggingManager.Log("Blue Line Dispatch is disabled. Registering callouts with custom audio from JMCallouts Remastered.");
 
             }
@@ -121,7 +120,6 @@ namespace JMCalloutsRemastered
             {
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Blueline Dispatch Integration", "~g~Enabled");
                 Game.LogTrivial("[JM Callouts Remastered Log]: Blue Line Dispatch is enabled. Registering callouts with Blue Line Dispatch.");
-                LoggingManager.Normal("[JM Callouts Remastered Log]: Blue Line Dispatch is enabled. Registering callouts with Blue Line Dispatch.");
                 LoggingManager.Log("Blue Line Dispatch is enabled. Registering callouts without custom audio from JMCallouts Remastered.");
             }
 
@@ -196,6 +194,7 @@ namespace JMCalloutsRemastered
         {
             // Load the configuration file
             Settings.LoadSettings();
+            LoggingManager.Log("JM Callouts Remastered configuration file loaded successfully.");
         }
     }
 
