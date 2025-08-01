@@ -47,14 +47,16 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Domestic Disturbance - Sandy Shores callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance - Grapeseed", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
-
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
             victim = new Ped(spawnPoint, heading);
             victim.IsPersistent = true;
             victim.BlockPermanentEvents = true;
             victim.IsValid();
+
+            victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@waving@male"), "ground_wave", -1f, AnimationFlags.Loop);
+
+            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
 
             suspect = new Ped(suspectSpawnpoint, heading);
             suspect.IsPersistent = true;
