@@ -28,7 +28,7 @@ namespace JMCalloutsRemastered.Callouts
             securitySpawnpoint = new(2.71f, -708.50f, 45.97f);
             securityHeading = 203.73f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            if (Settings.DisableBlueLineDispatch == true)
+            if (Settings.BlueLineDispatch)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_IN_NEED_OF_ASSISTANCE_02", spawnpoint);
             }
@@ -49,7 +49,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered Log: First Amendment Auditor callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
-            if (Settings.DisableBlueLineDispatch == true)
+            if (Settings.BlueLineDispatch)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_First_Amendment_Auditor_Callout_Audio_2", spawnpoint);
             }
@@ -115,7 +115,14 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
 
-            if(MainPlayer.DistanceTo(suspect) <= 10f)
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            {
+                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~You~w~: Dispatch, I need an additional unit to my location.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+            }
+
+            if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
                 if (Game.IsKeyDown(Settings.Dialog))
