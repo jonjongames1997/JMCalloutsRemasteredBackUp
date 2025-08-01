@@ -26,7 +26,7 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawnpoint = new(1651.86f, 4744.29f, 42.02f);
             suspectHeading = 208.55f;
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
-            if (Settings.DisableBlueLineDispatch == true)
+            if (Settings.BlueLineDispatch)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Grapeseed_Callout_Audio_1", spawnPoint);
             }
@@ -48,7 +48,7 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-            if (Settings.DisableBlueLineDispatch == true)
+            if (Settings.BlueLineDispatch)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_DomesticDisturbance_Grapeseed_Callout_Audio_2");
             }
@@ -108,7 +108,7 @@ namespace JMCalloutsRemastered.Callouts
             if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
             {
                 LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance", "~b~You~w~: Dispatch, I have a ~g~Code 2~w~ Domestic Disturbance in progress. Requesting backup.");
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance", "~b~You~w~: Dispatch, I have a Domestic Disturbance in progress. Requesting backup.");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
 
