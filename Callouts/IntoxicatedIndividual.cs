@@ -16,27 +16,16 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            List<Vector3> list = new()
-            {
-                new(94.63f, -217.37f, 54.49f), // Shopping Center in Vinewood //
-                new(-1682.72f,-296.65f, 51.81f), // Vinewood Cemetery
-                new(-1392.72f, -607.95f, 30.32f), // Bahama Mamas. Requires either OpenInteriors or Enable All Interiors
-                new(-47.78f, -1097.19f, 26.42f), // Simeon's Dealership
-                new(128.20f, -1285.29f, 29.28f), // Vanilla Unicorn
-                new(-195.23f, -1125.62f, 23.02f), // Construction site near Simeon's Dealership
-                new(-37.90f, -1808.93f, 26.49f), // Grove Street
-                new(907.54f, -1733.49f, 30.59f),
-                new(809.17f, -1109.94f, 29.08f),
-                new(787.99f, -758.52f, 26.77f),
-                new(-1425.23f, -1126.91f, 3.45f),
-                new(-1746.91f, -1114.01f, 13.02f),
-                new(-1879.93f, -438.88f, 46.00f),
-                new(851.34f, -113.42f, 79.39f),
-                new(1009.09f, -563.53f, 60.20f),
-            };
-            Spawnnpoint = LocationChooser.ChooseNearestLocation(list);
+            Spawnnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
             ShowCalloutAreaBlipBeforeAccepting(Spawnnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Intoxicated_Individual_Audio_1");
+            if (Settings.BlueLineDispatch)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("", Spawnnpoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Intoxicated_Individual_Audio_1");
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "A business owner reported an individual being drunk on business property.");
             CalloutMessage = "Intoxicated Individual Reported";
             CalloutPosition = Spawnnpoint;
@@ -49,8 +38,6 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.LogTrivial("[JM Callouts Remastered Log]: Intoxicated Individual callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Intoxicated Individual", "~b~Dispatch~w~: Suspect located. Respond ~r~Code 2~w~.");
-
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -92,6 +79,13 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
             base.Process();
+
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            {
+                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Intoxicated Individual", "~b~You~w~: Dispatch, I need an additional unit to my location.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+            }
 
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
