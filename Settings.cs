@@ -205,7 +205,7 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "AIOfficerName", AIOfficerName);
             ini.Write("Settings", "Rank", Rank);
             ini.Write("Settings", "OfficerPlayerName", OfficerPlayerName);
-            ini.Write("Settings", "BlueLineDispatchDisabled", DisableBlueLineDispatch);
+            ini.Write("Settings", "BlueLineDispatchDisabled", BlueLineDispatch);
             ini.Write("Settings", "ConsoleCommandHelp", ConsoleCommandHelp);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
