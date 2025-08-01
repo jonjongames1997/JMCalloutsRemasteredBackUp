@@ -14,7 +14,7 @@ namespace JMCalloutsRemastered.Callouts
         private static int counter;
         private static string malefemale;
         private static readonly Random rng = new Random();
-        private static string[] suspectResponses = 
+        private static readonly string[] suspectResponses = 
         {
             "Oh, shit!",
             "I didn't do anything!",
@@ -39,7 +39,14 @@ namespace JMCalloutsRemastered.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Peeping_Tom_Audio_1");
+            if (Settings.BlueLineDispatch)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("", spawnpoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Peeping_Tom_Audio_1");
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "A sus person peeping through a window");
             CalloutMessage = "Peeping Tom Reported";
             CalloutPosition = spawnpoint;
@@ -89,7 +96,14 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if(MainPlayer.DistanceTo(suspect) <= 10f)
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            {
+                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Peeping Tom", "~b~You~w~: Dispatch, I need an additional unit to my location.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+            }
+
+            if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
                 if (Game.IsKeyDown(Settings.Dialog))
@@ -117,8 +131,17 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                bool missionMessages = Settings.MissionMessages;
+                if (missionMessages == true)
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                }
+                else
+                {
+                    missionMessages = false;
+                }
+
                 End();
             }
         }
@@ -131,10 +154,17 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
 
+            bool missionMessages = Settings.MissionMessages;
+            if (missionMessages)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
 
-            BigMessageThread bigMessage = new BigMessageThread();
-
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect has been dealt with.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect has been dealt with.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                missionMessages = false;
+            }
 
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Peeping Tom is Code 4!");
         }
