@@ -16,8 +16,8 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of a deceased body found.");
-            if (Settings.DisableBlueLineDispatch == true)
-            {
+            if (Settings.BlueLineDispatch)
+            {   
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DEAD_BODY_01", spawnpoint);
             }
             else
@@ -39,7 +39,7 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-            if (Settings.DisableBlueLineDispatch == true)
+            if (Settings.BlueLineDispatch)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnpoint);
             }
