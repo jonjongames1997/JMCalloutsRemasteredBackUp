@@ -63,7 +63,7 @@ namespace JMCalloutsRemastered
         internal static bool MissionMessages = true;
         internal static bool DisableBlueLineDispatch { get; set; }
         internal static Keys EndCall = Keys.End;
-        internal static Keys Dialog { get; set; }
+        internal static Keys Dialog = Keys.Y; 
         internal static Keys CallCoronerKey = Keys.Multiply;
         internal static Keys CallTowTruckKey = Keys.Divide;
         internal static Keys CallAmbulanceKey = Keys.Add; // Key to call an ambulance, default is Add key on the numpad //
@@ -211,6 +211,6 @@ namespace JMCalloutsRemastered
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
 
-        public static readonly string PluginVersion = "5.0.23.1";
+        public static readonly string PluginVersion = "5.0.24.2";
     }
 }
