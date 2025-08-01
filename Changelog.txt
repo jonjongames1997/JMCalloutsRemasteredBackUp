@@ -1,5 +1,9 @@
 ﻿Changelog:
 
+[August 1, 2025]
+
+- Fixed an issue where a user will go to a callout and not able to interact with the NPCs. (Thanks to the people who reported the issue)
+
 [July 28, 2025]
 
 v5.0.23.1:
