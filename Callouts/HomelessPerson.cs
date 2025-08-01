@@ -28,7 +28,7 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A homeless person loitering");
-            if (Settings.DisableBlueLineDispatch == true)
+            if (Settings.BlueLineDispatch)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Homeless_Person_Callout_Audio_1", spawnpoint);
             }
@@ -49,7 +49,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person Loitering", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
 
-            if (Settings.DisableBlueLineDispatch == true)
+            if (Settings.BlueLineDispatch)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
             }
@@ -97,8 +97,14 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
+                if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+                {
+                    LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person", "~b~You~w~: Dispatch, I need an additional unit to my location.");
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+                }
 
-                if(Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
                     try
