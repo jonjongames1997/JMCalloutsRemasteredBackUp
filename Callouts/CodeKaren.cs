@@ -52,11 +52,11 @@ namespace JMCalloutsRemastered.Callouts
             CalloutInterfaceAPI.Functions.SendMessage(this, "A business employee reporting an individual causing a scene. Respond Code 2. Possibly a Karen.");
             if (Settings.DisableBlueLineDispatch == true)
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DISTURBING_THE_PEACE_02", Spawnpoint);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_CodeKaren_Callout_Audio_1");
             }
             else
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_CodeKaren_Callout_Audio_1");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DISTURBING_THE_PEACE_02", Spawnpoint);
             }
             CalloutMessage = "Code Karen Reported";
             CalloutPosition = Spawnpoint;
@@ -74,11 +74,11 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Settings.DisableBlueLineDispatch == true)
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", Spawnpoint);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_CodeKaren_Callout_Audio_2");
             }
             else
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_CodeKaren_Callout_Audio_2");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", Spawnpoint);
             }
 
             Suspect = new Ped(Spawnpoint)
