@@ -30,7 +30,7 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint2 = new(1249.22f, -654.97f, 67.72f);
             vicHeading2 = 209.94f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 1000f);
-            if (Settings.DisableBlueLineDispatch == true)
+            if (Settings.BlueLineDispatch)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_MaritalDispute_Audio_01", spawnpoint);
             }
@@ -105,6 +105,13 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            {
+                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~You~w~: Dispatch, I need an additional unit to my location.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+            }
+
             if (MainPlayer.DistanceTo(victim) <= 10f)
             {
                 try
