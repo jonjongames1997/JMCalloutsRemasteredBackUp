@@ -44,7 +44,14 @@ namespace JMCalloutsRemastered.Callouts
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 500f); // Blips the area of the callout //
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Illegal_Campfire_On_A_Public_Beach_Audio_1");
+            if (Settings.BlueLineDispatch)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("", Spawnpoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Illegal_Campfire_On_A_Public_Beach_Audio_1");
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "Vespucci Beach Security reporting an individual starting a campfire on the beach. Suspect refused to put out the fire as requested by security.");
             CalloutMessage = "Illegal Campfire Reported"; // Brief description of the call //
             CalloutPosition = Spawnpoint; // Gives the position of where the callout is located at //
@@ -57,8 +64,6 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.LogTrivial("[JM Callouts Remastered Log]: Illegal Campfire On Public Beach callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Campfire On Public Beach", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
-
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -160,7 +165,6 @@ namespace JMCalloutsRemastered.Callouts
                         Game.LogTrivial("JMCallouts [ERROR]: An error has been detected! Error: " + ex.Message);
                         LoggingManager.Log("JMCallouts [ERROR]: An error has been detected! Error: " +  ex.StackTrace);
                         LoggingManager.Log("JMCallouts [ERROR]: An error has been detected! Error: " +  ex.Message);
-                        LoggingManager.Log("JMCallouts [ERROR]: An error has been detected! Error: " +  LogLevel.Warning);
                     }
                 }
             }
