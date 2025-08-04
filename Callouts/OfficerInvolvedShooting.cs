@@ -36,7 +36,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             if (Settings.BlueLineDispatch)
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("", spawnpoint);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_SHOTS_FIRED_AT_AN_OFFICER_03", spawnpoint);
             }
             else
             {
@@ -71,7 +71,7 @@ namespace JMCalloutsRemastered.Callouts
 
             suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
 
-            suspect.Armor = 1500;
+            suspect.Armor = 3500;
 
             LawEnforcementVehicle = new Vehicle(emergencyVehicleList[new Random().Next((int)emergencyVehicleList.Length)], vehicleSpawn, 0f)
             {
@@ -128,12 +128,12 @@ namespace JMCalloutsRemastered.Callouts
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
 
-            if (MainPlayer.DistanceTo(cop) <= 100f)
+            if (MainPlayer.DistanceTo(cop) <= 300f)
             {
 
                 cop.Tasks.FightAgainst(suspect);
                 cop.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
-                cop.Armor = 1500;
+                cop.Armor = 3500;
 
                 suspect.Tasks.FightAgainst(MainPlayer);
                 suspect.Tasks.FightAgainst(cop);
