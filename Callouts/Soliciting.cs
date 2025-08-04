@@ -18,6 +18,7 @@ namespace JMCalloutsRemastered.Callouts
         private static bool isPursuitEnabled = false;
         private enum ScenarioType { Flee, Cooperative, Aggressive }
         private static ScenarioType scenario;
+
         public override bool OnBeforeCalloutDisplayed()
         {
             List<Vector3> list = new()
