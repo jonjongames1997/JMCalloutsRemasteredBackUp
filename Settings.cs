@@ -198,15 +198,15 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "MissionMessages", MissionMessages);
             ini.Write("Keys", "EndCall", Keys.End);
             ini.Write("Keys", "Dialog", Keys.Y);
-            ini.Write("Keys", "CallCoronerKey", CallCoronerKey);
-            ini.Write("Keys", "CallTowTruckKey", CallTowTruckKey);
-            ini.Write("Keys", "CallAmbulanceKey", CallAmbulanceKey);
-            ini.Write("Keys", "CallBackUpUnitKey", CallBackUpUnitKey);
+            ini.Write("Keys", "CallCoronerKey", Keys.Multiply);
+            ini.Write("Keys", "CallTowTruckKey", Keys.Divide);
+            ini.Write("Keys", "CallAmbulanceKey", Keys.Add);
+            ini.Write("Keys", "CallBackUpUnitKey", Keys.OemMinus);
             ini.Write("Settings", "AIOfficerName", AIOfficerName);
             ini.Write("Settings", "Rank", Rank);
             ini.Write("Settings", "OfficerPlayerName", OfficerPlayerName);
             ini.Write("Settings", "BlueLineDispatchDisabled", BlueLineDispatch);
-            ini.Write("Settings", "ConsoleCommandHelp", ConsoleCommandHelp);
+            ini.Write("Settings", "ConsoleCommandHelp", true);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
