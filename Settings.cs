@@ -173,7 +173,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "PurpleAlert", true);
             ini.Write("Callouts", "PeepingTom", true);
             ini.Write("Callouts", "TheTacoDispute", true);
-            ini.Write("Callouts", "SuspiciousPerson", true);
+            ini.Write("Callouts", "SuspiciousPerson", false);
             ini.Write("Callouts", "Rocketman", true);
             ini.Write("Callouts", "PrankCall", true);
             ini.Write("Callouts", "InjuredPerson", true);
