@@ -116,7 +116,7 @@ namespace JMCalloutsRemastered.Callouts
             {
 
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
                     counter++;
                     try
