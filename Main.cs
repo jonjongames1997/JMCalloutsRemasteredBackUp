@@ -68,14 +68,14 @@ namespace JMCalloutsRemastered
                     }
 
                     bool missionMessages = Settings.MissionMessages;
-                    if (missionMessages == true)
+                    if (missionMessages)
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
                         bigMessage.MessageInstance.ShowColoredShard("MISSION STARTED!", $"{OnDutyMessage.PickRandom()}", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
                     }
                     else
                     {
-                        return;
+                        missionMessages = false;
                     }
 
                     bool consoleCommandHelp = Settings.ConsoleCommandHelp;
