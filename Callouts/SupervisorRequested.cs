@@ -33,7 +33,14 @@ namespace JMCalloutsRemastered.Callouts
             copheading = 158.83f;
             spawnpoint3 = new(88.62f, -1452.89f, 28.72f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_SupervisorRequest_Callout_Audio_01", spawnpoint);
+            if (Settings.BlueLineDispatch)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_IN_NEED_OF_ASSISTANCE_02", spawnpoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_SupervisorRequest_Callout_Audio_01", spawnpoint);
+            }
             CalloutInterfaceAPI.Functions.SendMessage(this, "An officer requesting a supervisor");
             CalloutMessage = "An Officer Requesting a Supervisor";
             CalloutPosition = spawnpoint;
@@ -46,7 +53,6 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JMCallouts [LOG]: Supervisor Requested callout has been accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~Dispatch: ~w~The officier has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -154,6 +160,7 @@ namespace JMCalloutsRemastered.Callouts
                     catch (Exception ex)
                     {
                         Game.LogTrivial("JMCallouts [LOG]: Exception in Supervisor Requested callout: " + ex.Message);
+                        LoggingManager.Log("JMCallouts [LOG]: Exception in Supervisor Requested callout: " + ex.Message);
                     }
                 }
 
