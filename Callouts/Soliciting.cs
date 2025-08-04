@@ -153,7 +153,7 @@ namespace JMCalloutsRemastered.Callouts
                             if (counter == 3)
                             {
                                 Game.DisplaySubtitle("~y~Suspect:~w~ You want trouble? I'll give you trouble!");
-                                Suspect.PlayAmbientSpeech("");
+                                Suspect.PlayAmbientSpeech("WON_DISPUTE_01", false);
                                 Suspect.Tasks.FightAgainst(MainPlayer);
                             }
                             break;
