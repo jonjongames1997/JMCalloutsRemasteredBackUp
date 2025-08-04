@@ -23,18 +23,18 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            copSpawn = new(567.356f, -1766.32581f, 29.158062f);
-            copHeading = 151.181213f;
-            vehicleSpawn = new(564.1106f, -1757.92358f, 29.16897f);
-            vehicleHeading = 151.2316f;
+            copSpawn = new(567.35f, -1766.32f, 29.15f);
+            copHeading = 151.18f;
+            vehicleSpawn = new(564.11f, -1757.92f, 29.16f);
+            vehicleHeading = 151.23f;
             ShowCalloutAreaBlipBeforeAccepting(copSpawn, 100f);
             if (Settings.BlueLineDispatch)
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JM_Callouts_Officer_Not_Responding", copSpawn);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_DOWN_05", copSpawn);
             }
             else
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_DOWN_05", copSpawn);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JM_Callouts_Officer_Not_Responding", copSpawn);
             }
             CalloutInterfaceAPI.Functions.SendMessage(this, "A police officer is not responding to radio calls. Please check on their status.");
             CalloutMessage = "Officer Not Responding";
@@ -145,6 +145,8 @@ namespace JMCalloutsRemastered.Callouts
                     }
                 }
             }
+
+            LoggingManager.Log("JMCallouts [LOG]: Officer Not Responding callout processing...");
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {

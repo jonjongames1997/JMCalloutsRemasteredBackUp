@@ -97,7 +97,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
                     LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person", "~b~You~w~: Dispatch, I need an additional unit to my location.");

@@ -121,7 +121,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (MainPlayer.DistanceTo(cop1) <= 10f)
             {
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
                     counter++;
                     try

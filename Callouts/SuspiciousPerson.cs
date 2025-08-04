@@ -77,7 +77,7 @@ namespace JMCalloutsRemastered.Callouts
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
                     counter++;
                     if(counter == 1)

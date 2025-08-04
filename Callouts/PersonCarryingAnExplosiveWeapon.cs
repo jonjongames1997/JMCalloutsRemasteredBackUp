@@ -23,7 +23,7 @@ namespace JMCalloutsRemastered
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             if (Settings.BlueLineDispatch)
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("", spawnpoint);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_SUSPECT_ARMED_AND_DANGEROUS_01", spawnpoint);
             }
             else
             {
@@ -87,45 +87,48 @@ namespace JMCalloutsRemastered
 
                 try
                 {
-                    if (counter == 1)
+                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                     {
-                        NativeFunction.Natives.TASK_LOOK_AT_ENTITY(suspect, MainPlayer, -1);
-                        Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?");
-                    }
-                    if(counter == 2)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?");
-                    }
-                    if(counter == 3)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Stay back! I warn you. I will harm somone!");
-                    }
-                    if(counter == 4)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: I understand you are carrying an explosive weapon. Please put it down and we can talk about this.");
-                    }
-                    if(counter == 5)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: I don't want to hurt anyone, but I need to get out of here!");
-                    }
-                    if(counter == 6)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: I understand, but we need to resolve this peacefully. Please put down the weapon and we can talk about it.");
-                    }
-                    if(counter == 7)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Okay, okay. I'll put it down. Just don't hurt me.");
-                    }
-                    if(counter == 8)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: Thank you for cooperating. Let's talk about what we can do to help you.");
-                    }
-                    if(counter == 9)
-                    {
-                        suspect.Tasks.FightAgainst(MainPlayer);
-                        suspect.Armor = 1500;
-                        suspect.Health = 1500;
-                        MainPlayer.Armor = 1500;
+                        if (counter == 1)
+                        {
+                            NativeFunction.Natives.TASK_LOOK_AT_ENTITY(suspect, MainPlayer, -1);
+                            Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?");
+                        }
+                        if (counter == 2)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?");
+                        }
+                        if (counter == 3)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Stay back! I warn you. I will harm somone!");
+                        }
+                        if (counter == 4)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: I understand you are carrying an explosive weapon. Please put it down and we can talk about this.");
+                        }
+                        if (counter == 5)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: I don't want to hurt anyone, but I need to get out of here!");
+                        }
+                        if (counter == 6)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: I understand, but we need to resolve this peacefully. Please put down the weapon and we can talk about it.");
+                        }
+                        if (counter == 7)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Okay, okay. I'll put it down. Just don't hurt me.");
+                        }
+                        if (counter == 8)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: Thank you for cooperating. Let's talk about what we can do to help you.");
+                        }
+                        if (counter == 9)
+                        {
+                            suspect.Tasks.FightAgainst(MainPlayer);
+                            suspect.Armor = 1500;
+                            suspect.Health = 1500;
+                            MainPlayer.Armor = 1500;
+                        }
                     }
                 }
                 catch (Exception ex)
@@ -161,7 +164,6 @@ namespace JMCalloutsRemastered
             else
             {
                 missionMessages = false;
-                return;
             }
                 base.End();
         }

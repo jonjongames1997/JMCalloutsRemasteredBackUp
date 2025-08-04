@@ -68,7 +68,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (Game.IsKeyDown(Settings.Dialog))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
             {
                 counter++;
 
