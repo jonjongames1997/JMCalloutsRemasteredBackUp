@@ -90,35 +90,35 @@ namespace JMCalloutsRemastered
                     if (counter == 1)
                     {
                         NativeFunction.Natives.TASK_LOOK_AT_ENTITY(suspect, MainPlayer, -1);
-                        Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?"));
+                        Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?");
                     }
                     if(counter == 2)
                     {
-                        Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?"));
+                        Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?");
                     }
                     if(counter == 3)
                     {
-                        Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: Stay back! I warn you. I will harm somone!"));
+                        Game.DisplaySubtitle("~y~Suspect~w~: Stay back! I warn you. I will harm somone!");
                     }
                     if(counter == 4)
                     {
-                        Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: I understand you are carrying an explosive weapon. Please put it down and we can talk about this."));
+                        Game.DisplaySubtitle("~b~Player~w~: I understand you are carrying an explosive weapon. Please put it down and we can talk about this.");
                     }
                     if(counter == 5)
                     {
-                        Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: I don't want to hurt anyone, but I need to get out of here!"));
+                        Game.DisplaySubtitle("~y~Suspect~w~: I don't want to hurt anyone, but I need to get out of here!");
                     }
                     if(counter == 6)
                     {
-                        Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: I understand, but we need to resolve this peacefully. Please put down the weapon and we can talk about it."));
+                        Game.DisplaySubtitle("~b~Player~w~: I understand, but we need to resolve this peacefully. Please put down the weapon and we can talk about it.");
                     }
                     if(counter == 7)
                     {
-                        Game.DisplaySubtitle(Localization.Translate("~y~Suspect~w~: Okay, okay. I'll put it down. Just don't hurt me."));
+                        Game.DisplaySubtitle("~y~Suspect~w~: Okay, okay. I'll put it down. Just don't hurt me.");
                     }
                     if(counter == 8)
                     {
-                        Game.DisplaySubtitle(Localization.Translate("~b~Player~w~: Thank you for cooperating. Let's talk about what we can do to help you."));
+                        Game.DisplaySubtitle("~b~Player~w~: Thank you for cooperating. Let's talk about what we can do to help you.");
                     }
                     if(counter == 9)
                     {
