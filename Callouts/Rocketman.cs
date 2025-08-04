@@ -21,7 +21,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(1000f));
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            if (Settings.DisableBlueLineDispatch == true)
+            if (Settings.BlueLineDispatch)
             {
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Rocketman_Callout_Audio_1", spawnpoint);
             }
