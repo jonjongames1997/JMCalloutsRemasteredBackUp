@@ -36,7 +36,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("", spawnpoint);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DOMESTIC_DISTURBANCE_01", spawnpoint);
             }
 
             CalloutInterfaceAPI.Functions.SendMessage(this, "Marital Dispute in progress");
