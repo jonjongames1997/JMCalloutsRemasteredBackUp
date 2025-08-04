@@ -114,17 +114,17 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            {
+                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hangup", "~b~You~w~: Dispatch, I need an additional unit to my location.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+            }
+
             if (MainPlayer.DistanceTo(Suspect) <= 10f)
             {
 
-                if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
-                {
-                    LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
-                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hangup", "~b~You~w~: Dispatch, I need an additional unit to my location.");
-                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
-                }
-
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
                     counter++;
 
