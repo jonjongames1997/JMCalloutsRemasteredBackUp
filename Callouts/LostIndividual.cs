@@ -32,11 +32,11 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
             if (Settings.BlueLineDispatch)
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Lost_Individual_Audio_1");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_CIVILIAN_REQUIRING_ASSISTANCE", spawnPoint);
             }
             else
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_CIVILIAN_REQUIRING_ASSISTANCE", spawnPoint);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Lost_Individual_Audio_1");
             }
             CalloutInterfaceAPI.Functions.SendMessage(this, "Michael DeSanta reported his wife missing. Locate and help her get home safely, Officer.");
             CalloutMessage = "Lost Individual Reported";
@@ -152,7 +152,7 @@ namespace JMCalloutsRemastered.Callouts
 
                 }
 
-                LoggingManager.Log("JMCalloutsRemastered [LOG]: " + LogLevel.Info);
+                LoggingManager.Log("[JM Callouts Remastered]: Lost Individual callout in progress.");
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
