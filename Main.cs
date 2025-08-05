@@ -109,20 +109,6 @@ namespace JMCalloutsRemastered
                 CalloutInterface = false;
             }
 
-            if (Settings.BlueLineDispatch)
-            {
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Blueline Dispatch Integration", "~r~Disabled");
-                Game.LogTrivial("[JM Callouts Remastered Log]: Blue Line Dispatch is disabled. Registering callouts without Blue Line Dispatch.");
-                LoggingManager.Log("Blue Line Dispatch is disabled. Registering callouts with custom audio from JMCallouts Remastered.");
-
-            }
-            else
-            {
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Blueline Dispatch Integration", "~g~Enabled");
-                Game.LogTrivial("[JM Callouts Remastered Log]: Blue Line Dispatch is enabled. Registering callouts with Blue Line Dispatch.");
-                LoggingManager.Log("Blue Line Dispatch is enabled. Registering callouts without custom audio from JMCallouts Remastered.");
-            }
-
             Game.Console.Print();
             Game.Console.Print();
             Game.Console.Print("================================================== JM Callouts Remastered ===================================================");
@@ -167,7 +153,6 @@ namespace JMCalloutsRemastered
             if (Settings.BicycleBlockingRoadway) { Functions.RegisterCallout(typeof(BicycleBlockingRoadway)); }
             if (Settings.UnauthorizedAccessMovieStudio) { Functions.RegisterCallout(typeof(UnauthorizedAccessMovieStudio)); }
             if (Settings.StolenMoneyTruck) { Functions.RegisterCallout(typeof(StolenMoneyTruck)); }
-            if (Settings.PersonWithAKnife) { Functions.RegisterCallout(typeof(PersonWithAKnife)); }
             if (Settings.MaritalDispute) { Functions.RegisterCallout(typeof(MaritalDispute)); }
             if (Settings.SupervisorRequested) { Functions.RegisterCallout(typeof(SupervisorRequested)); }
             if (Settings.OfficerInvolvedShooting) { Functions.RegisterCallout(typeof(OfficerInvolvedShooting)); }
