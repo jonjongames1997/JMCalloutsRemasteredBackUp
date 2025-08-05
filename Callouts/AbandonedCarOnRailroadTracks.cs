@@ -82,6 +82,13 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
+            if (Game.IsKeyDown(Settings.CallTowTruckKey))
+            {
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Abandoned Vehicle On Railroad Tracks", "~b~You~w~: Dispatch, I have inspected the vehicle. Requesting a tow truck to my location.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_TowTruck_Request_Audio");
+                LoggingManager.Log("JMCallouts Remastered [LOG]: Tow truck requested");
+            }
+
             if(MainPlayer.DistanceTo(vehicle) <= 10f)
             {
                 bool helpMessages = Settings.HelpMessages;
@@ -91,7 +98,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    return;
+                    helpMessages = false;
                 }
             }
 
@@ -105,7 +112,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    return;
+                    missionMessages = false;
                 }
 
                 End();
@@ -131,7 +138,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                return;
+                missionMessages = false;
             }
 
             Game.LogTrivial("JM Callouts Remastered - Abandoned Vehicle On Railroad Tracks is Code 4!");
