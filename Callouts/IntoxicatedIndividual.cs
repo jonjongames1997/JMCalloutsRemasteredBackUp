@@ -20,13 +20,13 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(Spawnnpoint, 100f);
             if (Settings.BlueLineDispatch)
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Intoxicated_Individual_Audio_1");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_CIVIL_DISTURBANCE_01", Spawnnpoint);
             }
             else
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_CIVIL_DISTURBANCE_01", Spawnnpoint);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Intoxicated_Individual_Audio_1");
             }
-            CalloutInterfaceAPI.Functions.SendMessage(this, "A business owner reported an individual being drunk on business property.");
+            CalloutInterfaceAPI.Functions.SendMessage(this, "An individual being drunk");
             CalloutMessage = "Intoxicated Individual Reported";
             CalloutPosition = Spawnnpoint;
 
