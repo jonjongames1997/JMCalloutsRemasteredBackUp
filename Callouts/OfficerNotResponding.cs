@@ -57,7 +57,6 @@ namespace JMCalloutsRemastered.Callouts
 
             NativeFunction.Natives.APPLY_PED_DAMAGE_PACK(theCop, "RunOverByVehicle", 1f, 1f);
             theCop.Kill();
-            theCop.FatalInjuryHealthThreshold = 0.1f; // Set the health threshold for fatal injury
             theCop.IsPersistent = true;
             theCop.IsValid();
             theCop.BlockPermanentEvents = true;
@@ -88,7 +87,6 @@ namespace JMCalloutsRemastered.Callouts
             copBlip = theCop.AttachBlip();
             copBlip.Color = System.Drawing.Color.LightBlue;
             copBlip.IsRouteEnabled = true; // Enable route for the cop blip
-            copBlip.Name = "Officer";
 
 
 
@@ -124,26 +122,21 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_3_Audio", copSpawn);
 
-            if(MainPlayer.DistanceTo(theCop) < 10f)
+            if (Game.IsKeyDown(Settings.CallAmbulanceKey))
             {
-                Game.DisplayHelp("Press ~y~" + Settings.CallAmbulanceKey.ToString() + "~w~ to call for an ambulance.", 5000);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Call_Ambulance_Audio");
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~b~Dispatch Center~w~", "~b~Dispatch~w~: An ambulance has been called to the scene.");
+            }
 
-                if (Game.IsKeyDown(Settings.CallAmbulanceKey))
-                {
-                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Call_Ambulance_Audio");
-                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~b~Dispatch Center~w~", "~b~Dispatch~w~: An ambulance has been called to the scene.");
-                }
+            if (Game.IsKeyDown(Settings.CallCoronerKey))
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Call_Coroner_Audio");
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~b~Dispatch Center~w~", "~b~Dispatch~w~: A coroner has been called to the scene.");
+            }
 
-                if (theCop.IsDead == true)
-                {
-                    Game.DisplayHelp("Press ~y~" + Settings.CallCoronerKey.ToString() + "~w~ to call for a coroner.", 5000);
-
-                    if (Game.IsKeyDown(Settings.CallCoronerKey))
-                    {
-                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Call_Coroner_Audio");
-                        Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~b~Dispatch Center~w~", "~b~Dispatch~w~: A coroner has been called to the scene.");
-                    }
-                }
+            if (MainPlayer.DistanceTo(theCop) < 10f)
+            {
+                Game.DisplayHelp("Press ~y~" + Settings.CallAmbulanceKey.ToString() + "~w~ to call for an ambulance or press " + Settings.CallCoronerKey.ToString() + "to call a coroner.", 5000);
             }
 
             LoggingManager.Log("JMCallouts [LOG]: Officer Not Responding callout processing...");
