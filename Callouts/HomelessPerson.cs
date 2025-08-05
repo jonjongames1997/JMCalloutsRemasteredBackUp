@@ -13,8 +13,6 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 spawnpoint;
         private static string malefemale;
         private static int counter;
-        private static LHandle pursuit;
-        private static bool isPursuitCreated = false;
 
         public override void OnCalloutDisplayed()
         {
@@ -28,14 +26,7 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A homeless person loitering");
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("SUSPICIOUS_PERSON", spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Homeless_Person_Callout_Audio_1", spawnpoint);
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("SUSPICIOUS_PERSON", spawnpoint);
             CalloutMessage = "Homeless Person Reported";
             CalloutPosition = spawnpoint;
 
@@ -49,14 +40,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person Loitering", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
 
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("UNITS_RESPOND_CODE_02_01");
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("UNITS_RESPOND_CODE_02_01");
 
             suspect = new Ped(spawnpoint)
             {
@@ -94,15 +78,15 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-
-            if(MainPlayer.DistanceTo(suspect) <= 10f)
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.OemMinus))
             {
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
-                {
-                    LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
-                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person", "~b~You~w~: Dispatch, I need an additional unit to my location.");
-                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
-                }
+                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person", "~b~You~w~: Dispatch, I need an additional unit to my location.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+            }
+
+            if (MainPlayer.DistanceTo(suspect) <= 10f)
+            {
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
@@ -144,9 +128,6 @@ namespace JMCalloutsRemastered.Callouts
                         { 
                             Game.DisplaySubtitle("~b~You~: Dispatch, suspect is on foot. He's fleeing from me. Show me in pursuit of that suspect.");
                             suspect.Tasks.ReactAndFlee(suspect);
-                            LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, suspect);
-                            LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
-                            isPursuitCreated = true;
                         }
                     }
                     catch (Exception ex)
