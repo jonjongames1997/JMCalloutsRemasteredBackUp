@@ -21,14 +21,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             Spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_SOLICITATION_01", Spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Illegal_Prostitution_Audio_1");
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_SOLICITATION_01", Spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Illegal Prostitution In Progress");
             CalloutMessage = "Illegal Prostitution Reported";
             CalloutPosition = Spawnpoint;
@@ -45,14 +38,8 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", Spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", Spawnpoint);
+
 
             Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 0f);
             Suspect.IsPersistent = true;
@@ -92,7 +79,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_LOOK_AT_ENTITY(Suspect, MainPlayer, -1);
+                            NativeFunction.Natives.TASK_LOOK_AT_ENTITY(Suspect, MainPlayer, -1f);
                             Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
                         }
                         if(counter == 2)
@@ -138,7 +125,10 @@ namespace JMCalloutsRemastered.Callouts
                         if(counter == 10)
                         {
                             Game.DisplaySubtitle("Conversation Ended.");
-                            Suspect.Tasks.ReactAndFlee(Suspect);
+                            Suspect.Tasks.FightAgainst(MainPlayer);
+                            Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 999, true);
+                            Suspect.Armor = 2500;
+                            MainPlayer.Armor = 2500;
                         }
                     }
                     catch (Exception ex)
