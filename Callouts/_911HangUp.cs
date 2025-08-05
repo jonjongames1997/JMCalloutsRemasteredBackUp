@@ -58,11 +58,11 @@ namespace JMCalloutsRemastered.Callouts
             CalloutInterfaceAPI.Functions.SendMessage(this, "A civilian called 9-1-1 then immediately hung up. Deal with this, Officer.");
             if (Settings.BlueLineDispatch)
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_911HangUp_Callout_Audio_1");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("A_CIVILIAN_REQUIRING_ASSISTANCE_01", Spawnpoint);
             }
             else
             {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("A_CIVILIAN_REQUIRING_ASSISTANCE_01", Spawnpoint);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_911HangUp_Callout_Audio_1");
             }
             CalloutMessage = "9-1-1 Hangup"; // Brief description of callout //
             CalloutPosition = Spawnpoint;
