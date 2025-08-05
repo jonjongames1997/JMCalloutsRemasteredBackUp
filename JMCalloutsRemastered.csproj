@@ -185,7 +185,6 @@
     <Compile Include="Callouts\MaritalDispute.cs" />
     <Compile Include="Callouts\OfficerInvolvedShooting.cs" />
     <Compile Include="Callouts\OfficerNotResponding.cs" />
-    <Compile Include="Callouts\PersonWithAKnife.cs" />
     <Compile Include="Callouts\PossibleProstitution.cs" />
     <Compile Include="Callouts\SolicitingDelPerro.cs" />
     <Compile Include="Callouts\StolenMoneyTruck.cs" />
@@ -193,7 +192,6 @@
     <Compile Include="Callouts\TrespassingOnCasinoTrack.cs" />
     <Compile Include="Callouts\_911HangUp.cs" />
     <Compile Include="Callouts\AbandonedCarOnRailroadTracks.cs" />
-    <Compile Include="Callouts\BountyHunterRequiringAssistance.cs" />
     <Compile Include="Callouts\CodeKaren.cs" />
     <Compile Include="Callouts\DeadBody.cs" />
     <Compile Include="Callouts\DomesticDisturbance.cs" />
