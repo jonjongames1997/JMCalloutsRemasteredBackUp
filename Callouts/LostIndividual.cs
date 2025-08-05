@@ -30,14 +30,7 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawnpoint = new(-623.54f, -230.25f, 38.06f); // Second Suspect will spawn at this location 
             suspectHeading = 131.09f;
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_CIVILIAN_REQUIRING_ASSISTANCE", spawnPoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Lost_Individual_Audio_1");
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Lost_Individual_Audio_1", spawnPoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Michael DeSanta reported his wife missing. Locate and help her get home safely, Officer.");
             CalloutMessage = "Lost Individual Reported";
             CalloutPosition = spawnPoint;
@@ -147,12 +140,9 @@ namespace JMCalloutsRemastered.Callouts
                         victim.Armor = 1500;
                         MainPlayer.Armor = 1500;
                         victim.Inventory.GiveNewWeapon(weplist[new Random().Next((int)weplist.Length)], 500, true);
-                        NativeFunction.Natives.PLAY_AMBIENT_SPEECH_WITH_VOICE(victim, "GENERIC_CURSE_HIGH_DRUNK_01", "AMANDA_DRUNK", "GENERIC_CURSE_HIGH_DRUNK", 1);
                     }
 
                 }
-
-                LoggingManager.Log("[JM Callouts Remastered]: Lost Individual callout in progress.");
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
