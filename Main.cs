@@ -129,7 +129,6 @@ namespace JMCalloutsRemastered
             Game.Console.Print();
             if (Settings._911HangUp) { Functions.RegisterCallout(typeof(_911HangUp)); }
             if (Settings.IllegalCampfireOnPublicBeach) { Functions.RegisterCallout(typeof(IllegalCampfireOnPublicBeach)); }
-            if (Settings.IllegalProstitution) { Functions.RegisterCallout(typeof(IllegalProstitution)); }
             if (Settings.IntoxicatedIndividual) { Functions.RegisterCallout(typeof(IntoxicatedIndividual)); }
             if (Settings.PossibleProstitution) { Functions.RegisterCallout(typeof(PossibleProstitution)); }
             if (Settings.PublicDisturbance) { Functions.RegisterCallout(typeof(PublicDisturbance)); }
@@ -174,6 +173,7 @@ namespace JMCalloutsRemastered
             if (Settings.OfficerInvolvedShooting) { Functions.RegisterCallout(typeof(OfficerInvolvedShooting)); }
             if (Settings.TrespassingOnCasinoTrack) { Functions.RegisterCallout(typeof(TrespassingOnCasinoTrack)); }
             if (Settings.OfficerNotResponding) { Functions.RegisterCallout(typeof(OfficerNotResponding)); }
+            if (Settings.IllegalProstitution) { Functions.RegisterCallout(typeof(IllegalProstitution)); }
             Game.Console.Print("[LOG]: All callouts of the JMCalloutsRemastered.ini were loaded successfully.");
             Game.Console.Print();
             Game.Console.Print("================================================== JM Callouts Remastered ===================================================");
