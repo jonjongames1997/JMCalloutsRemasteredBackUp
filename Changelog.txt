@@ -4,7 +4,6 @@
 
 - Fixed an issue where a user will go to a callout and not able to interact with the NPCs. (Thanks to the people who reported the issue)
 - Intoxicated Individual callout will now spawn randomly now instead of previous hardcoded spawn locations.
-- Added remaining Blueline Dispatch compatibility for remainder of the callouts but working on compatibility for response code audio.
 - Added animations for the victim and suspect in "Domestic Disturbance -Sandy Shores" callout.
 - Expanded the call for back up functionality to the remainder of the callouts.
 - Added 2 new peds in "Illegal Prostitution" callout.
