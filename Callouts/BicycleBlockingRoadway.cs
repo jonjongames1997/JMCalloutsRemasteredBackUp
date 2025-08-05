@@ -125,7 +125,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                return;
+                missionMessages = false;
             }
 
             base.End();
