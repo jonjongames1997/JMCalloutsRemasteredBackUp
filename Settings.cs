@@ -123,7 +123,6 @@ namespace JMCalloutsRemastered
             Settings.AbandonedCarOnRailroadTracks = ini.ReadBoolean("Callouts", "AbandonedCarOnRailroadTracks", true);
             Settings.BicycleBlockingRoadway = ini.ReadBoolean("Callouts", "BicycleBlockingRoadway", true);
             Settings.StolenMoneyTruck = ini.ReadBoolean("Callouts", "StolenMoneyTruck", true);
-            Settings.PersonWithAKnife = ini.ReadBoolean("Callouts", "PersonWithAKnife", false);
             Settings.MaritalDispute = ini.ReadBoolean("Callouts", "MaritalDispute", true);
             Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", true);
             Settings.TrespassingOnCasinoTrack = ini.ReadBoolean("Callouts", "TrespassingOnCasinoTrack", true);
@@ -178,7 +177,6 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "PrankCall", true);
             ini.Write("Callouts", "InjuredPerson", true);
             ini.Write("Callouts", "PersonCarryingAnExplosiveWeapon", true);
-            ini.Write("Callouts", "BountyHunterRequiringAssistance", false);
             ini.Write("Callouts", "HomelessPerson", true);
             ini.Write("Callouts", "DomesticDisturbanceGrapeseed", true);
             ini.Write("Callouts", "DomesticDistrubancePaletoBay", true);
@@ -189,7 +187,6 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "AbandonedCarOnRailroadTracks", true);
             ini.Write("Callouts", "BicycleBlockingRoadway", true);
             ini.Write("Callouts", "StolenMoneyTruck", true);
-            ini.Write("Callouts", "PersonWithAKnife", true);
             ini.Write("Callouts", "MaritalDispute", true);
             ini.Write("Callouts", "SupervisorRequested", true);
             ini.Write("Callouts", "TrespassingOnCasinoTrack", true);
