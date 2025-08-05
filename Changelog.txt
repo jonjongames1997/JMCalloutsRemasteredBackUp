@@ -7,6 +7,7 @@
 - Added animations for the victim and suspect in "Domestic Disturbance -Sandy Shores" callout.
 - Expanded the call for back up functionality to the remainder of the callouts.
 - Added 2 new peds in "Illegal Prostitution" callout.
+- Deprecated custom callout audio until I rework the audio.
 
 [July 28, 2025]
 
