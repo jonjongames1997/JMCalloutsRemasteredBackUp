@@ -1,5 +1,4 @@
 ﻿using CalloutInterfaceAPI;
-using LSPD_First_Response.Engine;
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -28,14 +27,7 @@ namespace JMCalloutsRemastered.Callouts
             vehicleSpawn = new(564.11f, -1757.92f, 29.16f);
             vehicleHeading = 151.23f;
             ShowCalloutAreaBlipBeforeAccepting(copSpawn, 100f);
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_DOWN_05", copSpawn);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JM_Callouts_Officer_Not_Responding", copSpawn);
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_DOWN_05", copSpawn);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A police officer is not responding to radio calls. Please check on their status.");
             CalloutMessage = "Officer Not Responding";
             CalloutPosition = copSpawn;
@@ -82,7 +74,6 @@ namespace JMCalloutsRemastered.Callouts
             vehicleBlip = copVehicle.AttachBlip();
             vehicleBlip.Color = System.Drawing.Color.Blue;
             vehicleBlip.IsRouteEnabled = false; // Disable route for the vehicle blip
-            vehicleBlip.Name = "Police Vehicle";
 
             copBlip = theCop.AttachBlip();
             copBlip.Color = System.Drawing.Color.LightBlue;
@@ -95,19 +86,19 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if(theCop != null && theCop.IsValid())
+            if(theCop)
             {
                 theCop.Delete();
             }
-            if (copVehicle != null && copVehicle.IsValid())
+            if (copVehicle)
             {
                 copVehicle.Delete();
             }
-            if (copBlip != null && copBlip.IsValid())
+            if (copBlip)
             {
                 copBlip.Delete();
             }
-            if (vehicleBlip != null && vehicleBlip.IsValid())
+            if (vehicleBlip)
             {
                 vehicleBlip.Delete();
             }
@@ -154,19 +145,19 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if(theCop != null && theCop.IsValid())
+            if(theCop)
             {
                 theCop.Delete();
             }
-            if (copVehicle != null && copVehicle.IsValid())
+            if (copVehicle)
             {
                 copVehicle.Delete();
             }
-            if (copBlip != null && copBlip.IsValid())
+            if (copBlip)
             {
                 copBlip.Delete();
             }
-            if (vehicleBlip != null && vehicleBlip.IsValid())
+            if (vehicleBlip)
             {
                 vehicleBlip.Delete();
             }
