@@ -1,5 +1,4 @@
 ﻿using CalloutInterfaceAPI;
-using RAGENativeUI.Elements;
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -69,60 +68,61 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (MainPlayer.DistanceTo(Suspect) <= 10f)
+            try
             {
-
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                if (MainPlayer.DistanceTo(Suspect) <= 10f)
                 {
-                    counter++;
-                    try
+
+                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                     {
+                        counter++;
+
                         if (counter == 1)
                         {
                             NativeFunction.Natives.TASK_LOOK_AT_ENTITY(Suspect, MainPlayer, -1f);
                             Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
                         }
-                        if(counter == 2)
+                        if (counter == 2)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-11"), "cs_josh_dual-11", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
                         }
-                        if(counter == 3)
+                        if (counter == 3)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~Player~w~: We received a call about illegal prostitution activity in this area. Are you involved in that?");
                         }
-                        if(counter == 4)
+                        if (counter == 4)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-11"), "cs_josh_dual-11", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: No, Officer. I'm just waiting for my boyfriend");
                         }
-                        if(counter == 5)
+                        if (counter == 5)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1, AnimationFlags.Loop);
                             Game.DisplaySubtitle("b~Player~w~: Alright, well, I just wanted to check it out. Can I see your ID?");
                         }
-                        if(counter == 6)
+                        if (counter == 6)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("mini@atm_femaleenter"), "enter", 1f, AnimationFlags.UpperBodyOnly);
                             Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is.");
                         }
-                        if(counter == 7)
+                        if (counter == 7)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
                         }
-                        if(counter == 8)
+                        if (counter == 8)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-11"), "cs_josh_dual-11", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here.");
                         }
-                        if(counter == 9)
+                        if (counter == 9)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~Player~w~: Thank you for your cooperation.");
                         }
-                        if(counter == 10)
+                        if (counter == 10)
                         {
                             Game.DisplaySubtitle("Conversation Ended.");
                             Suspect.Tasks.FightAgainst(MainPlayer);
@@ -131,21 +131,21 @@ namespace JMCalloutsRemastered.Callouts
                             MainPlayer.Armor = 2500;
                         }
                     }
-                    catch (Exception ex)
-                    {
-                        Game.LogTrivial($"[ERROR]: {ex.Message}");
-                        Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered", "~r~ERROR", "An error occurred while processing the callout. Please check the game console for more details.");
-                        LoggingManager.Log("[ERROR]: Illegal Prostitution: " + ex.Message);
-                        LoggingManager.Log("[ERROR]: Illegal Prostitution: " + ex.StackTrace);
-                    }
                 }
+            }
+            catch (Exception e)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Illegal Prostitution callout error: " + e.Message);
+                Game.LogTrivial("[JM Callouts Remastered Log]: Illegal Prostitution callout error stack trace: " + e.StackTrace);
+                LoggingManager.Log("[JM Callouts Remastered Log]: Illegal Prostitution callout error: " + e.Message);
+                LoggingManager.Log("[JM Callouts Remastered Log]: Illegal Prostitution callout error: " + e.StackTrace);
+            }
 
-                if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
-                {
-                    LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
-                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illgal Prostitution", "~b~You~w~: Dispatch, I need an additional unit to my location.");
-                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
-                }
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            {
+                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illgal Prostitution", "~b~You~w~: Dispatch, I need an additional unit to my location.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
