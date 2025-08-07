@@ -34,14 +34,7 @@ namespace JMCalloutsRemastered.Callouts
             susHeading = 110.051826f;
             vehicleSpawn = new(1101.583f, -3107.8103f, 5.900779f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_SHOTS_FIRED_AT_AN_OFFICER_03", spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("CRIME_SHOTS_FIRED_AT_AN_OFFICER_03 JMCallouts_Officer_Involved_Shooting_Audio_01");
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_SHOTS_FIRED_AT_AN_OFFICER_03", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Officer Involved Shooting Reported");
             CalloutMessage = "Shooting occurred";
             CalloutPosition = spawnpoint;
@@ -128,7 +121,7 @@ namespace JMCalloutsRemastered.Callouts
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
 
-            if (MainPlayer.DistanceTo(cop) <= 300f)
+            if (MainPlayer.DistanceTo(cop) <= 700f)
             {
 
                 cop.Tasks.FightAgainst(suspect);
