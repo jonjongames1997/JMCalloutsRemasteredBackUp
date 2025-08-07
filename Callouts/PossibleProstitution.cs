@@ -60,64 +60,71 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
             base.Process();
-
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+            try
             {
-                counter++;
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                {
+                    counter++;
 
-                if (counter == 1)
-                {
-                    NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
-                    Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
-                }
+                    if (counter == 1)
+                    {
+                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                        Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
+                    }
 
-                if (counter == 2)
-                {
-                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
-                }
+                    if (counter == 2)
+                    {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
+                        Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
+                    }
 
-                if (counter == 3)
-                {
-                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("~b~Player~w~: We received a call about possible prostitution activity in this area. Are you involved in that?");
-                }
+                    if (counter == 3)
+                    {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
+                        Game.DisplaySubtitle("~b~Player~w~: We received a call about possible prostitution activity in this area. Are you involved in that?");
+                    }
 
-                if (counter == 4)
-                {
-                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("~y~Suspect~w~: No, Officer. I'm just waiting for a friend.");
-                }
+                    if (counter == 4)
+                    {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
+                        Game.DisplaySubtitle("~y~Suspect~w~: No, Officer. I'm just waiting for a friend.");
+                    }
 
-                if (counter == 5)
-                {
-                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("~b~Player~w~: Alright, well, we just wanted to check it out. Can I see your ID?");
-                }
+                    if (counter == 5)
+                    {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
+                        Game.DisplaySubtitle("~b~Player~w~: Alright, well, we just wanted to check it out. Can I see your ID?");
+                    }
 
-                if (counter == 6)
-                {
-                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is. Is that all?");
-                }
+                    if (counter == 6)
+                    {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
+                        Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is. Is that all?");
+                    }
 
-                if (counter == 7)
-                {
-                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
+                    if (counter == 7)
+                    {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
+                        Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
+                    }
+                    if (counter == 8)
+                    {
+                        Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
+                        Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here.");
+                    }
+                    if (counter == 9)
+                    {
+                        Suspect.Tasks.FightAgainst(MainPlayer);
+                        Suspect.Inventory.GiveNewWeapon("WEAPON_KNIFE", 500, true);
+                        Suspect.Armor = 1500;
+                        MainPlayer.Armor = 1500;
+                    }
                 }
-                if (counter == 8)
-                {
-                    Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here.");
-                }
-                if (counter == 9)
-                {
-                    Suspect.Tasks.FightAgainst(MainPlayer);
-                    Suspect.Inventory.GiveNewWeapon("WEAPON_KNIFE", 500, true);
-                    Suspect.Armor = 1500;
-                    MainPlayer.Armor = 1500;
-                }
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Exception in PossibleProstitution callout: " + ex.Message);
+                LoggingManager.Log("[JM Callouts Remastered Log]: Exception in PossibleProstitution callout: " + ex.Message);
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
