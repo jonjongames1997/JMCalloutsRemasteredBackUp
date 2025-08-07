@@ -33,14 +33,7 @@ namespace JMCalloutsRemastered.Callouts
             copheading = 158.83f;
             spawnpoint3 = new(88.62f, -1452.89f, 28.72f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_IN_NEED_OF_ASSISTANCE_02", spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_SupervisorRequest_Callout_Audio_01", spawnpoint);
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_IN_NEED_OF_ASSISTANCE_02", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "An officer requesting a supervisor");
             CalloutMessage = "An Officer Requesting a Supervisor";
             CalloutPosition = spawnpoint;
@@ -119,13 +112,14 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
-            if (MainPlayer.DistanceTo(cop1) <= 10f)
+            try
             {
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                if (MainPlayer.DistanceTo(cop1) <= 10f)
                 {
-                    counter++;
-                    try
+                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                     {
+                        counter++;
+
                         if (counter == 1)
                         {
                             NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(cop1, MainPlayer, -1);
@@ -133,8 +127,8 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 2)
                         {
-                           cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
-                           Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: I stopped this guy for harassing people. He seems impaired.");
+                            cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: I stopped this guy for harassing people. He seems impaired.");
                         }
                         if (counter == 3)
                         {
@@ -156,20 +150,21 @@ namespace JMCalloutsRemastered.Callouts
                         {
                             Game.DisplaySubtitle("Convo ended. Handle the situation as you see fit.");
                         }
-                    }
-                    catch (Exception ex)
-                    {
-                        Game.LogTrivial("JMCallouts [LOG]: Exception in Supervisor Requested callout: " + ex.Message);
-                        LoggingManager.Log("JMCallouts [LOG]: Exception in Supervisor Requested callout: " + ex.Message);
-                    }
-                }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
-                {
-                    BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-                    End();
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial("JMCallouts [LOG]: Exception in Supervisor Requested callout: " + ex.Message);
+                LoggingManager.Log("JMCallouts [LOG]: Exception in Supervisor Requested callout: " + ex.Message);
+            }
+
+            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                End();
             }
 
             base.Process();
