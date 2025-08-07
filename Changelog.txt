@@ -1,13 +1,14 @@
 ﻿Changelog:
 
-[August 5, 2025]
+[August 9, 2025]
 
 - Fixed an issue where a user will go to a callout and not able to interact with the NPCs. (Thanks to the people who reported the issue)
 - Intoxicated Individual callout will now spawn randomly now instead of previous hardcoded spawn locations.
 - Added animations for the victim and suspect in "Domestic Disturbance -Sandy Shores" callout.
-- Expanded the call for back up functionality to the remainder of the callouts.
+- Expanded the call for back up functionality to a few more callouts.
 - Added 2 new peds in "Illegal Prostitution" callout.
 - Deprecated custom callout audio until I rework the audio.
+- Fixed an issue with the Possible Prostitution callout where it crashes LSPDFR.
 
 [July 28, 2025]
 
