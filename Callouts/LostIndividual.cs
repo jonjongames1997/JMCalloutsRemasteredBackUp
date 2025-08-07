@@ -99,50 +99,58 @@ namespace JMCalloutsRemastered.Callouts
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
 
-            if (MainPlayer.DistanceTo(victim) <= 10f)
+            try
             {
-
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                if (MainPlayer.DistanceTo(victim) <= 10f)
                 {
-                    counter++;
 
-                    if (counter == 1)
+                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                     {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1f);
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can you tell me what happened?");
-                    }
-                    if (counter == 2)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Victim~w~: Well, I was doing my grocery shopping for my family, somehow I managed to hit my head on a pole. I was knocked out for a few minutes. I don't remember the rest");
-                    }
-                    if (counter == 3)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: Okay. Do you need any medical attention?");
-                    }
-                    if (counter == 4)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Victim~w~: No, I'll be fine. I'll just take some Tylenol and get some rest. I'll be okay.");
-                    }
-                    if (counter == 5)
-                    {
-                        victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("Conversation Ended!");
-                    }
-                    if (counter == 6)
-                    {
-                        suspect.Inventory.GiveNewWeapon(weplist[new Random().Next((int)weplist.Length)], 500, true);
-                        suspect.Tasks.FightAgainst(MainPlayer);
-                        victim.Tasks.FightAgainst(MainPlayer);
-                        victim.Armor = 1500;
-                        MainPlayer.Armor = 1500;
-                        victim.Inventory.GiveNewWeapon(weplist[new Random().Next((int)weplist.Length)], 500, true);
-                    }
+                        counter++;
 
+                        if (counter == 1)
+                        {
+                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1f);
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can you tell me what happened?");
+                        }
+                        if (counter == 2)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~y~Victim~w~: Well, I was doing my grocery shopping for my family, somehow I managed to hit my head on a pole. I was knocked out for a few minutes. I don't remember the rest");
+                        }
+                        if (counter == 3)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~b~Player~w~: Okay. Do you need any medical attention?");
+                        }
+                        if (counter == 4)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("~y~Victim~w~: No, I'll be fine. I'll just take some Tylenol and get some rest. I'll be okay.");
+                        }
+                        if (counter == 5)
+                        {
+                            victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
+                            Game.DisplaySubtitle("Conversation Ended!");
+                        }
+                        if (counter == 6)
+                        {
+                            suspect.Inventory.GiveNewWeapon(weplist[new Random().Next((int)weplist.Length)], 500, true);
+                            suspect.Tasks.FightAgainst(MainPlayer);
+                            victim.Tasks.FightAgainst(MainPlayer);
+                            victim.Armor = 1500;
+                            MainPlayer.Armor = 1500;
+                            victim.Inventory.GiveNewWeapon(weplist[new Random().Next((int)weplist.Length)], 500, true);
+                        }
+
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Exception in Lost Individual callout: " + ex.Message);
+                LoggingManager.Log("[JM Callouts Remastered Log]: Exception in Lost Individual callout: " + ex.Message);
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
