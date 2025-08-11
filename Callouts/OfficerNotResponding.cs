@@ -67,17 +67,15 @@ namespace JMCalloutsRemastered.Callouts
                 LoggingManager.Log("copVehicle is null or invalid. Cannot enable emergency lights.");
             }
 
-            copVehicle = new Vehicle(policeVehicle[new Random().Next((int)policeVehicle.Length)], copSpawn, 0f);
+            copVehicle = new Vehicle(policeVehicle[new Random().Next((int)policeVehicle.Length)], vehicleSpawn, 0f);
             copVehicle.IsPersistent = true;
-            copVehicle.IsEngineOn = true; // Ensure the vehicle engine is on
 
             vehicleBlip = copVehicle.AttachBlip();
             vehicleBlip.Color = System.Drawing.Color.Blue;
-            vehicleBlip.IsRouteEnabled = false; // Disable route for the vehicle blip
 
             copBlip = theCop.AttachBlip();
             copBlip.Color = System.Drawing.Color.LightBlue;
-            copBlip.IsRouteEnabled = true; // Enable route for the cop blip
+            copBlip.IsRouteEnabled = true;
 
 
 
@@ -129,8 +127,6 @@ namespace JMCalloutsRemastered.Callouts
             {
                 Game.DisplayHelp("Press ~y~" + Settings.CallAmbulanceKey.ToString() + "~w~ to call for an ambulance or press " + Settings.CallCoronerKey.ToString() + "to call a coroner.", 5000);
             }
-
-            LoggingManager.Log("JMCallouts [LOG]: Officer Not Responding callout processing...");
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
