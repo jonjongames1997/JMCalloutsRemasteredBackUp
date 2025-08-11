@@ -19,6 +19,8 @@ namespace JMCalloutsRemastered.Callouts
         private static float heading;
         private static int counter;
         private static string malefemale;
+        private static readonly LHandle pursuit;
+        private static bool hasPursuitStarted = false;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -128,7 +130,15 @@ namespace JMCalloutsRemastered.Callouts
                         if (counter == 5)
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("Conversation Ended. Talk to the ~r~Suspect~w~. Roleplay it out.");
+                            Game.DisplaySubtitle("Conversation Ended.");
+                        }
+                        if(counter == 6)
+                        {
+                            suspect.Tasks.ReactAndFlee(suspect);
+                            LSPD_First_Response.Mod.API.Functions.CreatePursuit();
+                            LSPD_First_Response.Mod.API.Functions.AddCopToPursuit(pursuit, MainPlayer);
+                            LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, suspect);
+                            hasPursuitStarted = true;
                         }
                     }
                     catch(Exception ex)
@@ -151,7 +161,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    return;
+                    missionMessages = false;
                 }
 
                 End();
@@ -177,7 +187,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                return;
+                missionMessages = false;
             }
 
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Domestic Disturbance - Grapeseed is Code 4!");
