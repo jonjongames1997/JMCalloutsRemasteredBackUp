@@ -40,7 +40,7 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", Spawnpoint);
 
 
-            Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 0f);
+            Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 1f);
             Suspect.IsPersistent = true;
             Suspect.BlockPermanentEvents = true;
             Suspect.IsValid();
@@ -79,7 +79,7 @@ namespace JMCalloutsRemastered.Callouts
 
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_LOOK_AT_ENTITY(Suspect, MainPlayer, -1f);
+                            NativeFunction.Natives.TASK_LOOK_AT_ENTITY(Suspect, MainPlayer, -1);
                             Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
                         }
                         if (counter == 2)
