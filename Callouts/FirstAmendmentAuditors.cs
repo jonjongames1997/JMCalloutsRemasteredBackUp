@@ -28,14 +28,7 @@ namespace JMCalloutsRemastered.Callouts
             securitySpawnpoint = new(2.71f, -708.50f, 45.97f);
             securityHeading = 203.73f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_IN_NEED_OF_ASSISTANCE_02", spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_First_Amendment_Auditor_Callout_Audio_1");
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_IN_NEED_OF_ASSISTANCE_02", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Security officer requiring assitance.");
             CalloutMessage = "Security Guard Requesting Assistance";
             CalloutPosition = spawnpoint;
@@ -49,31 +42,20 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered Log: First Amendment Auditor callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_First_Amendment_Auditor_Callout_Audio_2", spawnpoint);
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnpoint);
 
-            suspect = new Ped(spawnpoint, suspectHeading)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            suspect = new Ped(spawnpoint, suspectHeading);
+            suspect.IsPersistent = true;
+            suspect.BlockPermanentEvents = true;
             suspect.IsValid();
 
             suspectBlip = suspect.AttachBlip();
             suspectBlip.Color = System.Drawing.Color.Red;
             suspectBlip.IsRouteEnabled = true;
 
-            securityOfficer = new Ped("s_m_m_security_01", securitySpawnpoint, securityHeading)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            securityOfficer = new Ped("s_m_m_security_01", securitySpawnpoint, securityHeading);
+            securityOfficer.IsPersistent = true;
+            suspect.BlockPermanentEvents = true;
             securityOfficer.KeepTasks = true;
             securityOfficer.IsValid();
             securityOfficer.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@male@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
@@ -217,7 +199,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    return;
+                    missionMessages = false;
                 }
 
                 End();
@@ -244,7 +226,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                return;
+                missionMessages = false;
             }
 
             Game.LogTrivial("[LOG]: JM Callouts Remastered - First Amendment Auditor is Code 4!");
