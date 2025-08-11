@@ -29,28 +29,21 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered Log: Dead body callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~y~Dead Body", "~b~Dispatch~w~: The dead body has been spotted! Respond ~r~Code 3~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
-
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnpoint);
 
 
-            deadBody = new Ped(spawnpoint)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            deadBody = new Ped(spawnpoint);
+            deadBody.IsPersistent = true;
+            deadBody.BlockPermanentEvents = true;
             deadBody.Kill();
             deadBody.IsValid();
 
             NativeFunction.Natives.APPLY_PED_DAMAGE_PACK(deadBody, "BigHitByVehicle", 1f, 1f);
 
-            deadBlip = new Blip(deadBody)
-            {
-                Color = Color.Red,
-                IsRouteEnabled = true,
-                Scale = 0.8f,
-                Name = "Dead Person",
-            };
+            deadBlip = deadBody.AttachBlip();
+            deadBlip.Color = System.Drawing.Color.Yellow;
+            deadBlip.IsRouteEnabled = true;
+            deadBlip.Alpha = 0.8f;
 
             return base.OnCalloutAccepted();
         }
@@ -88,7 +81,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    return;
+                    missionMessages = false;
                 }
 
                 End();
@@ -113,7 +106,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                return;
+                missionMessages = false;
             }
 
             base.End();
