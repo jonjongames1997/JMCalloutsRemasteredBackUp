@@ -34,14 +34,7 @@ namespace JMCalloutsRemastered.Callouts
             suspectHeading = 126.79f;
             vehicleSpawn = new(105.19f, -1345.49f, 29.31f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_INJURED_CIVILIAN_01", spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Injured_Person_Audio_1", spawnpoint);
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_INJURED_CIVILIAN_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A civilian injured by a attacker.");
             CalloutMessage = "Injured Person Reported";
             CalloutPosition = spawnpoint;
@@ -54,8 +47,6 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured Person", "~b~Dispatch~w~: Victim and Suspect has been spotted. Respond Code 2.");
-
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Injured_Person_Audio_2");
 
