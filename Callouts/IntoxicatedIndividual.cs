@@ -18,14 +18,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             Spawnnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
             ShowCalloutAreaBlipBeforeAccepting(Spawnnpoint, 100f);
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_CIVIL_DISTURBANCE_01", Spawnnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Intoxicated_Individual_Audio_1");
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_CIVIL_DISTURBANCE_01", Spawnnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "An individual being drunk");
             CalloutMessage = "Intoxicated Individual Reported";
             CalloutPosition = Spawnnpoint;
@@ -41,11 +34,9 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
-            Suspect = new Ped(Spawnnpoint)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            Suspect = new Ped(Spawnnpoint);
+            Suspect.IsPersistent = true;
+            Suspect.BlockPermanentEvents = true;
             Suspect.IsValid();
 
             StopThePed.API.Functions.setPedUnderDrugsInfluence(Suspect, true);
@@ -93,35 +84,43 @@ namespace JMCalloutsRemastered.Callouts
                 if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
                     counter++;
-
-                    if (counter == 1)
+                    try
                     {
-                        NativeFunction.Natives.TASK_TO_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1);
-                        Game.DisplaySubtitle("~b~Player~w~: Good Afternoon " + malefemale + ", How are you today?");
+                        if (counter == 1)
+                        {
+                            NativeFunction.Natives.TASK_TO_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1);
+                            Game.DisplaySubtitle("~b~Player~w~: Good Afternoon " + malefemale + ", How are you today?");
+                        }
+                        if (counter == 2)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: I'm fine, Officer. What's the problem?");
+                        }
+                        if (counter == 3)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: We've gotten reports that you are intoxicated. Did you have anything to drink today?");
+                        }
+                        if (counter == 4)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: I'm not **hiccup* drunk. I'm fine.");
+                        }
+                        if (counter == 5)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: Let me give you a sobriety test to make sure you're not under the influence of alcohol or drugs.");
+                        }
+                        if (counter == 6)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: whatever, *burp* bro.");
+                        }
+                        if (counter == 7)
+                        {
+                            Game.DisplaySubtitle("Conversation has ended!");
+                            Suspect.Tasks.ReactAndFlee(Suspect);
+                        }
                     }
-                    if (counter == 2)
+                    catch (Exception ex)
                     {
-                        Game.DisplaySubtitle("~y~Suspect~w~: I'm fine, Officer. What's the problem?");
-                    }
-                    if (counter == 3)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: We've gotten reports that you are intoxicated. Did you have anything to drink today?");
-                    }
-                    if (counter == 4)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: I'm not **hiccup* drunk. I'm fine.");
-                    }
-                    if (counter == 5)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: Let me give you a sobriety test to make sure you're not under the influence of alcohol or drugs.");
-                    }
-                    if (counter == 6)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: whatever, *burp* bro.");
-                    }
-                    if (counter == 7)
-                    {
-                        Game.DisplaySubtitle("Conversation has ended!");
+                        LoggingManager.Log("JMCallouts [LOG]: ERROR found: " + ex.StackTrace);
+                        LoggingManager.Log("JMCallouts [LOG]: ERROR found: " + ex.Message);
                     }
                 }
             }
@@ -137,7 +136,6 @@ namespace JMCalloutsRemastered.Callouts
                 else
                 {
                     missionMessages = false;
-                    return;
                 }
 
                     End();
@@ -161,7 +159,6 @@ namespace JMCalloutsRemastered.Callouts
             else
             {
                 missionMessages = false;
-                return;
             }
 
             Game.LogTrivial("JM Callouts Remastered - Intoxicated Individual is Code 4!");
