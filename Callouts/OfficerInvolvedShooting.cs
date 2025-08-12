@@ -121,7 +121,7 @@ namespace JMCalloutsRemastered.Callouts
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
 
-            if (MainPlayer.DistanceTo(cop) <= 700f)
+            if (MainPlayer.DistanceTo(cop) <= 1000f)
             {
 
                 cop.Tasks.FightAgainst(suspect);
