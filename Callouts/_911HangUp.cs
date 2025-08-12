@@ -12,7 +12,7 @@ namespace JMCalloutsRemastered.Callouts
         private static Ped Suspect;
         private static Blip SuspectBlip;
         private static Vector3 Spawnpoint;
-        private static string malefemale;
+        private static readonly string malefemale;
         private static int counter;
         private static Vehicle copCar;
         private static readonly string[] pedModels = new string[] {"s_m_y_cop_01", "s_m_y_sheriff_01", "s_m_y_hwaycop_01", "s_m_y_swat_01" };
@@ -56,14 +56,7 @@ namespace JMCalloutsRemastered.Callouts
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A civilian called 9-1-1 then immediately hung up. Deal with this, Officer.");
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("A_CIVILIAN_REQUIRING_ASSISTANCE_01", Spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_911HangUp_Callout_Audio_1");
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("A_CIVILIAN_REQUIRING_ASSISTANCE_01", Spawnpoint);
             CalloutMessage = "9-1-1 Hangup"; // Brief description of callout //
             CalloutPosition = Spawnpoint;
 
@@ -74,22 +67,12 @@ namespace JMCalloutsRemastered.Callouts
         {
             Game.LogTrivial("[JM Callouts Remastered Log]: 9-1-1 Hang Up callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_911HangUp_Callout_Audio_2");
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", Spawnpoint);
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", Spawnpoint);
 
-            Suspect = new Ped(Spawnpoint)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            Suspect = new Ped(Spawnpoint);
+            Suspect.IsPersistent = true;
+            Suspect.BlockPermanentEvents = true;
             Suspect.IsValid();
 
             SuspectBlip = Suspect.AttachBlip();
@@ -250,7 +233,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    return;
+                    missionMessages = false;
                 }
 
                 LoggingManager.Log("JM Callouts Remastered [LOG]: 9-1-1 Hang Up callout failed due to player death or call end key pressed.");
@@ -273,7 +256,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                return;
+                missionMessages = false;
             }
 
             LoggingManager.Log("JM Callouts Remastered [LOG]: 9-1-1 Hang Up callout ended successfully.");
