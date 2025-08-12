@@ -48,23 +48,20 @@ namespace JMCalloutsRemastered.Callouts
 
 
             // Amanda is a decoy in this situation //
-            victim = new Ped("IG_AMANDATOWNLEY", spawnPoint, heading)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            victim = new Ped("IG_AMANDATOWNLEY", spawnPoint, heading);
+            victim.IsPersistent = true;
+            victim.BlockPermanentEvents = true;
             victim.IsValid();
 
             victim.Tasks.PlayAnimation(new AnimationDictionary("anim_heist@arcade@fortune@male@"), "reaction_confused", -1f, AnimationFlags.Loop);
 
             // Michael Spawns and equips a gun //
-            suspect = new Ped("PLAYER_ZERO", suspectSpawnpoint, suspectHeading)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            suspect = new Ped("PLAYER_ZERO", suspectSpawnpoint, suspectHeading);
+            suspect.IsPersistent = true;
+            suspect.BlockPermanentEvents = true;
+
             suspect.KeepTasks = true;
-            suspect.Tasks.StandStill(500);
+            suspect.Tasks.StandStill(3000);
             suspect.IsValid();
 
             vicBlip = victim.AttachBlip();
