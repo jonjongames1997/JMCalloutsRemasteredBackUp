@@ -68,8 +68,8 @@ namespace JMCalloutsRemastered
         internal static Keys CallTowTruckKey = Keys.Divide;
         internal static Keys CallAmbulanceKey = Keys.Add; // Key to call an ambulance, default is Add key on the numpad //
         internal static Keys CallBackUpUnitKey = Keys.OemMinus; // Key to call a backup unit, default is OemMinus key on the numpad //
-        internal static string AIOfficerName { get; set; }
-        internal static string Rank { get; set; }
+        internal static string AIOfficerName = "Officer McJackelson";
+        internal static string Rank = "Sergeant";
         internal static string OfficerPlayerName { get; set; }
         internal static bool ConsoleCommandHelp { get; set; }
 
@@ -128,16 +128,14 @@ namespace JMCalloutsRemastered
             Settings.TrespassingOnCasinoTrack = ini.ReadBoolean("Callouts", "TrespassingOnCasinoTrack", true);
             Settings.OfficerNotResponding = ini.ReadBoolean("Callouts", "OfficerNotResponding", true);
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true);
-            Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", true);
-            Settings.BlueLineDispatch = ini.ReadBoolean("Settings", "BlueLineDispatch", true);
+            Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", false);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
             Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
             Settings.CallCoronerKey = ini.ReadEnum<Keys>("Keys", "CallCoronerKey", Keys.Multiply);
             Settings.CallTowTruckKey = ini.ReadEnum<Keys>("Keys", "CallTowTruckKey", Keys.Divide);
             Settings.CallAmbulanceKey = ini.ReadEnum<Keys>("Keys", "CallAmbulanceKey", Keys.Add);
             Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.OemMinus);
-            AIOfficerName = ini.ReadString("Callouts", "AIOfficerName", AIOfficerName);
-            Rank = ini.ReadString("Callouts", "Rank", Rank);
+            Settings.OfficerPlayerName = ini.ReadString("Settings", "OfficerPlayerName", OfficerPlayerName);
             Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", true);
         }
 
@@ -156,7 +154,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "TrespassingOnPrivateProperty", true);
             ini.Write("Callouts", "TrespassingOnRailRoadProperty", true);
             ini.Write("Callouts", "_911HangUp", true);
-            ini.Write("Callouts", "TrespassingOnConstructionProperty", true);
+            ini.Write("Callouts", "TrespassingOnConstructionProperty", false);
             ini.Write("Callouts", "LostIndividual", true);
             ini.Write("Callouts", "UnauthorizedAccessMovieStudio", true);
             ini.Write("Callouts", "DeadBody", true);
@@ -192,17 +190,14 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "TrespassingOnCasinoTrack", true);
             ini.Write("Callouts", "OfficerNotResponding", true);
             ini.Write("Settings", "HelpMessages", HelpMessages);
-            ini.Write("Settings", "MissionMessages", MissionMessages);
+            ini.Write("Settings", "MissionMessages", false);
             ini.Write("Keys", "EndCall", Keys.End);
             ini.Write("Keys", "Dialog", Keys.Y);
             ini.Write("Keys", "CallCoronerKey", Keys.Multiply);
             ini.Write("Keys", "CallTowTruckKey", Keys.Divide);
             ini.Write("Keys", "CallAmbulanceKey", Keys.Add);
             ini.Write("Keys", "CallBackUpUnitKey", Keys.OemMinus);
-            ini.Write("Settings", "AIOfficerName", AIOfficerName);
-            ini.Write("Settings", "Rank", Rank);
             ini.Write("Settings", "OfficerPlayerName", OfficerPlayerName);
-            ini.Write("Settings", "BlueLineDispatchDisabled", BlueLineDispatch);
             ini.Write("Settings", "ConsoleCommandHelp", true);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
