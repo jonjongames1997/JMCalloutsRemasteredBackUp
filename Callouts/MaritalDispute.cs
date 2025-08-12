@@ -30,15 +30,7 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint2 = new(1249.22f, -654.97f, 67.72f);
             vicHeading2 = 209.94f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 1000f);
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DOMESTIC_DISTURBANCE_01", spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_MaritalDispute_Audio_01", spawnpoint);
-            }
-
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DOMESTIC_DISTURBANCE_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Marital Dispute in progress");
             CalloutMessage = "Marital Dispute In Progress";
             CalloutPosition = spawnpoint;
@@ -52,8 +44,6 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.LogTrivial("[JM Callouts Remastered Log]: Marital Dispute callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~Dispatch: ~w~Victim has been spotted. Respond ~r~Code 2~w~.");
-
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
