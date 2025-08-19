@@ -65,18 +65,17 @@ namespace JMCalloutsRemastered.Callouts
         }
 
         public override void Process()
-        {
-            base.Process();
+        { 
 
-            try
-            {
-                if (MainPlayer.DistanceTo(Suspect) <= 10f)
+             if (MainPlayer.DistanceTo(Suspect) <= 10f)
+             {
+
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
+                    counter++;
 
-                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                    try 
                     {
-                        counter++;
-
                         if (counter == 1)
                         {
                             NativeFunction.Natives.TASK_LOOK_AT_ENTITY(Suspect, MainPlayer, -1);
@@ -131,15 +130,15 @@ namespace JMCalloutsRemastered.Callouts
                             MainPlayer.Armor = 2500;
                         }
                     }
+                    catch (Exception e)
+                    {
+                        Game.LogTrivial("[LOG]: JM Callouts Remastered - Illegal Prostitution callout error: " + e.Message);
+                        LoggingManager.Log("[LOG]: JM Callouts Remastered - Illegal Prostitution callout error: " + e.Message);
+                        LoggingManager.Log("[LOG]: JM Callouts Remastered - Illegal Prostitution callout error: " + e.StackTrace);
+                        Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JMCallouts Remastered", "~r~Error", "~w~An error occurred while processing the callout. Please check the log for details.");
+                    }
                 }
-            }
-            catch (Exception e)
-            {
-                Game.LogTrivial("[JM Callouts Remastered Log]: Illegal Prostitution callout error: " + e.Message);
-                Game.LogTrivial("[JM Callouts Remastered Log]: Illegal Prostitution callout error stack trace: " + e.StackTrace);
-                LoggingManager.Log("[JM Callouts Remastered Log]: Illegal Prostitution callout error: " + e.Message);
-                LoggingManager.Log("[JM Callouts Remastered Log]: Illegal Prostitution callout error: " + e.StackTrace);
-            }
+             }
 
             if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
             {
@@ -162,6 +161,8 @@ namespace JMCalloutsRemastered.Callouts
                 }
                     
                 End();
+
+                base.Process();
             }
         }
 
