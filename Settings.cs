@@ -189,7 +189,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "SupervisorRequested", true);
             ini.Write("Callouts", "TrespassingOnCasinoTrack", true);
             ini.Write("Callouts", "OfficerNotResponding", true);
-            ini.Write("Settings", "HelpMessages", HelpMessages);
+            ini.Write("Settings", "HelpMessages", true);
             ini.Write("Settings", "MissionMessages", false);
             ini.Write("Keys", "EndCall", Keys.End);
             ini.Write("Keys", "Dialog", Keys.Y);
@@ -198,7 +198,7 @@ namespace JMCalloutsRemastered
             ini.Write("Keys", "CallAmbulanceKey", Keys.Add);
             ini.Write("Keys", "CallBackUpUnitKey", Keys.OemMinus);
             ini.Write("Settings", "OfficerPlayerName", OfficerPlayerName);
-            ini.Write("Settings", "ConsoleCommandHelp", true);
+            ini.Write("Settings", "ConsoleCommandHelp", ConsoleCommandHelp);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
