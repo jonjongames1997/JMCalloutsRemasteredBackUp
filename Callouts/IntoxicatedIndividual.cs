@@ -16,7 +16,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            Spawnnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
+            Spawnnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(200f));
             ShowCalloutAreaBlipBeforeAccepting(Spawnnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_CIVIL_DISTURBANCE_01", Spawnnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "An individual being drunk");
@@ -88,7 +88,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TO_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1);
+                            NativeFunction.Natives.TASK_TO_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
                             Game.DisplaySubtitle("~b~Player~w~: Good Afternoon " + malefemale + ", How are you today?");
                         }
                         if (counter == 2)
