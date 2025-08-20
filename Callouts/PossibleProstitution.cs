@@ -1,10 +1,12 @@
 ﻿using CalloutInterfaceAPI;
+using LSPD_First_Response.Mod.Callouts;
+using JMCalloutsRemastered.Callouts;
 
 namespace JMCalloutsRemastered.Callouts
 {
     public class PossibleProstitution : Callout
     {
-        public static string[] pedList = ["S_F_Y_HOOKER_01", "S_F_Y_HOOKER_02", "S_F_Y_HOOKER_03", "IG_AMANDATOWNLEY", "G_F_Y_BALLAS_01", "S_F_Y_BARTENDER_01", "A_F_M_BEACH_01", "IG_MARYANN", "IG_MOLLY", "A_F_Y_RURMETH_01", "A_F_Y_EASTSA_03", "MP_F_MISTY_01", "s_f_y_baywatch_01", "a_f_y_beach_01", "a_f_m_bevhills_01", "a_f_y_bevhills_01", "a_f_y_bevhills_02", "a_f_y_bevhills_03", "a_f_y_bevhills_04", "a_f_y_genhot_01"];
+        public static string[] pedList = { "s_f_y_hooker_01", "s_f_y_hooker_02", "s_f_y_hooker_03", "ig_amandatownley", "g_f_y_ballas_01", "s_f_y_bartender_01", "a_f_m_beach_01", "ig_maryann", "ig_molly", "a_f_y_rurmeth_01", "a_f_y_eastsa_03", "mp_f_misty_01", "s_f_y_baywatch_01", "a_f_y_beach_01", "a_f_m_bevhills_01", "a_f_y_bevhills_01", "a_f_y_bevhills_02", "a_f_y_bevhills_03", "a_f_y_bevhills_04", "a_f_y_genhot_01" };
         private static Ped Suspect;
         private static Blip SuspectBlip;
         private static Vector3 Spawnpoint;
@@ -13,7 +15,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            Spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(200f));
+            Spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(500f));
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_PIMPING_AND_SOLICITATION_01", Spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A prostitute on the streets");
@@ -28,8 +30,6 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.LogTrivial("[JM Callouts Remastered Log]: Possible Prostitution callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~b~Dispatch:~w~ Suspect has been spotted. Respond ~r~Code 2.");
-
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", Spawnpoint);
 
@@ -60,12 +60,12 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
             base.Process();
-            try
-            {
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
-                {
-                    counter++;
 
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+            {
+                counter++;
+                try
+                {
                     if (counter == 1)
                     {
                         NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
@@ -120,12 +120,13 @@ namespace JMCalloutsRemastered.Callouts
                         MainPlayer.Armor = 1500;
                     }
                 }
+                catch (Exception ex)
+                {
+                    Game.LogTrivial("[JM Callouts Remastered Log]: Possible Prostitution callout error: " + ex.Message);
+                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~r~Error:~w~ " + ex.Message);
+                }
             }
-            catch (Exception ex)
-            {
-                Game.LogTrivial("[JM Callouts Remastered Log]: Exception in PossibleProstitution callout: " + ex.Message);
-                LoggingManager.Log("[JM Callouts Remastered Log]: Exception in PossibleProstitution callout: " + ex.Message);
-            }
+                    
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
