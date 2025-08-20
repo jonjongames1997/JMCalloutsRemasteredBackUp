@@ -20,6 +20,7 @@ namespace JMCalloutsRemastered
             }
             catch (Exception ex)
             {
+                Game.DisplayNotification("mp_alerttriangle", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check the log file for more details.");
                 Game.LogTrivial("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
                 LoggingManager.Log("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
             }
@@ -64,6 +65,7 @@ namespace JMCalloutsRemastered
                     }
                     else
                     {
+                        helpMessages = false;
                         return;
                     }
 
@@ -169,6 +171,8 @@ namespace JMCalloutsRemastered
 
         public override void Finally()
         {
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", " ~r~by ~o~JM Modifications", "~b~successfully unloaded!");
+
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
             BigMessageThread bigMessage = new BigMessageThread();
 
