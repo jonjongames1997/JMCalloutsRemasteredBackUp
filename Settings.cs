@@ -70,8 +70,8 @@ namespace JMCalloutsRemastered
         internal static Keys CallBackUpUnitKey = Keys.OemMinus; // Key to call a backup unit, default is OemMinus key on the numpad //
         internal static string AIOfficerName = "Officer McJackelson";
         internal static string Rank = "Sergeant";
-        internal static string OfficerPlayerName { get; set; }
-        internal static bool ConsoleCommandHelp { get; set; }
+        internal static string OfficerPlayerName { get; set; } = "";
+        internal static bool ConsoleCommandHelp { get; set; } = false;
 
         internal static void LoadSettings()
         {
@@ -135,7 +135,7 @@ namespace JMCalloutsRemastered
             Settings.CallTowTruckKey = ini.ReadEnum<Keys>("Keys", "CallTowTruckKey", Keys.Divide);
             Settings.CallAmbulanceKey = ini.ReadEnum<Keys>("Keys", "CallAmbulanceKey", Keys.Add);
             Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.OemMinus);
-            Settings.OfficerPlayerName = ini.ReadString("Settings", "OfficerPlayerName", OfficerPlayerName);
+            Settings.OfficerPlayerName = ini.ReadString("Settings", "OfficerPlayerName", "");
             Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", true);
         }
 
@@ -197,8 +197,8 @@ namespace JMCalloutsRemastered
             ini.Write("Keys", "CallTowTruckKey", Keys.Divide);
             ini.Write("Keys", "CallAmbulanceKey", Keys.Add);
             ini.Write("Keys", "CallBackUpUnitKey", Keys.OemMinus);
-            ini.Write("Settings", "OfficerPlayerName", OfficerPlayerName);
-            ini.Write("Settings", "ConsoleCommandHelp", ConsoleCommandHelp);
+            ini.Write("Settings", "OfficerPlayerName", "");
+            ini.Write("Settings", "ConsoleCommandHelp", false);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
