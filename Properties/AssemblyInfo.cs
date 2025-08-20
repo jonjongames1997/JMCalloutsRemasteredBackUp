@@ -4,7 +4,6 @@ using System.Runtime.InteropServices;
 
 [assembly: AssemblyTitle("JMCalloutsRemastered")]
 [assembly: AssemblyDescription("LSPDFR Callout Pack for LSPDFR Police Mod")]
-[assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("JM Modifications")]
 [assembly: AssemblyCopyright("Copyright ©  2022 - 2025")]
 [assembly: AssemblyTrademark("")]
