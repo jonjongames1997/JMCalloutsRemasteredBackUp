@@ -2,6 +2,9 @@
 using System.IO;
 using Rage;
 using JMCalloutsRemastered.Utilities;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Threading.Tasks;
 
 namespace JMCalloutsRemastered.Stuff
 {
