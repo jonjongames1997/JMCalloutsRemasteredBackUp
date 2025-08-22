@@ -5,7 +5,7 @@ namespace JMCalloutsRemastered.VersionChecker
 {
     public class PluginCheck
     {
-        private static readonly HttpClient httpClient = new HttpClient();
+        private static readonly HttpClient httpClient = new();
 
         public static async Task<bool> IsUpdateAvailableAsync()
         {
