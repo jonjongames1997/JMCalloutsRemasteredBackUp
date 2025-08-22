@@ -14,7 +14,7 @@ namespace JMCalloutsRemastered.Callouts
         private static Blip SuspectBlip;
         private static Vector3 Spawnpoint;
         private static int counter;
-        private static string malefemale;
+        private static readonly string malefemale;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -99,7 +99,7 @@ namespace JMCalloutsRemastered.Callouts
                         if (counter == 5)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("Player: I see. Can I have your ID, please? I need to check if you have any outstanding warrants or criminal records.");
+                            Game.DisplaySubtitle("Player--: I see. Can I have your ID, please? I need to check if you have any outstanding warrants or criminal records.");
                         }
                         if (counter == 6)
                         {
