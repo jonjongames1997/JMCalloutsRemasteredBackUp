@@ -99,7 +99,7 @@ namespace JMCalloutsRemastered.Callouts
                         if (counter == 5)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("b~Player~w~: Alright, well, I just wanted to check it out. Can I see your ID?");
+                            Game.DisplaySubtitle("Player: I see. Can I have your ID, please? I need to check if you have any outstanding warrants or criminal records.");
                         }
                         if (counter == 6)
                         {
