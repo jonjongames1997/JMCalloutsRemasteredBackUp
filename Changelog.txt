@@ -2,6 +2,8 @@
 
 [August 31, 2025]
 
+v5.0.24.2:
+
 - Fixed an issue where a user will go to a callout and not able to interact with the NPCs. (Thanks to the people who reported the issue)
 - Intoxicated Individual callout will now spawn randomly now instead of previous hardcoded spawn locations.
 - Added animations for the victim and suspect in "Domestic Disturbance -Sandy Shores" callout.
