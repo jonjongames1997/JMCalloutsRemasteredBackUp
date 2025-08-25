@@ -115,52 +115,62 @@ namespace JMCalloutsRemastered
             Game.Console.Print();
             Game.Console.Print("================================================== JM Callouts Remastered ===================================================");
             Game.Console.Print();
-            if (Settings._911HangUp) { Functions.RegisterCallout(typeof(_911HangUp)); }
-            if (Settings.IllegalCampfireOnPublicBeach) { Functions.RegisterCallout(typeof(IllegalCampfireOnPublicBeach)); }
-            if (Settings.IntoxicatedIndividual) { Functions.RegisterCallout(typeof(IntoxicatedIndividual)); }
-            if (Settings.PossibleProstitution) { Functions.RegisterCallout(typeof(PossibleProstitution)); }
-            if (Settings.PublicDisturbance) { Functions.RegisterCallout(typeof(PublicDisturbance)); }
-            if (Settings.RefuseToLeave) { Functions.RegisterCallout(typeof(RefuseToLeave)); }
-            if (Settings.RefuseToPay) { Functions.RegisterCallout(typeof(RefuseToPay)); }
-            if (Settings.Soliciting) { Functions.RegisterCallout(typeof(Soliciting)); }
-            if (Settings.TrespassingOnPrivateProperty) { Functions.RegisterCallout(typeof(TrespassingOnPrivateProperty)); }
-            if (Settings.TrespassingOnRailRoadProperty) { Functions.RegisterCallout(typeof(TrespassingOnRailRoadProperty)); }
-            if (Settings.TrespassingOnConstructionProperty) { Functions.RegisterCallout(typeof(TrespassingOnConstructionProperty)); }
-            if (Settings.LostIndividual) { Functions.RegisterCallout(typeof(LostIndividual)); }
-            if (Settings.DeadBody) { Functions.RegisterCallout(typeof(DeadBody)); }
-            if (Settings.SolicitingDelPerro) { Functions.RegisterCallout(typeof(SolicitingDelPerro)); }
-            if (Settings.StolenEmergencyVehicle) { Functions.RegisterCallout(typeof(StolenEmergencyVehicle)); }
-            if (Settings.TrespassingOnSchoolGrounds) { Functions.RegisterCallout(typeof(TrespassingOnSchoolGrounds)); }
-            if (Settings.PersonOnTheHighway) { Functions.RegisterCallout(typeof(PersonOnTheHighway)); }
-            if (Settings.StolenConstructionEquipment) { Functions.RegisterCallout(typeof(StolenConstructionEquipment)); }
-            if (Settings.DomesticDisturbance) { Functions.RegisterCallout(typeof(DomesticDisturbance)); }
-            if (Settings.AbandonedCarOnRailroadTracks) { Functions.RegisterCallout(typeof(AbandonedCarOnRailroadTracks)); }
-            if (Settings.Stalking) { Functions.RegisterCallout(typeof(Stalking)); }
-            if (Settings.PurpleAlert) { Functions.RegisterCallout(typeof(PurpleAlert)); }
-            if (Settings.PeepingTom) { Functions.RegisterCallout(typeof(PeepingTom)); }
-            if (Settings.TheTacoDispute) { Functions.RegisterCallout(typeof(TheTacoDispute)); }
-            if (Settings.SuspiciousPerson) { Functions.RegisterCallout(typeof(SuspiciousPerson)); }
-            if (Settings.FirstAmendmentAuditors) { Functions.RegisterCallout(typeof(FirstAmendmentAuditors)); }
-            if (Settings.Rocketman) { Functions.RegisterCallout(typeof(Rocketman)); }
-            if (Settings.PrankCall) { Functions.RegisterCallout(typeof(PrankCall)); }
-            if (Settings.InjuredPerson) { Functions.RegisterCallout(typeof(InjuredPerson)); }
-            if (Settings.PersonCarryingAnExplosiveWeapon) { Functions.RegisterCallout(typeof(PersonCarryingAnExplosiveWeapon)); }
-            if (Settings.HomelessPerson) { Functions.RegisterCallout(typeof(HomelessPerson)); }
-            if (Settings.DomesticDisturbanceGrapeseed) { Functions.RegisterCallout(typeof(DomesticDisturbanceGrapeSeed)); }
-            if (Settings.DomesticDistrubancePaletoBay) { Functions.RegisterCallout(typeof(DomesticDisturbancePaletoBay)); }
-            if (Settings.DomesticDisturbanceSandyShores) { Functions.RegisterCallout(typeof(DomesticDisturbanceSandyShores)); }
-            if (Settings.DomesticDisturbanceHarmony) { Functions.RegisterCallout(typeof(DomesticDisturbanceHarmony)); }
-            if (Settings.PublicOrdinanceEasterEgg1) { Functions.RegisterCallout(typeof(PublicOrdinanceEasterEgg1)); }
-            if (Settings.PublicOrdinanceEasterEgg2) { Functions.RegisterCallout(typeof(PublicOrdinanceEasterEgg2)); }
-            if (Settings.BicycleBlockingRoadway) { Functions.RegisterCallout(typeof(BicycleBlockingRoadway)); }
-            if (Settings.UnauthorizedAccessMovieStudio) { Functions.RegisterCallout(typeof(UnauthorizedAccessMovieStudio)); }
-            if (Settings.StolenMoneyTruck) { Functions.RegisterCallout(typeof(StolenMoneyTruck)); }
-            if (Settings.MaritalDispute) { Functions.RegisterCallout(typeof(MaritalDispute)); }
-            if (Settings.SupervisorRequested) { Functions.RegisterCallout(typeof(SupervisorRequested)); }
-            if (Settings.OfficerInvolvedShooting) { Functions.RegisterCallout(typeof(OfficerInvolvedShooting)); }
-            if (Settings.TrespassingOnCasinoTrack) { Functions.RegisterCallout(typeof(TrespassingOnCasinoTrack)); }
-            if (Settings.OfficerNotResponding) { Functions.RegisterCallout(typeof(OfficerNotResponding)); }
-            if (Settings.IllegalProstitution) { Functions.RegisterCallout(typeof(IllegalProstitution)); }
+            try
+            {
+                if (Settings._911HangUp) { Functions.RegisterCallout(typeof(_911HangUp)); }
+                if (Settings.IllegalCampfireOnPublicBeach) { Functions.RegisterCallout(typeof(IllegalCampfireOnPublicBeach)); }
+                if (Settings.IntoxicatedIndividual) { Functions.RegisterCallout(typeof(IntoxicatedIndividual)); }
+                if (Settings.PossibleProstitution) { Functions.RegisterCallout(typeof(PossibleProstitution)); }
+                if (Settings.PublicDisturbance) { Functions.RegisterCallout(typeof(PublicDisturbance)); }
+                if (Settings.RefuseToLeave) { Functions.RegisterCallout(typeof(RefuseToLeave)); }
+                if (Settings.RefuseToPay) { Functions.RegisterCallout(typeof(RefuseToPay)); }
+                if (Settings.Soliciting) { Functions.RegisterCallout(typeof(Soliciting)); }
+                if (Settings.TrespassingOnPrivateProperty) { Functions.RegisterCallout(typeof(TrespassingOnPrivateProperty)); }
+                if (Settings.TrespassingOnRailRoadProperty) { Functions.RegisterCallout(typeof(TrespassingOnRailRoadProperty)); }
+                if (Settings.TrespassingOnConstructionProperty) { Functions.RegisterCallout(typeof(TrespassingOnConstructionProperty)); }
+                if (Settings.LostIndividual) { Functions.RegisterCallout(typeof(LostIndividual)); }
+                if (Settings.DeadBody) { Functions.RegisterCallout(typeof(DeadBody)); }
+                if (Settings.SolicitingDelPerro) { Functions.RegisterCallout(typeof(SolicitingDelPerro)); }
+                if (Settings.StolenEmergencyVehicle) { Functions.RegisterCallout(typeof(StolenEmergencyVehicle)); }
+                if (Settings.TrespassingOnSchoolGrounds) { Functions.RegisterCallout(typeof(TrespassingOnSchoolGrounds)); }
+                if (Settings.PersonOnTheHighway) { Functions.RegisterCallout(typeof(PersonOnTheHighway)); }
+                if (Settings.StolenConstructionEquipment) { Functions.RegisterCallout(typeof(StolenConstructionEquipment)); }
+                if (Settings.DomesticDisturbance) { Functions.RegisterCallout(typeof(DomesticDisturbance)); }
+                if (Settings.AbandonedCarOnRailroadTracks) { Functions.RegisterCallout(typeof(AbandonedCarOnRailroadTracks)); }
+                if (Settings.Stalking) { Functions.RegisterCallout(typeof(Stalking)); }
+                if (Settings.PurpleAlert) { Functions.RegisterCallout(typeof(PurpleAlert)); }
+                if (Settings.PeepingTom) { Functions.RegisterCallout(typeof(PeepingTom)); }
+                if (Settings.TheTacoDispute) { Functions.RegisterCallout(typeof(TheTacoDispute)); }
+                if (Settings.SuspiciousPerson) { Functions.RegisterCallout(typeof(SuspiciousPerson)); }
+                if (Settings.FirstAmendmentAuditors) { Functions.RegisterCallout(typeof(FirstAmendmentAuditors)); }
+                if (Settings.Rocketman) { Functions.RegisterCallout(typeof(Rocketman)); }
+                if (Settings.PrankCall) { Functions.RegisterCallout(typeof(PrankCall)); }
+                if (Settings.InjuredPerson) { Functions.RegisterCallout(typeof(InjuredPerson)); }
+                if (Settings.PersonCarryingAnExplosiveWeapon) { Functions.RegisterCallout(typeof(PersonCarryingAnExplosiveWeapon)); }
+                if (Settings.HomelessPerson) { Functions.RegisterCallout(typeof(HomelessPerson)); }
+                if (Settings.DomesticDisturbanceGrapeseed) { Functions.RegisterCallout(typeof(DomesticDisturbanceGrapeSeed)); }
+                if (Settings.DomesticDistrubancePaletoBay) { Functions.RegisterCallout(typeof(DomesticDisturbancePaletoBay)); }
+                if (Settings.DomesticDisturbanceSandyShores) { Functions.RegisterCallout(typeof(DomesticDisturbanceSandyShores)); }
+                if (Settings.DomesticDisturbanceHarmony) { Functions.RegisterCallout(typeof(DomesticDisturbanceHarmony)); }
+                if (Settings.PublicOrdinanceEasterEgg1) { Functions.RegisterCallout(typeof(PublicOrdinanceEasterEgg1)); }
+                if (Settings.PublicOrdinanceEasterEgg2) { Functions.RegisterCallout(typeof(PublicOrdinanceEasterEgg2)); }
+                if (Settings.BicycleBlockingRoadway) { Functions.RegisterCallout(typeof(BicycleBlockingRoadway)); }
+                if (Settings.UnauthorizedAccessMovieStudio) { Functions.RegisterCallout(typeof(UnauthorizedAccessMovieStudio)); }
+                if (Settings.StolenMoneyTruck) { Functions.RegisterCallout(typeof(StolenMoneyTruck)); }
+                if (Settings.MaritalDispute) { Functions.RegisterCallout(typeof(MaritalDispute)); }
+                if (Settings.SupervisorRequested) { Functions.RegisterCallout(typeof(SupervisorRequested)); }
+                if (Settings.OfficerInvolvedShooting) { Functions.RegisterCallout(typeof(OfficerInvolvedShooting)); }
+                if (Settings.TrespassingOnCasinoTrack) { Functions.RegisterCallout(typeof(TrespassingOnCasinoTrack)); }
+                if (Settings.OfficerNotResponding) { Functions.RegisterCallout(typeof(OfficerNotResponding)); }
+                if (Settings.IllegalProstitution) { Functions.RegisterCallout(typeof(IllegalProstitution)); }
+            }
+            catch (Exception ex)
+            {
+                Game.Console.Print("[ERROR]: An error occurred while loading the callouts. Please check the log file for more details.");
+                Game.LogTrivial("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
+                LoggingManager.Log("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
+                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check JMCalloutsRemastered.log file for more details.");
+            }
             Game.Console.Print("[LOG]: All callouts of the JMCalloutsRemastered.ini were loaded successfully.");
             Game.Console.Print();
             Game.Console.Print("================================================== JM Callouts Remastered ===================================================");
