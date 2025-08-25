@@ -7,8 +7,8 @@ namespace JMCalloutsRemastered.Callouts
 
     public class OfficerNotResponding : Callout
     {
-        private static readonly string[] pedList = ["s_m_y_cop_01", "s_f_y_cop_01", "csb_cop", "s_f_y_sheriff_01", "s_m_y_sheriff_01"];
-        private static readonly string[] policeVehicle = ["police", "police2", "police3", "police4", "police5", "sheriff", "sheriff2"];
+        private static readonly string[] pedList = { "s_m_y_cop_01", "s_f_y_cop_01", "csb_cop", "s_f_y_sheriff_01", "s_m_y_sheriff_01" };
+        private static readonly string[] policeVehicle = { "police", "police2", "police3", "police4", "police5", "sheriff", "sheriff2"};
         private static Vector3 copSpawn;
         private static Vector3 vehicleSpawn;
         private static float copHeading;
