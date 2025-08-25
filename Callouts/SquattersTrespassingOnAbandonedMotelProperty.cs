@@ -14,7 +14,7 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 _Spawnpoint;
         private static Vector3 _Spawnpoint2;
         private static int _counter;
-        private static readonly int _scenarioType; // 1 = Flee, 2 = Compliant, 3 = Aggressive
+        private static  int _scenarioType; // 1 = Flee, 2 = Compliant, 3 = Aggressive
         private static string malefemale;
         private static string gender;
         private static float heading;
@@ -94,6 +94,13 @@ namespace JMCalloutsRemastered.Callouts
                 LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~You~w~: Dispatch, I have a ~g~Code 2~w~ Squatters Trespassing on Abandoned Motel Property in progress. Requesting backup.");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+            }
+
+            if (MainPlayer.DistanceTo(_Suspect1) < 20f && MainPlayer.DistanceTo(_Suspect2) < 20f && _counter == 0)
+            {
+                _counter++;
+                _scenarioType = new Random().Next(1, 5); // Randomly select a scenario type between 1 and 4
+                Game.LogTrivial($"[JM Callouts Remastered Log]: Scenario Type selected: {_scenarioType}");
             }
 
             switch (_scenarioType)
