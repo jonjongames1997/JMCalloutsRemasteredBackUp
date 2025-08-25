@@ -11,6 +11,7 @@
 - Fixed an issue with the Possible Prostitution callout where it crashes LSPDFR.
 - Fixed the version checker not working properly.
 - Fixed the missing attribute for Possible Prostitution callout.
+- Added 2 new locations for Trespassing On Construction Property callout for Sandy Motel Construction map by SantosMods.dev
 
 [July 28, 2025]
 
