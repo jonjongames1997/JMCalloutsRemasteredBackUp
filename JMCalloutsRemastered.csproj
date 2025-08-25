@@ -187,6 +187,7 @@
     <Compile Include="Callouts\OfficerNotResponding.cs" />
     <Compile Include="Callouts\PossibleProstitution.cs" />
     <Compile Include="Callouts\SolicitingDelPerro.cs" />
+    <Compile Include="Callouts\SquattersTrespassingOnAbandonedMotelProperty.cs" />
     <Compile Include="Callouts\StolenMoneyTruck.cs" />
     <Compile Include="Callouts\SupervisorRequested.cs" />
     <Compile Include="Callouts\TrespassingOnCasinoTrack.cs" />
