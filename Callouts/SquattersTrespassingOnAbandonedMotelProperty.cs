@@ -89,6 +89,67 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            {
+                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~You~w~: Dispatch, I have a ~g~Code 2~w~ Squatters Trespassing on Abandoned Motel Property in progress. Requesting backup.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+            }
+
+            switch (_scenarioType)
+            {
+                case 1: // Fleeing
+                    if (!_Suspect1.IsRunning || !_Suspect2.IsRunning)
+                    {
+                        _Suspect1.Tasks.ReactAndFlee(MainPlayer);
+                        _Suspect2.Tasks.ReactAndFlee(MainPlayer);
+                        Game.LogTrivial("~r~Suspects are fleeing!");
+                        LoggingManager.Log("[JM Callouts Remastered Log]: Suspects are fleeing!");
+                    }
+                    break;
+                case 2: // Compliant
+                    if (!_Suspect1.IsCuffed || !_Suspect2.IsCuffed)
+                    {
+                        _Suspect1.Tasks.PutHandsUp(-1, MainPlayer);
+                        _Suspect2.Tasks.PutHandsUp(-1, MainPlayer);
+                        Game.LogTrivial("~g~Suspects are compliant.");
+                        LoggingManager.Log("[JM Callouts Remastered Log]: Suspects are compliant.");
+                    }
+                    break;
+                case 3: // Aggressive
+                    if (!_Suspect1.IsInCombat || !_Suspect2.IsInCombat)
+                    {
+                        _Suspect1.Tasks.FightAgainst(MainPlayer);
+                        _Suspect2.Tasks.FightAgainst(MainPlayer);
+                        Game.LogTrivial("~r~Suspects are aggressive!");
+                        LoggingManager.Log("[JM Callouts Remastered Log]: Suspects are aggressive!");
+                    }
+                    break;
+                case 4: // Shooting
+                    if (!_Suspect1.IsInCombat || !_Suspect2.IsInCombat)
+                    {
+                        _Suspect1.Inventory.GiveNewWeapon("WEAPON_PISTOL", 30, true);
+                        _Suspect2.Inventory.GiveNewWeapon("WEAPON_PISTOL", 30, true);
+                        _Suspect1.Tasks.FightAgainst(MainPlayer);
+                        _Suspect2.Tasks.FightAgainst(MainPlayer);
+                        Game.LogTrivial("~r~Suspects are shooting!");
+                        LoggingManager.Log("[JM Callouts Remastered Log]: Suspects are shooting!");
+                    }
+                    break;
+            }
+        }
+
+        public override void End()
+        {
+            if(_Suspect1) _Suspect1.Dismiss();
+            if(_Suspect2) _Suspect2.Dismiss();
+            if(_Suspect1Blip) _Suspect1Blip.Delete();
+            if(_Suspect2Blip) _Suspect2Blip.Delete();
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8!");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+            Game.LogTrivial("JM Callouts Remastered - Squatters Trespassing On Abandoned Motel Property is Code 4!");
+
+            base.End();
         }
     }
 }
