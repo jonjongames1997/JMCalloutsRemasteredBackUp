@@ -163,6 +163,7 @@ namespace JMCalloutsRemastered
                 if (Settings.TrespassingOnCasinoTrack) { Functions.RegisterCallout(typeof(TrespassingOnCasinoTrack)); }
                 if (Settings.OfficerNotResponding) { Functions.RegisterCallout(typeof(OfficerNotResponding)); }
                 if (Settings.IllegalProstitution) { Functions.RegisterCallout(typeof(IllegalProstitution)); }
+                if (Settings.SquattersTrespassingOnAbandonedMotelProperty) { Functions.RegisterCallout(typeof(SquattersTrespassingOnAbandonedMotelProperty)); }
             }
             catch (Exception ex)
             {
