@@ -59,6 +59,7 @@ namespace JMCalloutsRemastered
         internal static bool OfficerInvolvedShooting = true;
         internal static bool TrespassingOnCasinoTrack = true;
         internal static bool OfficerNotResponding = true;
+        internal static bool SquattersTrespassingOnAbandonedMotelProperty = true;
         internal static bool HelpMessages = true;
         internal static bool MissionMessages = true;
         internal static bool BlueLineDispatch { get; set; }
@@ -127,6 +128,7 @@ namespace JMCalloutsRemastered
             Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", true);
             Settings.TrespassingOnCasinoTrack = ini.ReadBoolean("Callouts", "TrespassingOnCasinoTrack", true);
             Settings.OfficerNotResponding = ini.ReadBoolean("Callouts", "OfficerNotResponding", true);
+            Settings.SquattersTrespassingOnAbandonedMotelProperty = ini.ReadBoolean("Callouts", "SquattersTrespassingOnAbandonedMotelProperty", true);
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true);
             Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", false);
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
@@ -137,6 +139,7 @@ namespace JMCalloutsRemastered
             Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.OemMinus);
             Settings.OfficerPlayerName = ini.ReadString("Settings", "OfficerPlayerName", "");
             Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", true);
+
         }
 
         internal static void WriteConfig()
@@ -189,6 +192,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "SupervisorRequested", true);
             ini.Write("Callouts", "TrespassingOnCasinoTrack", true);
             ini.Write("Callouts", "OfficerNotResponding", true);
+            ini.Write("Callouts", "SquattersTrespassingOnAbandonedMotelProperty", true);
             ini.Write("Settings", "HelpMessages", true);
             ini.Write("Settings", "MissionMessages", false);
             ini.Write("Keys", "EndCall", Keys.End);
