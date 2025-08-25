@@ -68,9 +68,9 @@ namespace JMCalloutsRemastered
         internal static Keys CallTowTruckKey = Keys.Divide;
         internal static Keys CallAmbulanceKey = Keys.Add; // Key to call an ambulance, default is Add key on the numpad //
         internal static Keys CallBackUpUnitKey = Keys.OemMinus; // Key to call a backup unit, default is OemMinus key on the numpad //
-        internal static string AIOfficerName = "Officer McJackelson";
-        internal static string Rank = "Sergeant";
-        internal static string OfficerPlayerName { get; set; } = "";
+        internal static string AIOfficerName { get; set; } = "Officer McJackelson";
+        internal static string Rank { get; set; } = "Sergeant";
+        internal static string OfficerPlayerName { get; set; } = "Officer Noobie";
         internal static bool ConsoleCommandHelp { get; set; } = false;
 
         internal static void LoadSettings()
