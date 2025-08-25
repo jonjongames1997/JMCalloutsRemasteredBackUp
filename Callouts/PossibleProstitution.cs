@@ -1,9 +1,10 @@
 ﻿using CalloutInterfaceAPI;
-using LSPD_First_Response.Mod.Callouts;
-using JMCalloutsRemastered.Callouts;
 
 namespace JMCalloutsRemastered.Callouts
 {
+
+    [CalloutInterface("[JM Callouts] Possible Prostitution", CalloutProbability.Medium, "Possible Prositution Reported", "Code 2", "LSPD")]
+
     public class PossibleProstitution : Callout
     {
         public static string[] pedList = { "s_f_y_hooker_01", "s_f_y_hooker_02", "s_f_y_hooker_03", "ig_amandatownley", "g_f_y_ballas_01", "s_f_y_bartender_01", "a_f_m_beach_01", "ig_maryann", "ig_molly", "a_f_y_rurmeth_01", "a_f_y_eastsa_03", "mp_f_misty_01", "s_f_y_baywatch_01", "a_f_y_beach_01", "a_f_m_bevhills_01", "a_f_y_bevhills_01", "a_f_y_bevhills_02", "a_f_y_bevhills_03", "a_f_y_bevhills_04", "a_f_y_genhot_01" };
