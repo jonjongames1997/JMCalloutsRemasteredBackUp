@@ -27,8 +27,8 @@ namespace JMCalloutsRemastered.Callouts
                 new(55.14f, -710.83f, 30.84f),
                 new(1093.11f, 2238.07f, 45.38f),
                 new(-191.15f, 1857.57f, 198.27f),
-                new(), // Sandy Motel Construction Site - Santos Mods Map
-                new(), // Sandy Motel Construction Site - Santos Mods Map
+                new(1622.69f, 3573.09f, 35.15f), // Sandy Motel Construction Site - Santos Mods Map
+                new(1511.56f, 3564.49f, 38.73f), // Sandy Motel Construction Site - Santos Mods Map
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
