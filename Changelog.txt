@@ -1,6 +1,6 @@
 ﻿Changelog:
 
-[August 2025]
+[August 31, 2025]
 
 - Fixed an issue where a user will go to a callout and not able to interact with the NPCs. (Thanks to the people who reported the issue)
 - Intoxicated Individual callout will now spawn randomly now instead of previous hardcoded spawn locations.
@@ -9,6 +9,8 @@
 - Added 2 new peds in "Illegal Prostitution" callout.
 - Deprecated custom callout audio until I rework the audio.
 - Fixed an issue with the Possible Prostitution callout where it crashes LSPDFR.
+- Fixed the version checker not working properly.
+- Fixed the missing attribute for Possible Prostitution callout.
 
 [July 28, 2025]
 
