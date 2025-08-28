@@ -13,12 +13,14 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 spawnpoint;
         private static int counter;
         private static string malefemale;
-        private static readonly Random rng = new Random();
+        private static readonly Random rdm = new Random();
         private static readonly string[] suspectResponses = 
         {
             "Oh, shit!",
             "I didn't do anything!",
-            "Please, don't arrest me!"
+            "Please, don't arrest me!",
+            "Don't taze me, I have kids!",
+            "Don't shoot! I have a family."
         };
 
         public override bool OnBeforeCalloutDisplayed()
@@ -39,14 +41,7 @@ namespace JMCalloutsRemastered.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("SUSPICIOUS_PERSON", spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Peeping_Tom_Audio_1");
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("SUSPICIOUS_PERSON", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A sus person peeping through a window");
             CalloutMessage = "Peeping Tom Reported";
             CalloutPosition = spawnpoint;
@@ -106,14 +101,14 @@ namespace JMCalloutsRemastered.Callouts
 
                 if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
-                    int scenarioType = rng.Next(0, 3); // 0: compliant, 1: drunk, 2: flees
+                    int scenarioType = rdm.Next(0, 4); // 0: compliant, 1: drunk, 2: flees 3: aggressive
 
                     switch (scenarioType)
                     {
                         case 0:
                             suspect.Tasks.StandStill(-1);
                             suspect.Tasks.PutHandsUp(500, MainPlayer);
-                            string response = suspectResponses[rng.Next(suspectResponses.Length)];
+                            string response = suspectResponses[rdm.Next(suspectResponses.Length)];
                             Game.DisplaySubtitle($"~y~Suspect~w~: {response}");
                             break;
                         case 1:
@@ -122,6 +117,10 @@ namespace JMCalloutsRemastered.Callouts
                             break;
                         case 2:
                             suspect.Tasks.ReactAndFlee(MainPlayer);
+                            break;
+                        case 3:
+                            suspect.Tasks.FightAgainst(MainPlayer);
+                            suspect.Inventory.GiveNewWeapon("WEAPON_STUNGUN", 40, true);
                             break;
                     }
                 }
@@ -137,7 +136,8 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    missionMessages = false;
+                    LoggingManager.Log("JMCallouts [LOG]: Peeping Tom - Mission Failed Message Disabled");
+                    return;
                 }
 
                 End();
@@ -161,10 +161,20 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
+                LoggingManager.Log("JMCallouts [LOG]: Peeping Tom - Mission Complete Message Disabled");
+                return;
             }
 
-            Game.LogTrivial("[LOG]: JM Callouts Remastered - Peeping Tom is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[LOG]: JM Callouts Remastered - Peeping Tom is Code 4!");
+                LoggingManager.Log("JMCallouts [LOG]: Peeping Tom - Code 4");
+            }
+            else
+            {
+                LoggingManager.Log("JMCallouts [LOG]: Peeping Tom - Debug Logging Disabled");
+                return;
+            }
         }
 
     }
