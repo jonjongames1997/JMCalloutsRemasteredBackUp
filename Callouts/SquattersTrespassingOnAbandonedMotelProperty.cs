@@ -101,6 +101,7 @@ namespace JMCalloutsRemastered.Callouts
                 _counter++;
                 _scenarioType = new Random().Next(1, 5); // Randomly select a scenario type between 1 and 4
                 Game.LogTrivial($"[JM Callouts Remastered Log]: Scenario Type selected: {_scenarioType}");
+                LoggingManager.Log($"[JM Callouts Remastered Log]: Scenario Type selected: {_scenarioType}");
             }
 
             switch (_scenarioType)
@@ -128,6 +129,8 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         _Suspect1.Tasks.FightAgainst(MainPlayer);
                         _Suspect2.Tasks.FightAgainst(MainPlayer);
+                        _Suspect2.Inventory.GiveNewWeapon("WEAPON_KNIFE", 300, true);
+                        _Suspect1.Inventory.GiveNewWeapon("WEAPON_BAT", 300, true);
                         Game.LogTrivial("~r~Suspects are aggressive!");
                         LoggingManager.Log("[JM Callouts Remastered Log]: Suspects are aggressive!");
                     }
