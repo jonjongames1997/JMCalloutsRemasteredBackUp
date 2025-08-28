@@ -21,8 +21,11 @@ namespace JMCalloutsRemastered
             catch (Exception ex)
             {
                 Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check JMCalloutsRemastered.log file for more details.");
-                Game.LogTrivial("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
-                LoggingManager.Log("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
+                if(Settings.EnableDebugLogging)
+                {
+                    Game.DisplayHelp("An error occurred while initializing the plugin. Please check the log file for more details.");
+                    LoggingManager.Log("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
+                }
             }
         }
 
@@ -103,12 +106,20 @@ namespace JMCalloutsRemastered
         {
             if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("CalloutInterface")) == true)
             {
-                Game.LogTrivial("User has Callout Interface 1.4.1 by Opus INSTALLED. starting integration.......");
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial("User has Callout Interface 1.4.1 by Opus INSTALLED. starting integration.......");
+                    LoggingManager.Log("User has Callout Interface 1.4.1 by Opus INSTALLED. starting integration.......");
+                }
                 CalloutInterface = true;
             }
             else
             {
-                Game.LogTrivial("User does NOT have CalloutInterface installed. Stopping integration....");
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial("User does NOT have CalloutInterface installed. Stopping integration....");
+                    LoggingManager.Log("User does NOT have CalloutInterface installed. Stopping integration....");
+                }
                 CalloutInterface = false;
             }
 
@@ -169,8 +180,11 @@ namespace JMCalloutsRemastered
             catch (Exception ex)
             {
                 Game.Console.Print("[ERROR]: An error occurred while loading the callouts. Please check the log file for more details.");
-                Game.LogTrivial("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
-                LoggingManager.Log("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
+                    LoggingManager.Log("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
+                }
                 Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check JMCalloutsRemastered.log file for more details.");
             }
             Game.Console.Print("[LOG]: All callouts of the JMCalloutsRemastered.ini were loaded successfully.");
