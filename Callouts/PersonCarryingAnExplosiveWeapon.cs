@@ -21,14 +21,7 @@ namespace JMCalloutsRemastered
         {
             spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(500f));
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            if (Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_SUSPECT_ARMED_AND_DANGEROUS_01", spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Person_Carrying_An_Explosive_Weapon_Audio_1", spawnpoint);
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_SUSPECT_ARMED_AND_DANGEROUS_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Explosive Weapon Reported");
             CalloutMessage = "Person With An Explosive Weapon Reported";
             CalloutPosition = spawnpoint;
