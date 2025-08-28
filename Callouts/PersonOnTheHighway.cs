@@ -47,14 +47,7 @@ namespace JMCalloutsRemastered.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            if(Settings.BlueLineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_CIVILIAN_NEEDING_ASSISTANCE_01", spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Person_On_The_Highway_Audio_1");
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_CIVILIAN_NEEDING_ASSISTANCE_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of an individual on the highway");
             CalloutMessage = "Person On The Highway Reported";
             CalloutPosition = spawnpoint;
