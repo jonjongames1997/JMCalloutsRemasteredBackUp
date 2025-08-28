@@ -9,6 +9,7 @@ namespace JMCalloutsRemastered.Callouts
     {
         private static readonly string[] pedList = { "s_m_y_cop_01", "s_f_y_cop_01", "csb_cop", "s_f_y_sheriff_01", "s_m_y_sheriff_01" };
         private static readonly string[] policeVehicle = { "police", "police2", "police3", "police4", "police5", "sheriff", "sheriff2"};
+        private static Vector3 Spawnpoint;
         private static Vector3 copSpawn;
         private static Vector3 vehicleSpawn;
         private static float copHeading;
@@ -17,15 +18,25 @@ namespace JMCalloutsRemastered.Callouts
         private static Vehicle copVehicle;
         private static Blip copBlip;
         private static Blip vehicleBlip;
-
+        private static Ped suspect;
+        private static Blip suspectBlip;
+        private static Vehicle suspectVehicle;
+        private static Blip suspectVehicleBlip;
+        private static Vector3 SuspectSpawn;
+        private static float suspectHeading;
+        private static readonly LHandle Pursuit;
+        private static bool pursuitActive = false;
 
 
         public override bool OnBeforeCalloutDisplayed()
         {
+            Spawnpoint = new(567.35f, -1766.32f, 29.15f);
             copSpawn = new(567.35f, -1766.32f, 29.15f);
             copHeading = 151.18f;
             vehicleSpawn = new(564.11f, -1757.92f, 29.16f);
             vehicleHeading = 151.23f;
+            SuspectSpawn = new(570.12f, -1772.45f, 29.16f);
+            suspectHeading = 0f;
             ShowCalloutAreaBlipBeforeAccepting(copSpawn, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_DOWN_05", copSpawn);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A police officer is not responding to radio calls. Please check on their status.");
@@ -41,6 +52,13 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~y~Officer Not Responding~w~", "~b~Dispatch~w~: A police officer is not responding to radio calls. Please check on their status.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JM_Callouts_Officer_Not_Responding_Audio", copSpawn);
+
+            suspect = new Ped("ig_agatha", SuspectSpawn, suspectHeading);
+            suspect.IsPersistent = true;
+            suspect.BlockPermanentEvents = true;
+            suspect.IsValid();
+            suspect.WarpIntoVehicle(suspectVehicle, -1);
+            suspect.Tasks.CruiseWithVehicle(suspectVehicle, 60f, VehicleDrivingFlags.Emergency);
 
             theCop = new Ped(pedList[new Random().Next((int)pedList.Length)], copSpawn, 0f);
             theCop.BlockPermanentEvents = true;
@@ -126,6 +144,17 @@ namespace JMCalloutsRemastered.Callouts
             if (MainPlayer.DistanceTo(theCop) < 10f)
             {
                 Game.DisplayHelp("Press ~y~" + Settings.CallAmbulanceKey.ToString() + "~w~ to call for an ambulance or press " + Settings.CallCoronerKey.ToString() + "to call a coroner.", 5000);
+            }
+            if (pursuitActive == false)
+            {
+                LSPD_First_Response.Mod.API.Functions.CreatePursuit();
+                LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(Pursuit, suspect);
+                LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(Pursuit, true);
+                pursuitActive = true;
+                LSPD_First_Response.Mod.API.Functions.IsPursuitTacticsModeEnabled(Pursuit);
+                LSPD_First_Response.Mod.API.Functions.RequestBackup(Spawnpoint, LSPD_First_Response.EBackupResponseType.Pursuit, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                LSPD_First_Response.Mod.API.Functions.RequestBackup(Spawnpoint, LSPD_First_Response.EBackupResponseType.Pursuit, LSPD_First_Response.EBackupUnitType.StateUnit);
+                LSPD_First_Response.Mod.API.Functions.RequestBackup(Spawnpoint, LSPD_First_Response.EBackupResponseType.Pursuit, LSPD_First_Response.EBackupUnitType.AirUnit);
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
