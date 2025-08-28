@@ -72,6 +72,7 @@ namespace JMCalloutsRemastered
         internal static string Rank { get; set; } = "Sergeant";
         internal static string OfficerPlayerName { get; set; } = "Officer Noobie";
         internal static bool ConsoleCommandHelp { get; set; } = false;
+        internal static bool EnableDebugLogging { get; set; } = false; // Enable or disable debug logging to a file //
 
         internal static void LoadSettings()
         {
@@ -138,7 +139,7 @@ namespace JMCalloutsRemastered
             Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.OemMinus);
             Settings.OfficerPlayerName = ini.ReadString("Settings", "OfficerPlayerName", "");
             Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", true);
-
+            Settings.EnableDebugLogging = ini.ReadBoolean("Settings", "EnableDebugLogging", false);
         }
 
         internal static void WriteConfig()
@@ -202,6 +203,7 @@ namespace JMCalloutsRemastered
             ini.Write("Keys", "CallBackUpUnitKey", Keys.OemMinus);
             ini.Write("Settings", "OfficerPlayerName", "");
             ini.Write("Settings", "ConsoleCommandHelp", false);
+            ini.Write("Settings", "EnableDebugLogging", false);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
