@@ -1,4 +1,4 @@
-<img src="https://img.shields.io/badge/status-Active-green" /> <img src="https://img.shields.io/badge/status-C#-blue" />
+<img src="https://img.shields.io/badge/status-Active-green" /> <img src="https://img.shields.io/badge/Language-C#-blue" />
 
 # JMCalloutsRemastered
  Callouts for LSPDFR 0.4.9 (LATEST BUILD)
