@@ -65,19 +65,20 @@ namespace JMCalloutsRemastered
                     }
                     else
                     {
-                        helpMessages = false;
+                        LoggingManager.Log("Help messages are disabled. You can enable them in the JMCalloutsRemastered.ini file.");
                         return;
                     }
 
                     bool missionMessages = Settings.MissionMessages;
-                    if (missionMessages)
+                    if (missionMessages == true)
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
                         bigMessage.MessageInstance.ShowColoredShard("MISSION STARTED!", $"{OnDutyMessage.PickRandom()}", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
                     }
                     else
                     {
-                        missionMessages = false;
+                        LoggingManager.Log("Mission messages are disabled. You can enable them in the JMCalloutsRemastered.ini file.");
+                        return;
                     }
 
                     bool consoleCommandHelp = Settings.ConsoleCommandHelp;
