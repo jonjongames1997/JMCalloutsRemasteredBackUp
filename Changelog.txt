@@ -1,5 +1,10 @@
 ﻿Changelog:
 
+[September 2025]
+
+- Readded Blueline Dispatch compatibility for "9-1-1 Hang Up". Expanding to more callouts in the future.
+- Fixed the issue where the "Squatters Trespassing On Abandoned Motel Property" logging will spam the console and log file.
+
 [August 31, 2025]
 
 v5.0.24.2:
