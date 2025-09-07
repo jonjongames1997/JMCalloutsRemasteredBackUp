@@ -1,4 +1,5 @@
-﻿using JMCalloutsRemastered.Callouts;
+﻿using GTA.Native;
+using JMCalloutsRemastered.Callouts;
 using JMCalloutsRemastered.Utilities;
 
 [assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
@@ -123,6 +124,15 @@ namespace JMCalloutsRemastered
                 CalloutInterface = false;
             }
 
+            if (Settings.BluelineDispatch)
+            {
+                Game.DisplayNotification("3dtextures", "mpgroundlogo_cops", "Blueline Dispatch", "~g~ENABLED", "Starting blueline dispatch integration");
+            }
+            else
+            {
+                Game.DisplayNotification("3dtextures", "mpgroundlogo_cops", "Blueline Dispatch", "~r~DISABLED", "Blueline dispatch integration is disabled");
+            }
+
             Game.Console.Print();
             Game.Console.Print();
             Game.Console.Print("================================================== JM Callouts Remastered ===================================================");
@@ -201,6 +211,8 @@ namespace JMCalloutsRemastered
 
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
             BigMessageThread bigMessage = new BigMessageThread();
+
+            Function.Call(Hash.PLAY_SOUND_FRONTEND, -1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", 1);
 
             bigMessage.MessageInstance.ShowColoredShard("Mission Passed:", $"{OffDutyMessage.PickRandom()}", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
         }
