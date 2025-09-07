@@ -14,7 +14,7 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 _Spawnpoint;
         private static Vector3 _Spawnpoint2;
         private static int _counter;
-        private static  int _scenarioType; // 1 = Flee, 2 = Compliant, 3 = Aggressive
+        private static int _scenarioType; // 1 = Flee, 2 = Compliant, 3 = Aggressive
         private static string malefemale;
         private static string gender;
         private static float heading;
@@ -96,7 +96,7 @@ namespace JMCalloutsRemastered.Callouts
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
 
-            if (MainPlayer.DistanceTo(_Suspect1) < 20f && MainPlayer.DistanceTo(_Suspect2) < 20f && _counter == 0)
+            if (MainPlayer.DistanceTo(_Suspect1) < 10f && MainPlayer.DistanceTo(_Suspect2) < 10f && _counter == 0)
             {
                 _counter++;
                 _scenarioType = new Random().Next(1, 5); // Randomly select a scenario type between 1 and 4
@@ -111,8 +111,6 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         _Suspect1.Tasks.ReactAndFlee(MainPlayer);
                         _Suspect2.Tasks.ReactAndFlee(MainPlayer);
-                        Game.LogTrivial("~r~Suspects are fleeing!");
-                        LoggingManager.Log("[JM Callouts Remastered Log]: Suspects are fleeing!");
                     }
                     break;
                 case 2: // Compliant
@@ -120,8 +118,6 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         _Suspect1.Tasks.PutHandsUp(-1, MainPlayer);
                         _Suspect2.Tasks.PutHandsUp(-1, MainPlayer);
-                        Game.LogTrivial("~g~Suspects are compliant.");
-                        LoggingManager.Log("[JM Callouts Remastered Log]: Suspects are compliant.");
                     }
                     break;
                 case 3: // Aggressive
@@ -131,8 +127,6 @@ namespace JMCalloutsRemastered.Callouts
                         _Suspect2.Tasks.FightAgainst(MainPlayer);
                         _Suspect2.Inventory.GiveNewWeapon("WEAPON_KNIFE", 300, true);
                         _Suspect1.Inventory.GiveNewWeapon("WEAPON_BAT", 300, true);
-                        Game.LogTrivial("~r~Suspects are aggressive!");
-                        LoggingManager.Log("[JM Callouts Remastered Log]: Suspects are aggressive!");
                     }
                     break;
                 case 4: // Shooting
@@ -142,8 +136,6 @@ namespace JMCalloutsRemastered.Callouts
                         _Suspect2.Inventory.GiveNewWeapon("WEAPON_PISTOL", 30, true);
                         _Suspect1.Tasks.FightAgainst(MainPlayer);
                         _Suspect2.Tasks.FightAgainst(MainPlayer);
-                        Game.LogTrivial("~r~Suspects are shooting!");
-                        LoggingManager.Log("[JM Callouts Remastered Log]: Suspects are shooting!");
                     }
                     break;
             }
