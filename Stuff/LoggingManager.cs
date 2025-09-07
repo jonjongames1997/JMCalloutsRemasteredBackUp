@@ -5,6 +5,7 @@ using JMCalloutsRemastered.Utilities;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
+using System.Collections.Concurrent;
 
 namespace JMCalloutsRemastered.Stuff
 {
@@ -12,6 +13,8 @@ namespace JMCalloutsRemastered.Stuff
     {
         private const string LoggingPrefix = "JMCalloutsRemastered";
         private static readonly string LogFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "plugins/LSPDFR/JMCalloutsRemastered/Log/JMCalloutsRemastered.log");
+        private static readonly ConcurrentDictionary<string, DateTime> LastLogTimes = new();
+        private static readonly TimeSpan LogThrottleInterval = TimeSpan.FromSeconds(5); // Adjust as needed
 
         internal enum LogLevel
         {
@@ -25,10 +28,19 @@ namespace JMCalloutsRemastered.Stuff
         {
             string logMessage = $"{LoggingPrefix} [{level}]: {message}";
 
+            // Throttle duplicate messages
+            var now = DateTime.Now;
+            if (LastLogTimes.TryGetValue(logMessage, out DateTime lastTime))
+            {
+                if ((now - lastTime) < LogThrottleInterval)
+                    return; // Skip logging if within throttle interval
+            }
+            LastLogTimes[logMessage] = now;
+
             // Log to file
             try
             {
-                File.AppendAllText(LogFilePath, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {logMessage}{Environment.NewLine}");
+                File.AppendAllText(LogFilePath, $"{now:yyyy-MM-dd HH:mm:ss} {logMessage}{Environment.NewLine}");
             }
             catch (Exception ex)
             {
