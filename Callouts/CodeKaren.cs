@@ -13,7 +13,7 @@ namespace JMCalloutsRemastered.Callouts
         private static Ped Suspect;
         private static Blip SuspectBlip;
         private static Vector3 Spawnpoint;
-        private static string malefemale;
+        private static readonly string malefemale;
         private static int counter;
 
         public override bool OnBeforeCalloutDisplayed()
