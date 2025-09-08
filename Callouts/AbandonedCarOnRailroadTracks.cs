@@ -29,7 +29,14 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of an abandoned vehicle on train tracks.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("A_SUSPICIOUS_VEHICLE", spawnpoint);
+            if (Settings.BluelineDispatch)
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("A_SUSPICIOUS_VEHICLE", spawnpoint);
+            }
+            else
+            {
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCALLOUTS_ABANDONED_VEHICLE_ON_RAILROAD_TRACKS_01", spawnpoint);
+            }
             CalloutMessage = "Abandoned Vehicle Reported";
             CalloutPosition = spawnpoint;
 
@@ -91,15 +98,16 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                bool missionMessages = Settings.MissionMessages;
-                if (missionMessages == true)
+                
+                if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
-                    missionMessages = false;
+                    MissionMessages = false;
+                    return;
                 }
 
                 End();
@@ -116,8 +124,8 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Abandoned Vehicle On Railroad Tracks", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            bool missionMessages = Settings.MissionMessages;
-            if (missionMessages == true)
+            
+            if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -125,10 +133,18 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
+                MissionMessages = false;
             }
 
-            Game.LogTrivial("JM Callouts Remastered - Abandoned Vehicle On Railroad Tracks is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered - Abandoned Vehicle On Railroad Tracks is Code 4!");
+            }
+            else
+            {
+                EnableDebugLogging = false;
+                return;
+            }
         }
 
     }
