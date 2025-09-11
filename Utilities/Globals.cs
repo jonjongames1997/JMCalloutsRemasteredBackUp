@@ -4,9 +4,9 @@ namespace JMCalloutsRemastered.Utilities
 {
     internal static class Globals
     {
-        internal static class theApplication
+        internal static class TheApplication
         {
-            public static bool debugLogging { get; set; }
+            public static bool DebugLogging { get; set; }
         }
     }
 }
