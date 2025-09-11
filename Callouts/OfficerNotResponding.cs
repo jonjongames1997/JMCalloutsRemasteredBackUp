@@ -8,7 +8,7 @@ namespace JMCalloutsRemastered.Callouts
     public class OfficerNotResponding : Callout
     {
         private static readonly string[] pedList = { "s_m_y_cop_01", "s_f_y_cop_01", "csb_cop", "s_f_y_sheriff_01", "s_m_y_sheriff_01" };
-        private static readonly string[] policeVehicle = { "police", "police2", "police3", "police4", "sheriff", "sheriff2"};
+        private static readonly string[] policeVehicle = { "police", "police2", "police3", "sheriff", "sheriff2"};
         private static Vector3 Spawnpoint;
         private static Vector3 copSpawn;
         private static Vector3 vehicleSpawn;
@@ -23,20 +23,24 @@ namespace JMCalloutsRemastered.Callouts
         private static Vehicle suspectVehicle;
         private static Blip suspectVehicleBlip;
         private static Vector3 SuspectSpawn;
+        private static Vector3 SuspectVehicleSpawn;
         private static float suspectHeading;
-        private static readonly LHandle Pursuit;
+        private static float suspectVehicleHeading;
+        private static LHandle Pursuit;
         private static bool pursuitActive = false;
 
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            Spawnpoint = new(567.35f, -1766.32f, 29.15f);
-            copSpawn = new(567.35f, -1766.32f, 29.15f);
-            copHeading = 151.18f;
-            vehicleSpawn = new(564.11f, -1757.92f, 29.16f);
-            vehicleHeading = 151.23f;
-            SuspectSpawn = new(570.12f, -1772.45f, 29.16f);
-            suspectHeading = 0f;
+            Spawnpoint = new(570.12f, -1756.44f, 29.17f);
+            copSpawn = new(570.12f, -1756.44f, 29.17f);
+            copHeading = 356.94f;
+            vehicleSpawn = new(572.64f, -1735.24f, 29.24f);
+            vehicleHeading = 243.26f;
+            SuspectSpawn = new(536.48f, -1783.37f, 28.62f);
+            suspectHeading = 21.27f;
+            SuspectVehicleSpawn = new(536.48f, -1783.37f, 28.62f);
+            suspectVehicleHeading = 21.27f;
             ShowCalloutAreaBlipBeforeAccepting(copSpawn, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_DOWN_05", copSpawn);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A police officer is not responding to radio calls. Please check on their status.");
@@ -71,6 +75,9 @@ namespace JMCalloutsRemastered.Callouts
             theCop.IsValid();
             theCop.BlockPermanentEvents = true;
 
+            theCop.AttachBlip();
+            copBlip.IsRouteEnabled = true;
+
 
             // Ensure the cop vehicle exists and is valid
             if (copVehicle != null && copVehicle.IsValid())
@@ -94,7 +101,9 @@ namespace JMCalloutsRemastered.Callouts
 
             copBlip = theCop.AttachBlip();
             copBlip.Color = System.Drawing.Color.LightBlue;
-            copBlip.IsRouteEnabled = true;
+
+            suspectBlip = suspect.AttachBlip();
+            suspectBlip.Color = System.Drawing.Color.Red;
 
 
 
