@@ -7,7 +7,8 @@ v5.0.25.3
 - Readded Blueline Dispatch compatibility for "9-1-1 Hang Up". Expanding to more callouts in the future.
 - Fixed the issue where the "Squatters Trespassing On Abandoned Motel Property" logging will spam the console and log file.
 - Misc fixes and adsjustments.
-
+- Fixed an issue with "Officer Involved Shooting" and "Officer Not Responding" callouts where it will instant code 4 on accepting the callout.
+ 
 [August 31, 2025]
 
 v5.0.24.2:
