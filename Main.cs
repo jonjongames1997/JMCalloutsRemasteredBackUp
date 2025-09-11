@@ -124,7 +124,7 @@ namespace JMCalloutsRemastered
                 CalloutInterface = false;
             }
 
-            if (Settings.BluelineDispatch)
+            if (Settings.BluelineDispatch == true)
             {
                 Game.DisplayNotification("3dtextures", "mpgroundlogo_cops", "Blueline Dispatch", "~g~ENABLED", "Starting blueline dispatch integration");
             }
@@ -190,7 +190,7 @@ namespace JMCalloutsRemastered
             catch (Exception ex)
             {
                 Game.Console.Print("[ERROR]: An error occurred while loading the callouts. Please check the log file for more details.");
-                if (Settings.EnableDebugLogging)
+                if (Settings.EnableDebugLogging == true)
                 {
                     Game.LogTrivial("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
                     LoggingManager.Log("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
