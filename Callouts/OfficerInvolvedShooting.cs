@@ -121,7 +121,7 @@ namespace JMCalloutsRemastered.Callouts
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
 
-            if (MainPlayer.DistanceTo(cop) <= 1000f)
+            if (MainPlayer.DistanceTo(cop) <= 1500f)
             {
 
                 cop.Tasks.FightAgainst(suspect);
@@ -162,7 +162,14 @@ namespace JMCalloutsRemastered.Callouts
 
             bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Neutralized!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
-            Game.LogTrivial("[LOG]: JM Callouts Remastered - Officer Involved Shooting is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[LOG]: JM Callouts Remastered - Officer Involved Shooting is Code 4!");
+            }
+            else
+            {
+                EnableDebugLogging = false;
+            }
 
             base.End();
         }
