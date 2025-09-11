@@ -51,7 +51,7 @@ namespace JMCalloutsRemastered.Stuff
             switch (level)
             {
                 case LogLevel.Debug:
-                    if (Globals.theApplication.debugLogging)
+                    if (Globals.TheApplication.DebugLogging)
                     {
                         Game.LogTrivial(logMessage);
                     }
