@@ -8,14 +8,16 @@ namespace JMCalloutsRemastered.Callouts
 
     public class Rocketman : Callout
     {
-        private static readonly string[] pedList = new string[] { "ig_abigail", "u_m_y_abner", "a_m_o_acult_02", "a_m_m_afriamer_01", "ig_mp_agent14", "ig_amandatownley", "csb_anita", "ig_ashley", "g_m_y_ballaorig_01", "g_f_y_ballas_01" };
+        private static readonly string[] pedList = new string[] { "ig_abigail", "u_m_y_abner", "a_m_o_acult_02", "a_m_m_afriamer_01", "ig_mp_agent14", "ig_amandatownley", "csb_anita", "ig_ashley", "g_m_y_ballaorig_01", "g_f_y_ballas_01", "ig_wendy", "ig_luchadora", "ig_agatha", "ig_georginacheng", "ig_mason_duggan", "ig_imani" };
         private static readonly string[] wepList = new string[] { "WEAPON_RPG", "WEAPON_HOMINGLAUNCHER", "WEAPON_FIREWORK" };
         private static Ped suspect;
         private static Blip susBlip;
         private static Vector3 spawnpoint;
         private static int counter;
         private static string malefemale;
-        private static readonly int armorCount = 2500;
+        private static readonly int armorCount = 4700;
+        private static string pedGender;
+
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -34,7 +36,14 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("JM Callouts Remastered Log: Rocketman callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Rocketman", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 3~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
+            else
+            {
+                Settings.ConsoleCommandHelp = false;
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Here_Comes_Rocketman");
@@ -57,6 +66,11 @@ namespace JMCalloutsRemastered.Callouts
                 malefemale = "Sir";
             else
                 malefemale = "Ma'am";
+
+            if (suspect.IsMale)
+                pedGender = "he";
+            else
+                pedGender = "she";
 
             counter = 0;
 
@@ -113,7 +127,7 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 8)
                         {
-                            Game.DisplaySubtitle("~b~Chief~w~: If he/she points the weapon at you, ~r~LETHAL FORCE~w~ is authorized.");
+                            Game.DisplaySubtitle("~b~Chief~w~: If " + malefemale + " points the weapon at you, ~r~LETHAL FORCE~w~ is authorized.");
                         }
                         if (counter == 9)
                         {
@@ -131,21 +145,33 @@ namespace JMCalloutsRemastered.Callouts
                         {
                             suspect.Tasks.FightAgainst(MainPlayer);
                             suspect.Armor = armorCount;
-                            MainPlayer.Armor = 2500;
+                            MainPlayer.Armor = 4500;
                         }
                     }
                     catch (Exception ex)
                     {
                         Game.LogTrivial("JM Callouts [LOG]: Error located in Rocketman callout: " + ex.StackTrace);
                         Game.LogTrivial("JM Callouts [LOG]: Error located in Rocketman callout: " + ex.Message);
+                        LoggingManager.Log("JM Callouts [LOG]: Error located in Rocketman callout: " + ex.Message);
+                        LoggingManager.Log("JM Callouts [LOG]: Error located in Rocketman callout: " + ex.StackTrace);
+                        Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JMCallouts Remastered", "~r~Error", "An error has occurred while executing Rocketman callout. See JMCalloutsRemastered.log and RagePluginHook.log for details. Report to dev.");
                     }
                 }
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                if (Settings.MissionMessages == true)
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                }
+                else
+                {
+                    Settings.MissionMessages = false;
+                    return;
+                }
+
                 End();
             }
 
@@ -159,8 +185,8 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Rocketman", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             
-            bool missionMessages = Settings.MissionMessages;
-            if (missionMessages == true)
+            
+            if (Settings.MissionMessages == true)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -168,7 +194,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
+                Settings.MissionMessages = false;
                 return;
             }
 
