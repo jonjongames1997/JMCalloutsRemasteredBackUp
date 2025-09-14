@@ -10,6 +10,8 @@ namespace JMCalloutsRemastered
     public class Main : Plugin
     {
         public static bool CalloutInterface;
+        private static bool CurrentSoundStopped = true;
+        private static WaveOutEvent CurrentSound;
 
         public override void Initialize()
         {
@@ -223,6 +225,126 @@ namespace JMCalloutsRemastered
             Settings.LoadSettings();
             LoggingManager.Log("JM Callouts Remastered configuration file loaded successfully.");
         }
-    }
 
+        public static void PlayDialogue(string DialogueFolder, int MaxIndex)
+        {
+            InitializationFile initializationFile = new InitializationFile("plugins\\LSPDFR\\JMCalloutsRemastered.ini");
+            bool flag = initializationFile.ReadBoolean("CivVoices", "Enabled", true);
+            if (flag)
+            {
+                string text = "Dialogue" + new Random().Next(1, MaxIndex + 1).ToString();
+                AudioFileReader audioFileReader = new AudioFileReader(string.Concat(new string[]
+                {
+            "plugins\\LSPDFR\\JMCalloutsRemastered\\dialogues\\",
+            DialogueFolder,
+            "\\",
+            text,
+            ".wav"
+                }));
+                VolumeSampleProvider volumeSampleProvider = new VolumeSampleProvider(WaveExtensionMethods.ToSampleProvider(audioFileReader));
+                volumeSampleProvider.Volume = float.Parse(initializationFile.ReadString("CivVoices", "Volume", "100")) / 100f;
+                WaveOutEvent waveOutEvent = new WaveOutEvent();
+                WaveExtensionMethods.Init(waveOutEvent, volumeSampleProvider, false);
+                bool flag2 = Main.CurrentSound != null;
+                if (flag2)
+                {
+                    Main.CurrentSound.Stop();
+                    Main.CurrentSound.Dispose();
+                    Main.CurrentSound = null;
+                }
+                waveOutEvent.Play();
+                Main.CurrentSound = waveOutEvent;
+            }
+        }
+
+        public static void PlayDialogue(string DialogueFolder, int MaxIndex, bool WaitStop)
+        {
+            InitializationFile initializationFile = new InitializationFile("plugins\\LSPDFR\\JMCalloutsRemastered.ini");
+            bool flag = initializationFile.ReadBoolean("CivVoices", "Enabled", true);
+            if (flag)
+            {
+                string text = "Dialogue" + new Random().Next(1, MaxIndex + 1).ToString();
+                AudioFileReader audioFileReader = new AudioFileReader(string.Concat(new string[]
+                {
+                    "plugins\\LSPDFR\\JMCalloutsRemastered\\dialogues\\",
+                    DialogueFolder,
+                    "\\",
+                    text,
+                    ".wav"
+                }));
+                VolumeSampleProvider volumeSampleProvider = new VolumeSampleProvider(WaveExtensionMethods.ToSampleProvider(audioFileReader));
+                volumeSampleProvider.Volume = float.Parse(initializationFile.ReadString("CivVoices", "Volume", "100")) / 100f;
+                WaveOutEvent waveOutEvent = new WaveOutEvent();
+                WaveExtensionMethods.Init(waveOutEvent, volumeSampleProvider, false);
+                bool flag2 = Main.CurrentSound != null;
+                if (flag2)
+                {
+                    Main.CurrentSound.Stop();
+                    Main.CurrentSound.Dispose();
+                    Main.CurrentSound = null;
+                }
+                waveOutEvent.PlaybackStopped += Main.OutputDevice_PlaybackStopped;
+                waveOutEvent.Play();
+                Main.CurrentSoundStopped = false;
+                Main.CurrentSound = waveOutEvent;
+                GameFiber.WaitUntil(() => Main.CurrentSoundStopped);
+            }
+        }
+
+        private static void OutputDevice_PlaybackStopped(object sender, StoppedEventArgs e)
+        {
+            Main.CurrentSoundStopped = true;
+        }
+
+        public static void PlayDialogue(string DialogueFolder, bool CustomIndex, int Index)
+        {
+            InitializationFile initializationFile = new InitializationFile("plugins\\LSPDFR\\JMCalloutsRemastered.ini");
+            bool flag = initializationFile.ReadBoolean("CivVoices", "Enabled", true);
+            if (flag)
+            {
+                string text = "Dialogue" + Index.ToString();
+                AudioFileReader audioFileReader = new AudioFileReader(string.Concat(new string[]
+                {
+                    "plugins\\LSPDFR\\JMCalloutsRemastered\\dialogues\\",
+                    DialogueFolder,
+                    "\\",
+                    text,
+                    ".wav"
+                }));
+                VolumeSampleProvider volumeSampleProvider = new VolumeSampleProvider(WaveExtensionMethods.ToSampleProvider(audioFileReader));
+                volumeSampleProvider.Volume = float.Parse(initializationFile.ReadString("CivVoices", "Volume", "100")) / 100f;
+                WaveOutEvent waveOutEvent = new WaveOutEvent();
+                WaveExtensionMethods.Init(waveOutEvent, volumeSampleProvider, false);
+                bool flag2 = Main.CurrentSound != null;
+                if (flag2)
+                {
+                    Main.CurrentSound.Stop();
+                    Main.CurrentSound.Dispose();
+                    Main.CurrentSound = null;
+                }
+                waveOutEvent.Play();
+                Main.CurrentSound = waveOutEvent;
+            }
+        }
+
+        public static void GenerateDialogue(string DialogueType)
+        {
+            string name = "JMCalloutsRemastered.Callouts.Dialogues." + DialogueType + ".xml";
+            Assembly executingAssembly = Assembly.GetExecutingAssembly();
+            using (Stream manifestResourceStream = executingAssembly.GetManifestResourceStream(name))
+            {
+                XElement xelement = XElement.Load(manifestResourceStream);
+                IEnumerable<XElement> source = xelement.Descendants("Dialogue");
+                Random random = new Random();
+                int index = random.Next(0, source.Count<XElement>());
+                XElement xelement2 = source.ElementAt(index);
+                IEnumerable<XElement> source2 = source.ElementAt(index).Descendants("Line");
+                for (int i = 0; i <= source2.Count<XElement>() - 1; i++)
+                {
+                    Game.DisplaySubtitle(source2.ElementAt(i).ToString());
+                    GameFiber.Wait(2000);
+                }
+            }
+        }
+    }
 }
