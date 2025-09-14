@@ -109,7 +109,7 @@ namespace JMCalloutsRemastered.Stuff
                 string str = "plugins\\LSPDFR\\JMCalloutsRemastered\\dialogues\\" + AudioFolder + "\\SingleSpeechs\\";
                 AudioFileReader audioFileReader = new AudioFileReader(str + Speech + ".wav");
                 VolumeSampleProvider speechVolumeProvider = new VolumeSampleProvider(WaveExtensionMethods.ToSampleProvider(audioFileReader));
-                audioFileReader.Volume = float.Parse(initializationFile.ReadString("Citizen Voices", "Volume", "100")) / 100f;
+                audioFileReader.Volume = float.Parse(initializationFile.ReadString("CivVoices", "Volume", "100")) / 100f;
                 WaveOutEvent speech_OutputDevice = new WaveOutEvent();
                 WaveExtensionMethods.Init(speech_OutputDevice, speechVolumeProvider, false);
                 speech_OutputDevice.Play();
