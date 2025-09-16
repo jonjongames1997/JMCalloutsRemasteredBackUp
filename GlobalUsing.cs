@@ -39,5 +39,7 @@ global using Microsoft.CSharp.RuntimeBinder;
 global using NAudio.Wave.SampleProviders;
 global using System.Xml;
 global using System.Xml.XmlConfiguration;
+global using GTA.Native;
+global using JMCalloutsRemastered.Callouts;
 
 #endregion
