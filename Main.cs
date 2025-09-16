@@ -1,8 +1,4 @@
-﻿using GTA.Native;
-using JMCalloutsRemastered.Callouts;
-using JMCalloutsRemastered.Utilities;
-
-[assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
+﻿[assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
 
 namespace JMCalloutsRemastered
 {
