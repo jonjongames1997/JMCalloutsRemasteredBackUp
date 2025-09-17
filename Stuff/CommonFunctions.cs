@@ -28,8 +28,8 @@ namespace JMCalloutsRemastered.Stuff
                 VolumeSampleProvider volumeSampleProvider = new VolumeSampleProvider(WaveExtensionMethods.ToSampleProvider(audioFileReader));
                 AudioFileReader audioFileReader2 = new AudioFileReader(text + str + "\\Suspect.wav");
                 VolumeSampleProvider suspect_volumeProvider = new VolumeSampleProvider(WaveExtensionMethods.ToSampleProvider(audioFileReader2));
-                volumeSampleProvider.Volume = float.Parse(initializationFile.ReadString("Civ Voices", "Volume", "100")) / 100f;
-                suspect_volumeProvider.Volume = float.Parse(initializationFile.ReadString("Civ Voices", "Volume", "100")) / 100f;
+                volumeSampleProvider.Volume = float.Parse(initializationFile.ReadString("CivVoices", "Volume", "100")) / 100f;
+                suspect_volumeProvider.Volume = float.Parse(initializationFile.ReadString("CivVoices", "Volume", "100")) / 100f;
                 WaveOutEvent cop_outputDevice = new WaveOutEvent();
                 WaveExtensionMethods.Init(cop_outputDevice, volumeSampleProvider, false);
                 WaveOutEvent suspect_outputDevice = new WaveOutEvent();
