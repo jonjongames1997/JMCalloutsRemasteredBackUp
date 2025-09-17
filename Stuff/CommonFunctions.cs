@@ -24,7 +24,7 @@ namespace JMCalloutsRemastered.Stuff
                 string[] array = (from dir in Directory.GetDirectories(text, "Dialgue") where Path.GetFileName(dir).StartsWith("Dialogue") select dir).ToArray<string>();
                 int num = array.Length;
                 string str = "\\Dialogue" + new Random().Next(1, num + 1).ToString();
-                AudioFileReader audioFileReader = new AudioFileReader(text + str + "\\CopPlayer.wav");
+                AudioFileReader audioFileReader = new AudioFileReader(text + str + "\\Player.wav");
                 VolumeSampleProvider volumeSampleProvider = new VolumeSampleProvider(WaveExtensionMethods.ToSampleProvider(audioFileReader));
                 AudioFileReader audioFileReader2 = new AudioFileReader(text + str + "\\Suspect.wav");
                 VolumeSampleProvider suspect_volumeProvider = new VolumeSampleProvider(WaveExtensionMethods.ToSampleProvider(audioFileReader2));
@@ -72,7 +72,7 @@ namespace JMCalloutsRemastered.Stuff
                 int num = array.Length;
                 Game.DisplayNotification(num.ToString());
                 string str = "\\Dialogue" + new Random().Next(1, num + 1).ToString();
-                AudioFileReader audioFileReader = new AudioFileReader(text + str + "\\CopPlayer.wav");
+                AudioFileReader audioFileReader = new AudioFileReader(text + str + "\\Player.wav");
                 VolumeSampleProvider volumeSampleProvider = new VolumeSampleProvider(WaveExtensionMethods.ToSampleProvider(audioFileReader));
                 AudioFileReader audioFileReader2 = new AudioFileReader(text + str + "\\Suspect.wav");
                 VolumeSampleProvider suspect_volumeProvider = new VolumeSampleProvider(WaveExtensionMethods.ToSampleProvider(audioFileReader2));
