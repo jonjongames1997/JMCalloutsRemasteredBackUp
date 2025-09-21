@@ -75,6 +75,7 @@ namespace JMCalloutsRemastered
         internal static bool EnableDebugLogging { get; set; } = false; // Enable or disable debug logging to a file //
         internal static bool BluelineDispatch { get; set; } = false; // Enable or disable Blueline Dispatch integration //
         internal static bool EnableCivVoices { get; set; }
+        internal static bool Subtitles { get; set; } 
 
         internal static void LoadSettings()
         {
@@ -144,11 +145,12 @@ namespace JMCalloutsRemastered
             Settings.EnableDebugLogging = ini.ReadBoolean("Settings", "EnableDebugLogging", false);
             Settings.BluelineDispatch = ini.ReadBoolean("Settings", "BluelineDispatch", false);
             Settings.EnableCivVoices = ini.ReadBoolean("Settings", "Civ Voices", true);
+            Settings.Subtitles = ini.ReadBoolean("Settings", "Subtitles", false);
         }
 
         internal static void WriteConfig()
         {
-            var ini = new InitializationFile("plugins\\LSPDFR\\JMCalloutsRemastered\\JMCalloutsRemastered.ini");
+            var ini = new InitializationFile(@"plugins\\LSPDFR\\JMCalloutsRemastered\\JMCalloutsRemastered.ini");
             ini.Create();
             ini.Write("Callouts", "CodeKaren", true);
             ini.Write("Callouts", "IllegalCampfireOnPublicBeach", true);
@@ -210,10 +212,11 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "EnableDebugLogging", false);
             ini.Write("Settings", "BluelineDispatch", false);
             ini.Write("Settings", "Civ Voices", true);
+            ini.Write("Settings", "Subtitles", false);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
 
-        public static readonly string PluginVersion = "5.0.25.3";
+        public static readonly string PluginVersion = "5.1.0";
     }
 }
