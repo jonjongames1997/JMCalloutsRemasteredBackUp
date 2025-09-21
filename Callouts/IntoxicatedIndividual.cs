@@ -39,14 +39,15 @@ namespace JMCalloutsRemastered.Callouts
             Suspect.BlockPermanentEvents = true;
             Suspect.IsValid();
 
-            StopThePed.API.Functions.setPedUnderDrugsInfluence(Suspect, true);
-            StopThePed.API.Functions.setPedAlcoholOverLimit(Suspect, true);
+            PolicingRedefined.API.PedAPI.IsPedDrunk(Suspect);
+            PolicingRedefined.API.PedAPI.IsPedHigh(Suspect);
 
             Suspect.Tasks.PlayAnimation(new AnimationDictionary("move_m@drunk@verydrunk"), "idle", 1f, AnimationFlags.Idle);
             Suspect.KeepTasks = true;
 
             SuspectBlip = Suspect.AttachBlip();
-            SuspectBlip.Color = System.Drawing.Color.CadetBlue;
+            SuspectBlip.Color = System.Drawing.Color.Red;
+            SuspectBlip.Alpha = 0.8f;
             SuspectBlip.IsRouteEnabled = true;
 
             if (Suspect.IsMale)
