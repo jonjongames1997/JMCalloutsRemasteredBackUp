@@ -83,6 +83,14 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
+
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            {
+                PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup(MainPlayer.Position);
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Ordinance Easter Egg 2", "~b~You~w~: Dispatch, I need ~y~CODE 2~w~ backup at my location!");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Requesting_Code_2_Backup_Audio");
+            }
+
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
