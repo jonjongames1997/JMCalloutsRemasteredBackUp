@@ -98,9 +98,8 @@
     <SignAssembly>false</SignAssembly>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="CalloutInterfaceAPI, Version=1.0.3.0, Culture=neutral, processorArchitecture=AMD64">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\OneDrive\Documentos\references\CalloutInterfaceAPI.dll</HintPath>
+    <Reference Include="CalloutInterfaceAPI">
+      <HintPath>C:\Users\JonJo\OneDrive\Documentos\references\CalloutInterfaceAPI.dll</HintPath>
     </Reference>
     <Reference Include="CalloutToolbox">
       <HintPath>..\CalloutToolbox\CalloutToolbox.dll</HintPath>
