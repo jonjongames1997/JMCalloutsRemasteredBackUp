@@ -94,6 +94,20 @@ namespace JMCalloutsRemastered
                         return;
                     }
 
+                    bool subtitleDisplay = Settings.Subtitles;
+                    if (subtitleDisplay == true)
+                    {
+                        Game.LogTrivial("[LOG]: Subtitles are enabled.");
+                        LoggingManager.Log("JMCallouts Remastered [LOG]: Subtitles are enabled.");
+                    }
+                    else
+                    { 
+                        Game.LogTrivial("[LOG]: Subtitles are disabled.");
+                        LoggingManager.Log("JMCallouts Remastered [LOG]: Subtitles are disabled.");
+                        Settings.Subtitles = false;
+                        return;
+                    }
+
                     VersionChecker.PluginCheck.IsUpdateAvailableAsync().GetAwaiter().GetResult();
 
                     GameFiber.Wait(300);
@@ -210,7 +224,7 @@ namespace JMCalloutsRemastered
             Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered has successfully unloaded! Unregistering callouts.");
             BigMessageThread bigMessage = new BigMessageThread();
 
-            Function.Call(Hash.PLAY_SOUND_FRONTEND, -1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", 1);
+            NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
 
             bigMessage.MessageInstance.ShowColoredShard("Mission Passed:", $"{OffDutyMessage.PickRandom()}", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
         }
