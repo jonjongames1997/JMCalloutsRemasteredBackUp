@@ -95,48 +95,105 @@ namespace JMCalloutsRemastered.Callouts
                         NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1f);
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Main.PlayDialogue("PublicOrdinanceEasterEgg2\\Player01", 3, true);
-                        Game.DisplaySubtitle("~b~You~w~: Police department. What's going on here, " + malefemale + "?");
+                        if (Settings.Subtitles)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: Police department. What's going on here, " + malefemale + "?");
+                        }
+                        else
+                        {
+                            Settings.Subtitles = false;
+                        }
                     }
                     if(counter == 2)
                     {
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Main.PlayDialogue("PublicOrdinanceEasterEgg2\\Suspect01", 3, true);
-                        Game.DisplaySubtitle("~o~Suspect~w~: Nothing. I'm just an average Twitch streamer just streaming, doing my thang. Having a good time, talking to my chat. Why? Did I do anything wrong?");
+                        Main.PlayDialogue("PublicOrdinanceEasterEgg2\\Caseoh_Dialogue_01", 3, true);
+                        if (Settings.Subtitles)
+                        {
+                            Game.DisplaySubtitle("~o~Suspect~w~: Nothing. I'm just an average Twitch streamer just streaming, doing my thang. Having a good time, talking to my chat. Why? Did I do anything wrong?");
+                        }
+                        else
+                        {
+                            Settings.Subtitles = false;
+                        }
                     }
                     if(counter == 3)
                     {
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Main.PlayDialogue("PublicOrdinanceEasterEgg2\\Player02", 3, true);
-                        Game.DisplaySubtitle("~b~You~w~: I have gotten reports that you were being too loud. Your neighbors were very concerned about the noise.");
+                        if (Settings.Subtitles)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: I have gotten reports that you were being too loud. Your neighbors were very concerned about the noise.");
+                        }
+                        else
+                        {
+                            Settings.Subtitles = false;
+                        }
                     }
                     if(counter == 4)
                     {
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Main.PlayDialogue("PublicOrdinanceEasterEgg2\\Suspect02", 3, true);
-                        Game.DisplaySubtitle("~o~Suspect~w~: My apologies, " + copMaleFemale + ". My neighbors are always karens. I ignore them while I eat and order DoorDash. My chat roasts me alot.");
+                        Main.PlayDialogue("PublicOrdinanceEasterEgg2\\Caseoh_Dialogue_02", 3, true);
+                        if (Settings.Subtitles)
+                        {
+                            Game.DisplaySubtitle("~o~Suspect~w~: My apologies, " + copMaleFemale + ". My neighbors are always karens. I ignore them while I eat and order DoorDash. My chat roasts me alot.");
+                        }
+                        else
+                        {
+                            Settings.Subtitles = false;
+                        }
                     }
-                    if(counter == 5)
+
+                    if (counter == 5)
                     {
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Main.PlayDialogue("PublicOrdinanceEasterEgg2\\Player03", 3, true);
-                        Game.DisplaySubtitle("~b~You~w~: You built like Cleveland Brown Jr. from the Cleveland Show.");
+                        if (Settings.Subtitles)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: You built like Cleveland Brown Jr. from the Cleveland Show.");
+                        }
+                        else
+                        {
+                            Settings.Subtitles = false;
+                        }
                     }
                     if(counter == 6)
                     {
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Main.PlayDialogue("PublicOrdinanceEasterEgg2\\Suspect03", 3, true);
-                        Game.DisplaySubtitle("~o~Suspect~w~: yeah, YOU'RE BANNED BUDDY...... FROM MY PROPERTY!!!!!!");
+                        Main.PlayDialogue("PublicOrdinanceEasterEgg2\\Caseoh_Dialogue_03", 3, true);
+                        if (Settings.Subtitles)
+                        {
+                            Game.DisplaySubtitle("~o~Suspect~w~: yeah, YOU'RE BANNED BUDDY...... FROM MY PROPERTY!!!!!!");
+                        }
+                        else
+                        {
+                            Settings.Subtitles = false;
+                        }
                     }
                     if(counter == 7)
                     {
                         suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Main.PlayDialogue("PublicOrdinanceEasterEgg2\\Player04", 3, true);
-                        Game.DisplaySubtitle("~b~You~w~: Calm down, " + malefemale + ". I'm only joking. Let me see your identification and we'll go from here alright. I just want to have some fun with you.");
+                        if (Settings.Subtitles)
+                        {
+                            Game.DisplaySubtitle("~b~You~w~: Calm down, " + malefemale + ". I'm only joking. Let me see your identification and we'll go from here alright. I just want to have some fun with you.");
+                        }
+                        else
+                        {
+                            Settings.Subtitles = false;
+                        }
                     }
                     if(counter == 8)
                     {
-                        Main.PlayDialogue("PublicOrdinanceEasterEgg2\\Suspect04", 3, true);
-                        Game.DisplaySubtitle("~o~Suspect~w~: Hold up, officer. Just let me just get food from fridge. Sike!");
+                        Main.PlayDialogue("PublicOrdinanceEasterEgg2\\Caseoh_Dialogue_04", 3, true);
+                        if (Settings.Subtitles)
+                        {
+                            Game.DisplaySubtitle("~o~Suspect~w~: Oh, sure. Here you go, officer. Just let me get it from my fridge.");
+                        }
+                        else
+                        {
+                            Settings.Subtitles = false;
+                        }
                     }
                     if(counter == 9)
                     {
