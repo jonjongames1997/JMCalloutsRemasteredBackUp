@@ -163,7 +163,7 @@ namespace JMCalloutsRemastered.Callouts
                             suspect.Tasks.ReactAndFlee(suspect);
                             LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuitHandle, suspect);
                             LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuitHandle, true);
-                            UltimateBackup.API.Functions.callPursuitBackup();
+                            PolicingRedefined.API.BackupAPI.RequestBackup(PolicingRedefined.API.EBackupUnit.LocalPatrol, PolicingRedefined.Backup.Entities.EBackupResponseCode.Code3, true, true, true);
                             isPursuitEnabled = true;
                        }
                     }
