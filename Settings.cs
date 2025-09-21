@@ -74,8 +74,6 @@ namespace JMCalloutsRemastered
         internal static bool ConsoleCommandHelp { get; set; } = false;
         internal static bool EnableDebugLogging { get; set; } = false; // Enable or disable debug logging to a file //
         internal static bool BluelineDispatch { get; set; } = false; // Enable or disable Blueline Dispatch integration //
-        internal static bool EnableCivVoices { get; set; }
-        internal static bool Subtitles { get; set; } 
 
         internal static void LoadSettings()
         {
@@ -144,8 +142,6 @@ namespace JMCalloutsRemastered
             Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", true);
             Settings.EnableDebugLogging = ini.ReadBoolean("Settings", "EnableDebugLogging", false);
             Settings.BluelineDispatch = ini.ReadBoolean("Settings", "BluelineDispatch", false);
-            Settings.EnableCivVoices = ini.ReadBoolean("Settings", "Civ Voices", true);
-            Settings.Subtitles = ini.ReadBoolean("Settings", "Subtitles", false);
         }
 
         internal static void WriteConfig()
@@ -211,8 +207,6 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "ConsoleCommandHelp", false);
             ini.Write("Settings", "EnableDebugLogging", false);
             ini.Write("Settings", "BluelineDispatch", false);
-            ini.Write("Settings", "Civ Voices", true);
-            ini.Write("Settings", "Subtitles", false);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
         }
