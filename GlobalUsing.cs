@@ -41,5 +41,18 @@ global using System.Xml;
 global using System.Xml.XmlConfiguration;
 global using GTA.Native;
 global using JMCalloutsRemastered.Callouts;
+global using PolicingRedefined;
+global using PolicingRedefined.API;
+global using PolicingRedefined.Backup;
+global using PolicingRedefined.Engine;
+global using PolicingRedefined.Engine.Entities;
+global using PolicingRedefined.Interaction;
+global using PolicingRedefined.Interaction.Assets;
+global using PolicingRedefined.Interaction.Managers;
+global using PolicingRedefined.Interaction.Modules.Resistance;
+global using PolicingRedefined.Interaction.Modules;
+global using PolicingRedefined.Interaction.Assets.PedAttributes;
+global using PolicingRedefined.Interaction.Assets.VehicleAttributes;
+global using CalloutToolbox;
 
 #endregion
