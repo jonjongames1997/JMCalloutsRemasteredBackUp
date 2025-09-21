@@ -7,6 +7,7 @@ v5.1.0:
 - Added AI Voices for Public Oridanance Easter Egg 2 Callout. (Expanding to more callouts soon)
 - Minor Adjustments
 - Bug Fixes
+- Added a toggle to enable/disable subtitles for AI Voices in the config.
 
 [September 2025]
 
