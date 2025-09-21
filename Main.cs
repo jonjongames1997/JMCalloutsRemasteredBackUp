@@ -244,13 +244,7 @@ namespace JMCalloutsRemastered
             {
                 string text = "Dialogue" + new Random().Next(1, MaxIndex + 1).ToString();
                 AudioFileReader audioFileReader = new AudioFileReader(string.Concat(new string[]
-                {
-            "plugins\\LSPDFR\\JMCalloutsRemastered\\dialogues\\",
-            DialogueFolder,
-            "\\",
-            text,
-            ".wav"
-                }));
+                { "plugins\\LSPDFR\\JMCalloutsRemastered\\dialogues\\", DialogueFolder, "\\", text, ".wav" }));
                 VolumeSampleProvider volumeSampleProvider = new VolumeSampleProvider(WaveExtensionMethods.ToSampleProvider(audioFileReader));
                 volumeSampleProvider.Volume = float.Parse(initializationFile.ReadString("CivVoices", "Volume", "100")) / 100f;
                 WaveOutEvent waveOutEvent = new WaveOutEvent();
@@ -276,12 +270,7 @@ namespace JMCalloutsRemastered
                 string text = "Dialogue" + new Random().Next(1, MaxIndex + 1).ToString();
                 AudioFileReader audioFileReader = new AudioFileReader(string.Concat(new string[]
                 {
-                    "plugins\\LSPDFR\\JMCalloutsRemastered\\dialogues\\",
-                    DialogueFolder,
-                    "\\",
-                    text,
-                    ".wav"
-                }));
+                    "plugins\\LSPDFR\\JMCalloutsRemastered\\dialogues\\", DialogueFolder, "\\", text, ".wav" }));
                 VolumeSampleProvider volumeSampleProvider = new VolumeSampleProvider(WaveExtensionMethods.ToSampleProvider(audioFileReader));
                 volumeSampleProvider.Volume = float.Parse(initializationFile.ReadString("CivVoices", "Volume", "100")) / 100f;
                 WaveOutEvent waveOutEvent = new WaveOutEvent();
