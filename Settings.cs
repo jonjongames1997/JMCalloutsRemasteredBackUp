@@ -71,14 +71,14 @@ namespace JMCalloutsRemastered
         internal static string AIOfficerName { get; set; } = "Officer McJackelson";
         internal static string Rank { get; set; } = "Sergeant";
         internal static string OfficerPlayerName { get; set; } = "Officer Noobie";
-        internal static bool ConsoleCommandHelp { get; set; } = false;
-        internal static bool EnableDebugLogging { get; set; } = false; // Enable or disable debug logging to a file //
-        internal static bool BluelineDispatch { get; set; } = false; // Enable or disable Blueline Dispatch integration //
+        internal static bool ConsoleCommandHelp { get; set; }
+        internal static bool EnableDebugLogging { get; set; }
+        internal static bool BluelineDispatch { get; set; }
 
         internal static void LoadSettings()
         {
             Game.Console.Print("[LOG]: Loading config file from JM Callouts Remastered.");
-            var ini = new InitializationFile("Plugins/LSPDFR/JMCalloutsRemastered/JMCalloutsRemastered.ini");
+            var ini = new InitializationFile("Plugins\\LSPDFR\\JMCalloutsRemastered\\JMCalloutsRemastered.ini");
             ini.Create();
             Game.LogTrivial("Initializing Config for JMCalloutsRemastered....");
 
@@ -146,7 +146,7 @@ namespace JMCalloutsRemastered
 
         internal static void WriteConfig()
         {
-            var ini = new InitializationFile(@"plugins\\LSPDFR\\JMCalloutsRemastered\\JMCalloutsRemastered.ini");
+            var ini = new InitializationFile("plugins\\LSPDFR\\JMCalloutsRemastered\\JMCalloutsRemastered.ini");
             ini.Create();
             ini.Write("Callouts", "CodeKaren", true);
             ini.Write("Callouts", "IllegalCampfireOnPublicBeach", true);
