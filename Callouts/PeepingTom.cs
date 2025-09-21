@@ -113,7 +113,8 @@ namespace JMCalloutsRemastered.Callouts
                             break;
                         case 1:
                             suspect.Tasks.PlayAnimation(new AnimationDictionary("missarmenian2"), "standing_idle_loop_drunk", -1f, AnimationFlags.Loop);
-                            StopThePed.API.Functions.setPedAlcoholOverLimit(suspect, true);
+                            PolicingRedefined.API.PedAPI.GetPedBAC(suspect);
+                            PolicingRedefined.API.PedAPI.IsPedHigh(suspect);
                             break;
                         case 2:
                             suspect.Tasks.ReactAndFlee(MainPlayer);
