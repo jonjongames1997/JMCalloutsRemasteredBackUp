@@ -70,25 +70,27 @@ namespace JMCalloutsRemastered
                         return;
                     }
 
-                    bool missionMessages = Settings.MissionMessages;
-                    if (missionMessages == true)
+                    
+                    if (Settings.MissionMessages)
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
                         bigMessage.MessageInstance.ShowColoredShard("MISSION STARTED!", $"{OnDutyMessage.PickRandom()}", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
                     }
                     else
                     {
+                        Settings.MissionMessages = false;
                         LoggingManager.Log("Mission messages are disabled. You can enable them in the JMCalloutsRemastered.ini file.");
                         return;
                     }
 
-                    bool consoleCommandHelp = Settings.ConsoleCommandHelp;
-                    if(consoleCommandHelp == true)
+                    
+                    if(Settings.ConsoleCommandHelp)
                     {
                         Game.DisplayHelp("If you are having issues with the ~y~" + Settings.EndCall.ToString() + "~w~ key, You can use the console command 'EndCurrentJMCalloutsRemasteredCallout' to end the current callout.");
                     }
                     else
                     {
+                        Settings.ConsoleCommandHelp = false;
                         LoggingManager.Log("Console command help is disabled. You can enable it in the JMCalloutsRemastered.ini file.");
                         return;
                     }
