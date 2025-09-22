@@ -209,6 +209,7 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "BluelineDispatch", false);
             Game.Console.Print("[LOG]: Config file written successfully.");
             Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
+            ini.ReCreate();
         }
 
         public static readonly string PluginVersion = "5.1.0";
