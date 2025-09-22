@@ -243,6 +243,7 @@
     <Compile Include="Utilities\PatreonAccess.cs" />
     <Compile Include="Utilities\PatreonCheckerManagerHelpers.cs" />
     <Compile Include="Utilities\PatreonValidationManager.cs" />
+    <Compile Include="Utilities\PolicingRedefinedHelperManager.cs" />
     <Compile Include="Utilities\VehicleColor.cs" />
     <Compile Include="Utilities\VehicleExtensions.cs" />
     <Compile Include="Utilities\ArrayExtensionManager.cs" />
