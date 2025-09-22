@@ -78,6 +78,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (Game.IsKeyDown(Settings.CallTowTruckKey))
             {
+                PolicingRedefined.API.BackupDispatchAPI.RequestTowServiceBackup();
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Abandoned Vehicle On Railroad Tracks", "~b~You~w~: Dispatch, I have inspected the vehicle. Requesting a tow truck to my location.");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_TowTruck_Request_Audio");
                 LoggingManager.Log("JMCallouts Remastered [LOG]: Tow truck requested");
@@ -85,14 +86,13 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(vehicle) <= 10f)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages == true)
+                if (Settings.HelpMessages)
                 {
-                    Game.DisplayHelp("Inspect the vehicle then call a tow.", 5000);
+                    Game.DisplayHelp("Inspect the vehicle then call a tow.");
                 }
                 else
                 {
-                    helpMessages = false;
+                    Settings.HelpMessages = false;
                 }
             }
 
