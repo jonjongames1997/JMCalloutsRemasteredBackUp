@@ -91,9 +91,9 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
             {
-                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup();
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Lost Individual", "~b~You~w~: Dispatch, I need an additional unit to my location.");
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Backup_Audio_01");
             }
 
             try
