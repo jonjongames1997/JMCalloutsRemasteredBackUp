@@ -74,13 +74,19 @@ namespace JMCalloutsRemastered
         {
             base.Process();
 
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            {
+                PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup();
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Backup_Audio_01");
+            }
+
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
                 counter++;
 
                 try
                 {
-                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                    if (Game.IsKeyDown(Settings.Dialog))
                     {
                         if (counter == 1)
                         {
