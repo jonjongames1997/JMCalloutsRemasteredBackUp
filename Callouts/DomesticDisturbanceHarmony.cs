@@ -91,6 +91,12 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            {
+                PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup();
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Backup_Audio_01");
+            }
+
 
             if (MainPlayer.DistanceTo(victim) <= 10f)
             {
