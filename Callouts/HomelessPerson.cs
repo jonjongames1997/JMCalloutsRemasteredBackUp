@@ -78,9 +78,9 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.OemMinus))
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
             {
-                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup();
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person", "~b~You~w~: Dispatch, I need an additional unit to my location.");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
