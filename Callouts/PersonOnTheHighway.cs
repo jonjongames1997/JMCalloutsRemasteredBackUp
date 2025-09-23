@@ -102,6 +102,14 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
+            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            {
+                PolicingRedefined.API.TrafficControlAPI.Slow();
+                PolicingRedefined.API.TrafficControlAPI.IsActive();
+                PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup();
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Requesting_Code_2_Backup_Audio");
+            }
+
             if(MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
@@ -182,6 +190,7 @@ namespace JMCalloutsRemastered.Callouts
             if (blip) blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person On The Highway", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+            PolicingRedefined.API.TrafficControlAPI.Clear();
 
             bool missionMessages = Settings.MissionMessages;
             if (missionMessages == true)
