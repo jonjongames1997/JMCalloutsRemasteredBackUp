@@ -58,17 +58,19 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
+
+            if (Game.IsKeyDown(Settings.CallCoronerKey))
+            {
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~y~Dead Body", "~b~Dispatch~w~: Coroner is on the way to pick up the deceased body.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallotus_DeadBody_Callout_Audio_3");
+                PolicingRedefined.API.BackupDispatchAPI.RequestCoronerBackup();
+            }
+
             if (deadBody.DistanceTo(MainPlayer) < 10f)
             {
 
                 Game.DisplayHelp("Call EMS to attempt CPR or Call a Coroner to pick up the deceased body.", 1500);
 
-                if(Game.IsKeyDown(Settings.CallCoronerKey))
-                {
-                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~y~Dead Body", "~b~Dispatch~w~: Coroner is on the way to pick up the deceased body.");
-                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallotus_DeadBody_Callout_Audio_3");
-                    PolicingRedefined.API.BackupDispatchAPI.RequestCoronerBackup();
-                }
             }
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
