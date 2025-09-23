@@ -141,12 +141,14 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Game.IsKeyDown(Settings.CallAmbulanceKey))
             {
+                PolicingRedefined.API.BackupDispatchAPI.RequestEMSCode3Backup();
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Call_Ambulance_Audio");
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~b~Dispatch Center~w~", "~b~Dispatch~w~: An ambulance has been called to the scene.");
             }
 
             if (Game.IsKeyDown(Settings.CallCoronerKey))
             {
+                PolicingRedefined.API.BackupDispatchAPI.RequestCoronerBackup();
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Call_Coroner_Audio");
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~b~Dispatch Center~w~", "~b~Dispatch~w~: A coroner has been called to the scene.");
             }
@@ -163,9 +165,8 @@ namespace JMCalloutsRemastered.Callouts
                     LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(Pursuit, true);
                     pursuitActive = true;
                     LSPD_First_Response.Mod.API.Functions.IsPursuitTacticsModeEnabled(Pursuit);
-                    LSPD_First_Response.Mod.API.Functions.RequestBackup(Spawnpoint, LSPD_First_Response.EBackupResponseType.Pursuit, LSPD_First_Response.EBackupUnitType.LocalUnit);
-                    LSPD_First_Response.Mod.API.Functions.RequestBackup(Spawnpoint, LSPD_First_Response.EBackupResponseType.Pursuit, LSPD_First_Response.EBackupUnitType.StateUnit);
-                    LSPD_First_Response.Mod.API.Functions.RequestBackup(Spawnpoint, LSPD_First_Response.EBackupResponseType.Pursuit, LSPD_First_Response.EBackupUnitType.AirUnit);
+                    PolicingRedefined.API.BackupDispatchAPI.RequestPursuitBackup();
+                    PolicingRedefined.API.BackupDispatchAPI.RequestAirPursuitBackup();
                 }
             }
             catch (Exception ex)
