@@ -34,7 +34,7 @@ namespace JMCalloutsRemastered.Callouts
             susHeading = 110.051826f;
             vehicleSpawn = new(1101.583f, -3107.8103f, 5.900779f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_SHOTS_FIRED_AT_AN_OFFICER_03", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_ShotsFired CRIME_SHOTS_FIRED_AT_AN_OFFICER_03", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Officer Involved Shooting Reported");
             CalloutMessage = "Shooting occurred";
             CalloutPosition = spawnpoint;
@@ -116,12 +116,12 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
             {
-                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                PolicingRedefined.API.BackupDispatchAPI.RequestPanicBackup();
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Officer Involved Sooting", "~b~You~w~: Dispatch, I need an additional unit to my location.");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
 
-            if (MainPlayer.DistanceTo(cop) <= 1500f)
+            if (MainPlayer.DistanceTo(cop) <= 3500f)
             {
 
                 cop.Tasks.FightAgainst(suspect);
@@ -133,6 +133,7 @@ namespace JMCalloutsRemastered.Callouts
 
                 if (Game.IsKeyDown(Settings.CallAmbulanceKey))
                 {
+                    PolicingRedefined.API.BackupDispatchAPI.RequestEMSCode3Backup();
                     LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Call_Ambulance_Audio");
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~b~Dispatch Center~w~", "~b~Dispatch~w~: An ambulance has been called to the scene.");
                 }
