@@ -71,10 +71,10 @@ namespace JMCalloutsRemastered.Callouts
             NativeFunction.Natives.SET_PED_INJURED_ON_GROUND_BEHAVIOUR(victim, -1);
             NativeFunction.Natives.IS_PED_INJURED(victim, true);
 
-            victim.Tasks.PlayAnimation(new AnimationDictionary("misschinese2_crystalmaze"), "2int_loop_a_taocheng", -1f, AnimationFlags.Loop);
+            PolicingRedefined.API.PedAPI.IsPedDrunk(suspect);
+            PolicingRedefined.API.PedAPI.SetPedDrunk(suspect, EDrunkLevel.ModeratelyDrunk, true);
 
-            suspect.KeepTasks = true;
-            suspect.Tasks.PlayAnimation(new AnimationDictionary("missarmenian2"), "standing_idle_loop_drunk", -1f, AnimationFlags.Loop);
+            victim.Tasks.PlayAnimation(new AnimationDictionary("misschinese2_crystalmaze"), "2int_loop_a_taocheng", -1f, AnimationFlags.Loop);
 
             suspectBlip = new Blip(suspect);
             suspect.AttachBlip();
@@ -104,9 +104,15 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
             {
-                LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
+                PolicingRedefined.API.BackupDispatchAPI.RequestCode3Backup();
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured", "~b~You~w~: Dispatch, I need an additional unit to my location.");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+            }
+
+            if (Game.IsKeyDown(Settings.CallAmbulanceKey))
+            {
+                PolicingRedefined.API.BackupDispatchAPI.RequestEMSCode3Backup();
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Ambulance_Audio_01");
             }
 
             if (MainPlayer.DistanceTo(suspect) <= 10f)
@@ -123,7 +129,6 @@ namespace JMCalloutsRemastered.Callouts
                        }
                        if(counter == 2)
                        {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("missarmenian2"), "standing_idle_loop_drunk", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: Of.... *hiccups* course, Offiker.");
                        }
                        if(counter == 3)
