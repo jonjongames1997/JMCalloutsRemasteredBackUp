@@ -7,6 +7,8 @@ v5.1.0:
 - Added support for Policing Redefined.
 - Minor Adjustments
 - Bug Fixes
+- Expanded the call for backup, Ambulance, Coroner, and Tow Truck functionality to more callouts.
+- Deprecated Stop The Ped and Ultimate Backup support. Please use Policing Redefined.
 
 [September 2025]
 
