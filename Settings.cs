@@ -128,7 +128,6 @@ namespace JMCalloutsRemastered
             Settings.MaritalDispute = ini.ReadBoolean("Callouts", "MaritalDispute", true);
             Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", true);
             Settings.TrespassingOnCasinoTrack = ini.ReadBoolean("Callouts", "TrespassingOnCasinoTrack", true);
-            Settings.OfficerNotResponding = ini.ReadBoolean("Callouts", "OfficerNotResponding", true);
             Settings.SquattersTrespassingOnAbandonedMotelProperty = ini.ReadBoolean("Callouts", "SquattersTrespassingOnAbandonedMotelProperty", true);
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true);
             Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", true);
@@ -193,7 +192,6 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "MaritalDispute", true);
             ini.Write("Callouts", "SupervisorRequested", true);
             ini.Write("Callouts", "TrespassingOnCasinoTrack", true);
-            ini.Write("Callouts", "OfficerNotResponding", true);
             ini.Write("Callouts", "SquattersTrespassingOnAbandonedMotelProperty", true);
             ini.Write("Settings", "HelpMessages", true);
             ini.Write("Settings", "MissionMessages", true);
@@ -212,6 +210,6 @@ namespace JMCalloutsRemastered
             ini.ReCreate();
         }
 
-        public static readonly string PluginVersion = "5.1.0";
+        public static readonly string PluginVersion = "5.1.1.0";
     }
 }
