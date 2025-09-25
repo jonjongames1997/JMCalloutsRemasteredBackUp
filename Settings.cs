@@ -71,7 +71,7 @@ namespace JMCalloutsRemastered
         internal static string AIOfficerName { get; set; } = "Officer McJackelson";
         internal static string Rank { get; set; } = "Sergeant";
         internal static string OfficerPlayerName { get; set; } = "Officer Noobie";
-        internal static bool ConsoleCommandHelp { get; set; }
+        internal static bool ConsoleCommandHelp { get; set; } 
         internal static bool EnableDebugLogging { get; set; }
         internal static bool BluelineDispatch { get; set; }
 
