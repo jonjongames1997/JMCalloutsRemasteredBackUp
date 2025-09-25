@@ -138,10 +138,37 @@ namespace JMCalloutsRemastered.Callouts
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~b~Dispatch Center~w~", "~b~Dispatch~w~: An ambulance has been called to the scene.");
                 }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                if (MainPlayer.IsDead)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    End();
+                }
+
+                if (Game.IsKeyDown(Settings.EndCall))
+                {
+                    if (Settings.MissionMessages)
+                    {
+                        BigMessageThread bigMessage = new BigMessageThread();
+                        bigMessage.MessageInstance.ShowColoredShard("CALLOUT COMPLETE!", "Return to patrol the skreets!", RAGENativeUI.HudColor.Yellow, RAGENativeUI.HudColor.Black, 5000);
+                        NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
+                    }
+                    else
+                    {
+                        Settings.MissionMessages = false;
+                        return;
+                    }
+
+                    if (Settings.EnableDebugLogging)
+                    {
+                        Game.LogTrivial("[LOG]: JM Callouts Remastered - Officer Involved Shooting has been ended by the player.");
+                        LoggingManager.Log("Officer Involved Shooting has been ended by the player.");
+                    }
+                    else
+                    {
+                       EnableDebugLogging = false;
+                        return;
+                    }
                     End();
                 }
             }
@@ -159,9 +186,18 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Officer Involved Shooting", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            BigMessageThread bigMessage = new BigMessageThread();
+            if (Settings.MissionMessages)
+            {
 
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Neutralized!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                BigMessageThread bigMessage = new BigMessageThread();
+
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Neutralized!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                Settings.MissionMessages = false;
+                return;
+            }
 
             if (Settings.EnableDebugLogging)
             {
@@ -170,6 +206,7 @@ namespace JMCalloutsRemastered.Callouts
             else
             {
                 EnableDebugLogging = false;
+                return;
             }
 
             base.End();
