@@ -1,5 +1,13 @@
 ﻿Changelog:
 
+[September 25, 2025]
+
+- Temporarily removed Blueline Dispatch compatibility for a complete rewrite.
+- Fixed the issue where the log will still spam the "The console commad is diabled. Enable it in the ini".
+- Minor adjustments
+
+NO INI CHANGES.
+
 [September 24, 2025]
 
 - Removed Officer Not Responding callout for a complete rewrite.
