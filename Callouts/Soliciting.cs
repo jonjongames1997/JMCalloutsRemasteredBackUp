@@ -50,7 +50,14 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Soliciting Callout accaepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Soliciting", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
+            else
+            {
+                Settings.ConsoleCommandHelp = false;
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -162,10 +169,15 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                End();
+            }
+
+            if (Game.IsKeyDown(Settings.EndCall))
+            {
                 End();
             }
         }
@@ -178,11 +190,30 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Soliciting", "~b~You~w~: We are ~g~Code 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            BigMessageThread bigMessage = new BigMessageThread();
+            if (Settings.MissionMessages)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Situation dealt with. Return to patrol!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Situation dealt with. Return to patrol!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
-            Game.LogTrivial("JM Callouts Remastered - Soliciting is Code 4!");
+                NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
+            }
+            else
+            {
+                Settings.MissionMessages = false;
+                return;
+            }
+
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered - Soliciting is Code 4!");
+                LoggingManager.Log("JM Callouts Remastered - Soliciting is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+                return;
+            }
         }
 
     }
