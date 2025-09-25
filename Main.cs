@@ -98,7 +98,6 @@ namespace JMCalloutsRemastered
                         else
                         {
                             Settings.EnableDebugLogging = false;
-                            return;
                         }
                         return;
                     }
