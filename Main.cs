@@ -91,7 +91,15 @@ namespace JMCalloutsRemastered
                     else
                     {
                         Settings.ConsoleCommandHelp = false;
-                        LoggingManager.Log("Console command help is disabled. You can enable it in the JMCalloutsRemastered.ini file.");
+                        if (Settings.EnableDebugLogging)
+                        {
+                            LoggingManager.Log("Console command help is disabled. You can enable it in the JMCalloutsRemastered.ini file.");
+                        }
+                        else
+                        {
+                            Settings.EnableDebugLogging = false;
+                            return;
+                        }
                         return;
                     }
 
