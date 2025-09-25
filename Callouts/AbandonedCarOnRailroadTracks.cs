@@ -29,14 +29,7 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of an abandoned vehicle on train tracks.");
-            if (Settings.BluelineDispatch)
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("A_SUSPICIOUS_VEHICLE", spawnpoint);
-            }
-            else
-            {
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCALLOUTS_ABANDONED_VEHICLE_ON_RAILROAD_TRACKS_01", spawnpoint);
-            }
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("A_SUSPICIOUS_VEHICLE", spawnpoint);
             CalloutMessage = "Abandoned Vehicle Reported";
             CalloutPosition = spawnpoint;
 
