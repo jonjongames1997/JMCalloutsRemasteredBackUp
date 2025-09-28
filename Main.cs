@@ -18,9 +18,9 @@ namespace JMCalloutsRemastered
             }
             catch (Exception ex)
             {
-                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check JMCalloutsRemastered.log file for more details.");
                 if(Settings.EnableDebugLogging)
                 {
+                    Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check JMCalloutsRemastered.log file for more details.");
                     Game.DisplayHelp("An error occurred while initializing the plugin. Please check the log file for more details.");
                     LoggingManager.Log("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
                 }
