@@ -179,6 +179,7 @@
     <Compile Include="Callouts\BicycleBlockingRoadway.cs" />
     <Compile Include="Callouts\MaritalDispute.cs" />
     <Compile Include="Callouts\OfficerInvolvedShooting.cs" />
+    <Compile Include="Callouts\PoliceAmbush.cs" />
     <Compile Include="Callouts\PossibleProstitution.cs" />
     <Compile Include="Callouts\SolicitingDelPerro.cs" />
     <Compile Include="Callouts\SquattersTrespassingOnAbandonedMotelProperty.cs" />
