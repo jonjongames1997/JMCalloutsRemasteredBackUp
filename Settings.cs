@@ -2,6 +2,8 @@
 using System.Xml;
 using Rage;
 using Newtonsoft.Json;
+using System.IO;
+using System.Text;
 
 namespace JMCalloutsRemastered
 {
@@ -75,6 +77,21 @@ namespace JMCalloutsRemastered
         internal static bool EnableDebugLogging { get; set; }
         internal static bool BluelineDispatch { get; set; }
         internal static bool PoliceAmbush { get; set; }
+
+        private static readonly string configPath = "plugis\\LSPDFR\\JMCalloutsRemastered\\JMCalloutsRemastered.ini";
+        private static readonly string configVersion = "5.2.2.1";
+
+        public static void EnsureConfigCreated()
+        {
+            if (!File.Exists(configPath))
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine("[General]");
+                sb.AppendLine($"ConfigVersion={configVersion}");
+                // Add other default settings here
+                File.WriteAllText(configPath, sb.ToString());
+            }
+        }
 
         internal static void LoadSettings()
         {
