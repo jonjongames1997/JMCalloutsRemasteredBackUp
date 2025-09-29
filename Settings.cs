@@ -7,61 +7,61 @@ namespace JMCalloutsRemastered
 {
     internal static class Settings
     {
-        internal static bool IllegalCampfireOnPublicBeach { get; set; } = true;
-        internal static bool IllegalProstitution { get; set; } = true;
-        internal static bool IntoxicatedIndividual { get; set; } = true;
-        internal static bool _911HangUp { get; set; } = true;
-        internal static bool PossibleProstitution { get; set; } = true;
-        internal static bool PublicDisturbance { get; set; } = true;
-        internal static bool RefuseToPay { get; set; } = true;
-        internal static bool RefuseToLeave { get; set; } = true;
-        internal static bool Soliciting { get; set; } = true;
-        internal static bool TrespassingOnPrivateProperty { get; set; } = true;
-        internal static bool TrespassingOnRailRoadProperty { get; set; } = true;
-        internal static bool CodeKaren { get; set; } = true;
+        internal static bool IllegalCampfireOnPublicBeach { get; set; }
+        internal static bool IllegalProstitution { get; set; }
+        internal static bool IntoxicatedIndividual { get; set; }
+        internal static bool _911HangUp { get; set; }
+        internal static bool PossibleProstitution { get; set; }
+        internal static bool PublicDisturbance { get; set; }
+        internal static bool RefuseToPay { get; set; }
+        internal static bool RefuseToLeave { get; set; }
+        internal static bool Soliciting { get; set; }
+        internal static bool TrespassingOnPrivateProperty { get; set; }
+        internal static bool TrespassingOnRailRoadProperty { get; set; }
+        internal static bool CodeKaren { get; set; }
         internal static bool TrespassingOnConstructionProperty { get; set; } = false;
-        internal static bool LostIndividual { get; set; } = true;
-        internal static bool UnauthorizedAccessMovieStudio { get; set; } = true;
-        internal static bool DeadBody { get; set; } = true;
+        internal static bool LostIndividual { get; set; }
+        internal static bool UnauthorizedAccessMovieStudio { get; set; }
+        internal static bool DeadBody { get; set; }
         internal static bool SolicitingDelPerro { get; set; } = false;
-        internal static bool StolenEmergencyVehicle { get; set; } = true;
-        internal static bool TrespassingOnSchoolGrounds { get; set; } = true;
-        internal static bool PersonOnTheHighway { get; set; } = true;
-        internal static bool StolenConstructionEquipment { get; set; } = true;
-        internal static bool DomesticDisturbance { get; set; } = true;
-        internal static bool StolenMilitaryEquipment { get; set; } = true;
+        internal static bool StolenEmergencyVehicle { get; set; }
+        internal static bool TrespassingOnSchoolGrounds { get; set; }
+        internal static bool PersonOnTheHighway { get; set; }
+        internal static bool StolenConstructionEquipment { get; set; }
+        internal static bool DomesticDisturbance { get; set; }
+        internal static bool StolenMilitaryEquipment { get; set; }
         internal static bool MovieHopping = false;
-        internal static bool AbandonedVehicleOnRailRoadTracks { get; set; } = true;
-        internal static bool Stalking { get; set; } = false;
-        internal static bool PurpleAlert { get; set; } = true;
-        internal static bool PeepingTom { get; set; } = true;
-        internal static bool TheTacoDispute { get; set; } = true;
+        internal static bool AbandonedVehicleOnRailRoadTracks { get; set; }
+        internal static bool Stalking { get; set; }
+        internal static bool PurpleAlert { get; set; }
+        internal static bool PeepingTom { get; set; }
+        internal static bool TheTacoDispute { get; set; }
         internal static bool SuspiciousPerson { get; set; } = false;
-        internal static bool FirstAmendmentAuditors { get; set; } = true;
-        internal static bool Rocketman { get; set; } = true;
-        internal static bool PrankCall { get; set; } = true;
-        internal static bool InjuredPerson { get; set; } = true;
-        internal static bool PersonCarryingAnExplosiveWeapon { get; set; } = true;
+        internal static bool FirstAmendmentAuditors { get; set; } 
+        internal static bool Rocketman { get; set; }
+        internal static bool PrankCall { get; set; }
+        internal static bool InjuredPerson { get; set; }
+        internal static bool PersonCarryingAnExplosiveWeapon { get; set; }
         internal static bool BountyHunterRequiringAssistance { get; set; } = false;
-        internal static bool HomelessPerson { get; set; } = true;
-        internal static bool DomesticDisturbanceGrapeseed { get; set; } = true;
-        internal static bool DomesticDistrubancePaletoBay { get; set; } = true;
-        internal static bool DomesticDisturbanceHarmony { get; set; } = true;
-        internal static bool DomesticDisturbanceSandyShores { get; set; } = true;
-        internal static bool PublicOrdinanceEasterEgg1 { get; set; } = true;
-        internal static bool PublicOrdinanceEasterEgg2 { get; set; } = true;
-        internal static bool AbandonedCarOnRailroadTracks { get; set; } = true;
-        internal static bool BicycleBlockingRoadway { get; set; } = true;
-        internal static bool StolenMoneyTruck { get; set; } = true;
-        internal static bool PersonWithAKnife { get; set; } = true;
-        internal static bool MaritalDispute { get; set; } = true;
-        internal static bool SupervisorRequested { get; set; } = true;
-        internal static bool OfficerInvolvedShooting { get; set; } = true;
-        internal static bool TrespassingOnCasinoTrack { get; set; } = true;
-        internal static bool OfficerNotResponding { get; set; } = true;
-        internal static bool SquattersTrespassingOnAbandonedMotelProperty { get; set; } = true;
-        internal static bool HelpMessages { get; set; } = true;
-        internal static bool MissionMessages { get; set; } = true;
+        internal static bool HomelessPerson { get; set; }
+        internal static bool DomesticDisturbanceGrapeseed { get; set; }
+        internal static bool DomesticDistrubancePaletoBay { get; set; }
+        internal static bool DomesticDisturbanceHarmony { get; set; }
+        internal static bool DomesticDisturbanceSandyShores { get; set; }
+        internal static bool PublicOrdinanceEasterEgg1 { get; set; }
+        internal static bool PublicOrdinanceEasterEgg2 { get; set; }
+        internal static bool AbandonedCarOnRailroadTracks { get; set; }
+        internal static bool BicycleBlockingRoadway { get; set; }
+        internal static bool StolenMoneyTruck { get; set; }
+        internal static bool PersonWithAKnife { get; set; }
+        internal static bool MaritalDispute { get; set; }
+        internal static bool SupervisorRequested { get; set; }
+        internal static bool OfficerInvolvedShooting { get; set; }
+        internal static bool TrespassingOnCasinoTrack { get; set; }
+        internal static bool OfficerNotResponding { get; set; }
+        internal static bool SquattersTrespassingOnAbandonedMotelProperty { get; set; }
+        internal static bool HelpMessages { get; set; }
+        internal static bool MissionMessages { get; set; }
         internal static Keys EndCall { get; set; } = Keys.End;
         internal static Keys Dialog { get; set; } = Keys.Y; 
         internal static Keys CallCoronerKey { get; set; } = Keys.Multiply;
@@ -74,6 +74,7 @@ namespace JMCalloutsRemastered
         internal static bool ConsoleCommandHelp { get; set; } 
         internal static bool EnableDebugLogging { get; set; }
         internal static bool BluelineDispatch { get; set; }
+        internal static bool PoliceAmbush { get; set; }
 
         internal static void LoadSettings()
         {
@@ -141,6 +142,7 @@ namespace JMCalloutsRemastered
             Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", true);
             Settings.EnableDebugLogging = ini.ReadBoolean("Settings", "EnableDebugLogging", false);
             Settings.BluelineDispatch = ini.ReadBoolean("Settings", "BluelineDispatch", false);
+            Settings.PoliceAmbush = ini.ReadBoolean("Settings", "PoliceAmbush", true);
         }
 
         internal static void WriteConfig()
@@ -205,11 +207,20 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "ConsoleCommandHelp", false);
             ini.Write("Settings", "EnableDebugLogging", false);
             ini.Write("Settings", "BluelineDispatch", false);
-            Game.Console.Print("[LOG]: Config file written successfully.");
-            Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
+            ini.Write("Settings", "PoliceAmbush", true);
+            if (Settings.EnableDebugLogging)
+            {
+                Game.Console.Print("[LOG]: Config file written successfully.");
+                Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
+
             ini.ReCreate();
         }
 
-        public static readonly string PluginVersion = "5.1.1.0";
+        public static readonly string PluginVersion = "5.2.2.1";
     }
 }
