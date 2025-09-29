@@ -247,7 +247,11 @@ namespace JMCalloutsRemastered
         {
             // Load the configuration file
             Settings.LoadSettings();
-            LoggingManager.Log("JM Callouts Remastered configuration file loaded successfully.");
+            if(Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: JM Callouts Remastered configuration file loaded successfully.");
+                LoggingManager.Log("JM Callouts Remastered configuration file loaded successfully.");
+            }
         }
     }
 }
