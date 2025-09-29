@@ -14,6 +14,7 @@ namespace JMCalloutsRemastered
             {
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Game.AddConsoleCommands();
+                Settings.EnsureConfigCreated();
                 Settings.LoadSettings();
             }
             catch (Exception ex)
@@ -210,6 +211,7 @@ namespace JMCalloutsRemastered
                 if (Settings.TrespassingOnCasinoTrack) { Functions.RegisterCallout(typeof(TrespassingOnCasinoTrack)); }
                 if (Settings.IllegalProstitution) { Functions.RegisterCallout(typeof(IllegalProstitution)); }
                 if (Settings.SquattersTrespassingOnAbandonedMotelProperty) { Functions.RegisterCallout(typeof(SquattersTrespassingOnAbandonedMotelProperty)); }
+                if (Settings.PoliceAmbush) { Functions.RegisterCallout(typeof(PoliceAmbush)); }
             }
             catch (Exception ex)
             {
