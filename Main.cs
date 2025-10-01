@@ -14,7 +14,6 @@ namespace JMCalloutsRemastered
             {
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Game.AddConsoleCommands();
-                Settings.EnsureConfigCreated();
                 Settings.LoadSettings();
             }
             catch (Exception ex)
@@ -60,14 +59,20 @@ namespace JMCalloutsRemastered
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~g~v" + Assembly.GetExecutingAssembly().GetName().Version.ToString() + " ~r~by ~o~JM Modifications", "~b~successfully loaded!");
 
 
-                    bool helpMessages = Settings.HelpMessages;
-                    if (helpMessages == true)
+                    if (Settings.HelpMessages)
                     {
                         Game.DisplayHelp("You can change the settings in the JMCalloutsRemastered.ini at anytime", 5000);
                     }
                     else
                     {
-                        LoggingManager.Log("Help messages are disabled. You can enable them in the JMCalloutsRemastered.ini file.");
+                        if (Settings.EnableDebugLogging)
+                        {
+                            LoggingManager.Log("Help messages are disabled. You can enable them in the JMCalloutsRemastered.ini file.");
+                        }
+                        else
+                        {
+                            Settings.EnableDebugLogging = false;
+                        }
                         return;
                     }
 
@@ -148,15 +153,6 @@ namespace JMCalloutsRemastered
                     LoggingManager.Log("User does NOT have CalloutInterface installed. Stopping integration....");
                 }
                 PolicingRedefined = false;
-            }
-
-            if (Settings.BluelineDispatch == true)
-            {
-                Game.DisplayNotification("3dtextures", "mpgroundlogo_cops", "Blueline Dispatch", "~g~ENABLED", "Starting blueline dispatch integration");
-            }
-            else
-            {
-                Game.DisplayNotification("3dtextures", "mpgroundlogo_cops", "Blueline Dispatch", "~r~DISABLED", "Blueline dispatch integration is disabled");
             }
 
             Game.Console.Print();
