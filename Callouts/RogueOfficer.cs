@@ -42,10 +42,11 @@ namespace OfficerGoneRogueSWAT
         public override bool OnBeforeCalloutDisplayed()
         {
             // Choose spawn point ~400 units from player on street
-            spawnPoint = World.GetNextPositionOnStreet(Game.LocalPlayer.Character.Position.Around(400f));
-
+            spawnPoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(500f));
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 75f);
-            CalloutMessage = "Officer requesting backup at a traffic stop.";
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("OFFICER_NEEDS_ASSISTANCE IN_OR_ON_POSITION", spawnPoint);
+            CalloutInterfaceAPI.Functions.SendMessage(this, "Officer requesting backup at a traffic stop.");
+            CalloutMessage = "Traffic Stop Backup By Officer";
             CalloutPosition = spawnPoint;
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("ATTENTION_ALL_UNITS OFFICER_REQUIRES_ASSISTANCE IN_OR_ON_POSITION", spawnPoint);
@@ -358,7 +359,9 @@ namespace OfficerGoneRogueSWAT
 
             // Civilian reacts
             civilian.BlockPermanentEvents = true;
-            civilian.Tasks.ReactAndFlee(MainPlayer);
+            civilian.Tasks.TakeCoverAt(civilian.Position.Around(5f), spawnPoint, 5000, rogueOfficer);
+            GameFiber.Yield();
+            civilian.Tasks.Cower(-1);
             civilian.IsPersistent = true;
 
             // If SWAT is called, they will engage as well (spawn earlier)
@@ -461,11 +464,11 @@ namespace OfficerGoneRogueSWAT
             }
             catch (Exception ex)
             {
-                Game.LogTrivial("[OGR-SWAT] Error cleaning up: " + ex.Message);
+                Game.LogTrivial("[JM Callouts] Error cleaning up: " + ex.Message);
             }
 
             Game.DisplayNotification("~g~Callout Complete:~s~ Situation resolved.");
-            Game.LogTrivial("[OGR-SWAT] Callout ended.");
+            Game.LogTrivial("[JM Callouts] Callout ended.");
             base.End();
         }
 
