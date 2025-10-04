@@ -1,0 +1,90 @@
+﻿using CalloutInterfaceAPI;
+
+namespace JMCalloutsRemastered.Callouts
+{
+
+    [CalloutInterface("[JM Callouts] Prison Riot", CalloutProbability.Medium, "A riot has broken out in the prison", "Code 3", "BCSO")]
+
+    public class PrisonRiot : Callout
+    {
+        // General Variables
+        private static Ped suspect1;
+        private static Ped suspect2;
+        private static Ped suspect3;
+        private static Ped suspect4;
+        private static Ped suspect5;
+        private static Ped suspect6;
+        private static Vector3 spawnpoint;
+        private static Blip suspect1Blip;
+        private static Blip suspect2Blip;
+        private static Blip suspect3Blip;
+        private static Blip suspect4Blip;
+        private static Blip suspect5Blip;
+        private static Blip suspect6Blip;
+        private static int suspectArmour = 2500; // Armour value for the suspects
+        private static int playerArmour = 2500; // Armour value for the player
+        private static float suspect1Heading; // Heading for the suspect
+        private static float suspect2Heading; // Heading for the suspect
+        private static float suspect3Heading; // Heading for the suspect
+        private static float suspect4Heading; // Heading for the suspect
+        private static float suspect5Heading; // Heading for the suspect
+        private static float suspect6Heading; // Heading for the suspect
+        private static Vector3 suspect1Spawn;
+        private static Vector3 suspect2Spawn;
+        private static Vector3 suspect3Spawn;
+        private static Vector3 suspect4Spawn;
+        private static Vector3 suspect5Spawn;
+        private static Vector3 suspect6Spawn;
+        private static Ped prisonCop1;
+        private static Ped prisonCop2;
+        private static Blip prisonCop1Blip;
+        private static Blip prisonCop2Blip;
+        private static Vector3 prisonCop1Spawn;
+        private static Vector3 prisonCop2Spawn;
+        private static float prisonCop1Heading;
+        private static float prisonCop2Heading;
+        private static int prisonCopArmour = 2500; // Armour value for the prison cops
+        private static readonly string[] CopCar = new string[] {"sheriff", "sheriff2" }; // List of possible cop car models 
+        private static Vehicle emergencyVehicle;
+        private static Vehicle emergencyVehicle2;
+        private static Vector3 copCarSpawn;
+        private static Vector3 copCar2Spawn;
+
+        public override bool OnBeforeCalloutDisplayed()
+        {
+            spawnpoint = new(); // Location where the callout spawns
+            copCarSpawn = new(); // Location where the first cop car spawns
+            copCar2Spawn = new(); // Location where the second cop car spawns
+            suspect1Spawn = new(); // The first suspect Ped spawn
+            suspect2Spawn = new(); // The second suspect Ped spawn
+            suspect3Spawn = new(); // The third suspect Ped spawn
+            suspect4Spawn = new(); // The fourth suspect Ped spawn
+            suspect5Spawn = new(); // The fifth suspect Ped spawn
+            suspect6Spawn = new(); // The sixth suspect Ped spawn
+            suspect1Heading = 0f; // Heading for the first suspect
+            suspect2Heading = 0f; // Heading for the second suspect
+            suspect3Heading = 0f; // Heading for the third suspect
+            suspect4Heading = 0f; // Heading for the fourth suspect
+            suspect5Heading = 0f; // Heading for the fifth suspect
+            suspect6Heading = 0f; // Heading for the sixth suspect
+            prisonCop1Spawn = new(); // The first prison cop Ped spawn
+            prisonCop2Spawn = new(); // The second prison cop Ped spawn
+            prisonCop1Heading = 0f; // Heading for the first prison cop
+            prisonCop2Heading = 0f; // Heading for the second prison cop
+            ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f); // Show the callout area blip
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("PRISON_RIOT_01", spawnpoint); // Play scanner audio
+            CalloutInterfaceAPI.Functions.SendMessage(this, "A riot has broken out in the prison"); // Send message to the player
+            CalloutMessage = "Prison Riot Reported"; // Set the callout message
+            CalloutPosition = spawnpoint; // Set the callout position
+
+            return base.OnBeforeCalloutDisplayed();
+        }
+
+        public override bool OnCalloutAccepted()
+        {
+
+
+            return base.OnCalloutAccepted();
+        }
+    }
+}
