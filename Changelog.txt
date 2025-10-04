@@ -1,5 +1,9 @@
 ﻿Changelog:
 
+[October 2025]
+
+- 
+
 [September 25, 2025]
 
 - Temporarily removed Blueline Dispatch compatibility for a complete rewrite.
