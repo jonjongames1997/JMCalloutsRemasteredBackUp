@@ -98,6 +98,24 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~b~JM Callouts Remastered", "~y~Prison Riot", "A riot has broken out in the prison, respond Code 3."); // Display notification to the player
 
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Prison_Riot_Response", spawnpoint);
+
+            // Set up the peds for the callout
+            suspect1 = new Ped("g_m_y_ballaorig_01", suspect1Spawn, suspect1Heading);
+            suspect1.BlockPermanentEvents = true;
+            suspect1.IsPersistent = true;
+            suspect1.IsValid();
+
+            suspect2 = new Ped("g_m_y_ballaeast_01", suspect2Spawn, suspect2Heading);
+            suspect2.BlockPermanentEvents = true;
+            suspect2.IsPersistent = true;
+            suspect2.IsValid();
+
+            suspect3 = new Ped("g_f_y_ballas_01", suspect3Spawn, suspect3Heading);
+            suspect3.BlockPermanentEvents = true;
+            suspect3.IsPersistent = true;
+            suspect3.IsValid();
+
 
 
             return base.OnCalloutAccepted();
