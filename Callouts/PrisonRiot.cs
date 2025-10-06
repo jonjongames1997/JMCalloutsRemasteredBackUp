@@ -44,17 +44,19 @@ namespace JMCalloutsRemastered.Callouts
         private static float prisonCop1Heading;
         private static float prisonCop2Heading;
         private static int prisonCopArmour = 2500; // Armour value for the prison cops
-        private static readonly string[] CopCar = new string[] {"sheriff", "sheriff2" }; // List of possible cop car models 
+        private static readonly string[] CopCar = new string[] { "sheriff", "sheriff2" }; // List of possible cop car models 
         private static Vehicle emergencyVehicle;
         private static Vehicle emergencyVehicle2;
         private static Vector3 copCarSpawn;
         private static Vector3 copCar2Spawn;
+        private static float copCarHeading;
+        private static float copCar2Heading;
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            spawnpoint = new(); // Location where the callout spawns
-            copCarSpawn = new(); // Location where the first cop car spawns
-            copCar2Spawn = new(); // Location where the second cop car spawns
+            spawnpoint = new(1890.10413f, 2609.95117f, 45.7150154f); // Location where the callout spawns
+            copCarSpawn = new(1864.49561f, 2608.32056f, 45.67202f); // Location where the first cop car spawns
+            copCar2Spawn = new(1861.4021f, 2590.415f, 45.1712952f); // Location where the second cop car spawns
             suspect1Spawn = new(); // The first suspect Ped spawn
             suspect2Spawn = new(); // The second suspect Ped spawn
             suspect3Spawn = new(); // The third suspect Ped spawn
@@ -71,6 +73,8 @@ namespace JMCalloutsRemastered.Callouts
             prisonCop2Spawn = new(); // The second prison cop Ped spawn
             prisonCop1Heading = 0f; // Heading for the first prison cop
             prisonCop2Heading = 0f; // Heading for the second prison cop
+            copCarHeading = 92.818f; // Heading for the first cop car
+            copCar2Heading = 2.113f; // Heading for the second cop car
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f); // Show the callout area blip
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("PRISON_RIOT_01", spawnpoint); // Play scanner audio
             CalloutInterfaceAPI.Functions.SendMessage(this, "A riot has broken out in the prison"); // Send message to the player
@@ -82,6 +86,18 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered: Prison Riot callout accepted");
+                LoggingManager.Log("JM Callouts Remastered: Prison Riot callout accepted");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
+
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~b~JM Callouts Remastered", "~y~Prison Riot", "A riot has broken out in the prison, respond Code 3."); // Display notification to the player
+
 
 
             return base.OnCalloutAccepted();
