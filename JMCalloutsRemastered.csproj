@@ -252,6 +252,7 @@
     <None Include="SupportedLSPDFRVersions.md" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="AddonCars.txt" />
     <Content Include="Changelog.txt" />
     <Content Include="ReadMe.txt" />
   </ItemGroup>
