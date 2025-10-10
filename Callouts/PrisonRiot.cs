@@ -1,4 +1,7 @@
 ﻿using CalloutInterfaceAPI;
+using System.IO;
+using System.Linq;
+using Rage;
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -116,7 +119,12 @@ namespace JMCalloutsRemastered.Callouts
             suspect3.IsPersistent = true;
             suspect3.IsValid();
 
+            suspect4 = new Ped("g_m_m_armgoon_01", suspect4Spawn, suspect4Heading);
+            suspect4.BlockPermanentEvents = true;
+            suspect4.IsPersistent = true;
+            suspect4.IsValid();
 
+            suspect5 = new Ped("")
 
             return base.OnCalloutAccepted();
         }
