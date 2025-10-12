@@ -124,9 +124,60 @@ namespace JMCalloutsRemastered.Callouts
             suspect4.IsPersistent = true;
             suspect4.IsValid();
 
-            suspect5 = new Ped("")
+            suspect5 = new Ped("ig_claypain", suspect5Spawn, suspect5Heading);
+            suspect5.BlockPermanentEvents = true;
+            suspect5.IsPersistent = true;
+            suspect5.IsValid();
+
+            suspect6 = new Ped("g_f_y_families_01", suspect6Spawn, suspect6Heading);
+            suspect6.BlockPermanentEvents = true;
+            suspect6.IsPersistent = true;
+            suspect6.IsValid();
+
+            // Give the suspects weapons
+            suspect1.Inventory.GiveNewWeapon("WEAPON_PUMPSHOTGUN", 9999, true);
+            suspect2.Inventory.GiveNewWeapon("WEAPON_SAWNOFFSHOTGUN", 9999, true);
+            suspect3.Inventory.GiveNewWeapon("WEAPON_MICROSMG", 9999, true);
+            suspect4.Inventory.GiveNewWeapon("WEAPON_ASSAULTRIFLE", 9999, true);
+            suspect5.Inventory.GiveNewWeapon("WEAPON_PISTOL", 9999, true);
+            suspect6.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
+
+            suspect1.Armor = suspectArmour;
+            suspect2.Armor = suspectArmour;
+            suspect3.Armor = suspectArmour;
+            suspect4.Armor = suspectArmour;
+            suspect5.Armor = suspectArmour;
+            suspect6.Armor = suspectArmour;
+            MainPlayer.Armor = playerArmour;
+            prisonCop1.Armor = prisonCopArmour;
+            prisonCop2.Armor = prisonCopArmour;
 
             return base.OnCalloutAccepted();
+        }
+
+        public override void OnCalloutNotAccepted()
+        {
+            if (suspect1) suspect1.Delete();
+            if (suspect2) suspect2.Delete();
+            if (suspect3) suspect3.Delete();
+            if (suspect4) suspect4.Delete();
+            if (suspect5) suspect5.Delete();
+            if (suspect6) suspect6.Delete();
+            if (prisonCop1) prisonCop1.Delete();
+            if (prisonCop2) prisonCop2.Delete();
+            if (emergencyVehicle) emergencyVehicle.Delete();
+            if (emergencyVehicle2) emergencyVehicle2.Delete();
+
+            base.OnCalloutNotAccepted();
+        }
+
+        public override void Process()
+        {
+
+
+
+
+            base.Process();
         }
     }
 }
