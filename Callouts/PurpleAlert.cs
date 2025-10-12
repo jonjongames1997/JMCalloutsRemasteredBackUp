@@ -134,21 +134,34 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
-                bool helpMessages = Settings.HelpMessages;
-                if (helpMessages == true)
+                if (Settings.HelpMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
-                    helpMessages = false;
+                    Settings.HelpMessages = false;
                     return;
                 }
 
                 End();
+            }
+
+            if (Game.IsKeyDown(Settings.EndCall))
+            {
+                if (Settings.HelpMessages)
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                }
+                else
+                {
+                    Settings.HelpMessages = false;
+                    return;
+                }
             }
         }
 
@@ -160,8 +173,7 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
 
-            bool helpMessages = Settings.HelpMessages;
-            if (helpMessages == true)
+            if (Settings.HelpMessages)
             {
 
                 BigMessageThread bigMessage = new BigMessageThread();
@@ -170,7 +182,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                helpMessages = false;
+                Settings.HelpMessages = false;
                 return;
             }
 
