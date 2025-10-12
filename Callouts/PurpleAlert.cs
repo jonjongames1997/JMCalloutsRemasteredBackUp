@@ -2,19 +2,15 @@
 
 namespace JMCalloutsRemastered.Callouts
 {
-
-
     [CalloutInterface("[JM Callouts] Purple Alert", CalloutProbability.Medium, "Reports of a missing person with disability", "Code 2", "LSPD")]
-
-
     public class PurpleAlert : Callout
     {
-
         private static Ped suspect;
         private static Blip blip;
         private static Vector3 spawnpoint;
         private static int counter;
         private static string malefemale;
+        private static readonly Random random = new Random();
 
         private enum PurpleAlertScenario
         {
@@ -34,18 +30,17 @@ namespace JMCalloutsRemastered.Callouts
             CalloutPosition = spawnpoint;
 
             var values = Enum.GetValues(typeof(PurpleAlertScenario));
-            scenario = (PurpleAlertScenario)values.GetValue(new Random().Next(values.Length));
+            scenario = (PurpleAlertScenario)values.GetValue(random.Next(values.Length));
 
             return base.OnBeforeCalloutDisplayed();
         }
 
         public override bool OnCalloutAccepted()
         {
-
             Game.LogTrivial("JM Callouts Remastered Log: Purple Alert callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Purple Alert", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            Game.DisplayHelp($"If you are having issues with using the ~y~{Settings.EndCall}~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -62,10 +57,7 @@ namespace JMCalloutsRemastered.Callouts
             blip.Color = System.Drawing.Color.DarkTurquoise;
             blip.IsRouteEnabled = true;
 
-            if (suspect.IsMale)
-                malefemale = "sir";
-            else
-                malefemale = "ma'am";
+            malefemale = suspect.IsMale ? "sir" : "ma'am";
 
             counter = 0;
 
@@ -74,9 +66,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (blip) blip.Delete();
-
+            if (suspect != null) suspect.Delete();
+            if (blip != null) blip.Delete();
             base.OnCalloutNotAccepted();
         }
 
@@ -89,57 +80,16 @@ namespace JMCalloutsRemastered.Callouts
                 if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
                     counter++;
-
                     try
                     {
-                        switch (scenario)
-                        {
-                            case PurpleAlertScenario.Cooperative:
-                                if (counter == 1)
-                                    Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". What's going on? Are you okay?");
-                                if (counter == 2)
-                                    Game.DisplaySubtitle("~o~Suspect~w~: Yes, I'm fine. My phone died and I couldn't call anyone.");
-                                if (counter == 3)
-                                    Game.DisplaySubtitle("~b~Player~w~: Your family was worried. Let's get you home.");
-                                if (counter == 4)
-                                    Game.DisplaySubtitle("~o~Suspect~w~: Thank you, Officer.");
-                                if (counter == 5)
-                                    Game.DisplaySubtitle("Conversation Ended. Call a Taxi or Uber");
-                                break;
-
-                            case PurpleAlertScenario.Confused:
-                                if (counter == 1)
-                                    Game.DisplaySubtitle("~b~Player~w~: Hello, " + malefemale + ". Are you lost?");
-                                if (counter == 2)
-                                    Game.DisplaySubtitle("~o~Suspect~w~: I... I'm not sure where I am. I was trying to get home.");
-                                if (counter == 3)
-                                    Game.DisplaySubtitle("~b~Player~w~: Your family reported you missing. Let's get you some help.");
-                                if (counter == 4)
-                                    Game.DisplaySubtitle("~o~Suspect~w~: Thank you. I got confused and couldn't find my way.");
-                                if (counter == 5)
-                                    Game.DisplaySubtitle("Conversation Ended. Assist the suspect.");
-                                break;
-
-                            case PurpleAlertScenario.Hostile:
-                                if (counter == 1)
-                                    Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can I talk to you?");
-                                if (counter == 2)
-                                    Game.DisplaySubtitle("~o~Suspect~w~: Leave me alone! I don't need help.");
-                                if (counter == 3)
-                                    Game.DisplaySubtitle("~b~Player~w~: Your family is worried. Please let me help.");
-                                if (counter == 4)
-                                    Game.DisplaySubtitle("~o~Suspect~w~: I said I'm fine! Go away!");
-                                if (counter == 5)
-                                    Game.DisplaySubtitle("Conversation Ended. Consider calling for backup.");
-                                break;
-                        }
+                        ShowScenarioDialog();
                     }
                     catch(Exception error)
                     {
-                        Game.LogTrivial("JM Callouts Remastered Error: " + error.StackTrace);
-                        Game.LogTrivial("JM Callouts Remastered Error: " + error.Message);
-                        LoggingManager.Log("JM Callouts Remastered Error: " + error.StackTrace);
-                        LoggingManager.Log("JM Callouts Remastered Error: " + error.Message);
+                        Game.LogTrivial($"JM Callouts Remastered Error: {error.StackTrace}");
+                        Game.LogTrivial($"JM Callouts Remastered Error: {error.Message}");
+                        LoggingManager.Log($"JM Callouts Remastered Error: {error.StackTrace}");
+                        LoggingManager.Log($"JM Callouts Remastered Error: {error.Message}");
                     }
                 }
             }
@@ -156,7 +106,6 @@ namespace JMCalloutsRemastered.Callouts
                     Settings.HelpMessages = false;
                     return;
                 }
-
                 End();
             }
 
@@ -175,19 +124,60 @@ namespace JMCalloutsRemastered.Callouts
             }
         }
 
+        private void ShowScenarioDialog()
+        {
+            switch (scenario)
+            {
+                case PurpleAlertScenario.Cooperative:
+                    if (counter == 1)
+                        Game.DisplaySubtitle($"~b~Player~w~: Excuse me, {malefemale}. What's going on? Are you okay?");
+                    if (counter == 2)
+                        Game.DisplaySubtitle("~o~Suspect~w~: Yes, I'm fine. My phone died and I couldn't call anyone.");
+                    if (counter == 3)
+                        Game.DisplaySubtitle("~b~Player~w~: Your family was worried. Let's get you home.");
+                    if (counter == 4)
+                        Game.DisplaySubtitle("~o~Suspect~w~: Thank you, Officer.");
+                    if (counter == 5)
+                        Game.DisplaySubtitle("Conversation Ended. Call a Taxi or Uber");
+                    break;
+                case PurpleAlertScenario.Confused:
+                    if (counter == 1)
+                        Game.DisplaySubtitle($"~b~Player~w~: Hello, {malefemale}. Are you lost?");
+                    if (counter == 2)
+                        Game.DisplaySubtitle("~o~Suspect~w~: I... I'm not sure where I am. I was trying to get home.");
+                    if (counter == 3)
+                        Game.DisplaySubtitle("~b~Player~w~: Your family reported you missing. Let's get you some help.");
+                    if (counter == 4)
+                        Game.DisplaySubtitle("~o~Suspect~w~: Thank you. I got confused and couldn't find my way.");
+                    if (counter == 5)
+                        Game.DisplaySubtitle("Conversation Ended. Assist the suspect.");
+                    break;
+                case PurpleAlertScenario.Hostile:
+                    if (counter == 1)
+                        Game.DisplaySubtitle($"~b~Player~w~: Excuse me, {malefemale}. Can I talk to you?");
+                    if (counter == 2)
+                        Game.DisplaySubtitle("~o~Suspect~w~: Leave me alone! I don't need help.");
+                    if (counter == 3)
+                        Game.DisplaySubtitle("~b~Player~w~: Your family is worried. Please let me help.");
+                    if (counter == 4)
+                        Game.DisplaySubtitle("~o~Suspect~w~: I said I'm fine! Go away!");
+                    if (counter == 5)
+                        Game.DisplaySubtitle("Conversation Ended. Consider calling for backup.");
+                    break;
+            }
+        }
+
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (blip) blip.Delete();
+            if (suspect != null) suspect.Dismiss();
+            if (blip != null) blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Purple Alert", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
 
             if (Settings.HelpMessages)
             {
-
                 BigMessageThread bigMessage = new BigMessageThread();
-
                 bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "Purple Alert is Code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
             }
             else
