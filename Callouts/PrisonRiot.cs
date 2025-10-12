@@ -152,6 +152,32 @@ namespace JMCalloutsRemastered.Callouts
             prisonCop1.Armor = prisonCopArmour;
             prisonCop2.Armor = prisonCopArmour;
 
+            emergencyVehicle = new Vehicle(CopCar.PickRandom(), copCarSpawn, copCarHeading);
+            emergencyVehicle.IsPersistent = true;
+            emergencyVehicle.IsValid();
+
+            if(emergencyVehicle != null && emergencyVehicle.IsValid())
+            {
+                emergencyVehicle.IsSirenOn = true;
+                emergencyVehicle.IsSirenSilent = true;
+            }
+            else
+            {
+                Game.LogTrivial("emergencyVehicle is null or invalid. Cannot enable emergency lights.");
+                LoggingManager.Log("emergencyVehicle is null or invalid. Cannot enable emergency lights.");
+            }
+
+            if (emergencyVehicle2 != null && emergencyVehicle2.IsValid())
+            {
+                emergencyVehicle2.IsSirenOn = true;
+                emergencyVehicle2.IsSirenSilent = true;
+            }
+            else
+            {
+                Game.LogTrivial("emergencyVehicle is null or invalid. Cannot enable emergency lights.");
+                LoggingManager.Log("emergencyVehicle is null or invalid. Cannot enable emergency lights.");
+            }
+
             return base.OnCalloutAccepted();
         }
 
@@ -174,7 +200,25 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
 
+            if(MainPlayer.DistanceTo(prisonCop1) < 100f)
+            {
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                {
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Prison_Riot_On_Scene", spawnpoint);
+                    Game.DisplaySubtitle("~b~You~w~: Dispatch, I'm on scene. Send me more units. Shots fired!");
+                }
 
+                suspect1.Tasks.FightAgainst(prisonCop1);
+                suspect2.Tasks.FightAgainst(prisonCop2);
+                suspect3.Tasks.FightAgainst(MainPlayer);
+                suspect4.Tasks.FightAgainst(MainPlayer);
+                suspect5.Tasks.FightAgainst(MainPlayer);
+                suspect6.Tasks.FightAgainst(MainPlayer);
+                prisonCop1.Tasks.FightAgainst(suspect1);
+                prisonCop2.Tasks.FightAgainst(suspect2);
+
+
+            }
 
 
             base.Process();
