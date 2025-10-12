@@ -196,7 +196,14 @@ namespace JMCalloutsRemastered.Callouts
                 return;
             }
 
-            Game.LogTrivial("[LOG]: JM Callouts Remastered - Purple Alert is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[LOG]: JM Callouts Remastered - Purple Alert is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
         }
     }
 }
