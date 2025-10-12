@@ -217,11 +217,54 @@ namespace JMCalloutsRemastered.Callouts
                 prisonCop1.Tasks.FightAgainst(suspect1);
                 prisonCop2.Tasks.FightAgainst(suspect2);
 
+                PolicingRedefined.API.BackupAPI.RequestPanicBackup(true, true);
 
+
+                if (MainPlayer.IsDead)
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("Mission Failed!", "You'll get em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    End();
+                }
+
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                    End();
+                }
             }
 
 
             base.Process();
+        }
+
+        public override void End()
+        {
+            if (suspect1) suspect1.Dismiss();
+            if (suspect2) suspect2.Dismiss();
+            if (suspect3) suspect3.Dismiss();
+            if (suspect4) suspect4.Dismiss();
+            if (suspect5) suspect5.Dismiss();
+            if (suspect6) suspect6.Dismiss();
+            if (prisonCop1) prisonCop1.Dismiss();
+            if (prisonCop2) prisonCop2.Dismiss();
+            if (emergencyVehicle) emergencyVehicle.Delete();
+            if (emergencyVehicle2) emergencyVehicle2.Delete();
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~b~JM Callouts Remastered", "~y~Prison Riot", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered: Prison Riot callout ended");
+                LoggingManager.Log("JM Callouts Remastered: Prison Riot callout ended");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
+
+            base.End();
         }
     }
 }
