@@ -140,8 +140,8 @@ namespace JMCalloutsRemastered
             {
                 if (Settings.EnableDebugLogging)
                 {
-                    Game.LogTrivial("User has Policing Redefined 1.0.0 by MarcelWRLD INSTALLED. starting integration.......");
-                    LoggingManager.Log("User has Policing Redefined 1.0.0 by MarcelWRLD INSTALLED. starting integration.......");
+                    Game.LogTrivial("User has Policing Redefined 1.0.0.2 by MarcelWRLD INSTALLED. starting integration.......");
+                    LoggingManager.Log("User has Policing Redefined 1.0.0.2 by MarcelWRLD INSTALLED. starting integration.......");
                 }
                 PolicingRedefined = true;
             }
@@ -149,8 +149,8 @@ namespace JMCalloutsRemastered
             {
                 if (Settings.EnableDebugLogging)
                 {
-                    Game.LogTrivial("User does NOT have CalloutInterface installed. Stopping integration....");
-                    LoggingManager.Log("User does NOT have CalloutInterface installed. Stopping integration....");
+                    Game.LogTrivial("User does NOT have Policing Redefined installed. Stopping integration....");
+                    LoggingManager.Log("User does NOT have Policing Redefined installed. Stopping integration....");
                 }
                 PolicingRedefined = false;
             }
@@ -212,7 +212,7 @@ namespace JMCalloutsRemastered
             catch (Exception ex)
             {
                 Game.Console.Print("[ERROR]: An error occurred while loading the callouts. Please check the log file for more details.");
-                if (Settings.EnableDebugLogging == true)
+                if (Settings.EnableDebugLogging)
                 {
                     Game.LogTrivial("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
                     LoggingManager.Log("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
