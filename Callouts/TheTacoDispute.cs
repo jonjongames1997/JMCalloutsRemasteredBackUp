@@ -168,7 +168,7 @@ namespace JMCalloutsRemastered.Callouts
                     Game.LogTrivial("[JM Callouts Remastered Log]: Exception in The Taco Dispute callout: " + ex.Message);
                 }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(System.Windows.Forms.Keys.End))
+                if (MainPlayer.IsDead)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
