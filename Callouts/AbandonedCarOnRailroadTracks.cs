@@ -29,7 +29,7 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of an abandoned vehicle on train tracks.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("A_SUSPICIOUS_VEHICLE", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Abandoned_Vehicle_On_Railroad_Tracks", spawnpoint);
             CalloutMessage = "Abandoned Vehicle Reported";
             CalloutPosition = spawnpoint;
 
@@ -73,8 +73,15 @@ namespace JMCalloutsRemastered.Callouts
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestTowServiceBackup();
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Abandoned Vehicle On Railroad Tracks", "~b~You~w~: Dispatch, I have inspected the vehicle. Requesting a tow truck to my location.");
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_TowTruck_Request_Audio");
-                LoggingManager.Log("JMCallouts Remastered [LOG]: Tow truck requested");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Tow_Truck_Audio");
+                if (Settings.EnableDebugLogging)
+                {
+                    LoggingManager.Log("JMCallouts Remastered [LOG]: Tow truck requested");
+                }
+                else
+                {
+                    Settings.EnableDebugLogging = false;
+                }
             }
 
             if(MainPlayer.DistanceTo(vehicle) <= 10f)
@@ -89,7 +96,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 
                 if (Settings.MissionMessages)
@@ -100,7 +107,6 @@ namespace JMCalloutsRemastered.Callouts
                 else
                 {
                     MissionMessages = false;
-                    return;
                 }
 
                 End();
@@ -136,7 +142,6 @@ namespace JMCalloutsRemastered.Callouts
             else
             {
                 EnableDebugLogging = false;
-                return;
             }
         }
 
