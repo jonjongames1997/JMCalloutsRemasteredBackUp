@@ -34,12 +34,27 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("[JM Callouts Remastered Log]: The Taco Dispute callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: The Taco Dispute callout accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~The Taco Dispute", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
+            else
+            {
+                Settings.ConsoleCommandHelp = false;
+            }
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Taco_Dispute_Respond_Code_2_Audio");
 
             suspect = new Ped(spawnpoint);
             suspect.IsPersistent = true;
