@@ -20,7 +20,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             Spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Illegal_Prostitution_01", Spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Illegal_Prostitution_Audio_1", Spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Illegal Prostitution In Progress");
             CalloutMessage = "Illegal Prostitution Reported";
             CalloutPosition = Spawnpoint;
