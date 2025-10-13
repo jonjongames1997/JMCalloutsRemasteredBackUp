@@ -40,9 +40,26 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("JM Callouts Remastered [LOG]: Stalking callout has been accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered [LOG]: Stalking callout has been accepted!");
+                LoggingManager.Log("JM Callouts Remastered [LOG]: Stalking callout has been accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Stalking", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
-            Game.DisplayHelp($"If you are having issues with using the ~y~{Settings.EndCall.ToString()}~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.");
+            }
+            else
+            {
+                Settings.ConsoleCommandHelp = false;
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -56,10 +73,13 @@ namespace JMCalloutsRemastered.Callouts
             {
                 suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", 1f, AnimationFlags.Loop);
                 susBlip = suspect.AttachBlip();
-                susBlip.Color = System.Drawing.Color.DarkOrange;
+                susBlip.Color = System.Drawing.Color.Yellow;
                 susBlip.IsRouteEnabled = true;
 
-                malefemale = suspect.IsMale ? "Sir" : "Ma'am";
+                if (suspect.IsMale)
+                    malefemale = "Sir";
+                else
+                    malefemale = "Ma'am";
                 counter = 0;
             }
 
@@ -84,7 +104,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 ShowMissionFailedMessage();
                 End();
@@ -149,7 +169,16 @@ namespace JMCalloutsRemastered.Callouts
             Cleanup();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Stalking", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-            Game.LogTrivial("[LOG]: JM Callouts Remastered - Stalking is Code 4!");
+
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[LOG]: JM Callouts Remastered - Stalking is Code 4!");
+                LoggingManager.Log("JM Callouts Remastered [LOG]: Stalking is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
 
             var bigMessage = new BigMessageThread();
             bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Arrested!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
@@ -159,8 +188,8 @@ namespace JMCalloutsRemastered.Callouts
 
         private void Cleanup()
         {
-            suspect?.Dismiss();
-            susBlip?.Delete();
+            suspect.Dismiss();
+            susBlip.Delete();
         }
     }
 }
