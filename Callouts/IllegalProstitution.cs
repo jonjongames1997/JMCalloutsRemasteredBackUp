@@ -147,15 +147,14 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                bool missionMessages = Settings.MissionMessages;
-                if (missionMessages == true)
+                if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("~r~Callout Failed!", "~w~You'll get 'em next time, bro.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
-                    missionMessages = false;
+                    Settings.MissionMessages = false;
                 }
                     
                 End();
@@ -170,17 +169,26 @@ namespace JMCalloutsRemastered.Callouts
             if (SuspectBlip) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Prostitution", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-            Game.LogTrivial("[LOG]: JM Callouts Remastered - Illegal Prostitution is Code 4!");
 
-            bool missionMessages = Settings.MissionMessages;
-            if (missionMessages == true)
+            if (Settings.EnableDebugLogging)
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Illegal Prostitution is under control", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                Game.LogTrivial("[LOG]: JM Callouts Remastered - Illegal Prostitution is Code 4!");
+                LoggingManager.Log("JM Callouts Remastered - Illegal Prostitution is Code 4!");
             }
             else
             {
-                missionMessages = false;
+                Settings.EnableDebugLogging = false;
+            }
+
+            if (Settings.MissionMessages)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Illegal Prostitution is under control", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
+            }
+            else
+            {
+                Settings.MissionMessages = false;
             }
                 base.End();
         }
