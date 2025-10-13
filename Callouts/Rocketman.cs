@@ -33,7 +33,16 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("JM Callouts Remastered Log: Rocketman callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered Log: Rocketman callout accepted!");
+                LoggingManager.Log("JMCallouts Remastered Log: Rocketman callout accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Rocketman", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 3~w~.");
 
             if (Settings.ConsoleCommandHelp)
@@ -45,8 +54,7 @@ namespace JMCalloutsRemastered.Callouts
                 Settings.ConsoleCommandHelp = false;
             }
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("Here_Comes_Rocketman");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio Here_Comes_Rocketman");
 
 
             suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], spawnpoint, 0f)
