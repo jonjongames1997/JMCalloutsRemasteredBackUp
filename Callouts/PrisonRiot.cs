@@ -142,6 +142,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect5.Inventory.GiveNewWeapon("WEAPON_PISTOL", 9999, true);
             suspect6.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
 
+            // Give Suspects Armor
             suspect1.Armor = suspectArmour;
             suspect2.Armor = suspectArmour;
             suspect3.Armor = suspectArmour;
@@ -152,6 +153,7 @@ namespace JMCalloutsRemastered.Callouts
             prisonCop1.Armor = prisonCopArmour;
             prisonCop2.Armor = prisonCopArmour;
 
+            // Set up the police vehicles for the callout
             emergencyVehicle = new Vehicle(CopCar.PickRandom(), copCarSpawn, copCarHeading);
             emergencyVehicle.IsPersistent = true;
             emergencyVehicle.IsValid();
@@ -204,8 +206,11 @@ namespace JMCalloutsRemastered.Callouts
             {
                 if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
-                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Prison_Riot_On_Scene", spawnpoint);
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Prison_Riot_On_Scene_01", spawnpoint);
                     Game.DisplaySubtitle("~b~You~w~: Dispatch, I'm on scene. Send me more units. Shots fired!");
+                    PolicingRedefined.API.BackupAPI.RequestBackup(EBackupUnit.StatePatrol, PolicingRedefined.Backup.Entities.EBackupResponseCode.Code3, true, true, true);
+                    PolicingRedefined.API.BackupAPI.RequestBackup(EBackupUnit.LocalFemalePatrol, PolicingRedefined.Backup.Entities.EBackupResponseCode.Code3, true, true, true);
+                    PolicingRedefined.API.BackupAPI.RequestBackup(EBackupUnit.LocalPatrol, PolicingRedefined.Backup.Entities.EBackupResponseCode.Code3, true, true, true);
                 }
 
                 suspect1.Tasks.FightAgainst(prisonCop1);
