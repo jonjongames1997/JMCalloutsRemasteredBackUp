@@ -26,7 +26,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_The_Taco_Dispute_Callout_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "An individual causing a scene at a local taco shop.");
-            CalloutMessage = "Owner requesting them to be removed from property.";
+            CalloutMessage = "Dispute at the Taco Stand Reported";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -41,17 +41,15 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
-            suspect = new Ped(spawnpoint)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+            suspect = new Ped(spawnpoint);
+            suspect.IsPersistent = true;
+            suspect.BlockPermanentEvents = true;
             suspect.IsValid();
 
             suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
 
             suspectBlip = suspect.AttachBlip();
-            suspectBlip.Color = System.Drawing.Color.Coral;
+            suspectBlip.Color = System.Drawing.Color.Yellow;
             suspectBlip.IsRouteEnabled = true;
 
             if (suspect.IsMale)
@@ -66,7 +64,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Dismiss();
+            if (suspect) suspect.Delete();
             if (suspectBlip) suspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
@@ -166,10 +164,11 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 catch (Exception ex)
                 {
+                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~The Taco Dispute", "~r~Error", "An error occurred, please check the log.");
                     Game.LogTrivial("[JM Callouts Remastered Log]: Exception in The Taco Dispute callout: " + ex.Message);
                 }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                if (MainPlayer.IsDead || Game.IsKeyDown(System.Windows.Forms.Keys.End))
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
@@ -186,11 +185,27 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
 
-            BigMessageThread bigMessage = new BigMessageThread();
+            if (Settings.MissionMessages)
+            {
 
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "You handled the situation well.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                BigMessageThread bigMessage = new BigMessageThread();
 
-            Game.LogTrivial("JM Callouts Remastered - The Taco Dispute is Code 4!");
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "You handled the situation well.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                Settings.MissionMessages = false;
+            }
+
+
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered - The Taco Dispute is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
         }
     }
 }
