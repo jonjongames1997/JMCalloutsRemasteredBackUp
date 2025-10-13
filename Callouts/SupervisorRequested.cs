@@ -33,7 +33,7 @@ namespace JMCalloutsRemastered.Callouts
             copheading = 158.83f;
             spawnpoint3 = new(88.62f, -1452.89f, 28.72f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_IN_NEED_OF_ASSISTANCE_02", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Supervisor_Request_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "An officer requesting a supervisor");
             CalloutMessage = "An Officer Requesting a Supervisor";
             CalloutPosition = spawnpoint;
@@ -43,7 +43,16 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("JMCallouts [LOG]: Supervisor Requested callout has been accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JMCallouts [LOG]: Supervisor Requested callout has been accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
+
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~Dispatch: ~w~The officier has been spotted. Respond ~r~Code 2~w~.");
 
 
@@ -160,17 +169,17 @@ namespace JMCalloutsRemastered.Callouts
                 LoggingManager.Log("JMCallouts [LOG]: Exception in Supervisor Requested callout: " + ex.Message);
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
-                bool missionMessages = Settings.MissionMessages;
-                if (missionMessages == true)
+                
+                if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
-                    missionMessages = false;
+                    Settings.MissionMessages = false;
                 }
 
 
@@ -190,8 +199,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            bool missionMessages = Settings.MissionMessages;
-            if (missionMessages == true)
+            if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -199,13 +207,20 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
+                Settings.MissionMessages = false;
             }
 
 
             base.End();
 
-            Game.LogTrivial("[LOG]: JM Callouts Remastered - Supervisor Requested is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[LOG]: JM Callouts Remastered - Supervisor Requested is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
         }
     }
 }
