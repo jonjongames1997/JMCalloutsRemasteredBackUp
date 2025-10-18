@@ -1,4 +1,5 @@
-﻿using CalloutInterfaceAPI;
+﻿using System;
+using CalloutInterfaceAPI;
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -10,6 +11,7 @@ namespace JMCalloutsRemastered.Callouts
         private static Ped suspect;
         private static Blip suspectBlip;
         private static Ped theManager;
+        private static Blip managerBlip;
         private static Vector3 spawnpoint;
         private static int counter;
         private static string malefemale;
@@ -69,6 +71,29 @@ namespace JMCalloutsRemastered.Callouts
             suspectBlip.Color = System.Drawing.Color.Yellow;
             suspectBlip.IsRouteEnabled = true;
 
+            // spawn a manager ped at/near the callout location so the player can roleplay talking to them
+            try
+            {
+                managerSpawn = new Vector3(spawnpoint.X + 1.5f, spawnpoint.Y + 0.5f, spawnpoint.Z);
+                var rnd = new Random();
+                string managerModel = managerPedList[rnd.Next(managerPedList.Length)];
+
+                theManager = new Ped(managerModel, managerSpawn, 0f);
+                theManager.IsPersistent = true;
+                theManager.BlockPermanentEvents = true;
+                theManager.IsValid();
+
+                theManager.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_smoking@male@male_a"), "idle_a", -1f, AnimationFlags.Loop);
+
+                managerBlip = theManager.AttachBlip();
+                managerBlip.Color = System.Drawing.Color.Red;
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Failed to spawn manager for The Taco Dispute: " + ex.Message);
+                LoggingManager.Log("JM Callouts Remastered [ERROR]: Failed to spawn manager for The Taco Dispute: " + ex.Message);
+            }
+
             if (suspect.IsMale)
                 malefemale = "sir";
             else
@@ -83,6 +108,8 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (suspect) suspect.Delete();
             if (suspectBlip) suspectBlip.Delete();
+            if (theManager) theManager.Delete();
+            if (managerBlip) managerBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -198,6 +225,8 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (suspect) suspect.Dismiss();
             if (suspectBlip) suspectBlip.Delete();
+            if (theManager) theManager.Dismiss();
+            if (managerBlip) managerBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~The Taco Dispute", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
