@@ -9,10 +9,12 @@ namespace JMCalloutsRemastered.Callouts
     {
         private static Ped suspect;
         private static Blip suspectBlip;
+        private static Ped theManager;
         private static Vector3 spawnpoint;
         private static int counter;
         private static string malefemale;
         private static readonly string[] managerPedList = new string[] { "s_m_m_ammucountry", "ig_andreas", "csb_anita", "a_f_y_business_01" };
+        private static Vector3 managerSpawn;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -26,7 +28,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_The_Taco_Dispute_Callout_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "An individual causing a scene at a local taco shop.");
-            CalloutMessage = "Dispute at the Taco Stand Reported";
+            CalloutMessage = "Taco Stand Dispute Reported";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
