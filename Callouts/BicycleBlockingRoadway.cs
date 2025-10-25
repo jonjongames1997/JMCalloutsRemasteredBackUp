@@ -24,7 +24,7 @@ namespace JMCalloutsRemastered.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_ROAD_BLOCKADE_02", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Bicycle_Blocking_Roadway_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Bicycle left on the street.");
             CalloutMessage = "Abandoned Bicycle Reported";
             CalloutPosition = spawnpoint;
@@ -34,20 +34,27 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[Adam69 Callouts LOG]: Bicycle Blocking Roadway callout accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
 
-            Game.LogTrivial("[Adam69 Callouts LOG]: Bicycle Blocking Roadway callout accepted!");
-            Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Bicycle Blocking Roadway", "~b~Dispatch~w~: The vehicle has been spotted! Respond ~r~Code 2~w~.");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JMCallouts Remastered", "~w~Bicycle Blocking Roadway", "~b~Dispatch~w~: The vehicle has been spotted! Respond ~r~Code 2~w~.");
 
-            if (Settings.HelpMessages)
+            if (Settings.ConsoleCommandHelp)
             {
                 Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
             }
             else
             {
-                Settings.HelpMessages = false;
+                Settings.ConsoleCommandHelp = false;
             }
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", spawnpoint);
 
 
             thebike = new Vehicle(bikeList[new Random().Next((int)bikeList.Length)], spawnpoint, 0f);
@@ -93,8 +100,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    MissionMessages = false;
-                    return;
+                    Settings.MissionMessages = false;
                 }
 
                 End();
@@ -118,13 +124,21 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                MissionMessages = false;
-                return;
+                Settings.MissionMessages = false;
             }
 
             base.End();
 
-            Game.LogTrivial("[JM Callouts LOG]: Bicycle Blocking Roadway is Code 4!");
+
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts LOG]: Bicycle Blocking Roadway is Code 4!");
+                LoggingManager.Log("JM Callouts Remastered - Bicycle Blocking Roadway is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
         }
     }
 }
