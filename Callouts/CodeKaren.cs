@@ -50,7 +50,7 @@ namespace JMCalloutsRemastered.Callouts
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A business employee reporting an individual causing a scene. Respond Code 2. Possibly a Karen.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DISTURBING_THE_PEACE_02", Spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Code_Karen_01", Spawnpoint);
             CalloutMessage = "Code Karen Reported";
             CalloutPosition = Spawnpoint;
 
@@ -59,20 +59,28 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Code Karen callout accepted!");
+                LoggingManager.Log("JM Callouts Remastered Log: Code Karen callout accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
 
-            Game.LogTrivial("[JM Callouts Remastered Log]: Code Karen callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Code Karan", "~b~Dispatch~w~: Suspect spotted. Respond ~r~Code 2~w~.");
 
-            if (Settings.HelpMessages)
+            if (Settings.ConsoleCommandHelp)
             {
                 Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
             }
             else
             {
-                Settings.HelpMessages = false;
+                Settings.ConsoleCommandHelp = false;
             }
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", Spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", Spawnpoint);
 
             Suspect = new Ped(Spawnpoint)
             {
@@ -179,15 +187,14 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                bool missionMessages = Settings.MissionMessages;
-                if (missionMessages == true)
+                if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
-                    missionMessages = false;
+                    Settings.MissionMessages = false;
                 }
 
                 End();
@@ -213,7 +220,15 @@ namespace JMCalloutsRemastered.Callouts
                 Settings.MissionMessages = false;
             }
 
-            Game.LogTrivial("JM Callouts Remastered - Code Karen is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered - Code Karen is Code 4!");
+                LoggingManager.Log("JM Callouts Remastered - Code Karen is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
         }
     }
 }
