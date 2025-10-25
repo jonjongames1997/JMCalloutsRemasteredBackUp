@@ -18,7 +18,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             Spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(500f));
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_PIMPING_AND_SOLICITATION_01", Spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Possible_Prostitution_01", Spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A prostitute on the streets");
             CalloutMessage = "Possible Prostitute reported";
             CalloutPosition = Spawnpoint;
