@@ -38,11 +38,19 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Railroad Property callout accepted!");
+                LoggingManager.Log("JM Callouts Remastered [LOG]: Abandoned Vehicle On Railroad Tracks callout accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
 
-            Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Railroad Property callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "Abandoned Vehicle On Railroad Tracks", "~b~Dispatch~w~: Vehicle Spotted. Respond ~r~Code 2~w~.");
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", spawnpoint);
 
 
             vehicle = new Vehicle(spawnpoint)
@@ -106,7 +114,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    MissionMessages = false;
+                    Settings.MissionMessages = false;
                 }
 
                 End();
@@ -132,7 +140,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                MissionMessages = false;
+                Settings.MissionMessages = false;
             }
 
             if (Settings.EnableDebugLogging)
@@ -141,7 +149,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                EnableDebugLogging = false;
+                Settings.EnableDebugLogging = false;
             }
         }
 
