@@ -223,7 +223,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 if (Settings.MissionMessages)
                 {
@@ -235,7 +235,38 @@ namespace JMCalloutsRemastered.Callouts
                     MissionMessages = false;
                 }
 
-                LoggingManager.Log("JM Callouts Remastered [LOG]: 9-1-1 Hang Up callout failed due to player death or call end key pressed.");
+                if (Settings.EnableDebugLogging)
+                {
+                    LoggingManager.Log("JM Callouts Remastered [LOG]: 9-1-1 Hang Up callout failed due to player death or call end key pressed.");
+                }
+                else
+                {
+                    Settings.EnableDebugLogging = false;
+                }
+
+                End();
+            }
+
+            if (Game.IsKeyDown(Settings.EndCall))
+            {
+                if (Settings.MissionMessages)
+                {
+                    BigMessageThread bigMessage = new BigMessageThread();
+                    bigMessage.MessageInstance.ShowColoredShard(Localization.Translate("Mission Failed"), Localization.Translate("MISSION_FAILED_CALLOUT2"), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                }
+                else
+                {
+                    MissionMessages = false;
+                }
+
+                if (Settings.EnableDebugLogging)
+                {
+                    LoggingManager.Log("JM Callouts Remastered [LOG]: 9-1-1 Hang Up callout failed due to player death or call end key pressed.");
+                }
+                else
+                {
+                    Settings.EnableDebugLogging = false;
+                }
                 End();
             }
         }
@@ -257,9 +288,17 @@ namespace JMCalloutsRemastered.Callouts
                 MissionMessages = false;
             }
 
-            LoggingManager.Log("JM Callouts Remastered [LOG]: 9-1-1 Hang Up callout ended successfully.");
+            if (Settings.EnableDebugLogging)
+            {
+                LoggingManager.Log("JM Callouts Remastered [LOG]: 9-1-1 Hang Up callout ended successfully.");
 
-            Game.LogTrivial("JM Callouts Remastered [LOG]: 911 Hang Up is Code 4!");
+                Game.LogTrivial("JM Callouts Remastered [LOG]: 911 Hang Up is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
+
             base.End();
         }
     }
