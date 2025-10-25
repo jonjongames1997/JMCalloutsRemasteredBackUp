@@ -66,6 +66,7 @@ namespace JMCalloutsRemastered.Callouts
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestFemaleCode2Backup();
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Backup_Audio_01");
+                LoggingManager.Log("JMCallouts Remastered: Possible Prostitution - Backup Requested.");
             }
 
             if (Game.IsKeyDown(Settings.Dialog))
@@ -131,22 +132,21 @@ namespace JMCalloutsRemastered.Callouts
                 {
                     Game.LogTrivial("[JM Callouts Remastered Log]: Possible Prostitution callout error: " + ex.Message);
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~r~Error:~w~ " + ex.Message);
+                    LoggingManager.Log("JM Callouts Remastered: Possible Prostitution - Error during dialog interaction: " + ex.Message);
                 }
             }
                     
 
             if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
             {
-                bool missionMessages = Settings.MissionMessages;
-                if (missionMessages == true)
+                if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("Mission Failed", "You'll get 'em next time", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
-                    missionMessages = false;
-                    return;
+                    Settings.MissionMessages = false;
                 }
                 
                 End();
@@ -171,10 +171,16 @@ namespace JMCalloutsRemastered.Callouts
             else
             {
                 Settings.MissionMessages = false;
-                return;
             }
 
-            Game.LogTrivial("JM Callouts Remastered - Possible Prostitution is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered - Possible Prostitution is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
         }
 
     }
