@@ -86,7 +86,6 @@ namespace JMCalloutsRemastered
                     {
                         Settings.MissionMessages = false;
                         LoggingManager.Log("Mission messages are disabled. You can enable them in the JMCalloutsRemastered.ini file.");
-                        return;
                     }
 
                     
@@ -105,7 +104,6 @@ namespace JMCalloutsRemastered
                         {
                             Settings.EnableDebugLogging = false;
                         }
-                        return;
                     }
 
                     VersionChecker.PluginCheck.IsUpdateAvailableAsync().GetAwaiter().GetResult();
@@ -143,6 +141,7 @@ namespace JMCalloutsRemastered
                     Game.LogTrivial("User has Policing Redefined 1.0.0.2 by MarcelWRLD INSTALLED. starting integration.......");
                     LoggingManager.Log("User has Policing Redefined 1.0.0.2 by MarcelWRLD INSTALLED. starting integration.......");
                 }
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JMCallouts Remastered", "~g~Policing Redefined Integration", "Policing Redefined Integration has started....");
                 PolicingRedefined = true;
             }
             else
@@ -152,6 +151,7 @@ namespace JMCalloutsRemastered
                     Game.LogTrivial("User does NOT have Policing Redefined installed. Stopping integration....");
                     LoggingManager.Log("User does NOT have Policing Redefined installed. Stopping integration....");
                 }
+                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JMCallouts Remastered", "~r~Policing Redefined Integration", "Policing Redefined Integration has stopped....");
                 PolicingRedefined = false;
             }
 
@@ -216,8 +216,8 @@ namespace JMCalloutsRemastered
                 {
                     Game.LogTrivial("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
                     LoggingManager.Log("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
+                    Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check JMCalloutsRemastered.log file for more details.");
                 }
-                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check JMCalloutsRemastered.log file for more details.");
             }
             Game.Console.Print("[LOG]: All callouts of the JMCalloutsRemastered.ini were loaded successfully.");
             Game.Console.Print();
