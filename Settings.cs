@@ -76,6 +76,7 @@ namespace JMCalloutsRemastered
         internal static bool ConsoleCommandHelp { get; set; } 
         internal static bool EnableDebugLogging { get; set; }
         internal static bool PoliceAmbush { get; set; } = true;
+        internal static bool PolicingRedefinedWarningShown { get; set; } = true;
 
         internal static void LoadSettings()
         {
@@ -143,6 +144,7 @@ namespace JMCalloutsRemastered
             Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", true);
             Settings.EnableDebugLogging = ini.ReadBoolean("Settings", "EnableDebugLogging", false);
             Settings.PoliceAmbush = ini.ReadBoolean("Settings", "PoliceAmbush", true);
+            Settings.PolicingRedefinedWarningShown = ini.ReadBoolean("Settings", "PolicingRedefinedWarningShown", true);
         }
 
         internal static void WriteConfig()
@@ -207,6 +209,7 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "ConsoleCommandHelp", false);
             ini.Write("Settings", "EnableDebugLogging", false);
             ini.Write("Settings", "PoliceAmbush", true);
+            ini.Write("Settings", "PolicingRedefinedWarningShown", true);
             if (Settings.EnableDebugLogging)
             {
                 Game.Console.Print("[LOG]: Config file written successfully.");
@@ -216,8 +219,6 @@ namespace JMCalloutsRemastered
             {
                 Settings.EnableDebugLogging = false;
             }
-
-            ini.ReCreate();
         }
 
         public static readonly string PluginVersion = "5.2.2.1";
