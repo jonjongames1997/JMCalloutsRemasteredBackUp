@@ -224,7 +224,14 @@ namespace JMCalloutsRemastered
             Game.Console.Print("================================================== JM Callouts Remastered ===================================================");
             Game.Console.Print();
 
-            Game.Console.Print("[LOG]: All callouts of the JMCalloutsRemastered.ini were loaded successfully.");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.Console.Print("[LOG]: All callouts of the JMCalloutsRemastered.ini were loaded successfully.");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
         }
 
         public override void Finally()
