@@ -61,6 +61,7 @@ namespace JMCalloutsRemastered.Callouts
             thebike.IsPersistent = true;
             thebike.IsStolen = true;
             thebike.IsValid();
+            thebike.Exists();
 
             blip = thebike.AttachBlip();
             blip.Color = System.Drawing.Color.Yellow;
@@ -72,8 +73,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (thebike) thebike.Delete();
-            if (blip) blip.Delete();
+            if (thebike.Exists()) thebike.Delete();
+            if (blip.Exists()) blip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -91,7 +92,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 if (Settings.MissionMessages)
                 {
@@ -106,13 +107,20 @@ namespace JMCalloutsRemastered.Callouts
                 End();
             }
 
+            if (Game.IsKeyDown(Settings.EndCall))
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                End();
+            }
+
             base.Process();
         }
 
         public override void End()
         {
-            if (thebike) thebike.Dismiss();
-            if (blip) blip.Delete();
+            if (thebike.Exists()) thebike.Dismiss();
+            if (blip.Exists()) blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
