@@ -16,7 +16,7 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(100f));
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of a deceased body found.");  
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DEAD_BODY_01", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Dead_Body_Audio", spawnpoint);
             CalloutMessage = "Dead Body Reported";
             CalloutPosition = spawnpoint;
 
@@ -25,8 +25,15 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered Log: Dead body callout accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
 
-            Game.LogTrivial("JM Callouts Remastered Log: Dead body callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~y~Dead Body", "~b~Dispatch~w~: The dead body has been spotted! Respond ~r~Code 3~w~.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnpoint);
@@ -37,6 +44,7 @@ namespace JMCalloutsRemastered.Callouts
             deadBody.BlockPermanentEvents = true;
             deadBody.Kill();
             deadBody.IsValid();
+            deadBody.Exists();
 
             NativeFunction.Natives.APPLY_PED_DAMAGE_PACK(deadBody, "BigHitByVehicle", 1f, 1f);
 
@@ -50,8 +58,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (deadBody) deadBody.Delete();
-            if (deadBlip) deadBlip.Delete();
+            if (deadBody.Exists()) deadBody.Delete();
+            if (deadBlip.Exists()) deadBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -69,23 +77,29 @@ namespace JMCalloutsRemastered.Callouts
             if (deadBody.DistanceTo(MainPlayer) < 10f)
             {
 
-                Game.DisplayHelp("Call EMS to attempt CPR or Call a Coroner to pick up the deceased body.", 1500);
+                Game.DisplayHelp("Call EMS to attempt CPR or Call a Coroner to pick up the deceased body.");
 
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
-                bool missionMessages = Settings.MissionMessages;
-                if (missionMessages == true)
+                if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
-                    missionMessages = false;
+                    Settings.MissionMessages = false;
                 }
 
+                End();
+            }
+
+            if (Game.IsKeyDown(Settings.EndCall))
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
                 End();
             }
 
@@ -94,13 +108,12 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (deadBody) deadBody.Dismiss();
-            if (deadBlip) deadBlip.Delete();
+            if (deadBody.Exists()) deadBody.Dismiss();
+            if (deadBlip.Exists()) deadBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Dead Body", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             
-            bool missionMessages = Settings.MissionMessages;
-            if (missionMessages == true)
+            if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -108,12 +121,19 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
+                Settings.MissionMessages = false;
             }
 
             base.End();
 
-            Game.LogTrivial("[JM Callouts Remastered]: Dead Body is code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered]: Dead Body is code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
         }
     }
 }
