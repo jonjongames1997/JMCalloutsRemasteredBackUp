@@ -166,7 +166,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
              }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 if (Settings.MissionMessages)
                 {
