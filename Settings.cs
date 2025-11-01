@@ -78,6 +78,8 @@ namespace JMCalloutsRemastered
         internal static bool PoliceAmbush { get; set; } = true;
         internal static bool PolicingRedefinedWarningShown { get; set; } = true;
         internal static bool PrisonRiot { get; set; } = true;
+        // Localization language selection
+        internal static string Language { get; set; } = "English";
 
         internal static void LoadSettings()
         {
@@ -147,6 +149,17 @@ namespace JMCalloutsRemastered
             Settings.PoliceAmbush = ini.ReadBoolean("Settings", "PoliceAmbush", true);
             Settings.PolicingRedefinedWarningShown = ini.ReadBoolean("Settings", "PolicingRedefinedWarningShown", true);
             Settings.PrisonRiot = ini.ReadBoolean("Settings", "PrisonRiot", true);
+            // Read localization language and apply it
+            Settings.Language = ini.ReadString("Settings", "Language", Settings.Language);
+            try
+            {
+                Localization.CurrentLanguage = Settings.Language;
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial("Localization language set to: " + Settings.Language);
+                }
+            }
+            catch { }
         }
 
         internal static void WriteConfig()
@@ -212,6 +225,7 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "EnableDebugLogging", false);
             ini.Write("Settings", "PoliceAmbush", true);
             ini.Write("Settings", "PolicingRedefinedWarningShown", true);
+            ini.Write("Settings", "Language", Settings.Language);
             if (Settings.EnableDebugLogging)
             {
                 Game.Console.Print("[LOG]: Config file written successfully.");
