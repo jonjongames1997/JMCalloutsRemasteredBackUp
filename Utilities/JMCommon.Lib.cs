@@ -116,22 +116,13 @@ namespace JMCalloutsRemastered.Utilities
 
         // ---------------- Dialog Helpers ----------------
 
-        internal struct DialogLine
+        internal struct DialogLine(string speaker, string text, string animDict = null, string animName = null, AnimationFlags flags = AnimationFlags.None)
         {
-            public string Speaker { get; set; }
-            public string Text { get; set; }
-            public string AnimationDictionary { get; set; }
-            public string AnimationName { get; set; }
-            public AnimationFlags AnimFlags { get; set; }
-
-            public DialogLine(string speaker, string text, string animDict = null, string animName = null, AnimationFlags flags = AnimationFlags.None)
-            {
-                Speaker = speaker;
-                Text = text;
-                AnimationDictionary = animDict;
-                AnimationName = animName;
-                AnimFlags = flags;
-            }
+            public string Speaker { get; set; } = speaker;
+            public string Text { get; set; } = text;
+            public string AnimationDictionary { get; set; } = animDict;
+            public string AnimationName { get; set; } = animName;
+            public AnimationFlags AnimFlags { get; set; } = flags;
         }
 
         // Turns a ped to face the local player safely
