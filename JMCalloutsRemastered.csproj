@@ -237,6 +237,8 @@
     <Compile Include="Utilities\ArrayManager.cs" />
     <Compile Include="Utilities\ConsoleCommand.cs" />
     <Compile Include="Utilities\Globals.cs" />
+    <Compile Include="Utilities\JMCommonLib.cs" />
+    <Compile Include="Utilities\LocalizationWrapper.cs" />
     <Compile Include="Utilities\PatreonAccess.cs" />
     <Compile Include="Utilities\PatreonCheckerManagerHelpers.cs" />
     <Compile Include="Utilities\PatreonValidationManager.cs" />
@@ -249,6 +251,8 @@
   <ItemGroup>
     <AdditionalFiles Include="JMCalloutsRemastered.ini" />
     <None Include="packages.config" />
+    <None Include="plugins\LSPDFR\JMCalloutsRemastered\localization.json" />
+    <None Include="plugins\LSPDFR\JMCalloutsRemastered\localization_additional.json" />
     <None Include="SupportedLSPDFRVersions.md" />
   </ItemGroup>
   <ItemGroup>
