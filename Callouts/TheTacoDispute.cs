@@ -1,11 +1,12 @@
 ﻿using System;
+using System.Collections.Generic;
 using CalloutInterfaceAPI;
 
 namespace JMCalloutsRemastered.Callouts
 {
 
 
-    [CalloutInterface("[JM Callouts] The Taco Dispute", CalloutProbability.Medium, "A taco business requesting police assistance", "CODE 2", "LSPD")]
+    [CalloutInterface("[JM Callouts] The Taco Dispute", CalloutProbability.Medium, "A taco business requesting police assistance", "CODE2", "LSPD")]
     public class TheTacoDispute : Callout
     {
         private static Ped suspect;
@@ -18,6 +19,9 @@ namespace JMCalloutsRemastered.Callouts
         private static readonly string[] managerPedList = new string[] { "s_m_m_ammucountry", "ig_andreas", "csb_anita", "a_f_y_business_01" };
         private static Vector3 managerSpawn;
 
+        // Dialog lines using JMCommon helper
+        private static List<JMCommon.DialogLine> dialogLines;
+
         public override bool OnBeforeCalloutDisplayed()
         {
             List<Vector3> list = new()
@@ -29,8 +33,9 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_The_Taco_Dispute_Callout_Audio_1");
-            CalloutInterfaceAPI.Functions.SendMessage(this, "An individual causing a scene at a local taco shop.");
-            CalloutMessage = "Taco Stand Dispute Reported";
+            // localized callout message
+            CalloutInterfaceAPI.Functions.SendMessage(this, Utilities.LocalizationWrapper.T("TacoStand_Dispute_Callout"));
+            CalloutMessage = Utilities.LocalizationWrapper.T("TacoStand_Dispute_Title");
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -47,7 +52,7 @@ namespace JMCalloutsRemastered.Callouts
                 Settings.EnableDebugLogging = false;
             }
 
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~The Taco Dispute", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~The Taco Dispute", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code2~w~.");
 
             if (Settings.ConsoleCommandHelp)
             {
@@ -99,6 +104,27 @@ namespace JMCalloutsRemastered.Callouts
             else
                 malefemale = "ma'am";
 
+            // Initialize dialog lines using LocalizationWrapper.Dialog (keys or raw text)
+            dialogLines = new List<JMCommon.DialogLine>
+            {
+                Utilities.LocalizationWrapper.Dialog("You", $"Excuse me, {malefemale}. What's going on here? What's the problem?"),
+                Utilities.LocalizationWrapper.Dialog("Suspect", "About time! These people are not letting me buy my tacos. It's my right to eat my American-made tacos.", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("You", "What exactly was said?", "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("Suspect", "Are you for real?", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("You", "Yes. I need more information on the situation. I wasn't here, I don't know what happened. Just explain to me what happened so I understand the situation.", "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("Suspect", "I was hungry and stepped aside to make sure I had money to pay for my food.", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("You", "Okay, go on.", "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("Suspect", "I went up to the window and started ordering but the manager told me that I need to leave and I asked why.", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("You", "Did they give you a reason why they told you to leave?", "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("Suspect", "No. I didn't do anything wrong. I'm hungry and I need food.", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("You", "Okay, I'll talk to the manager and see what they say. Sit tight for me.", "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("Suspect", "Okay.", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("", Utilities.LocalizationWrapper.T("TalkToManager")),
+                Utilities.LocalizationWrapper.Dialog("You", $"Okay, {malefemale}. I talked to the manager and they said you've made that story up and they said you were panhandling outside of their store.", "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("Suspect", "That's not true! I call that false!", "anim@amb@casino@brawl@fights@argue@", "arguement_loop_mp_m_brawler_02", AnimationFlags.Loop),
+                Utilities.LocalizationWrapper.Dialog("", Utilities.LocalizationWrapper.T("ConversationEnded"), "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop)
+            };
+
             counter = 0;
 
             return base.OnCalloutAccepted();
@@ -106,10 +132,14 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (suspectBlip) suspectBlip.Delete();
-            if (theManager) theManager.Delete();
-            if (managerBlip) managerBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
+            if (theManager.Exists()) theManager.Delete();
+            if (managerBlip.Exists()) managerBlip.Delete();
+
+            // Reset dialog state
+            dialogLines = null;
+            counter = 0;
 
             base.OnCalloutNotAccepted();
         }
@@ -119,105 +149,21 @@ namespace JMCalloutsRemastered.Callouts
             base.Process();
 
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+            // Use JMCommon.AdvanceDialog to handle dialog progression when the configured key is pressed
+            if (suspect != null && MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                counter++;
-                try
+                bool finished = JMCommon.AdvanceDialog(ref counter, dialogLines, suspect, Settings.Dialog);
+                if (finished)
                 {
-                    if (counter == 1)
-                    {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
-                        Game.DisplaySubtitle("~b~You~w~: Excuse me, " + malefemale + ". What's going on here? What's the problem?");
-                    }
-                    if (counter == 2)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: About time! These people are not letting me buy my tacos. It's my right to eat my American made tacos.");
-                    }
-                    if (counter == 3)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: What exactly was said?");
-                    }
-                    if (counter == 4)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Are you for real?");
-                    }
-                    if (counter == 5)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Yes. I need more information on the situation. I wasn't here, I don't know what happened. Just explain to me what happened so I understand the situation.");
-                    }
-                    if (counter == 6)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Oh, Jesus fucking Christ. Okay fine. I was hungry, I decided to go to the taco stand and get me some tacos, I stepped aside to make sure I have money to pay for my food.");
-                    }
-                    if (counter == 7)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Okay, go on.");
-                    }
-                    if (counter == 8)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: I went up to the window and started ordering but the manager told me that I need to leave and I asked why.");
-                    }
-                    if (counter == 9)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Did they give you a reason why they told you to leave?");
-                    }
-                    if (counter == 10)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: No. I didn't do anything wrong. I have my 'Murican right to eat tacos, I'm hangry, I need food in me.....Pause. I'm just hangry.");
-                    }
-                    if (counter == 11)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Okay, I'll talk to the manager and see what they say. Sit tight for me.");
-                    }
-                    if (counter == 12)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Okay.");
-                    }
-                    if (counter == 13)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                        Game.DisplayHelp("Talk to the manager. *Roleplay it out*");
-                    }
-                    if (counter == 14)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~You~w~: Okay, " + malefemale + ". I talked to the manager and they said you've made that story up and they said, you were pan handling outside of their store.");
-                    }
-                    if (counter == 15)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_02", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: ~o~BULLSHIT~w~! I call bullshit!");
-                    }
-                    if (counter == 16)
-                    {
+                    suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+                    Game.DisplaySubtitle(Utilities.LocalizationWrapper.T("ConversationEnded"));
+                }
+            }
 
-                        Game.DisplaySubtitle("Conversation Ended! Deal with the situation");
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~The Taco Dispute", "~r~Error", "An error occurred, please check the log.");
-                    Game.LogTrivial("[JM Callouts Remastered Log]: Exception in The Taco Dispute callout: " + ex.Message);
-                }
-
-                if (MainPlayer.IsDead)
-                {
-                    BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-                    End();
-                }
+            if (MainPlayer.IsDead)
+            {
+                JMCommon.ShowMissionFailed();
+                End();
             }
         }
 
@@ -227,7 +173,12 @@ namespace JMCalloutsRemastered.Callouts
             if (suspectBlip) suspectBlip.Delete();
             if (theManager) theManager.Dismiss();
             if (managerBlip) managerBlip.Delete();
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~The Taco Dispute", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
+
+            // Reset dialog state
+            dialogLines = null;
+            counter = 0;
+
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~The Taco Dispute", "~b~You~w~: Dispatch, we are ~g~Code4~w~. Show me back10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
 
@@ -236,7 +187,7 @@ namespace JMCalloutsRemastered.Callouts
 
                 BigMessageThread bigMessage = new BigMessageThread();
 
-                bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "You handled the situation well.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard(Utilities.LocalizationWrapper.T("Code4_Title"), Utilities.LocalizationWrapper.T("Code4_Subtitle"), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
             }
             else
             {
@@ -246,7 +197,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Settings.EnableDebugLogging)
             {
-                Game.LogTrivial("JM Callouts Remastered - The Taco Dispute is Code 4!");
+                Game.LogTrivial("JM Callouts Remastered - The Taco Dispute is Code4!");
             }
             else
             {
