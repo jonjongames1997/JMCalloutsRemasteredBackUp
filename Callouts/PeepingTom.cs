@@ -41,7 +41,7 @@ namespace JMCalloutsRemastered.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("SUSPICIOUS_PERSON", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Peeping_Tom", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A sus person peeping through a window");
             CalloutMessage = "Peeping Tom Reported";
             CalloutPosition = spawnpoint;
@@ -51,7 +51,15 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("JM Callouts Remastered Log: Peeping Tom callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered Log: Peeping Tom callout accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false; // Will not log debug messages in the Rage Console when disabled.
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Peeping Tom", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_3_Audio", spawnpoint);
@@ -62,6 +70,7 @@ namespace JMCalloutsRemastered.Callouts
                 BlockPermanentEvents = true
             };
             suspect.IsValid();
+            suspect.Exists();
 
             suspectBlip = suspect.AttachBlip();
             suspectBlip.Color = System.Drawing.Color.Chocolate;
@@ -79,8 +88,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (suspectBlip) suspectBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -128,18 +137,16 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
-                bool missionMessages = Settings.MissionMessages;
-                if (missionMessages == true)
+                if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
-                    LoggingManager.Log("JMCallouts [LOG]: Peeping Tom - Mission Failed Message Disabled");
-                    return;
+                    Settings.MissionMessages = false;
                 }
 
                 End();
@@ -148,14 +155,13 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (suspectBlip) suspectBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Peeping Tom", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
 
-            bool missionMessages = Settings.MissionMessages;
-            if (missionMessages)
+            if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -163,8 +169,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                LoggingManager.Log("JMCallouts [LOG]: Peeping Tom - Mission Complete Message Disabled");
-                return;
+                Settings.MissionMessages = false;
             }
 
             if (Settings.EnableDebugLogging)
@@ -174,8 +179,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                LoggingManager.Log("JMCallouts [LOG]: Peeping Tom - Debug Logging Disabled");
-                return;
+                Settings.EnableDebugLogging = false;
             }
         }
 
