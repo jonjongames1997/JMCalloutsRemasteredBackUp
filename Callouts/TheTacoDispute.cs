@@ -20,7 +20,7 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 managerSpawn;
 
         // Dialog lines using JMCommon helper
-        private static List<JMCommon.DialogLine> dialogLines;
+        private static List<JMCommonLib.DialogLine> dialogLines;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -105,7 +105,7 @@ namespace JMCalloutsRemastered.Callouts
                 malefemale = "ma'am";
 
             // Initialize dialog lines using LocalizationWrapper.Dialog (keys or raw text)
-            dialogLines = new List<JMCommon.DialogLine>
+            dialogLines = new List<JMCommonLib.DialogLine>
             {
                 Utilities.LocalizationWrapper.Dialog("You", $"Excuse me, {malefemale}. What's going on here? What's the problem?"),
                 Utilities.LocalizationWrapper.Dialog("Suspect", "About time! These people are not letting me buy my tacos. It's my right to eat my American-made tacos.", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
@@ -152,7 +152,7 @@ namespace JMCalloutsRemastered.Callouts
             // Use JMCommon.AdvanceDialog to handle dialog progression when the configured key is pressed
             if (suspect != null && MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                bool finished = JMCommon.AdvanceDialog(ref counter, dialogLines, suspect, Settings.Dialog);
+                bool finished = JMCommonLib.AdvanceDialog(ref counter, dialogLines, suspect, Settings.Dialog);
                 if (finished)
                 {
                     suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
@@ -162,7 +162,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.IsDead)
             {
-                JMCommon.ShowMissionFailed();
+                JMCommonLib.ShowMissionFailed();
                 End();
             }
         }
