@@ -30,18 +30,39 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-
-            Game.LogTrivial("JM Callouts Remastered Log: Illegal Prostitution callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered Log: Illegal Prostitution callout accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
+            
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Prostitution", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
+            
             Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered Warning", "Illegal Prostitution Warning", "Some players may find this callout Disturbing/offensive. Player Discretion is advised.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Code_2_01", Spawnpoint);
 
 
-            Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 1f);
+            // move spawn slightly to the side of the road so the ped appears on the sidewalk/roadside
+            var dirX = Spawnpoint.X - MainPlayer.Position.X;
+            var dirY = Spawnpoint.Y - MainPlayer.Position.Y;
+            var mag = (float)System.Math.Sqrt(dirX * dirX + dirY * dirY);
+            if (mag == 0f) mag = 1f;
+            dirX /= mag; dirY /= mag;
+            // perpendicular vector (2D)
+            var perpX = -dirY;
+            var perpY = dirX;
+            const float sideOffset = 2.5f; // meters to the side of the road
+            var sideSpawn = new Vector3(Spawnpoint.X + perpX * sideOffset, Spawnpoint.Y + perpY * sideOffset, Spawnpoint.Z);
+
+            Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], sideSpawn, 1f);
             Suspect.IsPersistent = true;
             Suspect.BlockPermanentEvents = true;
             Suspect.IsValid();
+            Suspect.Exists();
 
             Suspect.Tasks.PlayAnimation(new AnimationDictionary("mp_safehouse"), "lap_dance_girl", -1f, AnimationFlags.Loop);
 
@@ -75,7 +96,7 @@ namespace JMCalloutsRemastered.Callouts
              if (MainPlayer.DistanceTo(Suspect) <= 10f)
              {
 
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
 
