@@ -3,7 +3,7 @@
 namespace JMCalloutsRemastered.Callouts
 {
 
-    [CalloutInterface("[JM Callouts] Homeless Person Loitering", CalloutProbability.Medium, "A homeless person loitering and refusing to leave", "CODE 2", "LSPD")]
+    [CalloutInterface("[JM Callouts] Homeless Person Loitering", CalloutProbability.Medium, "A homeless person loitering and refusing to leave", "CODE2", "LSPD")]
 
     public class HomelessPerson : Callout
     {
@@ -25,9 +25,10 @@ namespace JMCalloutsRemastered.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            CalloutInterfaceAPI.Functions.SendMessage(this, "A homeless person loitering");
+            // localized callout message and title
+            CalloutInterfaceAPI.Functions.SendMessage(this, Utilities.LocalizationWrapper.T("HomelessPerson_Callout"));
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("SUSPICIOUS_PERSON", spawnpoint);
-            CalloutMessage = "Homeless Person Reported";
+            CalloutMessage = Utilities.LocalizationWrapper.T("HomelessPerson_Title");
             CalloutPosition = spawnpoint;
 
             base.OnCalloutDisplayed();
@@ -37,7 +38,7 @@ namespace JMCalloutsRemastered.Callouts
         {
 
             Game.LogTrivial("[JM Callouts Remastered Log]: Homeless Person Loitering callout accepted!");
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person Loitering", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", Utilities.LocalizationWrapper.T("HomelessPerson_Title"), Utilities.LocalizationWrapper.T("Dispatch_Backup_Request"));
 
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("UNITS_RESPOND_CODE_02_01");
@@ -81,7 +82,7 @@ namespace JMCalloutsRemastered.Callouts
             if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup();
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person", "~b~You~w~: Dispatch, I need an additional unit to my location.");
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", Utilities.LocalizationWrapper.T("HomelessPerson_Title"), Utilities.LocalizationWrapper.T("Dispatch_Backup_Request"));
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
 
@@ -97,36 +98,36 @@ namespace JMCalloutsRemastered.Callouts
                         {
                             NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
                             suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_drinking@coffee@male@idle_a"), "idle_c", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~You~w~: " + malefemale + ", Come talk to me for a minute.");
+                            Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("You", $"{malefemale}, Come talk to me for a minute."));
                         }
                         if (counter == 2)
                         {
                             suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Why? I didn't do anything illegal.");
+                            Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("Suspect", Utilities.LocalizationWrapper.T("Suspect_Response_Why")));
                         }
                         if (counter == 3)
                         {
                             suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_leaning@male@wall@back@foot_up@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~You~w~: We have gotten reports of you loitering. You know it's against the law to loiter, right?");
+                            Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("You", Utilities.LocalizationWrapper.T("You_Loitering_Info")));
                         }
                         if (counter == 4)
                         {
                             suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Not that I'm aware of, Officer.");
+                            Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("Suspect", Utilities.LocalizationWrapper.T("Suspect_NotAware")));
                         }
                         if (counter == 5)
                         {
                             suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_leaning@male@wall@back@foot_up@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~You~w~: Well, it is the law and can lead to a citation and/or an arrest.");
+                            Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("You", Utilities.LocalizationWrapper.T("You_Loitering_Legal")));
                         }
                         if (counter == 6)
                         {
                             suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: I call bullshit on that. *spits on you*");
+                            Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("Suspect", Utilities.LocalizationWrapper.T("Suspect_Spits")));
                         }
                         if (counter == 7)
                         { 
-                            Game.DisplaySubtitle("~b~You~: Dispatch, suspect is on foot. He's fleeing from me. Show me in pursuit of that suspect.");
+                            Game.DisplaySubtitle(Utilities.LocalizationWrapper.T("Dispatch_Pursuit"));
                             suspect.Tasks.ReactAndFlee(suspect);
                         }
                     }
@@ -143,17 +144,16 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
-                bool missionMessages = Settings.MissionMessages;
-                if (missionMessages == true)
+                if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    bigMessage.MessageInstance.ShowColoredShard(Utilities.LocalizationWrapper.T("MissionFailed_Title"), Utilities.LocalizationWrapper.T("MissionFailed_Subtitle"), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black,5000);
                 }
                 else
                 {
-                    return;
+                    Settings.MissionMessages = false;
                 }
 
                 End();
@@ -166,7 +166,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (suspect) suspect.Dismiss();
             if (susBlip) susBlip.Delete();
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Homeless Person", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", Utilities.LocalizationWrapper.T("HomelessPerson_Title"), Utilities.LocalizationWrapper.T("Code4_Subtitle"));
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
             bool missionMessages = Settings.MissionMessages;
@@ -175,14 +175,14 @@ namespace JMCalloutsRemastered.Callouts
 
                 BigMessageThread bigMessage = new BigMessageThread();
 
-                bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "Homeless Person is Code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard(Utilities.LocalizationWrapper.T("Code4_Title"), Utilities.LocalizationWrapper.T("HomelessPerson_Code4_Subtitle"), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black,5000);
             }
             else
             {
                 return;
             }
 
-            Game.LogTrivial("JM Callouts Remastered - Homeless Person is Code 4!");
+            Game.LogTrivial("JM Callouts Remastered - Homeless Person is Code4!");
         }
     }
 }
