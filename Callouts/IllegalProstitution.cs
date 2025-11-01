@@ -186,8 +186,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (Suspect) Suspect.Dismiss();
-            if (SuspectBlip) SuspectBlip.Delete();
+            if (Suspect.Exists()) Suspect.Dismiss();
+            if (SuspectBlip.Exists()) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Prostitution", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
