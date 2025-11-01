@@ -92,7 +92,7 @@ namespace JMCalloutsRemastered.Utilities
         }
 
         // Displays a Code4 big message if enabled in settings
-        internal static void ShowCode4(string title = "CODE4", string subtitle = "Situation under control!")
+        internal static void ShowCode4(string title = "CODE 4", string subtitle = "Situation under control!")
         {
             if (Settings.MissionMessages)
             {
