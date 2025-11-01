@@ -54,6 +54,24 @@ namespace JMCalloutsRemastered
 
                 GameFiber.StartNew(delegate
                 {
+                    // Reload settings/localization on duty to pick up any changes made to INI while offline
+                    try
+                    {
+                        Settings.LoadSettings();
+                        Utilities.LocalizationWrapper.LoadDefaultLocalization();
+                        if (Settings.EnableDebugLogging)
+                        {
+                            Game.Console.Print("[LOG]: Settings and localization reloaded on duty.");
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        if (Settings.EnableDebugLogging)
+                        {
+                            Game.LogTrivial("Failed to reload settings on duty: " + ex.Message);
+                        }
+                    }
+
                     RegisterCallouts();
                     Game.Console.Print();
                     Game.Console.Print("=============================================== JM Callouts Remastered by JM Modifications ================================================");
