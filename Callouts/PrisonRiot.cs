@@ -108,31 +108,37 @@ namespace JMCalloutsRemastered.Callouts
             suspect1.BlockPermanentEvents = true;
             suspect1.IsPersistent = true;
             suspect1.IsValid();
+            suspect1.Exists();
 
             suspect2 = new Ped("g_m_y_ballaeast_01", suspect2Spawn, suspect2Heading);
             suspect2.BlockPermanentEvents = true;
             suspect2.IsPersistent = true;
             suspect2.IsValid();
+            suspect2.Exists();
 
             suspect3 = new Ped("g_f_y_ballas_01", suspect3Spawn, suspect3Heading);
             suspect3.BlockPermanentEvents = true;
             suspect3.IsPersistent = true;
             suspect3.IsValid();
+            suspect3.Exists();
 
             suspect4 = new Ped("g_m_m_armgoon_01", suspect4Spawn, suspect4Heading);
             suspect4.BlockPermanentEvents = true;
             suspect4.IsPersistent = true;
             suspect4.IsValid();
+            suspect4.Exists();
 
             suspect5 = new Ped("ig_claypain", suspect5Spawn, suspect5Heading);
             suspect5.BlockPermanentEvents = true;
             suspect5.IsPersistent = true;
             suspect5.IsValid();
+            suspect5.Exists();
 
             suspect6 = new Ped("g_f_y_families_01", suspect6Spawn, suspect6Heading);
             suspect6.BlockPermanentEvents = true;
             suspect6.IsPersistent = true;
             suspect6.IsValid();
+            suspect6.Exists();
 
             // Give the suspects weapons
             suspect1.Inventory.GiveNewWeapon("WEAPON_PUMPSHOTGUN", 9999, true);
@@ -157,6 +163,7 @@ namespace JMCalloutsRemastered.Callouts
             emergencyVehicle = new Vehicle(CopCar.PickRandom(), copCarSpawn, copCarHeading);
             emergencyVehicle.IsPersistent = true;
             emergencyVehicle.IsValid();
+            emergencyVehicle.Exists();
 
             if(emergencyVehicle != null && emergencyVehicle.IsValid())
             {
@@ -185,16 +192,16 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect1) suspect1.Delete();
-            if (suspect2) suspect2.Delete();
-            if (suspect3) suspect3.Delete();
-            if (suspect4) suspect4.Delete();
-            if (suspect5) suspect5.Delete();
-            if (suspect6) suspect6.Delete();
-            if (prisonCop1) prisonCop1.Delete();
-            if (prisonCop2) prisonCop2.Delete();
-            if (emergencyVehicle) emergencyVehicle.Delete();
-            if (emergencyVehicle2) emergencyVehicle2.Delete();
+            if (suspect1.Exists()) suspect1.Delete();
+            if (suspect2.Exists()) suspect2.Delete();
+            if (suspect3.Exists()) suspect3.Delete();
+            if (suspect4.Exists()) suspect4.Delete();
+            if (suspect5.Exists()) suspect5.Delete();
+            if (suspect6.Exists()) suspect6.Delete();
+            if (prisonCop1.Exists()) prisonCop1.Delete();
+            if (prisonCop2.Exists()) prisonCop2.Delete();
+            if (emergencyVehicle.Exists()) emergencyVehicle.Delete();
+            if (emergencyVehicle2.Exists()) emergencyVehicle2.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -204,7 +211,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(prisonCop1) < 100f)
             {
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                if (Game.IsKeyDown(Settings.Dialog))
                 {
                     LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Prison_Riot_On_Scene_01", spawnpoint);
                     Game.DisplaySubtitle("~b~You~w~: Dispatch, I'm on scene. Send me more units. Shots fired!");
