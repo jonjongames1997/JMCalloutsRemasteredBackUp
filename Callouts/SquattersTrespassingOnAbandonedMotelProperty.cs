@@ -45,11 +45,13 @@ namespace JMCalloutsRemastered.Callouts
             _Suspect1.IsPersistent = true;
             _Suspect1.BlockPermanentEvents = true;
             _Suspect1.IsValid();
+            _Suspect1.Exists();
 
             _Suspect2 = new Ped("ig_imani", _Spawnpoint2, heading);
             _Suspect2.IsPersistent = true;
             _Suspect2.BlockPermanentEvents = true;
             _Suspect2.IsValid();
+            _Suspect2.Exists();
 
             _Suspect1Blip = _Suspect1.AttachBlip();
             _Suspect1Blip.Color = System.Drawing.Color.Yellow;
@@ -77,10 +79,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (_Suspect1) _Suspect1.Delete();
-            if (_Suspect2) _Suspect2.Delete();
-            if (_Suspect1Blip) _Suspect1Blip.Delete();
-            if (_Suspect2Blip) _Suspect2Blip.Delete();
+            if (_Suspect1.Exists()) _Suspect1.Delete();
+            if (_Suspect2.Exists()) _Suspect2.Delete();
+            if (_Suspect1Blip.Exists()) _Suspect1Blip.Delete();
+            if (_Suspect2Blip.Exists()) _Suspect2Blip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -143,10 +145,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if(_Suspect1) _Suspect1.Dismiss();
-            if(_Suspect2) _Suspect2.Dismiss();
-            if(_Suspect1Blip) _Suspect1Blip.Delete();
-            if(_Suspect2Blip) _Suspect2Blip.Delete();
+            if(_Suspect1.Exists()) _Suspect1.Dismiss();
+            if(_Suspect2.Exists()) _Suspect2.Dismiss();
+            if(_Suspect1Blip.Exists()) _Suspect1Blip.Delete();
+            if(_Suspect2Blip.Exists()) _Suspect2Blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             Game.LogTrivial("JM Callouts Remastered - Squatters Trespassing On Abandoned Motel Property is Code 4!");
