@@ -49,11 +49,11 @@ namespace JMCalloutsRemastered.Utilities
  }
 
  // Create a DialogLine using translated speaker/text
- internal static JMCommon.DialogLine Dialog(string speakerKeyOrName, string textKeyOrText, string animDict = null, string animName = null, AnimationFlags flags = AnimationFlags.None, params object[] args)
+ internal static JMCommonLib.DialogLine Dialog(string speakerKeyOrName, string textKeyOrText, string animDict = null, string animName = null, AnimationFlags flags = AnimationFlags.None, params object[] args)
  {
  string speaker = string.IsNullOrEmpty(speakerKeyOrName) ? string.Empty : T(speakerKeyOrName);
  string text = TF(textKeyOrText, args);
- return new JMCommon.DialogLine(speaker, text, animDict, animName, flags);
+ return new JMCommonLib.DialogLine(speaker, text, animDict, animName, flags);
  }
 
  // Load default localization file if present
