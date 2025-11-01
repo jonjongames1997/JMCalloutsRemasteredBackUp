@@ -77,6 +77,7 @@ namespace JMCalloutsRemastered
         internal static bool EnableDebugLogging { get; set; }
         internal static bool PoliceAmbush { get; set; } = true;
         internal static bool PolicingRedefinedWarningShown { get; set; } = true;
+        internal static bool PrisonRiot { get; set; } = true;
 
         internal static void LoadSettings()
         {
@@ -145,6 +146,7 @@ namespace JMCalloutsRemastered
             Settings.EnableDebugLogging = ini.ReadBoolean("Settings", "EnableDebugLogging", false);
             Settings.PoliceAmbush = ini.ReadBoolean("Settings", "PoliceAmbush", true);
             Settings.PolicingRedefinedWarningShown = ini.ReadBoolean("Settings", "PolicingRedefinedWarningShown", true);
+            Settings.PrisonRiot = ini.ReadBoolean("Settings", "PrisonRiot", true);
         }
 
         internal static void WriteConfig()
