@@ -15,6 +15,19 @@ namespace JMCalloutsRemastered
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Game.AddConsoleCommands();
                 Settings.LoadSettings();
+                // Load localization file (if present)
+                try
+                {
+                    Utilities.LocalizationWrapper.LoadDefaultLocalization();
+                }
+                catch (Exception locEx)
+                {
+                    if (Settings.EnableDebugLogging)
+                    {
+                        Game.LogTrivial("Localization load failed: " + locEx.Message);
+                        LoggingManager.Log("Localization load failed: " + locEx.Message);
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -23,6 +36,10 @@ namespace JMCalloutsRemastered
                     Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check JMCalloutsRemastered.log file for more details.");
                     Game.DisplayHelp("An error occurred while initializing the plugin. Please check the log file for more details.");
                     LoggingManager.Log("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
+                }
+                else
+                {
+                    Settings.EnableDebugLogging = false;
                 }
             }
         }
