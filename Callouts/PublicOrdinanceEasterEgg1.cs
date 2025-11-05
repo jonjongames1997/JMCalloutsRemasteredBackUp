@@ -24,7 +24,7 @@ namespace JMCalloutsRemastered.Callouts
             SuspectRuns,
             SuspectAttacks
         }
-
+        private static LHandle pursuit;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -37,7 +37,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A person being very loud.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Public_Ordinance_Easter_Egg_1_Audio_1");
-            CalloutMessage = "A person being very loud, breaking controllers, and busting his house walls.";
+            CalloutMessage = "Public Ordinance Reported";
             CalloutPosition = Spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -45,10 +45,25 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("[JM Callouts Remastered Log]: Public Ordinance Easter Egg 1 callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Public Ordinance Easter Egg 1 callout accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Ordinance Easter Egg 1", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
+            else
+            {
+                Settings.ConsoleCommandHelp = false;
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -58,6 +73,7 @@ namespace JMCalloutsRemastered.Callouts
                 BlockPermanentEvents = true
             };
             Suspect.IsValid();
+            Suspect.Exists();
 
             Suspect.Tasks.PlayAnimation(new AnimationDictionary("oddjobs@assassinate@vice@hooker"), "argue_a", -1f, AnimationFlags.Loop);
 
@@ -87,8 +103,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if(Suspect) Suspect.Delete();
-            if(SuspectBlip) SuspectBlip.Delete();
+            if(Suspect.Exists()) Suspect.Delete();
+            if(SuspectBlip.Exists()) SuspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -149,6 +165,8 @@ namespace JMCalloutsRemastered.Callouts
                             case OutcomeType.SuspectRuns:
                                 Suspect.Tasks.ReactAndFlee(MainPlayer);
                                 Game.DisplaySubtitle("Suspect is fleeing! Pursue and apprehend.");
+                                LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, Suspect);
+                                LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
                                 break;
                             case OutcomeType.SuspectAttacks:
                                 Suspect.Tasks.FightAgainst(MainPlayer);
@@ -159,7 +177,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
@@ -169,18 +187,36 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (Suspect) Suspect.Dismiss();
-            if (SuspectBlip) SuspectBlip.Delete();
+            if (Suspect.Exists()) Suspect.Dismiss();
+            if (SuspectBlip.Exists()) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Ordinance Easter Egg 1", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            BigMessageThread bigMessage = new BigMessageThread();
+            if (Settings.MissionMessages)
+            {
 
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Complied!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                BigMessageThread bigMessage = new BigMessageThread();
+
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Complied!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
+            else
+            {
+                Settings.MissionMessages = false;
+            }
+
 
             base.End();
 
-            Game.LogTrivial("[JM Callouts Remastered Log]: Public Ordinance Easter Egg 1 is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+
+                Game.LogTrivial("[JM Callouts Remastered Log]: Public Ordinance Easter Egg 1 is Code 4!");
+                LoggingManager.Log("Public Ordinance Easter Egg 1 ended successfully.");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
         }
     }
 }
