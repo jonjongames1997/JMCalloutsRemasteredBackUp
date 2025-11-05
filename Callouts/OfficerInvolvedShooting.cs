@@ -44,7 +44,15 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("JM Callouts Remastered [Log]: First Amendment Auditor callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered [Log]: Officer Involved Shooting callout accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Officer Involved Shooting", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 3~w~.");
 
             Game.DisplayNotification("3dtextures", "mpgroundlogo_cops", "~b~Chief of Police", "Chief McChuckleson", "Lethal Force Is Authorized! Take him out, damn it!");
@@ -56,11 +64,13 @@ namespace JMCalloutsRemastered.Callouts
             cop.BlockPermanentEvents = true;
 
             cop.IsValid();
+            cop.Exists();
 
             suspect = new Ped(suspectSpawn, susHeading);
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
             suspect.IsValid();
+            suspect.Exists();
 
             suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
 
@@ -71,6 +81,7 @@ namespace JMCalloutsRemastered.Callouts
                 IsPersistent = true
             };
             LawEnforcementVehicle.IsValid();
+            LawEnforcementVehicle.Exists();
 
             if(LawEnforcementVehicle != null && LawEnforcementVehicle.IsValid())
             {
@@ -100,12 +111,12 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (cop) cop.Delete();
-            if (copBlip) copBlip.Delete();
-            if (LawEnforcementVehicle) LawEnforcementVehicle.Delete();
-            if (vehicleBlip) vehicleBlip.Delete();
-            if (suspect) suspect.Delete();
-            if (suspectBlip) suspectBlip.Delete();
+            if (cop.Exists()) cop.Delete();
+            if (copBlip.Exists()) copBlip.Delete();
+            if (LawEnforcementVehicle.Exists()) LawEnforcementVehicle.Delete();
+            if (vehicleBlip.Exists()) vehicleBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -177,12 +188,12 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (cop) cop.Dismiss();
-            if (copBlip) copBlip.Delete();
-            if (LawEnforcementVehicle) LawEnforcementVehicle.Delete();
-            if (vehicleBlip) vehicleBlip.Delete();
-            if (suspect) suspect.Dismiss();
-            if (suspectBlip) suspectBlip.Delete();
+            if (cop.Exists()) cop.Dismiss();
+            if (copBlip.Exists()) copBlip.Delete();
+            if (LawEnforcementVehicle.Exists()) LawEnforcementVehicle.Delete();
+            if (vehicleBlip.Exists()) vehicleBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Officer Involved Shooting", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
@@ -198,7 +209,6 @@ namespace JMCalloutsRemastered.Callouts
             else
             {
                 Settings.MissionMessages = false;
-                return;
             }
 
             if (Settings.EnableDebugLogging)
@@ -208,7 +218,6 @@ namespace JMCalloutsRemastered.Callouts
             else
             {
                 EnableDebugLogging = false;
-                return;
             }
 
             base.End();
