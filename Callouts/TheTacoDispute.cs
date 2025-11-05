@@ -35,7 +35,7 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_The_Taco_Dispute_Callout_Audio_1");
             // localized callout message
             CalloutInterfaceAPI.Functions.SendMessage(this, Utilities.LocalizationWrapper.T("TacoStand_Dispute_Callout"));
-            CalloutMessage = Utilities.LocalizationWrapper.T("TacoStand_Dispute_Title");
+            CalloutMessage = Utilities.LocalizationWrapper.T("Taco Stand Dispute");
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
