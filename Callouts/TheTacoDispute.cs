@@ -69,6 +69,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
             suspect.IsValid();
+            suspect.Exists();
 
             suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
 
@@ -169,10 +170,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (suspectBlip) suspectBlip.Delete();
-            if (theManager) theManager.Dismiss();
-            if (managerBlip) managerBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
+            if (theManager.Exists()) theManager.Dismiss();
+            if (managerBlip.Exists()) managerBlip.Delete();
 
             // Reset dialog state
             dialogLines = null;
