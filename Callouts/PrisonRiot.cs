@@ -253,16 +253,16 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect1) suspect1.Dismiss();
-            if (suspect2) suspect2.Dismiss();
-            if (suspect3) suspect3.Dismiss();
-            if (suspect4) suspect4.Dismiss();
-            if (suspect5) suspect5.Dismiss();
-            if (suspect6) suspect6.Dismiss();
-            if (prisonCop1) prisonCop1.Dismiss();
-            if (prisonCop2) prisonCop2.Dismiss();
-            if (emergencyVehicle) emergencyVehicle.Delete();
-            if (emergencyVehicle2) emergencyVehicle2.Delete();
+            if (suspect1.Exists()) suspect1.Dismiss();
+            if (suspect2.Exists()) suspect2.Dismiss();
+            if (suspect3.Exists()) suspect3.Dismiss();
+            if (suspect4.Exists()) suspect4.Dismiss();
+            if (suspect5.Exists()) suspect5.Dismiss();
+            if (suspect6.Exists()) suspect6.Dismiss();
+            if (prisonCop1.Exists()) prisonCop1.Dismiss();
+            if (prisonCop2.Exists()) prisonCop2.Dismiss();
+            if (emergencyVehicle.Exists()) emergencyVehicle.Delete();
+            if (emergencyVehicle2.Exists()) emergencyVehicle2.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~b~JM Callouts Remastered", "~y~Prison Riot", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
