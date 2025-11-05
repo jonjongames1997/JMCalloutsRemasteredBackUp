@@ -56,17 +56,20 @@ namespace JMCalloutsRemastered.Callouts
             theSuspect.IsPersistent = true; // Make the suspect persistent
             theSuspect.BlockPermanentEvents = true; // Block permanent events for the suspect
             theSuspect.Armor = suspectArmour; // Set the suspect's armour
+            theSuspect.Exists();
+            theSuspect.IsValid();
 
             suspectBlip = theSuspect.AttachBlip(); // Attach a blip to the suspect
             suspectBlip.Color = System.Drawing.Color.Red; // Set the blip color to red
+            suspectBlip.IsRouteEnabled = true; // Enable route for the blip
 
             return base.OnCalloutAccepted();
         }
 
         public override void OnCalloutNotAccepted()
         {
-            if (theSuspect) theSuspect.Delete();
-            if (suspectBlip) suspectBlip.Delete();
+            if (theSuspect.Exists()) theSuspect.Delete();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -108,16 +111,22 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (theSuspect) theSuspect.Delete();
-            if (suspectBlip) suspectBlip.Delete();
+            if (theSuspect.Exists()) theSuspect.Delete();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
             ambushTriggered = false;
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Police Ambush", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-
-            BigMessageThread bigMessage = new BigMessageThread();
-            bigMessage.MessageInstance.ShowColoredShard("Callout Complete", "You survived the ambush!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-            NativeFunction.Natives.PLAY_SOUND_FRONTEND("MISSION_COMPLETE_SUCCEEDED", "HUD_AWARDS");
+            if (Settings.MissionMessages)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("Callout Complete", "You survived the ambush!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                NativeFunction.Natives.PLAY_SOUND_FRONTEND("MISSION_COMPLETE_SUCCEEDED", "HUD_AWARDS");
+            }
+            else
+            {
+                Settings.MissionMessages = false;
+            }
 
             base.End();
         }
