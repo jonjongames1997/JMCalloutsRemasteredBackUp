@@ -36,7 +36,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_ShotsFired CRIME_SHOTS_FIRED_AT_AN_OFFICER_03", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Officer Involved Shooting Reported");
-            CalloutMessage = "Shooting occurred";
+            CalloutMessage = "Officer Involved Shooting Reported";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
