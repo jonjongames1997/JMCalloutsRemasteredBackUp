@@ -18,7 +18,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             Spawnnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(200f));
             ShowCalloutAreaBlipBeforeAccepting(Spawnnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_CIVIL_DISTURBANCE_01", Spawnnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Intoxicated_Individual_Crime", Spawnnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "An individual being drunk");
             CalloutMessage = "Intoxicated Individual Reported";
             CalloutPosition = Spawnnpoint;
@@ -28,8 +28,11 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Intoxicated Individual callout accepted!");
+            }
 
-            Game.LogTrivial("[JM Callouts Remastered Log]: Intoxicated Individual callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Intoxicated Individual", "~b~Dispatch~w~: Suspect located. Respond ~r~Code 2~w~.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
@@ -38,6 +41,7 @@ namespace JMCalloutsRemastered.Callouts
             Suspect.IsPersistent = true;
             Suspect.BlockPermanentEvents = true;
             Suspect.IsValid();
+            Suspect.Exists();
 
             PolicingRedefined.API.PedAPI.SetPedDrunk(Suspect, EDrunkLevel.VeryDrunk, true);
 
@@ -45,6 +49,7 @@ namespace JMCalloutsRemastered.Callouts
             SuspectBlip.Color = System.Drawing.Color.Red;
             SuspectBlip.Alpha = 0.8f;
             SuspectBlip.IsRouteEnabled = true;
+            SuspectBlip.Exists();
 
             if (Suspect.IsMale)
                 malefemale = "Sir";
@@ -58,8 +63,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (Suspect) Suspect.Delete();
-            if (SuspectBlip) SuspectBlip.Delete();
+            if (Suspect.Exists()) Suspect.Delete();
+            if (SuspectBlip.Exists()) SuspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -122,17 +127,16 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
-                bool missionMessages = Settings.MissionMessages;
-                if (missionMessages == true)
+                if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
-                    missionMessages = false;
+                    Settings.MissionMessages = false;
                 }
 
                     End();
@@ -141,13 +145,12 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (Suspect) Suspect.Dismiss();
-            if (SuspectBlip) SuspectBlip.Delete();
+            if (Suspect.Exists()) Suspect.Dismiss();
+            if (SuspectBlip.Exists()) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Intoxicated Individual", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            bool missionMessages = Settings.MissionMessages;
-            if (missionMessages == true)
+            if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -155,10 +158,13 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
+                Settings.MissionMessages = false;
             }
 
-            Game.LogTrivial("JM Callouts Remastered - Intoxicated Individual is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered - Intoxicated Individual is Code 4!");
+            }
 
             base.End();
         }
