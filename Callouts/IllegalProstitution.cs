@@ -46,19 +46,7 @@ namespace JMCalloutsRemastered.Callouts
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Code_2_01", Spawnpoint);
 
 
-            // move spawn slightly to the side of the road so the ped appears on the sidewalk/roadside
-            var dirX = Spawnpoint.X - MainPlayer.Position.X;
-            var dirY = Spawnpoint.Y - MainPlayer.Position.Y;
-            var mag = (float)System.Math.Sqrt(dirX * dirX + dirY * dirY);
-            if (mag == 0f) mag = 1f;
-            dirX /= mag; dirY /= mag;
-            // perpendicular vector (2D)
-            var perpX = -dirY;
-            var perpY = dirX;
-            const float sideOffset = 2.5f; // meters to the side of the road
-            var sideSpawn = new Vector3(Spawnpoint.X + perpX * sideOffset, Spawnpoint.Y + perpY * sideOffset, Spawnpoint.Z);
-
-            Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], sideSpawn, 1f);
+            Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 0f);
             Suspect.IsPersistent = true;
             Suspect.BlockPermanentEvents = true;
             Suspect.IsValid();
