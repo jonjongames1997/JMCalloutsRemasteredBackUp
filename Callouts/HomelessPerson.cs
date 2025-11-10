@@ -26,9 +26,9 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             // localized callout message and title
-            CalloutInterfaceAPI.Functions.SendMessage(this, Utilities.LocalizationWrapper.T("HomelessPerson_Callout"));
+            CalloutInterfaceAPI.Functions.SendMessage(this, "HomelessPerson_Callout");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("SUSPICIOUS_PERSON", spawnpoint);
-            CalloutMessage = Utilities.LocalizationWrapper.T("HomelessPerson_Title");
+            CalloutMessage = "HomelessPerson_Title";
             CalloutPosition = spawnpoint;
 
             base.OnCalloutDisplayed();
@@ -38,7 +38,7 @@ namespace JMCalloutsRemastered.Callouts
         {
 
             Game.LogTrivial("[JM Callouts Remastered Log]: Homeless Person Loitering callout accepted!");
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", Utilities.LocalizationWrapper.T("HomelessPerson_Title"), Utilities.LocalizationWrapper.T("Dispatch_Backup_Request"));
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "HomelessPerson_Title", "Dispatch_Backup_Request");
 
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("UNITS_RESPOND_CODE_02_01");
