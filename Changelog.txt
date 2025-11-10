@@ -1,8 +1,19 @@
 ﻿Changelog:
 
-[October 2025]
+[November 2025]
 
-- 
+- Added PolicingRedefinedNotification Setting (Work In Progress)
+- Improved performance for existing callouts.
+- Fixed various bugs and issues.
+- Hopefully fixed the issue with the Rage.Ped is invalid error
+- Minor adjustments
+- Added 1 new callout ("Prison Riot") - BETA. Expect Bugs. Please report any issues to my Discord.
+- Disabled "Homeless Person" and "Public Ordinance Easter Egg 2" callouts for a complete rewrite.
+- Fixed the issue with Purple Alert callout.
+- Reworked some callout dispatch audio (Credit to BluelineVibes)
+- Minor ini changes
+- Bug fixes
+
 
 [September 25, 2025]
 
