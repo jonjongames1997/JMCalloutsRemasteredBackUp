@@ -159,17 +159,6 @@ namespace JMCalloutsRemastered
  Settings.PolicingRedefinedWarningShown = ini.ReadBoolean("Settings", "PolicingRedefinedWarningShown", true); handled.Add(nameof(PolicingRedefinedWarningShown));
  Settings.PrisonRiot = ini.ReadBoolean("Settings", "PrisonRiot", true); handled.Add(nameof(PrisonRiot));
 
- // Read localization language and apply it
- Settings.Language = ini.ReadString("Settings", "Language", Settings.Language); handled.Add(nameof(Language));
- try
- {
- Localization.CurrentLanguage = Settings.Language;
- if (Settings.EnableDebugLogging)
- {
- Game.LogTrivial("Localization language set to: " + Settings.Language);
- }
- }
- catch { }
 
  // Use reflection to load any additional properties that were not explicitly handled above.
  var type = typeof(Settings);
