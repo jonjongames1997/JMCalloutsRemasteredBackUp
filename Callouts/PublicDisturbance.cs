@@ -56,11 +56,17 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-
-            Game.LogTrivial("[JM Callouts Remastered Log]: Public Disturbance callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Public Disturbance callout accepted!");
+            }
+            
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Disturbance", "~b~Dispatch:~w~ Suspect has been spotted!. Respond ~r~Code 2.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
 
             Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~y~WARNING~w~", "Some Players may find this callout controversial or disturbing. Player Discretion is Advised.");
 
@@ -89,8 +95,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (SuspectBlip) SuspectBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (SuspectBlip.Exists()) SuspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -163,7 +169,7 @@ namespace JMCalloutsRemastered.Callouts
                     }
                 }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                if (MainPlayer.IsDead)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
@@ -175,8 +181,8 @@ namespace JMCalloutsRemastered.Callouts
         public override void End()
         {
             base.End();
-            if (suspect) suspect.Dismiss();
-            if (SuspectBlip) SuspectBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (SuspectBlip.Exists()) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Disturbance", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
@@ -184,7 +190,10 @@ namespace JMCalloutsRemastered.Callouts
 
             bigMessage.MessageInstance.ShowColoredShard("CODE 4", "All units, return to patrol.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
-            Game.LogTrivial("JM Callouts Remastered - Public Disturbance is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered - Public Disturbance is Code 4!");
+            }
         }
     }
 }
