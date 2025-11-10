@@ -52,6 +52,7 @@ namespace JMCalloutsRemastered.Callouts
                 BlockPermanentEvents = true
             };
             victim.IsValid();
+            victim.Exists();
 
             victim.Tasks.PlayAnimation(new AnimationDictionary("friends@frj@ig_1"), "wave_a", -1f, AnimationFlags.Loop);
 
@@ -66,6 +67,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect.IsValid();
             susBlip = suspect.AttachBlip();
             susBlip.Color = System.Drawing.Color.Red;
+            suspect.Exists();
 
             vicBlip = victim.AttachBlip();
             vicBlip.Color = System.Drawing.Color.DodgerBlue;
@@ -88,10 +90,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (susBlip) susBlip.Delete();
-            if (victim) victim.Delete();
-            if (vicBlip) vicBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (susBlip.Exists()) susBlip.Delete();
+            if (victim.Exists()) victim.Delete();
+            if (vicBlip.Exists()) vicBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -194,7 +196,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    return;
+                    Settings.MissionMessages = false;
                 }
                 End();
             }
@@ -202,10 +204,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (victim) victim.Dismiss();
-            if (suspect) suspect.Dismiss();
-            if (vicBlip) vicBlip.Delete();
-            if (susBlip) susBlip.Delete();
+            if (victim.Exists()) victim.Dismiss();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (vicBlip.Exists()) vicBlip.Delete();
+            if (susBlip.Exists()) susBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
