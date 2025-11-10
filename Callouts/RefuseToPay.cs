@@ -58,10 +58,12 @@ namespace JMCalloutsRemastered.Callouts
                 BlockPermanentEvents = true
             };
             Suspect.IsValid();
+            Suspect.Exists();
 
             SuspectBlip = Suspect.AttachBlip();
             SuspectBlip.Color = System.Drawing.Color.HotPink;
             SuspectBlip.IsRouteEnabled = true;
+            SuspectBlip.Exists();
 
             if (Suspect.IsMale)
                 malefemale = "Sir";
@@ -78,8 +80,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (Suspect) Suspect.Delete();
-            if (SuspectBlip) SuspectBlip.Delete();
+            if (Suspect.Exists()) Suspect.Delete();
+            if (SuspectBlip.Exists()) SuspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -154,7 +156,7 @@ namespace JMCalloutsRemastered.Callouts
 
 
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
@@ -165,8 +167,8 @@ namespace JMCalloutsRemastered.Callouts
         public override void End()
         {
             base.End();
-            if (Suspect) Suspect.Dismiss();
-            if (SuspectBlip) SuspectBlip.Delete();
+            if (Suspect.Exists()) Suspect.Dismiss();
+            if (SuspectBlip.Exists()) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Refuse To Pay", "~b~You~w~: We are ~g~Code-4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             Game.LogTrivial("JM Callouts Remastered - Refuse to pay is Code 4!");
