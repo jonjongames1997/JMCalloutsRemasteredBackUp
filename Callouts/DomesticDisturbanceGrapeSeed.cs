@@ -26,7 +26,7 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawnpoint = new(1651.86f, 4744.29f, 42.02f);
             suspectHeading = 208.55f;
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DISTURBANCE_01", spawnPoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Callout_Audio_1", spawnPoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A neighbor's reporting a loud argument next door.");
             CalloutMessage = "Reports of a domestic disturbance";
             CalloutPosition = spawnPoint;
@@ -36,11 +36,16 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("[JM Callouts Remastered Log]: Domestic Disturbance - Grapeseed callout accepted!");
+            if(Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Domestic Disturbance - Grapeseed callout accepted!");
+                LoggingManager.Log("JM Callouts Remastered Log: Domestic Disturbance - Grapeseed callout accepted!");
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance - Grapeseed", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnPoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", spawnPoint);
 
 
             victim = new Ped(spawnPoint, heading)
@@ -49,6 +54,7 @@ namespace JMCalloutsRemastered.Callouts
                 BlockPermanentEvents = true
             };
             victim.IsValid();
+            victim.Exists();
 
             suspect = new Ped(suspectSpawnpoint, heading)
             {
@@ -59,10 +65,13 @@ namespace JMCalloutsRemastered.Callouts
             susBlip = suspect.AttachBlip();
             susBlip.Color = System.Drawing.Color.Red;
             suspect.IsValid();
+            suspect.Exists();
+            susBlip.Exists();
 
             vicBlip = suspect.AttachBlip();
             vicBlip.Color = System.Drawing.Color.Yellow;
             vicBlip.IsRouteEnabled = true;
+            vicBlip.Exists();
 
             if (victim.IsMale)
                 malefemale = "Sir";
@@ -88,8 +97,14 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-
-            Game.DisplayHelp("Call for back up at anytime by pressing ~y~" + Settings.CallBackUpUnitKey.ToString() + "~w~.", 5000);
+            if (Settings.HelpMessages)
+            {
+                Game.DisplayHelp("Call for back up at anytime by pressing ~y~" + Settings.CallBackUpUnitKey.ToString() + "~w~.", 5000);
+            }
+            else
+            {
+                Settings.HelpMessages = false;
+            }
 
             if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
             {
@@ -102,9 +117,10 @@ namespace JMCalloutsRemastered.Callouts
             {
 
 
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                if (Game.IsKeyDown(Settings.Dialog))
                 {
                     counter++;
+
                     try
                     {
                         if (counter == 1)
@@ -161,7 +177,6 @@ namespace JMCalloutsRemastered.Callouts
                 else
                 {
                     Settings.MissionMessages = false;
-                    return;
                 }
 
                 End();
@@ -171,10 +186,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (victim) victim.Dismiss();
-            if (suspect) suspect.Dismiss();
-            if (vicBlip) vicBlip.Delete();
-            if (susBlip) susBlip.Delete();
+            if (victim.Exists()) victim.Dismiss();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (vicBlip.Exists()) vicBlip.Delete();
+            if (susBlip.Exists()) susBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance - Grapeseed", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
@@ -188,10 +203,16 @@ namespace JMCalloutsRemastered.Callouts
             else
             {
                 Settings.MissionMessages = false;
-                return;
             }
 
-            Game.LogTrivial("[LOG]: JM Callouts Remastered - Domestic Disturbance - Grapeseed is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[LOG]: JM Callouts Remastered - Domestic Disturbance - Grapeseed is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
         }
     }
 }
