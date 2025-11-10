@@ -75,13 +75,13 @@ namespace JMCalloutsRemastered.Callouts
                 susBlip = suspect.AttachBlip();
                 susBlip.Color = System.Drawing.Color.Yellow;
                 susBlip.IsRouteEnabled = true;
-
-                if (suspect.IsMale)
-                    malefemale = "Sir";
-                else
-                    malefemale = "Ma'am";
-                counter = 0;
             }
+
+            if (suspect.IsMale)
+                malefemale = "Sir";
+            else
+                malefemale = "Ma'am";
+            counter = 0;
 
             return base.OnCalloutAccepted();
         }
