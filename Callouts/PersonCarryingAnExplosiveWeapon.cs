@@ -45,12 +45,14 @@ namespace JMCalloutsRemastered
                 BlockPermanentEvents = true
             };
             suspect.IsValid();
+            suspect.Exists();
 
             suspect.Inventory.GiveNewWeapon(wepList[new Random().Next((int)wepList.Length)], 500, true);
 
             suspect.AttachBlip();
             suspectBlip.Color = Color.Red;
             suspectBlip.IsRouteEnabled = true;
+            suspectBlip.Exists();
 
             if (suspect.IsMale)
                 malefemale = "Sir";
@@ -64,8 +66,8 @@ namespace JMCalloutsRemastered
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (suspectBlip) suspectBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -137,7 +139,7 @@ namespace JMCalloutsRemastered
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
@@ -153,8 +155,8 @@ namespace JMCalloutsRemastered
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             Game.LogTrivial("JM Callouts Remastered [LOG]: Person Carrying An Explosive Weapon callout is Code 4!");
 
-            bool missionMessages = Settings.MissionMessages;
-            if (missionMessages == true)
+            
+            if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -162,7 +164,7 @@ namespace JMCalloutsRemastered
             }
             else
             {
-                missionMessages = false;
+                Settings.MissionMessages = false;
             }
                 base.End();
         }
