@@ -37,10 +37,17 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("JM Callouts Remastered Log: Purple Alert callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered Log: Purple Alert callout accepted!");
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Purple Alert", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp($"If you are having issues with using the ~y~{Settings.EndCall}~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp($"If you are having issues with using the ~y~{Settings.EndCall}~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -50,12 +57,14 @@ namespace JMCalloutsRemastered.Callouts
                 BlockPermanentEvents = true
             };
             suspect.IsValid();
+            suspect.Exists();
 
             suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@lazlow@hi_dancefloor@"), "crowddance_hi_11_handup_laz", -1f, AnimationFlags.Loop);
 
             blip = suspect.AttachBlip();
             blip.Color = System.Drawing.Color.DarkTurquoise;
             blip.IsRouteEnabled = true;
+            blip.Exists();
 
             malefemale = suspect.IsMale ? "sir" : "ma'am";
 
@@ -66,8 +75,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect != null) suspect.Delete();
-            if (blip != null) blip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (blip.Exists()) blip.Delete();
             base.OnCalloutNotAccepted();
         }
 
@@ -104,23 +113,13 @@ namespace JMCalloutsRemastered.Callouts
                 else
                 {
                     Settings.HelpMessages = false;
-                    return;
                 }
                 End();
             }
 
             if (Game.IsKeyDown(Settings.EndCall))
             {
-                if (Settings.HelpMessages)
-                {
-                    BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-                }
-                else
-                {
-                    Settings.HelpMessages = false;
-                    return;
-                }
+                End();
             }
         }
 
@@ -169,8 +168,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect != null) suspect.Dismiss();
-            if (blip != null) blip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (blip.Exists()) blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Purple Alert", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
@@ -183,7 +182,6 @@ namespace JMCalloutsRemastered.Callouts
             else
             {
                 Settings.HelpMessages = false;
-                return;
             }
 
             if (Settings.EnableDebugLogging)
