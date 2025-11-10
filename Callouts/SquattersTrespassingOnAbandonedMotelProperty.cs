@@ -26,7 +26,7 @@ namespace JMCalloutsRemastered.Callouts
             _Spawnpoint2 = new(1540.44f, 3592.08f, 38.77f);
             heading = 166.86f;
             ShowCalloutAreaBlipBeforeAccepting(_Spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_TRESPASSING_02", _Spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Trespassing_SandyShores_Motel_Crime", _Spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A citizen reporting squatters trespassing on abandoned motel property.");
             CalloutMessage = "Squatters Reported";
             CalloutPosition = _Spawnpoint;
@@ -39,7 +39,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.LogTrivial("[JM Callouts Remastered Log]: Squatters Trespassing On Abandoned Motel Property Callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~Dispatch~w~: Suspects have been spotted. Respond ~r~Code 2~w~.");
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", _Spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", _Spawnpoint);
 
             _Suspect1 = new Ped("ig_luchadora", _Spawnpoint, heading);
             _Suspect1.IsPersistent = true;
@@ -58,6 +58,8 @@ namespace JMCalloutsRemastered.Callouts
             _Suspect1Blip.IsRouteEnabled = true;
             _Suspect2Blip = _Suspect2.AttachBlip();
             _Suspect2Blip.Color = System.Drawing.Color.Yellow;
+            _Suspect2Blip.Exists();
+            _Suspect1Blip.Exists();
 
             if (_Suspect1.IsMale)
                 malefemale = "Sir";
