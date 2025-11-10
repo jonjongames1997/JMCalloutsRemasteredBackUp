@@ -85,10 +85,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (susBlip) susBlip.Delete();
-            if (victim) victim.Delete();
-            if (vicBlip) vicBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (susBlip.Exists()) susBlip.Delete();
+            if (victim.Exists()) victim.Delete();
+            if (vicBlip.Exists()) vicBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -167,7 +167,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 if (Settings.MissionMessages)
                 {
@@ -182,6 +182,20 @@ namespace JMCalloutsRemastered.Callouts
                 End();
             }
 
+            if (Game.IsKeyDown(Settings.EndCall))
+            {
+                if (Settings.MissionMessages)
+                {
+                   BigMessageThread bigMessage = new BigMessageThread();
+                   bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "You have resolved the situation.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                }
+                else
+                {
+                    Settings.MissionMessages = false;
+                }
+
+                End();
+            }
         }
 
         public override void End()
