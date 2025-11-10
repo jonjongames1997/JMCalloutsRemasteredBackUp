@@ -44,7 +44,7 @@ namespace JMCalloutsRemastered.Callouts
             };
             Spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 500f); // Blips the area of the callout //
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_ILLEGAL_BURNING_01", Spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Illegal_Campfire_Crime", Spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Security reporting an individual starting a campfire on the beach. Suspect refused to put out the fire as requested by security.");
             CalloutMessage = "Illegal Campfire Reported"; // Brief description of the call //
             CalloutPosition = Spawnpoint; // Gives the position of where the callout is located at //
@@ -54,8 +54,11 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Illegal Campfire On Public Beach callout accepted!");
+            }
 
-            Game.LogTrivial("[JM Callouts Remastered Log]: Illegal Campfire On Public Beach callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Campfire On Public Beach", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
@@ -65,7 +68,7 @@ namespace JMCalloutsRemastered.Callouts
                 IsPersistent = true,
                 BlockPermanentEvents = true
             };
-
+            Suspect.Exists();
             Suspect.IsValid();
 
             Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_strip_watch_stand@male_c@base"), "base", -1, AnimationFlags.Loop);
@@ -73,6 +76,7 @@ namespace JMCalloutsRemastered.Callouts
             SuspectBlip = Suspect.AttachBlip();
             SuspectBlip.Color = System.Drawing.Color.Chocolate;
             SuspectBlip.IsRouteEnabled = true;
+            SuspectBlip.Exists();
 
             if (Suspect.IsMale)
                 malefemale = "sir";
@@ -86,8 +90,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (Suspect) Suspect.Delete();
-            if (SuspectBlip) SuspectBlip.Delete();
+            if (Suspect.Exists()) Suspect.Delete();
+            if (SuspectBlip.Exists()) SuspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -168,17 +172,16 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
-                bool misionMessages = Settings.MissionMessages;
-                if (misionMessages == true)
+                if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
-                    return;
+                    Settings.MissionMessages = false;
                 }
                 End();
             }
@@ -187,13 +190,12 @@ namespace JMCalloutsRemastered.Callouts
         public override void End()
         {
             base.End();
-            if (Suspect) Suspect.Dismiss();
-            if (SuspectBlip) SuspectBlip.Delete();
+            if (Suspect.Exists()) Suspect.Dismiss();
+            if (SuspectBlip.Exists()) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Campfire On Public Beach", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            bool missionMessages = Settings.MissionMessages;
-            if (missionMessages == true)
+            if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -201,10 +203,13 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                return;
+                Settings.MissionMessages = false;
             }
 
-            Game.LogTrivial("JM Callouts Remastered - Illegal Campfire On Public Beach is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered - Illegal Campfire On Public Beach is Code 4!");
+            }
         }
     }
 }
