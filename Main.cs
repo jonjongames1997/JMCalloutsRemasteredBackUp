@@ -15,19 +15,6 @@ namespace JMCalloutsRemastered
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Game.AddConsoleCommands();
                 Settings.LoadSettings();
-                // Load localization file (if present)
-                try
-                {
-                    Utilities.LocalizationWrapper.LoadDefaultLocalization();
-                }
-                catch (Exception locEx)
-                {
-                    if (Settings.EnableDebugLogging)
-                    {
-                        Game.LogTrivial("Localization load failed: " + locEx.Message);
-                        LoggingManager.Log("Localization load failed: " + locEx.Message);
-                    }
-                }
             }
             catch (Exception ex)
             {
@@ -58,7 +45,6 @@ namespace JMCalloutsRemastered
                     try
                     {
                         Settings.LoadSettings();
-                        Utilities.LocalizationWrapper.LoadDefaultLocalization();
                         if (Settings.EnableDebugLogging)
                         {
                             Game.Console.Print("[LOG]: Settings and localization reloaded on duty.");
@@ -119,7 +105,10 @@ namespace JMCalloutsRemastered
                     else
                     {
                         Settings.MissionMessages = false;
-                        LoggingManager.Log("Mission messages are disabled. You can enable them in the JMCalloutsRemastered.ini file.");
+                        if (Settings.EnableDebugLogging)
+                        {
+                            LoggingManager.Log("Mission messages are disabled. You can enable them in the JMCalloutsRemastered.ini file.");
+                        }
                     }
 
                     
