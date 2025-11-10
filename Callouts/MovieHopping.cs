@@ -48,10 +48,12 @@ namespace JMCalloutsRemastered.Callouts
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
             suspect.IsValid();
+            suspect.Exists();
 
             suspectBlip = suspect.AttachBlip();
             suspectBlip.Color = System.Drawing.Color.Blue;
             suspectBlip.IsRouteEnabled = true;
+            suspectBlip.Exists();
 
             if (suspect.IsMale)
                 malefemale = "Sir";
@@ -65,8 +67,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (suspectBlip) suspectBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -131,7 +133,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
@@ -142,8 +144,8 @@ namespace JMCalloutsRemastered.Callouts
         public override void End()
         {
             base.End();
-            if (suspect) suspect.Dismiss();
-            if (suspectBlip) suspectBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Movie Hopping", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
