@@ -40,7 +40,11 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("[JM Callouts Remastered Log]: Lost Individual callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Lost Individual callout accepted!");
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Lost Individual", "~b~Dispatch: ~w~Victim has been spotted. Respond ~r~Code 2.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Lost_Individual_Audio_2");
@@ -52,6 +56,7 @@ namespace JMCalloutsRemastered.Callouts
             victim.IsPersistent = true;
             victim.BlockPermanentEvents = true;
             victim.IsValid();
+            victim.Exists();
 
             victim.Tasks.PlayAnimation(new AnimationDictionary("anim_heist@arcade@fortune@male@"), "reaction_confused", -1f, AnimationFlags.Loop);
 
@@ -59,6 +64,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect = new Ped("PLAYER_ZERO", suspectSpawnpoint, suspectHeading);
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
+            suspect.Exists();
 
             suspect.KeepTasks = true;
             suspect.Tasks.StandStill(3000);
@@ -67,9 +73,11 @@ namespace JMCalloutsRemastered.Callouts
             vicBlip = victim.AttachBlip();
             vicBlip.Color = System.Drawing.Color.Yellow;
             vicBlip.IsRouteEnabled = true;
+            vicBlip.Exists();
 
             susBlip = suspect.AttachBlip();
             susBlip.Color = System.Drawing.Color.DarkRed;
+            susBlip.Exists();
 
             counter = 0;
 
@@ -78,10 +86,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (victim) victim.Delete();
-            if (vicBlip) vicBlip.Delete();
-            if (suspect) suspect.Delete();
-            if (susBlip) susBlip.Delete();
+            if (victim.Exists()) victim.Delete();
+            if (vicBlip.Exists()) vicBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (susBlip.Exists()) susBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -150,10 +158,9 @@ namespace JMCalloutsRemastered.Callouts
                 LoggingManager.Log("[JM Callouts Remastered Log]: Exception in Lost Individual callout: " + ex.Message);
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
-                bool missionMessages = Settings.MissionMessages;
-                if (missionMessages == true)
+                if (Settings.MissionMessages)
                 {
 
                     BigMessageThread bigMessage = new BigMessageThread();
@@ -161,7 +168,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
                 else
                 {
-                    return;
+                    Settings.MissionMessages = false;
                 }
                 
                 End();
@@ -172,15 +179,14 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (victim) victim.Dismiss();
-            if (vicBlip) vicBlip.Delete();
-            if (susBlip) susBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (victim.Exists()) victim.Dismiss();
+            if (vicBlip.Exists()) vicBlip.Delete();
+            if (susBlip.Exists()) susBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Lost Individual", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            bool missionMessages = Settings.MissionMessages;
-            if (missionMessages == true)
+            if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -188,13 +194,15 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                return;
+                Settings.MissionMessages = false;
             }
 
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered]: Lost Individual is CODE 4!");
 
-            Game.LogTrivial("[JM Callouts Remastered]: Lost Individual is CODE 4!");
-
-            LoggingManager.Log("[JM Callouts Remastered]: Lost Individual is CODE 4!");
+                LoggingManager.Log("[JM Callouts Remastered]: Lost Individual is CODE 4!");
+            }
 
             base.End();
         }
