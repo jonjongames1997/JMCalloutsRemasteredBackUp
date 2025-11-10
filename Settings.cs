@@ -261,7 +261,6 @@ namespace JMCalloutsRemastered
  ini.Write("Settings", "EnableDebugLogging", false); written.Add("EnableDebugLogging");
  ini.Write("Settings", "PoliceAmbush", true); written.Add("PoliceAmbush");
  ini.Write("Settings", "PolicingRedefinedWarningShown", true); written.Add("PolicingRedefinedWarningShown");
- ini.Write("Settings", "Language", Settings.Language); written.Add("Language");
 
  // Reflectively write any other properties that weren't explicitly written above
  var type = typeof(Settings);
