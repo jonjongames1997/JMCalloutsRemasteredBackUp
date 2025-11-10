@@ -34,7 +34,7 @@ namespace JMCalloutsRemastered.Callouts
             suspectHeading = 126.79f;
             vehicleSpawn = new(105.19f, -1345.49f, 29.31f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_INJURED_CIVILIAN_01", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Injured_Person", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A civilian injured by a attacker.");
             CalloutMessage = "Injured Person Reported";
             CalloutPosition = spawnpoint;
@@ -45,7 +45,11 @@ namespace JMCalloutsRemastered.Callouts
         public override bool OnCalloutAccepted()
         {
 
-            Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is accepted!");
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured Person", "~b~Dispatch~w~: Victim and Suspect has been spotted. Respond Code 2.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Injured_Person_Audio_2");
@@ -55,17 +59,19 @@ namespace JMCalloutsRemastered.Callouts
             victim.BlockPermanentEvents = true;
 
             victim.IsValid();
+            victim.Exists();
 
             vicBlip = new Blip(victim);
             vicBlip.Color = System.Drawing.Color.Blue;
             vicBlip.IsRouteEnabled = true;
 
             vicBlip = victim.AttachBlip();
+            vicBlip.Exists();
 
             suspect = new Ped(suspectSpawn, suspectHeading);
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
-
+            suspect.Exists();
             suspect.IsValid();
 
             NativeFunction.Natives.SET_PED_INJURED_ON_GROUND_BEHAVIOUR(victim, -1);
@@ -90,10 +96,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (victim) victim.Delete();
-            if (vicBlip) vicBlip.Delete();
-            if (suspect) suspect.Delete();
-            if (suspectBlip) suspectBlip.Delete();
+            if (victim.Exists()) victim.Delete();
+            if (vicBlip.Exists()) vicBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -179,17 +185,16 @@ namespace JMCalloutsRemastered.Callouts
                     }
                 }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                if (MainPlayer.IsDead)
                 {
-                    bool missionMessages = Settings.MissionMessages;
-                    if (missionMessages == true)
+                    if (Settings.MissionMessages)
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
                         bigMessage.MessageInstance.ShowColoredShard("Mission Failed", "You'll get 'em next time", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                     }
                     else
                     {
-                        return;
+                        Settings.MissionMessages = false;
                     }
 
                     End();
@@ -199,17 +204,16 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (victim) victim.Dismiss();
-            if (suspectVehicle) suspectVehicle.Delete();
-            if (suspectBlip) suspectBlip.Delete();
-            if (vicBlip) vicBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (victim.Exists()) victim.Dismiss();
+            if (suspectVehicle.Exists()) suspectVehicle.Delete();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
+            if (vicBlip.Exists()) vicBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured Person", "~b~you~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            bool missionMessages = Settings.MissionMessages;
 
-            if (missionMessages == true)
+            if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -217,10 +221,13 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                return;
+                Settings.MissionMessages = false;
             }
 
-            Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered [LOG]: Injured Person callout is code 4!");
+            }
 
             base.End();
         }
