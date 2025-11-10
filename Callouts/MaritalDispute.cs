@@ -30,7 +30,7 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint2 = new(1249.22f, -654.97f, 67.72f);
             vicHeading2 = 209.94f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 1000f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DOMESTIC_DISTURBANCE_01", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Marital_Dispute_Crime", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Marital Dispute in progress");
             CalloutMessage = "Marital Dispute In Progress";
             CalloutPosition = spawnpoint;
@@ -42,7 +42,11 @@ namespace JMCalloutsRemastered.Callouts
         public override bool OnCalloutAccepted()
         {
 
-            Game.LogTrivial("[JM Callouts Remastered Log]: Marital Dispute callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Marital Dispute callout accepted!");
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~Dispatch: ~w~Victim has been spotted. Respond ~r~Code 2~w~.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
@@ -53,18 +57,22 @@ namespace JMCalloutsRemastered.Callouts
             victim.BlockPermanentEvents = true;
 
             victim.IsValid();
+            victim.Exists();
 
             victim2 = new Ped(femalePedList[new Random().Next((int)femalePedList.Length)], spawnpoint2, vicHeading2);
             victim2.IsPersistent = true;
             victim2.BlockPermanentEvents = true;
             victim2.IsValid();
+            victim2.Exists();
 
             blip1 = victim.AttachBlip();
             blip1.Color = System.Drawing.Color.Yellow;
             blip1.IsRouteEnabled = true;
+            blip1.Exists();
 
             blip2 = victim2.AttachBlip();
             blip2.Color = System.Drawing.Color.Yellow;
+            blip2.Exists();
 
             victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@waving@male"), "ground_wave", -1f, AnimationFlags.Loop);
 
@@ -85,10 +93,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (victim) victim.Delete();
-            if (victim2) victim2.Delete();
-            if (blip1) blip1.Delete();
-            if (blip2) blip2.Delete();
+            if (victim.Exists()) victim.Delete();
+            if (victim2.Exists()) victim2.Delete();
+            if (blip1.Exists()) blip1.Delete();
+            if (blip2.Exists()) blip2.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -172,18 +180,16 @@ namespace JMCalloutsRemastered.Callouts
                     LoggingManager.Log("[LOG]: JM Callouts Remastered - Marital Dispute callout error: " + ex.StackTrace);
                 }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                if (MainPlayer.IsDead)
                 {
-                    bool missionMessages = Settings.MissionMessages;
-                    if (missionMessages == true)
+                    if (Settings.MissionMessages)
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
                         bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                     }
                     else
                     {
-                        missionMessages = false;
-                        return;
+                        Settings.MissionMessages = false;
                     }
 
                     End();
@@ -195,15 +201,14 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (victim) victim.Dismiss();
-            if (victim2) victim2.Dismiss();
-            if (blip1) blip1.Delete();
-            if (blip2) blip2.Delete();
+            if (victim.Exists()) victim.Dismiss();
+            if (victim2.Exists()) victim2.Dismiss();
+            if (blip1.Exists()) blip1.Delete();
+            if (blip2.Exists()) blip2.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            bool missionMessages = Settings.MissionMessages;
-            if(missionMessages == true)
+            if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -211,13 +216,15 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
-                return;
+                Settings.MissionMessages = false;
             }
 
             base.End();
 
-            Game.LogTrivial("[LOG]: JM Callouts Remastered - Marital Dispute is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[LOG]: JM Callouts Remastered - Marital Dispute is Code 4!");
+            }
         }
     }
 }
