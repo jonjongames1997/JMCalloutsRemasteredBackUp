@@ -18,6 +18,9 @@ namespace JMCalloutsRemastered.Callouts
             List<Vector3> list = new()
             {
                 new(-1651.26f, -1007.90f, 13.02f),
+                new(),
+                new(),
+                new(),
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
@@ -31,10 +34,17 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("JM Callouts Remastered Log: Reports of an individual soliciting callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered Log: Reports of an individual soliciting callout accepted!");
+            }
+            
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Soliciting - Del Perro", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -42,12 +52,14 @@ namespace JMCalloutsRemastered.Callouts
             suspect.BlockPermanentEvents = true;
             suspect.IsPersistent = true;
             suspect.IsValid();
+            suspect.Exists();
 
             suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
 
             blip = suspect.AttachBlip();
             blip.Color = System.Drawing.Color.Aqua;
             blip.IsRouteEnabled = true;
+            blip.Exists();
 
             if (suspect.IsMale)
                 malefemale = "Sir";
@@ -61,8 +73,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (blip) blip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (blip.Exists()) blip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -119,7 +131,7 @@ namespace JMCalloutsRemastered.Callouts
 
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
@@ -129,8 +141,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (blip) blip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (blip.Exists()) blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Soliciting - Del Perro", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
@@ -139,7 +151,10 @@ namespace JMCalloutsRemastered.Callouts
 
             bigMessage.MessageInstance.ShowColoredShard("CODE 4", "All units, you can clear this call. No further assistance required.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
-            Game.LogTrivial("[JM Callouts Remastered]: Solicitng Del Perro Pier is code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered]: Solicitng Del Perro Pier is code 4!");
+            }
         }
     }
 }
