@@ -82,7 +82,7 @@ namespace JMCalloutsRemastered.Callouts
                     counter++;
                     if(counter == 1)
                     {
-                        Game.DisplaySubtitle(Localization.Translate(""));
+                        Game.DisplaySubtitle("");
                     }
                 }
             }
