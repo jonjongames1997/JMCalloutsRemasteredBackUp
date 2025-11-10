@@ -28,8 +28,8 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DISTURBANCE_02", spawnpoint);
-            CalloutInterfaceAPI.Functions.SendMessage(this, Utilities.LocalizationWrapper.T("Streamer_Loud_Callout"));
-            CalloutMessage = Utilities.LocalizationWrapper.T("Streamer_Loud_Title");
+            CalloutInterfaceAPI.Functions.SendMessage(this, "Streamer_Loud_Callout");
+            CalloutMessage = "Streamer_Loud_Title";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -39,9 +39,9 @@ namespace JMCalloutsRemastered.Callouts
         public override bool OnCalloutAccepted()
         { 
             Game.LogTrivial("[JM Callouts LOG]: Public Ordinance Easter Egg 2 callout accepted!");
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Ordinance Easter Egg 2", Utilities.LocalizationWrapper.T("Dispatch_Backup_Request"));
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Ordinance Easter Egg 2", "Dispatch_Backup_Request");
 
-            Game.DisplayHelp(Utilities.LocalizationWrapper.T("Dialog_Help_Message") + Settings.EndCall.ToString(),5000);
+            Game.DisplayHelp("Dialog_Help_Message" + Settings.EndCall.ToString(),5000);
 
              LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -89,7 +89,7 @@ namespace JMCalloutsRemastered.Callouts
             if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup(MainPlayer.Position);
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", Utilities.LocalizationWrapper.T("Streamer_Loud_Title"), Utilities.LocalizationWrapper.T("Dispatch_Backup_Request"));
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "Streamer_Loud_Title", "Dispatch_Backup_Request");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Requesting_Code_2_Backup_Audio");
             }
 
@@ -98,54 +98,7 @@ namespace JMCalloutsRemastered.Callouts
 
                 if (Game.IsKeyDown(Settings.Dialog))
                 {
-                    counter++;
-
-                    if(counter == 1)
-                    {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1f);
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("You", Utilities.LocalizationWrapper.T("Police_WhatsGoingOn"), malefemale));      
-                    }
-                    if(counter == 2)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("Suspect", Utilities.LocalizationWrapper.T("Streamer_Response_Nothing")));
-                    }
-                    if(counter == 3)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("You", Utilities.LocalizationWrapper.T("You_Reported_Loud")));
-                    }
-                    if(counter == 4)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("Suspect", Utilities.LocalizationWrapper.T("Streamer_Response_Apologize"), copMaleFemale));
-                    }
-
-                    if (counter == 5)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("You", Utilities.LocalizationWrapper.T("You_Insult")));
-                    }
-                    if(counter == 6)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("Suspect", Utilities.LocalizationWrapper.T("Streamer_Banned")));
-                    }
-                    if(counter == 7)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("You", Utilities.LocalizationWrapper.T("You_CalmDown"), malefemale));
-                    }
-                    if(counter == 8)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle(Utilities.LocalizationWrapper.SpeakerSubtitle("Suspect", Utilities.LocalizationWrapper.T("Streamer_GiveID")));
-                    }
-                    if(counter == 9)
-                    {
-                        suspect.Tasks.ReactAndFlee(suspect);
-                    }
+                  
                 }
 
                 if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
@@ -153,7 +106,7 @@ namespace JMCalloutsRemastered.Callouts
                     if (Settings.MissionMessages)
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
-                        bigMessage.MessageInstance.ShowColoredShard(Utilities.LocalizationWrapper.T("MissionFailed_Title"), Utilities.LocalizationWrapper.T("MissionFailed_Subtitle"), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black,5000);
+                        bigMessage.MessageInstance.ShowColoredShard("MissionFailed_Title", "MissionFailed_Subtitle", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black,5000);
                     }
                     else
                     {
@@ -172,7 +125,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (suspect) suspect.Dismiss();
             if(susBlip) susBlip.Delete();
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", Utilities.LocalizationWrapper.T("Streamer_Loud_Title"), Utilities.LocalizationWrapper.T("Code4_Subtitle"));
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "Streamer_Loud_Title", "Code4_Subtitle");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Public Ordinance Easter Egg 2 is Code 4!");
 
@@ -180,7 +133,7 @@ namespace JMCalloutsRemastered.Callouts
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
-                bigMessage.MessageInstance.ShowColoredShard(Utilities.LocalizationWrapper.T("Code4_Title"), Utilities.LocalizationWrapper.T("Streamer_Code4_Subtitle"), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black,5000);
+                bigMessage.MessageInstance.ShowColoredShard("Code4_Title", "Streamer_Code4_Subtitle", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black,5000);
             }
             else
             {
