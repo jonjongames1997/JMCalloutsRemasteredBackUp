@@ -47,7 +47,7 @@ namespace JMCalloutsRemastered
  internal static bool InjuredPerson { get; set; } = true;
  internal static bool PersonCarryingAnExplosiveWeapon { get; set; } = true;
  internal static bool BountyHunterRequiringAssistance { get; set; } = false;
- internal static bool HomelessPerson { get; set; } = true;
+ internal static bool HomelessPerson { get; set; } = false; // Getting a complete rewrite //
  internal static bool DomesticDisturbanceGrapeseed { get; set; } = true;
  internal static bool DomesticDistrubancePaletoBay { get; set; } = true;
  internal static bool DomesticDisturbanceHarmony { get; set; } = true;
@@ -127,7 +127,7 @@ namespace JMCalloutsRemastered
  Settings.InjuredPerson = ini.ReadBoolean("Callouts", "InjuredPerson", true); handled.Add(nameof(InjuredPerson));
  Settings.PersonCarryingAnExplosiveWeapon = ini.ReadBoolean("Callouts", "PersonCarryingAnExplosiveWeapon", true); handled.Add(nameof(PersonCarryingAnExplosiveWeapon));
  Settings.BountyHunterRequiringAssistance = ini.ReadBoolean("Callouts", "BountyHunterRequiringAssistance", false); handled.Add(nameof(BountyHunterRequiringAssistance));
- Settings.HomelessPerson = ini.ReadBoolean("Callouts", "HomelessPerson", true); handled.Add(nameof(HomelessPerson));
+ Settings.HomelessPerson = ini.ReadBoolean("Callouts", "HomelessPerson", false); handled.Add(nameof(HomelessPerson));
  Settings.DomesticDisturbanceGrapeseed = ini.ReadBoolean("Callouts", "DomesticDisturbanceGrapeseed", true); handled.Add(nameof(DomesticDisturbanceGrapeseed));
  Settings.DomesticDistrubancePaletoBay = ini.ReadBoolean("Callouts", "DomesticDistrubancePaletoBay", true); handled.Add(nameof(DomesticDistrubancePaletoBay));
  Settings.DomesticDisturbanceHarmony = ini.ReadBoolean("Callouts", "DomesticDisturbanceHarmony", true); handled.Add(nameof(DomesticDisturbanceHarmony));
