@@ -63,12 +63,14 @@ namespace JMCalloutsRemastered.Callouts
                 BlockPermanentEvents = true
             };
             suspect.IsValid();
+            suspect.Exists();
 
             suspect.Inventory.GiveNewWeapon(wepList[new Random().Next((int)wepList.Length)], 500, true);
 
             susBlip = suspect.AttachBlip();
             susBlip.Color = System.Drawing.Color.Red;
             susBlip.IsRouteEnabled = true;
+            susBlip.Exists();
 
             if (suspect.IsMale)
                 malefemale = "Sir";
@@ -87,8 +89,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (susBlip) susBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (susBlip.Exists()) susBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -177,7 +179,6 @@ namespace JMCalloutsRemastered.Callouts
                 else
                 {
                     Settings.MissionMessages = false;
-                    return;
                 }
 
                 End();
@@ -185,12 +186,6 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Game.IsKeyDown(Settings.EndCall))
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-
-                bigMessage.MessageInstance.ShowColoredShard("CALLOUT COMPLETE!", "Return to patrol.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-
-                NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
-
                 End();
             }
 
@@ -199,8 +194,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (susBlip) susBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (susBlip.Exists()) susBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Rocketman", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             
@@ -214,7 +209,6 @@ namespace JMCalloutsRemastered.Callouts
             else
             {
                 Settings.MissionMessages = false;
-                return;
             }
 
             base.End();
