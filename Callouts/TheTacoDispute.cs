@@ -34,8 +34,8 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_The_Taco_Dispute_Callout_Audio_1");
             // localized callout message
-            CalloutInterfaceAPI.Functions.SendMessage(this, Utilities.LocalizationWrapper.T("TacoStand_Dispute_Callout"));
-            CalloutMessage = Utilities.LocalizationWrapper.T("Taco Stand Dispute");
+            CalloutInterfaceAPI.Functions.SendMessage(this, "TacoStand_Dispute_Callout");
+            CalloutMessage = "Taco Stand Dispute";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -105,67 +105,7 @@ namespace JMCalloutsRemastered.Callouts
             else
                 malefemale = "ma'am";
 
-            // Initialize dialog lines using LocalizationWrapper.Dialog (keys or raw text)
-            dialogLines = new List<JMCommonLib.DialogLine>
-            {
-                Utilities.LocalizationWrapper.Dialog("You", $"Excuse me, {malefemale}. What's going on here? What's the problem?"),
-                Utilities.LocalizationWrapper.Dialog("Suspect", "About time! These people are not letting me buy my tacos. It's my right to eat my American-made tacos.", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("You", "What exactly was said?", "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("Suspect", "Are you for real?", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("You", "Yes. I need more information on the situation. I wasn't here, I don't know what happened. Just explain to me what happened so I understand the situation.", "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("Suspect", "I was hungry and stepped aside to make sure I had money to pay for my food.", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("You", "Okay, go on.", "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("Suspect", "I went up to the window and started ordering but the manager told me that I need to leave and I asked why.", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("You", "Did they give you a reason why they told you to leave?", "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("Suspect", "No. I didn't do anything wrong. I'm hungry and I need food.", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("You", "Okay, I'll talk to the manager and see what they say. Sit tight for me.", "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("Suspect", "Okay.", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("", Utilities.LocalizationWrapper.T("TalkToManager")),
-                Utilities.LocalizationWrapper.Dialog("You", $"Okay, {malefemale}. I talked to the manager and they said you've made that story up and they said you were panhandling outside of their store.", "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("Suspect", "That's not true! I call that false!", "anim@amb@casino@brawl@fights@argue@", "arguement_loop_mp_m_brawler_02", AnimationFlags.Loop),
-                Utilities.LocalizationWrapper.Dialog("", Utilities.LocalizationWrapper.T("ConversationEnded"), "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", AnimationFlags.Loop)
-            };
-
-            counter = 0;
-
             return base.OnCalloutAccepted();
-        }
-
-        public override void OnCalloutNotAccepted()
-        {
-            if (suspect.Exists()) suspect.Delete();
-            if (suspectBlip.Exists()) suspectBlip.Delete();
-            if (theManager.Exists()) theManager.Delete();
-            if (managerBlip.Exists()) managerBlip.Delete();
-
-            // Reset dialog state
-            dialogLines = null;
-            counter = 0;
-
-            base.OnCalloutNotAccepted();
-        }
-
-        public override void Process()
-        {
-            base.Process();
-
-
-            // Use JMCommon.AdvanceDialog to handle dialog progression when the configured key is pressed
-            if (suspect != null && MainPlayer.DistanceTo(suspect) <= 10f)
-            {
-                bool finished = JMCommonLib.AdvanceDialog(ref counter, dialogLines, suspect, Settings.Dialog);
-                if (finished)
-                {
-                    suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
-                    Game.DisplaySubtitle(Utilities.LocalizationWrapper.T("ConversationEnded"));
-                }
-            }
-
-            if (MainPlayer.IsDead)
-            {
-                JMCommonLib.ShowMissionFailed();
-                End();
-            }
         }
 
         public override void End()
@@ -188,7 +128,7 @@ namespace JMCalloutsRemastered.Callouts
 
                 BigMessageThread bigMessage = new BigMessageThread();
 
-                bigMessage.MessageInstance.ShowColoredShard(Utilities.LocalizationWrapper.T("Code4_Title"), Utilities.LocalizationWrapper.T("Code4_Subtitle"), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard("Code4_Title", "Code4_Subtitle", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
             }
             else
             {
