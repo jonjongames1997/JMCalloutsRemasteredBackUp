@@ -149,8 +149,8 @@ namespace JMCalloutsRemastered
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (suspectBlip) suspectBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person Carrying An Explosive Weapon", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             Game.LogTrivial("JM Callouts Remastered [LOG]: Person Carrying An Explosive Weapon callout is Code 4!");
