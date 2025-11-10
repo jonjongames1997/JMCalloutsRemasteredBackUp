@@ -13,7 +13,7 @@
 - Reworked some callout dispatch audio (Credit to BluelineVibes)
 - Minor ini changes
 - Bug fixes
-
+- Added 3 new locations for "Soliciting Del Perro" callout.
 
 [September 25, 2025]
 
