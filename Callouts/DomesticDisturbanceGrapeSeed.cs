@@ -28,7 +28,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_DomesticDisturbance_Callout_Audio_1", spawnPoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A neighbor's reporting a loud argument next door.");
-            CalloutMessage = "Reports of a domestic disturbance";
+            CalloutMessage = "Domestic Disturbance Reported in Grapeseed";
             CalloutPosition = spawnPoint;
 
             return base.OnBeforeCalloutDisplayed();
