@@ -28,9 +28,9 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawnpoint = new(-357.98f, 6347.29f, 29.75f);
             suspectHeading = 290.51f;
             ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DISTURBANCE_03", spawnPoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Domestic_Disturbance_Paleto", spawnPoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A neighbor's reporting a loud argument next door.");
-            CalloutMessage = "Reports of a domestic disturbance";
+            CalloutMessage = "Domestic Disturbance Reported in Paleto Bay";
             CalloutPosition = spawnPoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -38,10 +38,21 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("[JM Callouts Remastered Log]: Domestic Disturbance - Paleto Bay callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Domestic Disturbance - Paleto Bay callout accepted!");
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance - Grapeseed", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
+            else
+            {
+                Settings.ConsoleCommandHelp = false;
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
@@ -49,6 +60,7 @@ namespace JMCalloutsRemastered.Callouts
             victim.IsPersistent = true;
             victim.BlockPermanentEvents = true;
             victim.IsValid();
+            victim.Exists();
 
             suspect = new Ped(suspectSpawnpoint, heading);
             suspect.IsPersistent = true;
@@ -57,6 +69,7 @@ namespace JMCalloutsRemastered.Callouts
             suspect.IsValid();
             susBlip = suspect.AttachBlip();
             susBlip.Color = System.Drawing.Color.Red;
+            suspect.Exists();
 
             vicBlip = suspect.AttachBlip();
             vicBlip.Color = System.Drawing.Color.Yellow;
@@ -94,10 +107,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (susBlip) susBlip.Delete();
-            if (victim) victim.Delete();
-            if (vicBlip) vicBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (susBlip.Exists()) susBlip.Delete();
+            if (victim.Exists()) victim.Delete();
+            if (vicBlip.Exists()) vicBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -159,19 +172,25 @@ namespace JMCalloutsRemastered.Callouts
                 }
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
-                bool missionMessages = Settings.MissionMessages;
-                if (missionMessages == true)
+                if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
-                    return;
+                    Settings.MissionMessages = false;
                 }
                 
+                End();
+            }
+
+            if(Game.IsKeyDown(Settings.EndCall))
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
+                bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Domestic Disturbance in Paleto Bay is Code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
                 End();
             }
 
@@ -179,16 +198,15 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (victim) victim.Dismiss();
-            if (suspect) suspect.Dismiss();
-            if (vicBlip) vicBlip.Delete();
-            if (susBlip) susBlip.Delete();
+            if (victim.Exists()) victim.Dismiss();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (vicBlip.Exists()) vicBlip.Delete();
+            if (susBlip.Exists()) susBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance - Grapeseed", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
 
-            bool missionMessages = Settings.MissionMessages;
-            if (missionMessages == true)
+            if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -196,10 +214,14 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                return;
+                Settings.MissionMessages = false;
             }
 
-            Game.LogTrivial("[LOG]: JM Callouts Remastered - Domestic Disturbance - Paleto Bay is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                LoggingManager.Log("[LOG]: JM Callouts Remastered - Domestic Disturbance - Paleto Bay is Code 4!");
+                Game.LogTrivial("[LOG]: JM Callouts Remastered - Domestic Disturbance - Paleto Bay is Code 4!");
+            }
         }
     }
 }
