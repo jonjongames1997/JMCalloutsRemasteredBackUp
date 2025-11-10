@@ -110,11 +110,11 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (cop1) cop1.Delete();
-            if (susBlip) susBlip.Delete();
-            if (copBlip) copBlip.Delete();
-            if (copVehicle) copVehicle.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (cop1.Exists()) cop1.Delete();
+            if (susBlip.Exists()) susBlip.Delete();
+            if (copBlip.Exists()) copBlip.Delete();
+            if (copVehicle.Exists()) copVehicle.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -191,11 +191,11 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (cop1) cop1.Dismiss();
-            if (susBlip) susBlip.Delete();
-            if (copBlip) copBlip.Delete();
-            if (copVehicle) copVehicle.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (cop1.Exists()) cop1.Dismiss();
+            if (susBlip.Exists()) susBlip.Delete();
+            if (copBlip.Exists()) copBlip.Delete();
+            if (copVehicle.Exists()) copVehicle.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Supervisor Requested", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
