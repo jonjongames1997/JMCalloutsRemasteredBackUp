@@ -28,9 +28,9 @@ namespace JMCalloutsRemastered.Callouts
             securitySpawnpoint = new(2.71f, -708.50f, 45.97f);
             securityHeading = 203.73f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_OFFICER_IN_NEED_OF_ASSISTANCE_02", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_FirstAmendment_Auditor", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Security officer requiring assitance.");
-            CalloutMessage = "Security Guard Requesting Assistance";
+            CalloutMessage = "First Amendment Auditor Reported";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -38,20 +38,35 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
-            Game.LogTrivial("JM Callouts Remastered Log: First Amendment Auditor callout accepted!");
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
+            else
+            {
+                Settings.ConsoleCommandHelp = false;
+            }
+
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered Log: First Amendment Auditor callout accepted!");
+            }
+            
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 2~w~.");
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", spawnpoint);
 
             suspect = new Ped(spawnpoint, suspectHeading);
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
             suspect.IsValid();
+            suspect.Exists();
 
             suspectBlip = suspect.AttachBlip();
             suspectBlip.Color = System.Drawing.Color.Red;
             suspectBlip.IsRouteEnabled = true;
+            suspectBlip.Exists();
 
             securityOfficer = new Ped("s_m_m_security_01", securitySpawnpoint, securityHeading);
             securityOfficer.IsPersistent = true;
@@ -59,9 +74,11 @@ namespace JMCalloutsRemastered.Callouts
             securityOfficer.KeepTasks = true;
             securityOfficer.IsValid();
             securityOfficer.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@male@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
+            securityOfficer.Exists();
 
             securityBlip = securityOfficer.AttachBlip();
             securityBlip.Color = System.Drawing.Color.Green;
+            securityBlip.Exists();
 
             if (suspect.IsMale)
                 malefemale = "Sir";
@@ -86,10 +103,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (securityOfficer) securityOfficer.Delete();
-            if (suspectBlip) suspectBlip.Delete();
-            if (securityBlip) securityBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (securityOfficer.Exists()) securityOfficer.Delete();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
+            if (securityBlip.Exists()) securityBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -189,17 +206,16 @@ namespace JMCalloutsRemastered.Callouts
             }
 
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
-                bool missionMessages = Settings.MissionMessages;
-                if (missionMessages == true)
+                if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
-                    missionMessages = false;
+                    Settings.MissionMessages = false;
                 }
 
                 End();
@@ -210,15 +226,14 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (securityOfficer) securityOfficer.Dismiss();
-            if (suspectBlip) suspectBlip.Delete();
-            if (securityBlip) securityBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (securityOfficer.Exists()) securityOfficer.Dismiss();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
+            if (securityBlip.Exists()) securityBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            bool missionMessages = Settings.MissionMessages;
-            if (missionMessages == true)
+            if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
@@ -226,10 +241,13 @@ namespace JMCalloutsRemastered.Callouts
             }
             else
             {
-                missionMessages = false;
+               Settings.MissionMessages = false;
             }
 
-            Game.LogTrivial("[LOG]: JM Callouts Remastered - First Amendment Auditor is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[LOG]: JM Callouts Remastered - First Amendment Auditor is Code 4!");
+            }
 
             base.End();
         }
