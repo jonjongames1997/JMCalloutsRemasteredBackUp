@@ -2,6 +2,8 @@
 
 [November 2025]
 
+v5.2.2.1:
+
 - Added PolicingRedefinedNotification Setting (Work In Progress)
 - Improved performance for existing callouts.
 - Fixed various bugs and issues.
@@ -17,6 +19,8 @@
 
 [September 25, 2025]
 
+v5.1.2:
+
 - Temporarily removed Blueline Dispatch compatibility for a complete rewrite.
 - Fixed the issue where the log will still spam the "The console commad is diabled. Enable it in the ini".
 - Minor adjustments
@@ -24,6 +28,8 @@
 NO INI CHANGES.
 
 [September 24, 2025]
+
+v5.1.1:
 
 - Removed Officer Not Responding callout for a complete rewrite.
 
