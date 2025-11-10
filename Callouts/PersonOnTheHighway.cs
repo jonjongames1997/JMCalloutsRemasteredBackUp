@@ -79,10 +79,12 @@ namespace JMCalloutsRemastered.Callouts
             };
             suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub_island@dancers@club@"), "hi_idle_b_m03", -1, AnimationFlags.Loop);
             suspect.IsValid();
+            suspect.Exists();
 
             blip = suspect.AttachBlip();
             blip.Color = System.Drawing.Color.Gold;
             blip.IsRouteEnabled = true;
+            blip.Exists();
 
             suspect.KeepTasks = true;
             suspect.Inventory.GiveNewWeapon("WEAPON_UNARMED", 500, true);
@@ -99,8 +101,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (blip) blip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (blip.Exists()) blip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -201,8 +203,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (blip) blip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (blip.Exists()) blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person On The Highway", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             PolicingRedefined.API.TrafficControlAPI.Clear();
