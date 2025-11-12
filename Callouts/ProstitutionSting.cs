@@ -22,6 +22,12 @@ namespace JMCalloutsRemastered.Callouts
          // Dialog lines placeholder
         private static List<JMCommonLib.DialogLine> dialogLines = new();
 
+        // Interaction state
+        private static int counter;
+        private enum ScenarioType { Comply, Flee, Attack }
+        private static ScenarioType scenario;
+        private static LHandle pursuit;
+
         public override bool OnBeforeCalloutDisplayed()
         {
             List<Vector3> list = new()
@@ -97,6 +103,12 @@ namespace JMCalloutsRemastered.Callouts
 
                 // Prepare dialog lines
                 dialogLines ??= new List<JMCommonLib.DialogLine>();
+
+                // Choose a random scenario outcome for the interaction
+                scenario = (ScenarioType)rng.Next(0,3);
+
+                // reset interaction counter
+                counter =0;
             }
             catch (Exception ex)
             {
@@ -106,6 +118,146 @@ namespace JMCalloutsRemastered.Callouts
             }
 
                 return base.OnCalloutAccepted();
+        }
+
+        public override void Process()
+        {
+            base.Process();
+
+            try
+            {
+                // Allow calling for backup
+                if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+                {
+                    PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup();
+                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Dispatch, I need additional units to my location.");
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Backup_Audio_01");
+                }
+
+                // Interaction when close to the worker/customer
+                if ((suspectWorker != null && suspectWorker.Exists() && MainPlayer.DistanceTo(suspectWorker) <=10f) ||
+                    (suspectCustomer != null && suspectCustomer.Exists() && MainPlayer.DistanceTo(suspectCustomer) <=10f))
+                {
+                    if (Game.IsKeyDown(Settings.Dialog))
+                    {
+                        counter++;
+
+                        switch (counter)
+                        {
+                            case 1:
+                                // Approach and announce
+                                if (suspectWorker != null && suspectWorker.Exists())
+                                {
+                                    NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspectWorker, MainPlayer, -1);
+                                    suspectWorker.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
+                                }
+                                Game.DisplaySubtitle("~b~You~w~: Evening. We're conducting a routine check. What's going on here?");
+                                break;
+
+                            case 2:
+                                if (suspectWorker != null && suspectWorker.Exists())
+                                {
+                                    suspectWorker.Tasks.PlayAnimation(new AnimationDictionary("missfbi4prepp1"), "idle_a", -1f, AnimationFlags.Loop);
+                                }
+                                Game.DisplaySubtitle("~o~Worker~w~: We're just chatting with some customers, officer. Nothing illegal going on.");
+                                break;
+
+                            case 3:
+                                if (suspectCustomer != null && suspectCustomer.Exists())
+                                {
+                                    NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspectCustomer, MainPlayer, -1);
+                                    suspectCustomer.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_smoking@male@male_a"), "idle_a", -1f, AnimationFlags.Loop);
+                                }
+                                Game.DisplaySubtitle("~y~Customer~w~: Sorry officer, I'm not causing any trouble.");
+                                break;
+
+                            case 4:
+                                // Undercover reveals themselves
+                                if (undercoverOfficer != null && undercoverOfficer.Exists())
+                                {
+                                    JMCommonLib.TurnPedToPlayer(undercoverOfficer);
+                                    JMCommonLib.PlayPedAnimation(undercoverOfficer, "missheist_agency2", "idle", -1f, AnimationFlags.Loop);
+                                }
+                                Game.DisplaySubtitle("~b~Undercover Officer~w~: This was a sting operation. Solicitation is an arrestable offense.");
+                                break;
+
+                            case 5:
+                                // Outcome depends on scenario
+                                switch (scenario)
+                                {
+                                    case ScenarioType.Comply:
+                                        if (suspectCustomer != null && suspectCustomer.Exists())
+                                        {
+                                            suspectCustomer.Tasks.PutHandsUp(10000, MainPlayer);
+                                            Game.DisplaySubtitle("~y~Customer~w~: Okay, officer. I won't do it again.");
+                                            GameFiber.StartNew(delegate
+                                            {
+                                                GameFiber.Sleep(2500);
+                                                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Suspect detained. Issue citation or transport as required.");
+                                            });
+                                        }
+
+                                        // End callout after a short delay to let player roleplay arrest/citation
+                                        GameFiber.StartNew(delegate
+                                        {
+                                            GameFiber.Sleep(5000);
+                                            End();
+                                        });
+                                        break;
+
+                                    case ScenarioType.Flee:
+                                        if (suspectCustomer != null && suspectCustomer.Exists())
+                                        {
+                                            suspectCustomer.Tasks.ReactAndFlee(MainPlayer);
+                                            Game.DisplaySubtitle("~y~Customer~w~: I'm not staying! *runs* ");
+
+                                            // start pursuit
+                                            pursuit = LSPD_First_Response.Mod.API.Functions.CreatePursuit();
+                                            LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, suspectCustomer);
+                                            LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
+
+                                            // notify
+                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Suspect fleeing. Pursuit started.");
+                                        }
+                                        break;
+
+                                    case ScenarioType.Attack:
+                                        if (suspectCustomer != null && suspectCustomer.Exists())
+                                        {
+                                            suspectCustomer.Tasks.FightAgainst(MainPlayer);
+                                            suspectCustomer.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL",9999, true);
+                                            Game.DisplaySubtitle("~y~Customer~w~: Get off me! *attacks*");
+                                        }
+                                        break;
+                                }
+
+                                break;
+
+                            default:
+                                Game.DisplaySubtitle("Conversation ended. Deal with the situation as you see fit.");
+                                break;
+                        }
+                    }
+                }
+
+                // End call if player presses the configured EndCall key
+                if (Game.IsKeyDown(Settings.EndCall))
+                {
+                    End();
+                }
+
+                // If player dies, fail the callout
+                if (MainPlayer.IsDead)
+                {
+                    JMCommonLib.ShowMissionFailed();
+                    End();
+                }
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Error in ProstitutionSting.Process: " + ex.Message);
+                LoggingManager.Log("JM Callouts Remastered [ERROR]: ProstitutionSting.Process error: " + ex.Message);
+            }
         }
 
         public override void End()
@@ -148,6 +300,17 @@ namespace JMCalloutsRemastered.Callouts
                     officerBlip = null;
                 }
 
+                // Cancel any active pursuit
+                try
+                {
+                    if (pursuit != null)
+                    {
+                        // Force end the pursuit if one was started
+                        LSPD_First_Response.Mod.API.Functions.ForceEndPursuit(pursuit);
+                    }
+                }
+                catch { }
+
                 dialogLines = null;
 
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Scene is clear. Code4.");
@@ -156,8 +319,7 @@ namespace JMCalloutsRemastered.Callouts
 
                 if (Settings.MissionMessages)
                 {
-                    BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("Code4_Title", "Code4_Subtitle", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black,5000);
+                    JMCommonLib.ShowCode4();
                 }
 
                 if (Settings.EnableDebugLogging)
