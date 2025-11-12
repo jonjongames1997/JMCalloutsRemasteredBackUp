@@ -231,6 +231,7 @@ namespace JMCalloutsRemastered
                 if (Settings.IllegalProstitution) { Functions.RegisterCallout(typeof(IllegalProstitution)); }
                 if (Settings.SquattersTrespassingOnAbandonedMotelProperty) { Functions.RegisterCallout(typeof(SquattersTrespassingOnAbandonedMotelProperty)); }
                 if (Settings.PoliceAmbush) { Functions.RegisterCallout(typeof(PoliceAmbush)); }
+                if (Settings.ProstitutionSting) { Functions.RegisterCallout(typeof(ProstitutionSting)); }
             }
             catch (Exception ex)
             {
