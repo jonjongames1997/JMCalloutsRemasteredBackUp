@@ -79,7 +79,7 @@ namespace JMCalloutsRemastered.Callouts
             copCarHeading = 92.818f; // Heading for the first cop car
             copCar2Heading = 2.113f; // Heading for the second cop car
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f); // Show the callout area blip
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Prison_Riot_01", spawnpoint); // Play scanner audio
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_PrisonRiot_Crime", spawnpoint); // Play scanner audio
             CalloutInterfaceAPI.Functions.SendMessage(this, "A riot has broken out in the prison"); // Send message to the player
             CalloutMessage = "Prison Riot Reported"; // Set the callout message
             CalloutPosition = spawnpoint; // Set the callout position
