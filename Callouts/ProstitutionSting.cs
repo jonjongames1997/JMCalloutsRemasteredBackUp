@@ -40,7 +40,7 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint,80f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Prostitution_Sting_Callout_Audio_1");
-            CalloutInterfaceAPI.Functions.SendMessage(this, "Prostitution_Sting_Callout");
+            CalloutInterfaceAPI.Functions.SendMessage(this, "Need an officer to operate a prostitution sting in a well known area for Prostitution.");
             CalloutMessage = "Possible Prostitution Sting";
             CalloutPosition = spawnpoint;
 
