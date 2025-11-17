@@ -78,7 +78,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
-            if (Game.IsKeyDown(Settings.CallTowTruckKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Multiply))
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestTowServiceBackup();
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Abandoned Vehicle On Railroad Tracks", "~b~You~w~: Dispatch, I have inspected the vehicle. Requesting a tow truck to my location.");
