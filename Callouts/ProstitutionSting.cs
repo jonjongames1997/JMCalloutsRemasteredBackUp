@@ -102,18 +102,19 @@ namespace JMCalloutsRemastered.Callouts
                 officerBlip.Color = System.Drawing.Color.Blue;
 
                 // Prepare dialog lines
-                dialogLines ??= new List<JMCommonLib.DialogLine>();
+                dialogLines = new List<JMCommonLib.DialogLine>();
 
                 // Choose a random scenario outcome for the interaction
                 scenario = (ScenarioType)rng.Next(0,3);
 
                 // reset interaction counter
-                counter =0;
+                counter = 0;
             }
             catch (Exception ex)
             {
                 Game.LogTrivial("[JM Callouts Remastered Log]: Error spawning entities for Prostitution Sting: " + ex.Message);
                 LoggingManager.Log("JM Callouts Remastered [ERROR]: Prostitution Sting spawn error: " + ex.Message);
+                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~r~JM Callouts Remastered", "~r~Prostitution Sting Error", "An error occurred during the Prostitution Sting callout. Check logs for details and report it to the developer ASAP.");
                 End();
             }
 
@@ -127,7 +128,7 @@ namespace JMCalloutsRemastered.Callouts
             try
             {
                 // Allow calling for backup
-                if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
                 {
                     PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup();
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Dispatch, I need additional units to my location.");
@@ -138,7 +139,7 @@ namespace JMCalloutsRemastered.Callouts
                 if ((suspectWorker != null && suspectWorker.Exists() && MainPlayer.DistanceTo(suspectWorker) <=10f) ||
                     (suspectCustomer != null && suspectCustomer.Exists() && MainPlayer.DistanceTo(suspectCustomer) <=10f))
                 {
-                    if (Game.IsKeyDown(Settings.Dialog))
+                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                     {
                         counter++;
 
@@ -148,7 +149,7 @@ namespace JMCalloutsRemastered.Callouts
                                 // Approach and announce
                                 if (suspectWorker != null && suspectWorker.Exists())
                                 {
-                                    NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspectWorker, MainPlayer, -1);
+                                    JMCommonLib.TurnPedToPlayer(suspectWorker);
                                     suspectWorker.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                                 }
                                 Game.DisplaySubtitle("~b~You~w~: Evening. We're conducting a routine check. What's going on here?");
@@ -165,7 +166,7 @@ namespace JMCalloutsRemastered.Callouts
                             case 3:
                                 if (suspectCustomer != null && suspectCustomer.Exists())
                                 {
-                                    NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspectCustomer, MainPlayer, -1);
+                                    JMCommonLib.TurnPedToPlayer(suspectCustomer);
                                     suspectCustomer.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_smoking@male@male_a"), "idle_a", -1f, AnimationFlags.Loop);
                                 }
                                 Game.DisplaySubtitle("~y~Customer~w~: Sorry officer, I'm not causing any trouble.");
