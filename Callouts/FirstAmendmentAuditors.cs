@@ -61,12 +61,12 @@ namespace JMCalloutsRemastered.Callouts
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
             suspect.IsValid();
-            suspect.Exists();
+            if (suspect.Exists())
 
             suspectBlip = suspect.AttachBlip();
             suspectBlip.Color = System.Drawing.Color.Red;
             suspectBlip.IsRouteEnabled = true;
-            suspectBlip.Exists();
+            if(suspectBlip.Exists())
 
             securityOfficer = new Ped("s_m_m_security_01", securitySpawnpoint, securityHeading);
             securityOfficer.IsPersistent = true;
@@ -114,7 +114,7 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
 
-            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
                 PolicingRedefined.API.BackupAPI.RequestBackup(PolicingRedefined.API.EBackupUnit.LocalPatrol, PolicingRedefined.Backup.Entities.EBackupResponseCode.Code2, true, true, true);
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~You~w~: Dispatch, I need an additional unit to my location.");
@@ -131,7 +131,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
+                            JMCommonLib.TurnPedToPlayer(suspect);
                             Game.DisplaySubtitle("~b~You~w~: Hello, there " + malefemale + ". What seems to be the issue?");
                         }
                         if (counter == 2)
@@ -218,6 +218,11 @@ namespace JMCalloutsRemastered.Callouts
                     Settings.MissionMessages = false;
                 }
 
+                End();
+            }
+
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            {
                 End();
             }
 
