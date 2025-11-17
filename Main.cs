@@ -129,7 +129,7 @@ namespace JMCalloutsRemastered
                         }
                     }
 
-                    VersionChecker.PluginCheck.IsUpdateAvailableAsync().GetAwaiter().GetResult();
+                    VersionChecker.VersionChecker.IsUpdateAvailable();
 
                     GameFiber.Wait(300);
                 });
