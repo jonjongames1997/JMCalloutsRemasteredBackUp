@@ -114,7 +114,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup();
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Backup_Audio_01");
@@ -130,7 +130,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if(counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1);
+                            JMCommonLib.TurnPedToPlayer(Suspect);
                             Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?");
                         }
                         if(counter == 2)
@@ -202,7 +202,7 @@ namespace JMCalloutsRemastered.Callouts
                 End();
             }
 
-            if(Game.IsKeyDown(Settings.EndCall))
+            if(Game.IsKeyDown(System.Windows.Forms.Keys.End))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
