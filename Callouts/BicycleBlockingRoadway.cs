@@ -84,7 +84,7 @@ namespace JMCalloutsRemastered.Callouts
             if (MainPlayer.DistanceTo(thebike) <= 10f)
             {
 
-                if (Game.IsKeyDown(Settings.CallTowTruckKey))
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.Multiply))
                 {
                     PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup(MainPlayer.Position);
                     Game.DisplayNotification("web_adam69callouts", "web_adam69callouts", "~w~Adam69 Callouts", "~w~Bicycle Blocking Roadway", "~b~Dispatch~w~: A tow truck is on the way to remove the bicycle from the roadway.");
