@@ -211,13 +211,14 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(prisonCop1) < 100f)
             {
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
                     LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Prison_Riot_On_Scene_01", spawnpoint);
                     Game.DisplaySubtitle("~b~You~w~: Dispatch, I'm on scene. Send me more units. Shots fired!");
                     PolicingRedefined.API.BackupAPI.RequestBackup(EBackupUnit.StatePatrol, PolicingRedefined.Backup.Entities.EBackupResponseCode.Code3, true, true, true);
                     PolicingRedefined.API.BackupAPI.RequestBackup(EBackupUnit.LocalFemalePatrol, PolicingRedefined.Backup.Entities.EBackupResponseCode.Code3, true, true, true);
                     PolicingRedefined.API.BackupAPI.RequestBackup(EBackupUnit.LocalPatrol, PolicingRedefined.Backup.Entities.EBackupResponseCode.Code3, true, true, true);
+                    PolicingRedefined.API.BackupAPI.RequestPanicBackup(true, true);
                 }
 
                 suspect1.Tasks.FightAgainst(prisonCop1);
@@ -228,8 +229,6 @@ namespace JMCalloutsRemastered.Callouts
                 suspect6.Tasks.FightAgainst(MainPlayer);
                 prisonCop1.Tasks.FightAgainst(suspect1);
                 prisonCop2.Tasks.FightAgainst(suspect2);
-
-                PolicingRedefined.API.BackupAPI.RequestPanicBackup(true, true);
 
 
                 if (MainPlayer.IsDead)
