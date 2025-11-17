@@ -97,7 +97,7 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
 
-            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup();
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Lost Individual", "~b~You~w~: Dispatch, I need an additional unit to my location.");
@@ -115,7 +115,7 @@ namespace JMCalloutsRemastered.Callouts
 
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1f);
+                            JMCommonLib.TurnPedToPlayer(victim);
                             victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can you tell me what happened?");
                         }
@@ -144,8 +144,8 @@ namespace JMCalloutsRemastered.Callouts
                             suspect.Inventory.GiveNewWeapon(weplist[new Random().Next((int)weplist.Length)], 500, true);
                             suspect.Tasks.FightAgainst(MainPlayer);
                             victim.Tasks.FightAgainst(MainPlayer);
-                            victim.Armor = 1500;
-                            MainPlayer.Armor = 1500;
+                            victim.Armor = 3500;
+                            MainPlayer.Armor = 3500;
                             victim.Inventory.GiveNewWeapon(weplist[new Random().Next((int)weplist.Length)], 500, true);
                         }
 
@@ -156,6 +156,7 @@ namespace JMCalloutsRemastered.Callouts
             {
                 Game.LogTrivial("[JM Callouts Remastered Log]: Exception in Lost Individual callout: " + ex.Message);
                 LoggingManager.Log("[JM Callouts Remastered Log]: Exception in Lost Individual callout: " + ex.Message);
+                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~r~JM Callouts Remastered", "~r~Error", "An error occurred during the Lost Individual callout. Check logs for details and report it to the developer ASAP.");
             }
 
             if (MainPlayer.IsDead)
