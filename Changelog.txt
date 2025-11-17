@@ -17,6 +17,7 @@ v5.2.2.1:
 - Bug fixes
 - Added 3 new locations for "Soliciting Del Perro" callout.
 - Updated Newtonsoft.Json to the latest version (v13.0.4).
+- Reverted the version checker code to the old version checker code
 
 [September 25, 2025]
 
