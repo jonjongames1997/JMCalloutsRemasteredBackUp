@@ -28,8 +28,11 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Possible Prostitution callout accepted!");
+            }
 
-            Game.LogTrivial("[JM Callouts Remastered Log]: Possible Prostitution callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~b~Dispatch:~w~ Suspect has been spotted. Respond ~r~Code 2.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", Spawnpoint);
@@ -64,7 +67,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestFemaleCode2Backup();
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Backup_Audio_01");
@@ -78,7 +81,7 @@ namespace JMCalloutsRemastered.Callouts
                 {
                     if (counter == 1)
                     {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                        JMCommonLib.TurnPedToPlayer(Suspect);
                         Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
                     }
 
