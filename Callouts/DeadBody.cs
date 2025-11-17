@@ -67,7 +67,7 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
 
-            if (Game.IsKeyDown(Settings.CallCoronerKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Divide))
             {
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~y~Dead Body", "~b~Dispatch~w~: Coroner is on the way to pick up the deceased body.");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallotus_DeadBody_Callout_Audio_3");
@@ -76,8 +76,14 @@ namespace JMCalloutsRemastered.Callouts
 
             if (deadBody.DistanceTo(MainPlayer) < 10f)
             {
-
-                Game.DisplayHelp("Call EMS to attempt CPR or Call a Coroner to pick up the deceased body.");
+                if (Settings.HelpMessages)
+                {
+                    Game.DisplayHelp("Call EMS to attempt CPR or Call a Coroner to pick up the deceased body.");
+                }
+                else
+                {
+                    Settings.HelpMessages = false;
+                }
 
             }
 
@@ -96,7 +102,7 @@ namespace JMCalloutsRemastered.Callouts
                 End();
             }
 
-            if (Game.IsKeyDown(Settings.EndCall))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
