@@ -26,9 +26,9 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             // localized callout message and title
-            CalloutInterfaceAPI.Functions.SendMessage(this, "HomelessPerson_Callout");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("SUSPICIOUS_PERSON", spawnpoint);
-            CalloutMessage = "HomelessPerson_Title";
+            CalloutInterfaceAPI.Functions.SendMessage(this, "Homeless person has been reported by a citizen. No further details from the caller.");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_HomelessPerson_Crime", spawnpoint);
+            CalloutMessage = "Homeless Person Reported";
             CalloutPosition = spawnpoint;
 
             base.OnCalloutDisplayed();
@@ -36,12 +36,15 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Homeless Person Loitering callout accepted!");
+            }
 
-            Game.LogTrivial("[JM Callouts Remastered Log]: Homeless Person Loitering callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "HomelessPerson_Title", "Dispatch_Backup_Request");
 
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("UNITS_RESPOND_CODE_02_01");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
             suspect = new Ped(spawnpoint)
             {
@@ -49,6 +52,7 @@ namespace JMCalloutsRemastered.Callouts
                BlockPermanentEvents = true
             };
             suspect.IsValid();
+            if(suspect.Exists())
 
             suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_leaning@male@wall@back@foot_up@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
 
@@ -69,8 +73,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if(susBlip) susBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if(susBlip.Exists()) susBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
