@@ -100,7 +100,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup();
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Backup_Audio_01");
@@ -117,7 +117,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1);
+                            JMCommonLib.TurnPedToPlayer(Suspect);
                             Game.DisplaySubtitle("~b~Player~w~: Good evening " + malefemale + ", May I speak with you for a moment?");
                         }
                         if (counter == 2)
@@ -183,6 +183,11 @@ namespace JMCalloutsRemastered.Callouts
                 {
                     Settings.MissionMessages = false;
                 }
+                End();
+            }
+
+            if(Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            {
                 End();
             }
         }
