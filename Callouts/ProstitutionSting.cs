@@ -32,9 +32,9 @@ namespace JMCalloutsRemastered.Callouts
         {
             List<Vector3> list = new()
             {
-                new(128.52f, -1301.78f,29.27f),
-                new(-182.03f, -1630.45f,33.03f),
-                new(343.12f, -1020.45f,28.15f),
+                new(),
+                new(),
+                new(),
             };
 
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
@@ -73,23 +73,24 @@ namespace JMCalloutsRemastered.Callouts
                 string workerModel = workerModels[rng.Next(workerModels.Length)];
                 string customerModel = customerModels[rng.Next(customerModels.Length)];
 
-                suspectWorker = new Ped(workerModel, workerSpawn,0f);
+                suspectWorker = new Ped(workerModel, workerSpawn, 0f);
                 suspectWorker.IsPersistent = true;
                 suspectWorker.BlockPermanentEvents = true;
                 suspectWorker.IsValid();
-                suspectWorker.Tasks.PlayAnimation(new AnimationDictionary("missfbi4prepp1"), "idle_a", -1f, AnimationFlags.Loop);
+                // Use safe helper to play animation (handles invalid dictionaries)
+                JMCommonLib.PlayPedAnimation(suspectWorker, "missfbi4prepp1", "idle_a", -1f, AnimationFlags.Loop);
 
-                suspectCustomer = new Ped(customerModel, customerSpawn,0f);
+                suspectCustomer = new Ped(customerModel, customerSpawn, 0f);
                 suspectCustomer.IsPersistent = true;
                 suspectCustomer.BlockPermanentEvents = true;
                 suspectCustomer.IsValid();
-                suspectCustomer.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_smoking@male@male_a"), "idle_a", -1f, AnimationFlags.Loop);
+                JMCommonLib.PlayPedAnimation(suspectCustomer, "amb@world_human_smoking@male@male_a", "idle_a", -1f, AnimationFlags.Loop);
 
-                undercoverOfficer = new Ped("s_m_y_cop_01", officerSpawn,0f);
+                undercoverOfficer = new Ped("s_m_y_cop_01", officerSpawn, 0f);
                 undercoverOfficer.IsPersistent = true;
                 undercoverOfficer.BlockPermanentEvents = true;
                 undercoverOfficer.IsValid();
-                undercoverOfficer.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_mobile@male@standing@phone@base"), "base", -1f, AnimationFlags.Loop);
+                JMCommonLib.PlayPedAnimation(undercoverOfficer, "amb@world_human_stand_mobile@male@standing@phone@base", "base", -1f, AnimationFlags.Loop);
 
                 // Attach blips for roleplay and easier location
                 workerBlip = suspectWorker.AttachBlip();
@@ -102,7 +103,13 @@ namespace JMCalloutsRemastered.Callouts
                 officerBlip.Color = System.Drawing.Color.Blue;
 
                 // Prepare dialog lines
-                dialogLines = new List<JMCommonLib.DialogLine>();
+                dialogLines = new List<JMCommonLib.DialogLine>
+                {
+                    new JMCommonLib.DialogLine("You", "Evening. We're conducting a routine check. What's going on here?", "rcmjosh1", "idle", AnimationFlags.Loop),
+                    new JMCommonLib.DialogLine("Worker", "We're just chatting with some customers, officer. Nothing illegal going on.", "missfbi4prepp1", "idle_a", AnimationFlags.Loop),
+                    new JMCommonLib.DialogLine("Customer", "Sorry officer, I'm not causing any trouble.", "amb@world_human_smoking@male@male_a", "idle_a", AnimationFlags.Loop),
+                    new JMCommonLib.DialogLine("Undercover Officer", "This was a sting operation. Solicitation is an arrestable offense.", "missheist_agency2", "idle", AnimationFlags.Loop)
+                };
 
                 // Choose a random scenario outcome for the interaction
                 scenario = (ScenarioType)rng.Next(0,3);
@@ -139,51 +146,59 @@ namespace JMCalloutsRemastered.Callouts
                 if ((suspectWorker != null && suspectWorker.Exists() && MainPlayer.DistanceTo(suspectWorker) <=10f) ||
                     (suspectCustomer != null && suspectCustomer.Exists() && MainPlayer.DistanceTo(suspectCustomer) <=10f))
                 {
-                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                    // Use JMCommonLib dialog helper to advance conversation
+                    if (dialogLines != null && dialogLines.Count > 0)
                     {
-                        counter++;
+                        bool convoFinished = JMCommonLib.AdvanceDialog(ref counter, dialogLines);
 
-                        switch (counter)
+                        if (!convoFinished)
                         {
-                            case 1:
-                                // Approach and announce
-                                if (suspectWorker != null && suspectWorker.Exists())
+                            int idx = counter - 1; // the line that was just displayed
+                            try
+                            {
+                                switch (idx)
                                 {
-                                    JMCommonLib.TurnPedToPlayer(suspectWorker);
-                                    suspectWorker.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                                }
-                                Game.DisplaySubtitle("~b~You~w~: Evening. We're conducting a routine check. What's going on here?");
-                                break;
+                                    case 0:
+                                        // Approach and announce -> worker animation
+                                        if (suspectWorker != null && suspectWorker.Exists())
+                                        {
+                                            JMCommonLib.TurnPedToPlayer(suspectWorker);
+                                            JMCommonLib.PlayPedAnimation(suspectWorker, dialogLines[idx].AnimationDictionary, dialogLines[idx].AnimationName, -1f, dialogLines[idx].AnimFlags);
+                                        }
+                                        break;
 
-                            case 2:
-                                if (suspectWorker != null && suspectWorker.Exists())
-                                {
-                                    suspectWorker.Tasks.PlayAnimation(new AnimationDictionary("missfbi4prepp1"), "idle_a", -1f, AnimationFlags.Loop);
-                                }
-                                Game.DisplaySubtitle("~o~Worker~w~: We're just chatting with some customers, officer. Nothing illegal going on.");
-                                break;
+                                    case 1:
+                                        if (suspectWorker != null && suspectWorker.Exists())
+                                        {
+                                            JMCommonLib.PlayPedAnimation(suspectWorker, dialogLines[idx].AnimationDictionary, dialogLines[idx].AnimationName, -1f, dialogLines[idx].AnimFlags);
+                                        }
+                                        break;
 
-                            case 3:
-                                if (suspectCustomer != null && suspectCustomer.Exists())
-                                {
-                                    JMCommonLib.TurnPedToPlayer(suspectCustomer);
-                                    suspectCustomer.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_smoking@male@male_a"), "idle_a", -1f, AnimationFlags.Loop);
-                                }
-                                Game.DisplaySubtitle("~y~Customer~w~: Sorry officer, I'm not causing any trouble.");
-                                break;
+                                    case 2:
+                                        if (suspectCustomer != null && suspectCustomer.Exists())
+                                        {
+                                            JMCommonLib.TurnPedToPlayer(suspectCustomer);
+                                            JMCommonLib.PlayPedAnimation(suspectCustomer, dialogLines[idx].AnimationDictionary, dialogLines[idx].AnimationName, -1f, dialogLines[idx].AnimFlags);
+                                        }
+                                        break;
 
-                            case 4:
-                                // Undercover reveals themselves
-                                if (undercoverOfficer != null && undercoverOfficer.Exists())
-                                {
-                                    JMCommonLib.TurnPedToPlayer(undercoverOfficer);
-                                    JMCommonLib.PlayPedAnimation(undercoverOfficer, "missheist_agency2", "idle", -1f, AnimationFlags.Loop);
+                                    case 3:
+                                        // Undercover reveals themselves
+                                        if (undercoverOfficer != null && undercoverOfficer.Exists())
+                                        {
+                                            JMCommonLib.TurnPedToPlayer(undercoverOfficer);
+                                            JMCommonLib.PlayPedAnimation(undercoverOfficer, dialogLines[idx].AnimationDictionary, dialogLines[idx].AnimationName, -1f, dialogLines[idx].AnimFlags);
+                                        }
+                                        break;
                                 }
-                                Game.DisplaySubtitle("~b~Undercover Officer~w~: This was a sting operation. Solicitation is an arrestable offense.");
-                                break;
-
-                            case 5:
-                                // Outcome depends on scenario
+                            }
+                            catch { }
+                        }
+                        else
+                        {
+                            // Conversation finished: handle scenario outcome once
+                            try
+                            {
                                 switch (scenario)
                                 {
                                     case ScenarioType.Comply:
@@ -191,19 +206,15 @@ namespace JMCalloutsRemastered.Callouts
                                         {
                                             suspectCustomer.Tasks.PutHandsUp(10000, MainPlayer);
                                             Game.DisplaySubtitle("~y~Customer~w~: Okay, officer. I won't do it again.");
-                                            GameFiber.StartNew(delegate
+
+                                            // non-blocking notification after delay
+                                            JMCommonLib.RunDelayedOnMain(2500, () =>
                                             {
-                                                GameFiber.Sleep(2500);
                                                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Suspect detained. Issue citation or transport as required.");
                                             });
-                                        }
 
-                                        // End callout after a short delay to let player roleplay arrest/citation
-                                        GameFiber.StartNew(delegate
-                                        {
-                                            GameFiber.Sleep(5000);
-                                            End();
-                                        });
+                                            JMCommonLib.RunDelayedOnMain(5000, () => End());
+                                        }
                                         break;
 
                                     case ScenarioType.Flee:
@@ -231,13 +242,24 @@ namespace JMCalloutsRemastered.Callouts
                                         }
                                         break;
                                 }
+                            }
+                            catch (Exception ex)
+                            {
+                                Game.LogTrivial("[JM Callouts Remastered Log]: Error handling Prostitution Sting outcome: " + ex.Message);
+                                LoggingManager.Log("JM Callouts Remastered [ERROR]: Prostitution Sting outcome error: " + ex.Message);
+                            }
 
-                                break;
-
-                            default:
-                                Game.DisplaySubtitle("Conversation ended. Deal with the situation as you see fit.");
-                                break;
+                            // prevent replaying the same dialog outcome
+                            dialogLines = null;
+                            counter = 0;
                         }
+                    }
+
+                    // If dialog not prepared for some reason, allow legacy Y handling
+                    else if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                    {
+                        // fallback to previous one-off subtitle
+                        Game.DisplaySubtitle("Conversation ended. Deal with the situation as you see fit.");
                     }
                 }
 
