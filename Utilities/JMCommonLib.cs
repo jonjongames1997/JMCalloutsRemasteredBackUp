@@ -7,6 +7,7 @@ using JMCalloutsRemastered.Stuff;
 using RAGENativeUI.Elements;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using System;
 
 namespace JMCalloutsRemastered.Utilities
 {
@@ -213,6 +214,43 @@ namespace JMCalloutsRemastered.Utilities
                 list.Add(new DialogLine(speaker, l));
             }
             return list;
+        }
+
+        // ---------------- Async Helpers ----------------
+        // Run CPU or IO-bound work off the game's fibers to avoid frame stalls
+        internal static void RunBackground(Action action)
+        {
+            if (action == null) return;
+            try
+            {
+                System.Threading.Tasks.Task.Run(() =>
+                {
+                    try { action(); } catch { }
+                });
+            }
+            catch { }
+        }
+
+        // Run a delayed action without sleeping a GameFiber. The delayed wait runs on a threadpool Task;
+        // the provided callback is invoked on a short-lived GameFiber so it can safely call game APIs.
+        internal static async void RunDelayedOnMain(int millisecondsDelay, Action callback)
+        {
+            if (callback == null) return;
+            try
+            {
+                await System.Threading.Tasks.Task.Delay(millisecondsDelay).ConfigureAwait(false);
+                try
+                {
+                    GameFiber.StartNew(() =>
+                    {
+                        try { callback(); } catch { }
+                    });
+                }
+                catch { /* fallback: try invoking directly if GameFiber unavailable */
+                    try { callback(); } catch { }
+                }
+            }
+            catch { }
         }
     }
 }
