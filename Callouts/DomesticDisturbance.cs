@@ -21,6 +21,9 @@ namespace JMCalloutsRemastered.Callouts
         private static string malefemale;
         private static string[] weaponList = new string[] { "weapon_crowbar", "weapon_pistol", "weapon_combatpistol", "weapon_doubleaction", "weapon_knife", "weapon_battleaxe", "weapon_switchblade" };
 
+        // dialog
+        private static List<JMCommonLib.DialogLine> dialogLines = new();
+
         public override bool OnBeforeCalloutDisplayed()
         {
             spawnPoint = new(-9.02f, -1440.39f, 31.10f);
@@ -61,6 +64,7 @@ namespace JMCalloutsRemastered.Callouts
             victim.IsValid();
             victim.Exists();
 
+            // use dialog helper instead of direct animation calls in Process
             victim.Tasks.PlayAnimation(new AnimationDictionary("friends@frj@ig_1"), "wave_a", -1f, AnimationFlags.Loop);
 
             PolicingRedefined.API.PedAPI.IsPedHigh(suspect);
@@ -90,7 +94,19 @@ namespace JMCalloutsRemastered.Callouts
             else
                 malefemale = "Ma'am";
 
-                counter = 0;
+            counter = 0;
+
+            // prepare dialog lines
+            dialogLines = new List<JMCommonLib.DialogLine>
+            {
+                new JMCommonLib.DialogLine("You", "It's the Police. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing about something.", "", ""),
+                new JMCommonLib.DialogLine("Victim", "Hello, Officer. I am doing fine.... well, kinda. We are having an argument over headphones and earbuds. My buddy claims that over the head headphones is different from headphones. I told my buddy is stil headphones. I do apologize for you being called out.", "anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo", "idle_a", AnimationFlags.Loop),
+                new JMCommonLib.DialogLine("You", "Is that why I was being called out here over headphones and earbuds?", "rcmjosh1", "idle", AnimationFlags.Loop),
+                new JMCommonLib.DialogLine("You", "I'll solve this argument right now. Headphones is headphones. The over the ear headphones is considered headphones. Earbuds is earbuds. I swear y'all Gen Z's are being idiotic.", "", ""),
+                new JMCommonLib.DialogLine("You", "But I will talk to your buddy and tell them what I said.", "", ""),
+                new JMCommonLib.DialogLine("Victim", "I'm not a Gen Z, officer, my buddy is. But ok officer.", "josh_1_int-5", "cs_josh_dual-5", AnimationFlags.Loop),
+                new JMCommonLib.DialogLine("Narrator", "Conversation Ended. Talk to the ~r~Suspect~w~. Roleplay it out.", "", "")
+            };
 
             return base.OnCalloutAccepted();
         }
@@ -114,65 +130,21 @@ namespace JMCalloutsRemastered.Callouts
             if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
             {
                 PolicingRedefined.API.BackupAPI.RequestBackup(PolicingRedefined.API.EBackupUnit.LocalPatrol, PolicingRedefined.Backup.Entities.EBackupResponseCode.Code2, true, true, true);
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance", "~b~You~w~: Dispatch, I have a ~g~Code 2~w~ Domestic Disturbance in progress. Requesting backup.");
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance", "~b~You~w~: I have a ~g~Code 2~w~ Domestic Disturbance in progress. Requesting backup.");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Backup_Audio_01");
             }
 
             if (MainPlayer.DistanceTo(victim) <= 10f)
             {
-
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                // advance dialog using helper
+                if (dialogLines != null && dialogLines.Count > 0)
                 {
-                    counter++;
-                    try
+                    bool finished = JMCommonLib.AdvanceDialog(ref counter, dialogLines, victim);
+                    if (finished)
                     {
-                        if (counter == 1)
-                        {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1);
-                            Game.DisplaySubtitle("~b~You~w~: It's the Police. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing about something.");
-                        }
-                        if (counter == 2)
-                        {
-                            victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~o~Victim~w~: Hello, Officer. I am doing fine.... well, kinda. We are having an argument over headphones and earbuds. My buddy claims that over the head headphones is different from headphones. I told my buddy is stil headphones. I do apologize for you being called out.");
-                        }
-                        if (counter == 3)
-                        {
-                            victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~You~w~: Is that why I was being called out here over headphones and earbuds?");
-                        }
-                        if (counter == 4)
-                        {
-                            Game.DisplaySubtitle("~b~You~w~: I'll solve this argument right now. Headphones is headphones. The over the ear headphones is considered headphones. Earbuds is earbuds. I swear y'all Gen Z's are being idiotic.");
-                        }
-                        if (counter == 5)
-                        {
-                            Game.DisplaySubtitle("~b~You~w~: But I will talk to your buddy and tell them what I said.");
-                        }
-                        if (counter == 6)
-                        {
-                            victim.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~o~Victim~w~: I'm not a Gen Z, officer, my buddy is. But ok officer.");
-                        }
-                        if (counter == 7)
-                        {
-                            victim.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("Conversation Ended. Talk to the ~r~Suspect~w~. Roleplay it out.");
-                        }
-                        if(counter == 8)
-                        {
-                            suspect.Tasks.FightAgainst(MainPlayer);
-                            suspect.Inventory.GiveNewWeapon(weaponList[new Random().Next(weaponList.Length)], 500, true);
-                            suspect.Armor = 1500;
-                            MainPlayer.Armor = 1500;
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Game.LogTrivial("[JM Callouts Remastered Log]: Exception in Domestic Disturbance callout: " + ex.Message);
-                        Game.LogTrivial("[JM Callouts Remastered Log]: Exception in Domestic Disturbance callout: " + ex.StackTrace);
-                        LoggingManager.Log("[JM Callouts Remastered Log]: Exception in Domestic Disturbance callout: " + ex.Message);
-                        LoggingManager.Log("[JM Callouts Remastered Log]: Exception in Domestic Disturbance callout: " + ex.StackTrace);
+                        // conversation finished; clear dialog to avoid replay
+                        dialogLines = null;
+                        counter = 0;
                     }
                 }
             }
@@ -188,23 +160,13 @@ namespace JMCalloutsRemastered.Callouts
                 else
                 {
                     Settings.MissionMessages = false;
-                    return;
                 }
 
                 End();
             }
 
-            if (Game.IsKeyDown(Settings.EndCall))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
             {
-                if (Settings.MissionMessages)
-                {
-                    BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-                }
-                else
-                {
-                    Settings.MissionMessages = false;
-                }
                 End();
             }
         }
@@ -221,13 +183,13 @@ namespace JMCalloutsRemastered.Callouts
             if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
-                bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Return back to patrol.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
             }
             else
             {
                 Settings.MissionMessages = false;
             }
-                
+
             base.End();
 
             if (Settings.EnableDebugLogging)
