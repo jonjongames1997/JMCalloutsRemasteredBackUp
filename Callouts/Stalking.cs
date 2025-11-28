@@ -12,6 +12,9 @@ namespace JMCalloutsRemastered.Callouts
         private static int counter;
         private static string malefemale;
 
+        // Dialog
+        private static List<JMCommonLib.DialogLine> dialogLines = new();
+
         public override bool OnBeforeCalloutDisplayed()
         {
             var locations = new List<Vector3>
@@ -71,7 +74,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (suspect.IsValid())
             {
-                suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", 1f, AnimationFlags.Loop);
+                // idle animation will be triggered by dialog lines when appropriate
                 susBlip = suspect.AttachBlip();
                 susBlip.Color = System.Drawing.Color.Yellow;
                 susBlip.IsRouteEnabled = true;
@@ -81,7 +84,20 @@ namespace JMCalloutsRemastered.Callouts
                 malefemale = "Sir";
             else
                 malefemale = "Ma'am";
+
             counter = 0;
+
+            // prepare dialog sequence
+            dialogLines = new List<JMCommonLib.DialogLine>
+            {
+                new JMCommonLib.DialogLine("You", "Police! Stop right there. Don't reach for anything. If you reach for anything, you'll be shot.", "", ""),
+                new JMCommonLib.DialogLine("Suspect", "What you want, you motherfucker, you!", "anim@amb@casino@brawl@fights@argue@", "arguement_loop_mp_m_brawler_01", AnimationFlags.Loop),
+                new JMCommonLib.DialogLine("You", "We've gotten reports of you stalking someone. Why you stalking? That's just plain creepy.", "rcmjosh1", "idle", AnimationFlags.Loop),
+                new JMCommonLib.DialogLine("Suspect", "Why you even give a fuck?", "anim@amb@casino@brawl@fights@argue@", "arguement_loop_mp_m_brawler_01", AnimationFlags.Loop),
+                new JMCommonLib.DialogLine("You", "I am concerned for the victim's safety. You can't stalk anybody, it's against the law which you can be arrested for.", "rcmjosh1", "idle", AnimationFlags.Loop),
+                new JMCommonLib.DialogLine("Suspect", "Fuck you, motherfucker, you! *spits on you*", "anim@amb@casino@brawl@fights@argue@", "arguement_loop_mp_m_brawler_01", AnimationFlags.Loop),
+                new JMCommonLib.DialogLine("Narrator", "Convo ended.", "", "")
+            };
 
             return base.OnCalloutAccepted();
         }
@@ -98,9 +114,21 @@ namespace JMCalloutsRemastered.Callouts
 
             if (suspect != null && MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                if (dialogLines != null && dialogLines.Count > 0)
                 {
-                    HandleDialog();
+                    bool finished = JMCommonLib.AdvanceDialog(ref counter, dialogLines, suspect);
+                    if (finished)
+                    {
+                        // conversation finished: make suspect flee
+                        try
+                        {
+                            suspect.Tasks.ReactAndFlee(suspect);
+                        }
+                        catch { }
+
+                        dialogLines = null;
+                        counter = 0;
+                    }
                 }
             }
 
@@ -109,53 +137,6 @@ namespace JMCalloutsRemastered.Callouts
                 ShowMissionFailedMessage();
                 End();
             }
-        }
-
-        private void HandleDialog()
-        {
-            counter++;
-
-            switch (counter)
-            {
-                case 1:
-                    TurnSuspectToPlayer();
-                    Game.DisplaySubtitle("~b~You~w~: Police! Stop right there. Don't reach for anything. If you reach for anything, you'll be shot.");
-                    break;
-                case 2:
-                    PlaySuspectAnimation("anim@amb@casino@brawl@fights@argue@", "arguement_loop_mp_m_brawler_01");
-                    Game.DisplaySubtitle("~r~Suspect~w~: What you want, you motherfucker, you!");
-                    break;
-                case 3:
-                    PlaySuspectAnimation("rcmjosh1", "idle");
-                    Game.DisplaySubtitle("~b~You~w~: We've gotten reports of you stalking someone. Why you stalking? That's just plain creepy.");
-                    break;
-                case 4:
-                    PlaySuspectAnimation("anim@amb@casino@brawl@fights@argue@", "arguement_loop_mp_m_brawler_01");
-                    Game.DisplaySubtitle("~r~Suspect~w~: Why you even give a fuck?");
-                    break;
-                case 5:
-                    PlaySuspectAnimation("rcmjosh1", "idle");
-                    Game.DisplaySubtitle("~b~You~w~: I am concerned for the victim's safety. You can't stalk anybody, it's against the law which you can be arrested for.");
-                    break;
-                case 6:
-                    PlaySuspectAnimation("anim@amb@casino@brawl@fights@argue@", "arguement_loop_mp_m_brawler_01");
-                    Game.DisplaySubtitle("~r~Suspect~w~: Fuck you, motherfucker, you! *spits on you*");
-                    break;
-                case 7:
-                    Game.DisplaySubtitle("Convo ended.");
-                    suspect.Tasks.ReactAndFlee(suspect);
-                    break;
-            }
-        }
-
-        private void TurnSuspectToPlayer()
-        {
-            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1f);
-        }
-
-        private void PlaySuspectAnimation(string dictionary, string animation)
-        {
-            suspect.Tasks.PlayAnimation(new AnimationDictionary(dictionary), animation, 1f, AnimationFlags.Loop);
         }
 
         private void ShowMissionFailedMessage()
