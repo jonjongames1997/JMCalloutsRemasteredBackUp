@@ -123,13 +123,17 @@ namespace JMCalloutsRemastered.Callouts
                     break;
             }
 
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 End();
             }
 
+            if(Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            {
+                End();
+            }
 
             base.Process();
         }
