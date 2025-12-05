@@ -9,7 +9,7 @@ v5.2.2.1:
 - Fixed various bugs and issues.
 - Hopefully fixed the issue with the Rage.Ped is invalid error
 - Minor adjustments
-- Added 2 new callouts ("Prison Riot" and "Prostitution Sting") - BETA. Expect Bugs. Please report any issues to my Discord.
+- Added 2 new callouts ("Police Ambush" and "Prostitution Sting") - BETA. Expect Bugs. Please report any issues to my Discord.
 - Disabled "Homeless Person" and "Public Ordinance Easter Egg 2" callouts for a complete rewrite.
 - Fixed the issue with Purple Alert callout.
 - Reworked some callout dispatch audio (Credit to BluelineVibes)
