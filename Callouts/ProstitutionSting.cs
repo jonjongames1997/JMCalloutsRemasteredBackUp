@@ -32,9 +32,9 @@ namespace JMCalloutsRemastered.Callouts
         {
             List<Vector3> list = new()
             {
-                new(),
-                new(),
-                new(),
+                new(-1142.00f, -1713.55f, 4.24f), // East Side of Vespucci Beach
+                new(141.86f, -1311.12f, 28.94f), // Vanilla Unicorn
+                new(-1314.04f, 258.26f, 62.52f), // Richman Hotel Area
             };
 
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
@@ -61,7 +61,7 @@ namespace JMCalloutsRemastered.Callouts
                 Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.",5000);
             }
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Prostitution_Sting_Respond_Code_2_Audio");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Prostitution_Sting_Callout_Accepted_01");
 
             try
             {
