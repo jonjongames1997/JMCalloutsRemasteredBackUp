@@ -41,7 +41,6 @@ namespace JMCalloutsRemastered
 
                 GameFiber.StartNew(delegate
                 {
-                    // Reload settings/localization on duty to pick up any changes made to INI while offline
                     try
                     {
                         Settings.LoadSettings();
