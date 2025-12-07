@@ -142,7 +142,7 @@ namespace JMCalloutsRemastered.Callouts
                         if (counter == 6)
                         {
                             suspect.Inventory.GiveNewWeapon(weplist[new Random().Next((int)weplist.Length)], 500, true);
-                            suspect.Tasks.FightAgainst(MainPlayer);
+                            suspect.Tasks.FightAgainstClosestHatedTarget(1000f);
                             victim.Tasks.FightAgainst(MainPlayer);
                             victim.Armor = 3500;
                             MainPlayer.Armor = 3500;
