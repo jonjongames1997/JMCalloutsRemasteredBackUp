@@ -95,10 +95,12 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("Call for back up at anytime by pressing ~y~" + Settings.CallBackUpUnitKey.ToString() + "~w~.", 5000);
+            }
 
-            Game.DisplayHelp("Call for back up at anytime by pressing ~y~" + Settings.CallBackUpUnitKey.ToString() + "~w~.", 5000);
-
-            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
                 LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance", "~b~You~w~: Dispatch, I have a ~g~Code 2~w~ Domestic Disturbance in progress. Requesting backup.");
@@ -115,7 +117,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1);
+                            JMCommonLib.TurnPedToPlayer(victim);
                             Game.DisplaySubtitle("~b~You~w~: Blaine County Sheriff's Office. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing.");
                         }
                         if (counter == 2)
