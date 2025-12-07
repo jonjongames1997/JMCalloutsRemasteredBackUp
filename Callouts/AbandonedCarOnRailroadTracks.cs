@@ -121,6 +121,21 @@ namespace JMCalloutsRemastered.Callouts
                 End();
             }
 
+            if(Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            {
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial("[JM Callouts Remastered Log]: Abandoned Vehicle On Railroad Tracks callout ended by player.");
+                    LoggingManager.Log("JM Callouts Remastered [LOG]: Abandoned Vehicle On Railroad Tracks callout ended by player.");
+                }
+                else
+                {
+                    Settings.EnableDebugLogging = false;
+                }
+
+                End();
+            }
+
             base.Process();
         }
 
