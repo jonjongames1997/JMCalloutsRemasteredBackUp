@@ -4,7 +4,7 @@ using CalloutInterfaceAPI;
 
 namespace JMCalloutsRemastered.Callouts
 {
-    [CalloutInterface("[JM Callouts] Prostitution Sting", CalloutProbability.Medium, "Undercover sting targeting suspected prostitution activity", "CODE2", "LSPD")]
+    [CalloutInterface("[JM Callouts] Prostitution Sting [Early Alpha]", CalloutProbability.Medium, "Undercover sting targeting suspected prostitution activity", "CODE2", "LSPD")]
     
     public class ProstitutionSting : Callout
     {
@@ -24,9 +24,69 @@ namespace JMCalloutsRemastered.Callouts
 
         // Interaction state
         private static int counter;
+        // task progression: 0 = not started, 1 = worker spoken, 2 = customer spoken, 3 = officer revealed
+        private static int taskStage;
         private enum ScenarioType { Comply, Flee, Attack }
         private static ScenarioType scenario;
         private static LHandle pursuit;
+        // Whether the scripted outcome has already been triggered
+        private static bool outcomeTriggered;
+
+        // Trigger the previously-randomized scenario outcome
+        private void TriggerOutcome()
+        {
+            try
+            {
+                if (outcomeTriggered) return;
+                outcomeTriggered = true;
+
+                switch (scenario)
+                {
+                    case ScenarioType.Comply:
+                        if (suspectCustomer != null && suspectCustomer.Exists())
+                        {
+                            suspectCustomer.Tasks.PutHandsUp(10000, MainPlayer);
+                            Game.DisplaySubtitle("~y~Customer~w~: Okay, officer. I won't do it again.");
+
+                            JMCommonLib.RunDelayedOnMain(2500, () =>
+                            {
+                                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Suspect detained. Issue citation or transport as required.");
+                            });
+
+                            JMCommonLib.RunDelayedOnMain(5000, () => End());
+                        }
+                    break;
+
+                    case ScenarioType.Flee:
+                        if (suspectCustomer != null && suspectCustomer.Exists())
+                        {
+                            suspectCustomer.Tasks.ReactAndFlee(MainPlayer);
+                            Game.DisplaySubtitle("~y~Customer~w~: I'm not staying! *runs* ");
+
+                            pursuit = LSPD_First_Response.Mod.API.Functions.CreatePursuit();
+                            LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, suspectCustomer);
+                            LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
+
+                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Suspect fleeing. Pursuit started.");
+                        }
+                    break;
+
+                    case ScenarioType.Attack:
+                        if (suspectCustomer != null && suspectCustomer.Exists())
+                        {
+                            suspectCustomer.Tasks.FightAgainst(MainPlayer);
+                            suspectCustomer.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
+                            Game.DisplaySubtitle("~y~Customer~w~: Get off me! *attacks*");
+                        }
+                    break;
+                }
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Error handling Prostitution Sting outcome: " + ex.Message);
+                LoggingManager.Log("JM Callouts Remastered [ERROR]: Prostitution Sting outcome error: " + ex.Message);
+            }
+        }
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -95,12 +155,18 @@ namespace JMCalloutsRemastered.Callouts
                 // Attach blips for roleplay and easier location
                 workerBlip = suspectWorker.AttachBlip();
                 workerBlip.Color = System.Drawing.Color.Magenta;
+                workerBlip.IsRouteEnabled = false;
+                workerBlip.Name = "Worker - Talk (" + Settings.Dialog.ToString() + ")";
 
                 customerBlip = suspectCustomer.AttachBlip();
                 customerBlip.Color = System.Drawing.Color.Yellow;
+                customerBlip.IsRouteEnabled = false;
+                customerBlip.Name = "Customer - Talk (" + Settings.Dialog.ToString() + ")";
 
                 officerBlip = undercoverOfficer.AttachBlip();
                 officerBlip.Color = System.Drawing.Color.Blue;
+                officerBlip.IsRouteEnabled = false;
+                officerBlip.Name = "Undercover - Reveal (" + Settings.Dialog.ToString() + ")";
 
                 // Prepare dialog lines
                 dialogLines = new List<JMCommonLib.DialogLine>
@@ -114,8 +180,9 @@ namespace JMCalloutsRemastered.Callouts
                 // Choose a random scenario outcome for the interaction
                 scenario = (ScenarioType)rng.Next(0,3);
 
-                // reset interaction counter
+                // reset interaction counter and task progression
                 counter = 0;
+                taskStage = 0; // player must talk to worker -> customer -> undercover officer
             }
             catch (Exception ex)
             {
@@ -146,112 +213,79 @@ namespace JMCalloutsRemastered.Callouts
                 if ((suspectWorker != null && suspectWorker.Exists() && MainPlayer.DistanceTo(suspectWorker) <=10f) ||
                     (suspectCustomer != null && suspectCustomer.Exists() && MainPlayer.DistanceTo(suspectCustomer) <=10f))
                 {
-                    // Use JMCommonLib dialog helper to advance conversation
+                    // Use staged, key-driven dialog progression so player must speak to worker -> customer -> undercover officer
                     if (dialogLines != null && dialogLines.Count > 0)
                     {
-                        bool convoFinished = JMCommonLib.AdvanceDialog(ref counter, dialogLines);
-
-                        if (!convoFinished)
+                        // Player must press the configured dialog key to advance the staged conversation
+                        if (Game.IsKeyDown(Settings.Dialog))
                         {
-                            int idx = counter - 1; // the line that was just displayed
                             try
                             {
-                                switch (idx)
+                                switch (taskStage)
                                 {
                                     case 0:
-                                        // Approach and announce -> worker animation
-                                        if (suspectWorker != null && suspectWorker.Exists())
+                                        // Talk to worker first
+                                        if (suspectWorker != null && suspectWorker.Exists() && MainPlayer.DistanceTo(suspectWorker) <= 10f)
                                         {
-                                            JMCommonLib.TurnPedToPlayer(suspectWorker);
-                                            JMCommonLib.PlayPedAnimation(suspectWorker, dialogLines[idx].AnimationDictionary, dialogLines[idx].AnimationName, -1f, dialogLines[idx].AnimFlags);
+                                            // Player line (index 0)
+                                            Game.DisplaySubtitle(dialogLines[0].Text);
+
+                                            // Worker responds (index 1)
+                                            if (suspectWorker != null && suspectWorker.Exists())
+                                            {
+                                                JMCommonLib.TurnPedToPlayer(suspectWorker);
+                                                Game.DisplaySubtitle("~y~Worker~w~: " + dialogLines[1].Text);
+                                                JMCommonLib.PlayPedAnimation(suspectWorker, dialogLines[1].AnimationDictionary, dialogLines[1].AnimationName, -1f, dialogLines[1].AnimFlags);
+                                            }
+
+                                            taskStage = 1;
+                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "Now speak to the ~y~customer~w~.");
+                                            Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to speak to the customer.", 3000);
                                         }
                                         break;
 
                                     case 1:
-                                        if (suspectWorker != null && suspectWorker.Exists())
+                                        // Talk to customer second
+                                        if (suspectCustomer != null && suspectCustomer.Exists() && MainPlayer.DistanceTo(suspectCustomer) <= 10f)
                                         {
-                                            JMCommonLib.PlayPedAnimation(suspectWorker, dialogLines[idx].AnimationDictionary, dialogLines[idx].AnimationName, -1f, dialogLines[idx].AnimFlags);
+                                            Game.DisplaySubtitle("~y~Customer~w~: " + dialogLines[2].Text);
+                                            JMCommonLib.TurnPedToPlayer(suspectCustomer);
+                                            JMCommonLib.PlayPedAnimation(suspectCustomer, dialogLines[2].AnimationDictionary, dialogLines[2].AnimationName, -1f, dialogLines[2].AnimFlags);
+
+                                            taskStage = 2;
+                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "Wait for the undercover officer to reveal themself and then handle the situation.");
+                                            Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to prompt the undercover officer when nearby.", 3000);
                                         }
                                         break;
 
                                     case 2:
-                                        if (suspectCustomer != null && suspectCustomer.Exists())
+                                        // Undercover reveals themselves third
+                                        if (undercoverOfficer != null && undercoverOfficer.Exists() && MainPlayer.DistanceTo(undercoverOfficer) <= 12f)
                                         {
-                                            JMCommonLib.TurnPedToPlayer(suspectCustomer);
-                                            JMCommonLib.PlayPedAnimation(suspectCustomer, dialogLines[idx].AnimationDictionary, dialogLines[idx].AnimationName, -1f, dialogLines[idx].AnimFlags);
-                                        }
-                                        break;
-
-                                    case 3:
-                                        // Undercover reveals themselves
-                                        if (undercoverOfficer != null && undercoverOfficer.Exists())
-                                        {
+                                            Game.DisplaySubtitle("~y~Undercover Officer~w~: " + dialogLines[3].Text);
                                             JMCommonLib.TurnPedToPlayer(undercoverOfficer);
-                                            JMCommonLib.PlayPedAnimation(undercoverOfficer, dialogLines[idx].AnimationDictionary, dialogLines[idx].AnimationName, -1f, dialogLines[idx].AnimFlags);
-                                        }
-                                        break;
-                                }
-                            }
-                            catch { }
-                        }
-                        else
-                        {
-                            // Conversation finished: handle scenario outcome once
-                            try
-                            {
-                                switch (scenario)
-                                {
-                                    case ScenarioType.Comply:
-                                        if (suspectCustomer != null && suspectCustomer.Exists())
-                                        {
-                                            suspectCustomer.Tasks.PutHandsUp(10000, MainPlayer);
-                                            Game.DisplaySubtitle("~y~Customer~w~: Okay, officer. I won't do it again.");
+                                            JMCommonLib.PlayPedAnimation(undercoverOfficer, dialogLines[3].AnimationDictionary, dialogLines[3].AnimationName, -1f, dialogLines[3].AnimFlags);
 
-                                            // non-blocking notification after delay
-                                            JMCommonLib.RunDelayedOnMain(2500, () =>
-                                            {
-                                                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Suspect detained. Issue citation or transport as required.");
-                                            });
+                                            taskStage = 3;
 
-                                            JMCommonLib.RunDelayedOnMain(5000, () => End());
-                                        }
-                                        break;
+                                            // Notify player that the scripted conversation is complete and they should handle the situation
+                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Conversation over. Handle the situation as you see fit.");
 
-                                    case ScenarioType.Flee:
-                                        if (suspectCustomer != null && suspectCustomer.Exists())
-                                        {
-                                            suspectCustomer.Tasks.ReactAndFlee(MainPlayer);
-                                            Game.DisplaySubtitle("~y~Customer~w~: I'm not staying! *runs* ");
+                                            // End scripted dialog sequence to allow player-driven outcomes
+                                            dialogLines = null;
+                                            counter = 0;
 
-                                            // start pursuit
-                                            pursuit = LSPD_First_Response.Mod.API.Functions.CreatePursuit();
-                                            LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, suspectCustomer);
-                                            LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
-
-                                            // notify
-                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Suspect fleeing. Pursuit started.");
-                                        }
-                                        break;
-
-                                    case ScenarioType.Attack:
-                                        if (suspectCustomer != null && suspectCustomer.Exists())
-                                        {
-                                            suspectCustomer.Tasks.FightAgainst(MainPlayer);
-                                            suspectCustomer.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL",9999, true);
-                                            Game.DisplaySubtitle("~y~Customer~w~: Get off me! *attacks*");
+                                            // Trigger the randomized outcome automatically after a short delay so player sees the reveal first
+                                            JMCommonLib.RunDelayedOnMain(1200, () => TriggerOutcome());
                                         }
                                         break;
                                 }
                             }
                             catch (Exception ex)
                             {
-                                Game.LogTrivial("[JM Callouts Remastered Log]: Error handling Prostitution Sting outcome: " + ex.Message);
-                                LoggingManager.Log("JM Callouts Remastered [ERROR]: Prostitution Sting outcome error: " + ex.Message);
+                                Game.LogTrivial("[JM Callouts Remastered Log]: Error in staged dialog progression: " + ex.Message);
+                                LoggingManager.Log("JM Callouts Remastered [ERROR]: Prostitution Sting staged dialog error: " + ex.Message);
                             }
-
-                            // prevent replaying the same dialog outcome
-                            dialogLines = null;
-                            counter = 0;
                         }
                     }
 
