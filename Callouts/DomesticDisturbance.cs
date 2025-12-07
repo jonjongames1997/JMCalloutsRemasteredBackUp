@@ -125,9 +125,13 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            Game.DisplayHelp("Call for back up at anytime by pressing ~y~" + Settings.CallBackUpUnitKey.ToString() + "~w~.", 5000);
 
-            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("Call for back up at anytime by pressing ~y~" + Settings.CallBackUpUnitKey.ToString() + "~w~.", 5000);
+            }
+
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
                 PolicingRedefined.API.BackupAPI.RequestBackup(PolicingRedefined.API.EBackupUnit.LocalPatrol, PolicingRedefined.Backup.Entities.EBackupResponseCode.Code2, true, true, true);
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance", "~b~You~w~: I have a ~g~Code 2~w~ Domestic Disturbance in progress. Requesting backup.");
