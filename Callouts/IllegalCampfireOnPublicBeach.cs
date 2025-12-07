@@ -71,7 +71,7 @@ namespace JMCalloutsRemastered.Callouts
             Suspect.Exists();
             Suspect.IsValid();
 
-            Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_strip_watch_stand@male_c@base"), "base", -1, AnimationFlags.Loop);
+            JMCommonLib.PlayPedAnimation(Suspect, "amb@world_human_strip_watch_stand@male_c@base", "base", -1f, AnimationFlags.Loop);
 
             SuspectBlip = Suspect.AttachBlip();
             SuspectBlip.Color = System.Drawing.Color.Chocolate;
