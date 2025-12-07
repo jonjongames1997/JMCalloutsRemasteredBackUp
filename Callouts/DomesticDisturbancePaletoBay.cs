@@ -130,7 +130,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1);
+                            JMCommonLib.TurnPedToPlayer(victim);
                             Game.DisplaySubtitle("~b~You~w~: Blaine County Sheriff's Office. Hello, there " + malefemale + ". How are you? and what's seems to be the problem? I have gotten a call from your neighbor saying that you and another person were arguing.");
                         }
                         if (counter == 2)
@@ -187,7 +187,7 @@ namespace JMCalloutsRemastered.Callouts
                 End();
             }
 
-            if(Game.IsKeyDown(Settings.EndCall))
+            if(Game.IsKeyDown(System.Windows.Forms.Keys.End))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Domestic Disturbance in Paleto Bay is Code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
