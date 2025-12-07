@@ -18,9 +18,6 @@ namespace JMCalloutsRemastered.Callouts
             List<Vector3> list = new()
             {
                 new(-1651.26f, -1007.90f, 13.02f),
-                new(),
-                new(),
-                new(),
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
@@ -93,7 +90,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
+                            JMCommonLib.TurnPedToPlayer(suspect);
                             Game.DisplaySubtitle("~b~You~w~: Excuse me, " + malefemale + ". Can you come talk to me real quick?");
                         }
                         if (counter == 2)
