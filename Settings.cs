@@ -81,6 +81,7 @@ namespace JMCalloutsRemastered
         internal static bool PolicingRedefinedWarningShown { get; set; } = true;
         internal static bool PrisonRiot { get; set; } = true;
         internal static bool ProstitutionSting { get; set; } = true;
+        internal static bool WarningDisclaimerShown { get; set; } = true;
 
 
         internal static void LoadSettings()
@@ -159,7 +160,7 @@ namespace JMCalloutsRemastered
         Settings.PolicingRedefinedWarningShown = ini.ReadBoolean("Settings", "PolicingRedefinedWarningShown", true); handled.Add(nameof(PolicingRedefinedWarningShown));
         Settings.PrisonRiot = ini.ReadBoolean("Settings", "PrisonRiot", true); handled.Add(nameof(PrisonRiot));
         Settings.ProstitutionSting = ini.ReadBoolean("Settings", "ProstitutionSting", true); handled.Add(nameof(ProstitutionSting));
-
+        Settings.WarningDisclaimerShown = ini.ReadBoolean("Settings", "WarningDisclaimerShown", true); handled.Add(nameof(WarningDisclaimerShown));
             // Use reflection to load any additional properties that were not explicitly handled above.
             var type = typeof(Settings);
         var props = type.GetProperties(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
@@ -261,37 +262,37 @@ namespace JMCalloutsRemastered
         ini.Write("Settings", "EnableDebugLogging", false); written.Add("EnableDebugLogging");
         ini.Write("Settings", "PoliceAmbush", true); written.Add("PoliceAmbush");
         ini.Write("Settings", "PolicingRedefinedWarningShown", true); written.Add("PolicingRedefinedWarningShown");
-        ini.Write("Settings", "PrisonRiot", true); written.Add("PrisonRiot");
+        ini.Write("Settings", "WarningDisclaimerShown", true); written.Add("WarningDisclaimerShown");
 
             // Reflectively write any other properties that weren't explicitly written above
         var type = typeof(Settings);
         var props = type.GetProperties(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
- foreach (var p in props)
- {
- try
- {
- if (written.Contains(p.Name)) continue;
- if (p.PropertyType == typeof(bool))
- {
- var val = (bool)p.GetValue(null);
- ini.Write("Callouts", p.Name, val);
- written.Add(p.Name);
- }
- else if (p.PropertyType == typeof(Keys))
- {
- var val = (Keys)p.GetValue(null);
- ini.Write("Keys", p.Name, val);
- written.Add(p.Name);
- }
- else if (p.PropertyType == typeof(string))
- {
- var val = (string)p.GetValue(null);
- ini.Write("Settings", p.Name, val ?? string.Empty);
- written.Add(p.Name);
- }
- }
- catch { }
- }
+    foreach (var p in props)
+    {
+        try
+        {
+            if (written.Contains(p.Name)) continue;
+            if (p.PropertyType == typeof(bool))
+            {
+                var val = (bool)p.GetValue(null);
+                ini.Write("Callouts", p.Name, val);
+                written.Add(p.Name);
+            }
+        else if (p.PropertyType == typeof(Keys))
+        {
+            var val = (Keys)p.GetValue(null);
+            ini.Write("Keys", p.Name, val);
+            written.Add(p.Name);
+        }
+        else if (p.PropertyType == typeof(string))
+        {
+            var val = (string)p.GetValue(null);
+            ini.Write("Settings", p.Name, val ?? string.Empty);
+            written.Add(p.Name);
+        }
+        }
+            catch { }
+        }
 
         if (Settings.EnableDebugLogging)
         {
