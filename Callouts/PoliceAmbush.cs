@@ -76,7 +76,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
-            if(MainPlayer.DistanceTo(ambushLocation) <= 10f)
+            if(MainPlayer.DistanceTo(ambushLocation) <= 50f)
             {
                 ambushTriggered = true;
                 if (Settings.EnableDebugLogging)
@@ -95,7 +95,6 @@ namespace JMCalloutsRemastered.Callouts
                 bigMessage.MessageInstance.ShowColoredShard("You have been Ambushed!", "They've been expecting you! Fight for your life!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
 
                 MainPlayer.Armor = playerArmour;
-                theSuspect.Tasks.Clear();
                 theSuspect.Tasks.FightAgainst(MainPlayer, -1);
                 theSuspect.Inventory.GiveNewWeapon("WEAPON_ASSAULTRIFLE", 9999, true);
             }
