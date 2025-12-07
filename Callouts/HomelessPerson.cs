@@ -25,7 +25,6 @@ namespace JMCalloutsRemastered.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            // localized callout message and title
             CalloutInterfaceAPI.Functions.SendMessage(this, "Homeless person has been reported by a citizen. No further details from the caller.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_HomelessPerson_Crime", spawnpoint);
             CalloutMessage = "Homeless Person Reported";
@@ -52,9 +51,8 @@ namespace JMCalloutsRemastered.Callouts
                BlockPermanentEvents = true
             };
             suspect.IsValid();
-            if(suspect.Exists())
-
-            suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_leaning@male@wall@back@foot_up@idle_a"), "idle_a", -1f, AnimationFlags.Loop);
+            suspect.Exists();
+            JMCommonLib.PlayPedAnimation(suspect, "amb@world_human_leaning@male@wall@back@foot_up@idle_a", "idle_a", -1f, AnimationFlags.Loop);
 
             susBlip = suspect.AttachBlip();
             suspect.Tasks.PutHandsUp(500, MainPlayer);
