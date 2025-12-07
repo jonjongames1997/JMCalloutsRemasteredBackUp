@@ -240,7 +240,6 @@
     <Compile Include="Utilities\PatreonAccess.cs" />
     <Compile Include="Utilities\PatreonCheckerManagerHelpers.cs" />
     <Compile Include="Utilities\PatreonValidationManager.cs" />
-    <Compile Include="Utilities\PolicingRedefinedHelperManager.cs" />
     <Compile Include="Utilities\VehicleColor.cs" />
     <Compile Include="Utilities\VehicleExtensions.cs" />
     <Compile Include="Utilities\ArrayExtensionManager.cs" />
@@ -249,12 +248,10 @@
   <ItemGroup>
     <AdditionalFiles Include="JMCalloutsRemastered.ini" />
     <None Include="app.config" />
-    <None Include="CHANGELOG.md" />
     <None Include="packages.config" />
     <None Include="SupportedLSPDFRVersions.md" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="AddonCars.txt" />
     <Content Include="Changelog.txt" />
     <Content Include="ReadMe.txt" />
   </ItemGroup>
