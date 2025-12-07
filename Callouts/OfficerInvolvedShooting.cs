@@ -34,7 +34,7 @@ namespace JMCalloutsRemastered.Callouts
             susHeading = 110.051826f;
             vehicleSpawn = new(1101.583f, -3107.8103f, 5.900779f);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_ShotsFired CRIME_SHOTS_FIRED_AT_AN_OFFICER_03", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_ShotsFired", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Officer Involved Shooting Reported");
             CalloutMessage = "Officer Involved Shooting Reported";
             CalloutPosition = spawnpoint;
@@ -125,7 +125,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestPanicBackup();
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Officer Involved Sooting", "~b~You~w~: Dispatch, I need an additional unit to my location.");
@@ -156,7 +156,7 @@ namespace JMCalloutsRemastered.Callouts
                     End();
                 }
 
-                if (Game.IsKeyDown(Settings.EndCall))
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
                 {
                     if (Settings.MissionMessages)
                     {
@@ -167,7 +167,6 @@ namespace JMCalloutsRemastered.Callouts
                     else
                     {
                         Settings.MissionMessages = false;
-                        return;
                     }
 
                     if (Settings.EnableDebugLogging)
@@ -178,7 +177,6 @@ namespace JMCalloutsRemastered.Callouts
                     else
                     {
                        EnableDebugLogging = false;
-                        return;
                     }
                     End();
                 }
