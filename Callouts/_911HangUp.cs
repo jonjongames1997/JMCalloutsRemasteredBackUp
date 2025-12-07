@@ -124,7 +124,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1);
+                            JMCommonLib.TurnPedToPlayer(Suspect);
                             Game.DisplaySubtitle("~b~Player~w~: Excuse me, Citizen, Can I speak to you for a moment?");
                         }
                         if (counter == 2)
