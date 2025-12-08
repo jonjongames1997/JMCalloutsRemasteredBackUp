@@ -158,17 +158,17 @@ namespace JMCalloutsRemastered.Callouts
                 workerBlip = suspectWorker.AttachBlip();
                 workerBlip.Color = System.Drawing.Color.Magenta;
                 workerBlip.IsRouteEnabled = false;
-                workerBlip.Name = Settings.ProstitutionWorkerBlipName + " (" + Settings.Dialog.ToString() + ")";
+                workerBlip.Name = JMCalloutsRemastered.Utilities.Localization.Get("WorkerBlip") + " (" + Settings.Dialog.ToString() + ")";
 
                 customerBlip = suspectCustomer.AttachBlip();
                 customerBlip.Color = System.Drawing.Color.Yellow;
                 customerBlip.IsRouteEnabled = false;
-                customerBlip.Name = Settings.ProstitutionCustomerBlipName + " (" + Settings.Dialog.ToString() + ")";
+                customerBlip.Name = JMCalloutsRemastered.Utilities.Localization.Get("CustomerBlip") + " (" + Settings.Dialog.ToString() + ")";
 
                 officerBlip = undercoverOfficer.AttachBlip();
                 officerBlip.Color = System.Drawing.Color.Blue;
                 officerBlip.IsRouteEnabled = false;
-                officerBlip.Name = Settings.ProstitutionOfficerBlipName + " (" + Settings.Dialog.ToString() + ")";
+                officerBlip.Name = JMCalloutsRemastered.Utilities.Localization.Get("OfficerBlip") + " (" + Settings.Dialog.ToString() + ")";
 
                 // Prepare dialog lines
                 dialogLines = new List<JMCommonLib.DialogLine>
@@ -280,8 +280,8 @@ namespace JMCalloutsRemastered.Callouts
                                             }
 
                                             taskStage = 1;
-                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "Now speak to the ~y~customer~w~.");
-                                            Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to speak to the customer.", 3000);
+                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", JMCalloutsRemastered.Utilities.Localization.Get("NotifyNowSpeakCustomer"));
+                                            Game.DisplayHelp(string.Format(JMCalloutsRemastered.Utilities.Localization.Get("HelpPressToSpeak"), Settings.Dialog.ToString()), 3000);
                                         }
                                         break;
 
@@ -294,8 +294,8 @@ namespace JMCalloutsRemastered.Callouts
                                             JMCommonLib.PlayPedAnimation(suspectCustomer, dialogLines[2].AnimationDictionary, dialogLines[2].AnimationName, -1f, dialogLines[2].AnimFlags);
 
                                             taskStage = 2;
-                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "Wait for the undercover officer to reveal themself and then handle the situation.");
-                                            Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to prompt the undercover officer when nearby.", 3000);
+                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", JMCalloutsRemastered.Utilities.Localization.Get("NotifyWaitForOfficer"));
+                                            Game.DisplayHelp(string.Format(JMCalloutsRemastered.Utilities.Localization.Get("HelpPressToSpeak"), Settings.Dialog.ToString()), 3000);
                                         }
                                         break;
 
@@ -310,7 +310,7 @@ namespace JMCalloutsRemastered.Callouts
                                             taskStage = 3;
 
                                             // Notify player that the scripted conversation is complete and they should handle the situation
-                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Conversation over. Handle the situation as you see fit.");
+                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", JMCalloutsRemastered.Utilities.Localization.Get("NotifyConversationOver"));
 
                                             // End scripted dialog sequence to allow player-driven outcomes
                                             dialogLines = null;
@@ -339,7 +339,7 @@ namespace JMCalloutsRemastered.Callouts
                 }
 
                 // End call if player presses the configured EndCall key
-                if (Game.IsKeyDown(Settings.EndCall))
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
                 {
                     End();
                 }
