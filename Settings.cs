@@ -78,6 +78,12 @@ namespace JMCalloutsRemastered
         internal static string ProstitutionWorkerBlipName { get; set; } = "Worker - Talk";
         internal static string ProstitutionCustomerBlipName { get; set; } = "Customer - Talk";
         internal static string ProstitutionOfficerBlipName { get; set; } = "Undercover - Reveal";
+        internal static bool EnableFloatingMarkers { get; set; } = true;
+        internal static bool EnableHudTaskMessages { get; set; } = true;
+        internal static string ProstitutionTaskWorkerText { get; set; } = "Task: Speak to the worker ({0})";
+        internal static string ProstitutionTaskCustomerText { get; set; } = "Task: Speak to the customer ({0})";
+        internal static string ProstitutionTaskOfficerText { get; set; } = "Task: Prompt the undercover officer ({0})";
+        internal static string ProstitutionTaskHandleText { get; set; } = "Task: Handle the situation as you see fit";
         internal static bool ConsoleCommandHelp { get; set; } 
         internal static bool EnableDebugLogging { get; set; }
         internal static bool PoliceAmbush { get; set; } = true;
@@ -160,6 +166,12 @@ namespace JMCalloutsRemastered
         Settings.ProstitutionWorkerBlipName = ini.ReadString("Settings", "ProstitutionWorkerBlipName", "Worker - Talk"); handled.Add(nameof(ProstitutionWorkerBlipName));
         Settings.ProstitutionCustomerBlipName = ini.ReadString("Settings", "ProstitutionCustomerBlipName", "Customer - Talk"); handled.Add(nameof(ProstitutionCustomerBlipName));
         Settings.ProstitutionOfficerBlipName = ini.ReadString("Settings", "ProstitutionOfficerBlipName", "Undercover - Reveal"); handled.Add(nameof(ProstitutionOfficerBlipName));
+        Settings.EnableFloatingMarkers = ini.ReadBoolean("Settings", "EnableFloatingMarkers", true); handled.Add(nameof(EnableFloatingMarkers));
+        Settings.EnableHudTaskMessages = ini.ReadBoolean("Settings", "EnableHudTaskMessages", true); handled.Add(nameof(EnableHudTaskMessages));
+        Settings.ProstitutionTaskWorkerText = ini.ReadString("Settings", "ProstitutionTaskWorkerText", "Task: Speak to the worker ({0})"); handled.Add(nameof(ProstitutionTaskWorkerText));
+        Settings.ProstitutionTaskCustomerText = ini.ReadString("Settings", "ProstitutionTaskCustomerText", "Task: Speak to the customer ({0})"); handled.Add(nameof(ProstitutionTaskCustomerText));
+        Settings.ProstitutionTaskOfficerText = ini.ReadString("Settings", "ProstitutionTaskOfficerText", "Task: Prompt the undercover officer ({0})"); handled.Add(nameof(ProstitutionTaskOfficerText));
+        Settings.ProstitutionTaskHandleText = ini.ReadString("Settings", "ProstitutionTaskHandleText", "Task: Handle the situation as you see fit"); handled.Add(nameof(ProstitutionTaskHandleText));
         Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", true); handled.Add(nameof(ConsoleCommandHelp));
         Settings.EnableDebugLogging = ini.ReadBoolean("Settings", "EnableDebugLogging", false); handled.Add(nameof(EnableDebugLogging));
         Settings.PoliceAmbush = ini.ReadBoolean("Settings", "PoliceAmbush", true); handled.Add(nameof(PoliceAmbush));
@@ -267,6 +279,12 @@ namespace JMCalloutsRemastered
         ini.Write("Settings", "ProstitutionWorkerBlipName", "Worker - Talk"); written.Add("ProstitutionWorkerBlipName");
         ini.Write("Settings", "ProstitutionCustomerBlipName", "Customer - Talk"); written.Add("ProstitutionCustomerBlipName");
         ini.Write("Settings", "ProstitutionOfficerBlipName", "Undercover - Reveal"); written.Add("ProstitutionOfficerBlipName");
+        ini.Write("Settings", "EnableFloatingMarkers", true); written.Add("EnableFloatingMarkers");
+        ini.Write("Settings", "EnableHudTaskMessages", true); written.Add("EnableHudTaskMessages");
+        ini.Write("Settings", "ProstitutionTaskWorkerText", "Task: Speak to the worker ({0})"); written.Add("ProstitutionTaskWorkerText");
+        ini.Write("Settings", "ProstitutionTaskCustomerText", "Task: Speak to the customer ({0})"); written.Add("ProstitutionTaskCustomerText");
+        ini.Write("Settings", "ProstitutionTaskOfficerText", "Task: Prompt the undercover officer ({0})"); written.Add("ProstitutionTaskOfficerText");
+        ini.Write("Settings", "ProstitutionTaskHandleText", "Task: Handle the situation as you see fit"); written.Add("ProstitutionTaskHandleText");
         ini.Write("Settings", "ConsoleCommandHelp", false); written.Add("ConsoleCommandHelp");
         ini.Write("Settings", "EnableDebugLogging", false); written.Add("EnableDebugLogging");
         ini.Write("Settings", "PoliceAmbush", true); written.Add("PoliceAmbush");
