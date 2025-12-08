@@ -237,6 +237,7 @@
     <Compile Include="Utilities\ConsoleCommand.cs" />
     <Compile Include="Utilities\Globals.cs" />
     <Compile Include="Utilities\JMCommonLib.cs" />
+    <Compile Include="Utilities\Localization.cs" />
     <Compile Include="Utilities\PatreonAccess.cs" />
     <Compile Include="Utilities\PatreonCheckerManagerHelpers.cs" />
     <Compile Include="Utilities\PatreonValidationManager.cs" />
