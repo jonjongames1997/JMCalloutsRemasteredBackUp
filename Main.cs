@@ -14,7 +14,7 @@ namespace JMCalloutsRemastered
             {
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Game.AddConsoleCommands();
-                Settings.LoadSettings();
+                Localization.SettingsLoadedLanguage = Settings.Language;
             }
             catch (Exception ex)
             {
