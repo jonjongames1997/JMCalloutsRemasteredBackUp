@@ -31,12 +31,65 @@ namespace JMCalloutsRemastered.Callouts
         private static LHandle pursuit;
         // Whether the scripted outcome has already been triggered
         private static bool outcomeTriggered;
+        // simple throttling for HUD updates
+        private static int lastHudTick;
 
         // Trigger the previously-randomized scenario outcome
         private void TriggerOutcome()
         {
             try
             {
+                // Draw simple 3D markers above NPCs to indicate who to talk to (marker + small HUD help)
+                try
+                {
+                    int markerType = 1;
+                    // Worker marker when not yet spoken to worker
+                    if (suspectWorker != null && suspectWorker.Exists() && taskStage == 0)
+                    {
+                        var pos = suspectWorker.Position;
+                        NativeFunction.Natives.DRAW_MARKER(markerType, pos.X, pos.Y, pos.Z + 1.2f, 0f, 0f, 0f, 0f, 0f, 0f, 0.6f, 0.6f, 0.6f, 255, 0, 255, 120, false, false, 2, false, null, null, false);
+                    }
+
+                    // Customer marker when worker has been spoken to but not customer
+                    if (suspectCustomer != null && suspectCustomer.Exists() && taskStage == 1)
+                    {
+                        var pos = suspectCustomer.Position;
+                        NativeFunction.Natives.DRAW_MARKER(markerType, pos.X, pos.Y, pos.Z + 1.2f, 0f, 0f, 0f, 0f, 0f, 0f, 0.6f, 0.6f, 0.6f, 255, 200, 0, 120, false, false, 2, false, null, null, false);
+                    }
+
+                    // Undercover officer marker when ready to reveal
+                    if (undercoverOfficer != null && undercoverOfficer.Exists() && taskStage == 2)
+                    {
+                        var pos = undercoverOfficer.Position;
+                        NativeFunction.Natives.DRAW_MARKER(markerType, pos.X, pos.Y, pos.Z + 1.2f, 0f, 0f, 0f, 0f, 0f, 0f, 0.6f, 0.6f, 0.6f, 0, 100, 255, 120, false, false, 2, false, null, null, false);
+                    }
+                }
+                catch { }
+
+                // Simple HUD element listing current task (throttled to once per second)
+                try
+                {
+                    int now = Environment.TickCount;
+                    if (now - lastHudTick > 1000)
+                    {
+                        lastHudTick = now;
+                        string taskText = "";
+                        switch (taskStage)
+                        {
+                            case 0: taskText = "Task: Speak to the worker (" + Settings.Dialog.ToString() + ")"; break;
+                            case 1: taskText = "Task: Speak to the customer (" + Settings.Dialog.ToString() + ")"; break;
+                            case 2: taskText = "Task: Prompt the undercover officer (" + Settings.Dialog.ToString() + ")"; break;
+                            case 3: taskText = "Task: Handle the situation as you see fit"; break;
+                        }
+
+                        if (!string.IsNullOrEmpty(taskText))
+                        {
+                            // Use DisplayHelp to simulate a persistent small HUD message
+                            Game.DisplayHelp(taskText, 1000);
+                        }
+                    }
+                }
+                catch { }
                 if (outcomeTriggered) return;
                 outcomeTriggered = true;
 
