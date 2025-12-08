@@ -39,57 +39,6 @@ namespace JMCalloutsRemastered.Callouts
         {
             try
             {
-                // Draw simple 3D markers above NPCs to indicate who to talk to (marker + small HUD help)
-                try
-                {
-                    int markerType = 1;
-                    // Worker marker when not yet spoken to worker
-                    if (suspectWorker != null && suspectWorker.Exists() && taskStage == 0)
-                    {
-                        var pos = suspectWorker.Position;
-                        NativeFunction.Natives.DRAW_MARKER(markerType, pos.X, pos.Y, pos.Z + 1.2f, 0f, 0f, 0f, 0f, 0f, 0f, 0.6f, 0.6f, 0.6f, 255, 0, 255, 120, false, false, 2, false, null, null, false);
-                    }
-
-                    // Customer marker when worker has been spoken to but not customer
-                    if (suspectCustomer != null && suspectCustomer.Exists() && taskStage == 1)
-                    {
-                        var pos = suspectCustomer.Position;
-                        NativeFunction.Natives.DRAW_MARKER(markerType, pos.X, pos.Y, pos.Z + 1.2f, 0f, 0f, 0f, 0f, 0f, 0f, 0.6f, 0.6f, 0.6f, 255, 200, 0, 120, false, false, 2, false, null, null, false);
-                    }
-
-                    // Undercover officer marker when ready to reveal
-                    if (undercoverOfficer != null && undercoverOfficer.Exists() && taskStage == 2)
-                    {
-                        var pos = undercoverOfficer.Position;
-                        NativeFunction.Natives.DRAW_MARKER(markerType, pos.X, pos.Y, pos.Z + 1.2f, 0f, 0f, 0f, 0f, 0f, 0f, 0.6f, 0.6f, 0.6f, 0, 100, 255, 120, false, false, 2, false, null, null, false);
-                    }
-                }
-                catch { }
-
-                // Simple HUD element listing current task (throttled to once per second)
-                try
-                {
-                    int now = Environment.TickCount;
-                    if (now - lastHudTick > 1000)
-                    {
-                        lastHudTick = now;
-                        string taskText = "";
-                        switch (taskStage)
-                        {
-                            case 0: taskText = "Task: Speak to the worker (" + Settings.Dialog.ToString() + ")"; break;
-                            case 1: taskText = "Task: Speak to the customer (" + Settings.Dialog.ToString() + ")"; break;
-                            case 2: taskText = "Task: Prompt the undercover officer (" + Settings.Dialog.ToString() + ")"; break;
-                            case 3: taskText = "Task: Handle the situation as you see fit"; break;
-                        }
-
-                        if (!string.IsNullOrEmpty(taskText))
-                        {
-                            // Use DisplayHelp to simulate a persistent small HUD message
-                            Game.DisplayHelp(taskText, 1000);
-                        }
-                    }
-                }
-                catch { }
                 if (outcomeTriggered) return;
                 outcomeTriggered = true;
 
@@ -108,7 +57,7 @@ namespace JMCalloutsRemastered.Callouts
 
                             JMCommonLib.RunDelayedOnMain(5000, () => End());
                         }
-                    break;
+                        break;
 
                     case ScenarioType.Flee:
                         if (suspectCustomer != null && suspectCustomer.Exists())
@@ -122,7 +71,7 @@ namespace JMCalloutsRemastered.Callouts
 
                             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Suspect fleeing. Pursuit started.");
                         }
-                    break;
+                        break;
 
                     case ScenarioType.Attack:
                         if (suspectCustomer != null && suspectCustomer.Exists())
@@ -131,7 +80,7 @@ namespace JMCalloutsRemastered.Callouts
                             suspectCustomer.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
                             Game.DisplaySubtitle("~y~Customer~w~: Get off me! *attacks*");
                         }
-                    break;
+                        break;
                 }
             }
             catch (Exception ex)
@@ -209,17 +158,17 @@ namespace JMCalloutsRemastered.Callouts
                 workerBlip = suspectWorker.AttachBlip();
                 workerBlip.Color = System.Drawing.Color.Magenta;
                 workerBlip.IsRouteEnabled = false;
-                workerBlip.Name = "Worker - Talk (" + Settings.Dialog.ToString() + ")";
+                workerBlip.Name = Settings.ProstitutionWorkerBlipName + " (" + Settings.Dialog.ToString() + ")";
 
                 customerBlip = suspectCustomer.AttachBlip();
                 customerBlip.Color = System.Drawing.Color.Yellow;
                 customerBlip.IsRouteEnabled = false;
-                customerBlip.Name = "Customer - Talk (" + Settings.Dialog.ToString() + ")";
+                customerBlip.Name = Settings.ProstitutionCustomerBlipName + " (" + Settings.Dialog.ToString() + ")";
 
                 officerBlip = undercoverOfficer.AttachBlip();
                 officerBlip.Color = System.Drawing.Color.Blue;
                 officerBlip.IsRouteEnabled = false;
-                officerBlip.Name = "Undercover - Reveal (" + Settings.Dialog.ToString() + ")";
+                officerBlip.Name = Settings.ProstitutionOfficerBlipName + " (" + Settings.Dialog.ToString() + ")";
 
                 // Prepare dialog lines
                 dialogLines = new List<JMCommonLib.DialogLine>
@@ -261,6 +210,45 @@ namespace JMCalloutsRemastered.Callouts
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Prostitution Sting", "~b~You~w~: Dispatch, I need additional units to my location.");
                     LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Backup_Audio_01");
                 }
+
+                // Floating labels and HUD tasks (configurable)
+                try
+                {
+                    int now = Environment.TickCount;
+                    if (Settings.EnableFloatingMarkers)
+                    {
+                        if (suspectWorker != null && suspectWorker.Exists() && taskStage == 0)
+                        {
+                            JMCommonLib.DrawWorldText(suspectWorker.Position + new Vector3(0f,0f,1.2f), Settings.ProstitutionWorkerBlipName + " (" + Settings.Dialog.ToString() + ")", 0.35f, 255, 0, 255, 220);
+                        }
+                        if (suspectCustomer != null && suspectCustomer.Exists() && taskStage == 1)
+                        {
+                            JMCommonLib.DrawWorldText(suspectCustomer.Position + new Vector3(0f,0f,1.2f), Settings.ProstitutionCustomerBlipName + " (" + Settings.Dialog.ToString() + ")", 0.35f, 255, 200, 0, 220);
+                        }
+                        if (undercoverOfficer != null && undercoverOfficer.Exists() && taskStage == 2)
+                        {
+                            JMCommonLib.DrawWorldText(undercoverOfficer.Position + new Vector3(0f,0f,1.2f), Settings.ProstitutionOfficerBlipName + " (" + Settings.Dialog.ToString() + ")", 0.35f, 0, 100, 255, 220);
+                        }
+                    }
+
+                    if (Settings.EnableHudTaskMessages)
+                    {
+                        if (now - lastHudTick > 1000)
+                        {
+                            lastHudTick = now;
+                            string taskText = string.Empty;
+                            switch (taskStage)
+                            {
+                                case 0: taskText = string.Format(Settings.ProstitutionTaskWorkerText, Settings.Dialog.ToString()); break;
+                                case 1: taskText = string.Format(Settings.ProstitutionTaskCustomerText, Settings.Dialog.ToString()); break;
+                                case 2: taskText = string.Format(Settings.ProstitutionTaskOfficerText, Settings.Dialog.ToString()); break;
+                                case 3: taskText = Settings.ProstitutionTaskHandleText; break;
+                            }
+                            if (!string.IsNullOrEmpty(taskText)) Game.DisplayHelp(taskText, 1000);
+                        }
+                    }
+                }
+                catch { }
 
                 // Interaction when close to the worker/customer
                 if ((suspectWorker != null && suspectWorker.Exists() && MainPlayer.DistanceTo(suspectWorker) <=10f) ||
