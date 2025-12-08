@@ -23,6 +23,38 @@ namespace JMCalloutsRemastered.Utilities
             catch { }
         }
 
+        // Draws simple world text above a 3D position. Uses native screen projection then draws text
+        internal static void DrawWorldText(Vector3 position, string text, float scale = 0.4f, int r = 255, int g = 255, int b = 255, int a = 200)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(text)) return;
+
+                float screenX = 0f, screenY = 0f;
+                bool onScreen = false;
+                try
+                {
+                    onScreen = (bool)NativeFunction.Natives.GET_SCREEN_COORD_FROM_WORLD_COORD(position.X, position.Y, position.Z, ref screenX, ref screenY);
+                }
+                catch
+                {
+                    onScreen = false;
+                }
+
+                if (!onScreen) return;
+
+                NativeFunction.Natives.SET_TEXT_FONT(0);
+                NativeFunction.Natives.SET_TEXT_SCALE(scale, scale);
+                NativeFunction.Natives.SET_TEXT_COLOUR(r, g, b, a);
+                NativeFunction.Natives.SET_TEXT_CENTRE(true);
+                NativeFunction.Natives.SET_TEXT_DROPSHADOW(0, 0, 0, 0, 0);
+                NativeFunction.Natives.BEGIN_TEXT_COMMAND_DISPLAY_TEXT("STRING");
+                NativeFunction.Natives._ADD_TEXT_COMPONENT_STRING(text);
+                NativeFunction.Natives.END_TEXT_COMMAND_DISPLAY_TEXT(screenX, screenY);
+            }
+            catch { }
+        }
+
         internal static void SafeDelete(Ped ped)
         {
             try
