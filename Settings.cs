@@ -75,6 +75,9 @@ namespace JMCalloutsRemastered
         internal static string AIOfficerName { get; set; } = "Officer McJackelson";
         internal static string Rank { get; set; } = "Sergeant";
         internal static string OfficerPlayerName { get; set; } = "Officer Noobie";
+        internal static string ProstitutionWorkerBlipName { get; set; } = "Worker - Talk";
+        internal static string ProstitutionCustomerBlipName { get; set; } = "Customer - Talk";
+        internal static string ProstitutionOfficerBlipName { get; set; } = "Undercover - Reveal";
         internal static bool ConsoleCommandHelp { get; set; } 
         internal static bool EnableDebugLogging { get; set; }
         internal static bool PoliceAmbush { get; set; } = true;
@@ -154,6 +157,9 @@ namespace JMCalloutsRemastered
         Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.OemMinus); handled.Add(nameof(CallBackUpUnitKey));
 
         Settings.OfficerPlayerName = ini.ReadString("Settings", "OfficerPlayerName", ""); handled.Add(nameof(OfficerPlayerName));
+        Settings.ProstitutionWorkerBlipName = ini.ReadString("Settings", "ProstitutionWorkerBlipName", "Worker - Talk"); handled.Add(nameof(ProstitutionWorkerBlipName));
+        Settings.ProstitutionCustomerBlipName = ini.ReadString("Settings", "ProstitutionCustomerBlipName", "Customer - Talk"); handled.Add(nameof(ProstitutionCustomerBlipName));
+        Settings.ProstitutionOfficerBlipName = ini.ReadString("Settings", "ProstitutionOfficerBlipName", "Undercover - Reveal"); handled.Add(nameof(ProstitutionOfficerBlipName));
         Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", true); handled.Add(nameof(ConsoleCommandHelp));
         Settings.EnableDebugLogging = ini.ReadBoolean("Settings", "EnableDebugLogging", false); handled.Add(nameof(EnableDebugLogging));
         Settings.PoliceAmbush = ini.ReadBoolean("Settings", "PoliceAmbush", true); handled.Add(nameof(PoliceAmbush));
@@ -258,6 +264,9 @@ namespace JMCalloutsRemastered
         ini.Write("Keys", "CallBackUpUnitKey", Keys.OemMinus); written.Add("CallBackUpUnitKey");
 
         ini.Write("Settings", "OfficerPlayerName", ""); written.Add("OfficerPlayerName");
+        ini.Write("Settings", "ProstitutionWorkerBlipName", "Worker - Talk"); written.Add("ProstitutionWorkerBlipName");
+        ini.Write("Settings", "ProstitutionCustomerBlipName", "Customer - Talk"); written.Add("ProstitutionCustomerBlipName");
+        ini.Write("Settings", "ProstitutionOfficerBlipName", "Undercover - Reveal"); written.Add("ProstitutionOfficerBlipName");
         ini.Write("Settings", "ConsoleCommandHelp", false); written.Add("ConsoleCommandHelp");
         ini.Write("Settings", "EnableDebugLogging", false); written.Add("EnableDebugLogging");
         ini.Write("Settings", "PoliceAmbush", true); written.Add("PoliceAmbush");
