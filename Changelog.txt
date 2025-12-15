@@ -1,6 +1,15 @@
 ﻿Changelog:
 
-[November 2025]
+[December 2025]
+
+- Updated LSPDFR API and RAGE SDK to the latest version.
+- Minor adjustments
+- Bug fixes
+- Added 2 new police vehicles to "Stolen Emergency Vehicle" and "Supervisor Requested" callouts (Requires mp_2025_01 DLC pack installed)
+- Added a DLCChecker for these callouts, if the DLC pack is not installed, the callouts will not load/register.
+- 
+
+[December 9, 2025]
 
 v5.2.2.1:
 
@@ -18,6 +27,7 @@ v5.2.2.1:
 - Added 3 new locations for "Soliciting Del Perro" callout.
 - Updated Newtonsoft.Json to the latest version (v13.0.4).
 - Reverted the version checker code to the old version checker code
+- Refactored Movie Hopping callout and re-enabled it.
 
 [September 25, 2025]
 
