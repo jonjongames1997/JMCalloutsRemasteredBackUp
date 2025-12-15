@@ -235,6 +235,7 @@
     <Compile Include="Stuff\Vector3Extension.cs" />
     <Compile Include="Utilities\ArrayManager.cs" />
     <Compile Include="Utilities\ConsoleCommand.cs" />
+    <Compile Include="Utilities\DLCChecker.cs" />
     <Compile Include="Utilities\Globals.cs" />
     <Compile Include="Utilities\JMCommonLib.cs" />
     <Compile Include="Utilities\Localization.cs" />
