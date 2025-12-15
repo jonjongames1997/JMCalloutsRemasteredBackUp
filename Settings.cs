@@ -34,7 +34,7 @@ namespace JMCalloutsRemastered
         internal static bool StolenConstructionEquipment { get; set; } = true;
         internal static bool DomesticDisturbance { get; set; } = true;
         internal static bool StolenMilitaryEquipment { get; set; } = true;
-        internal static bool MovieHopping = false;
+        internal static bool MovieHopping { get; set; } = true;
         internal static bool AbandonedVehicleOnRailRoadTracks { get; set; } = true;
         internal static bool Stalking { get; set; } = true;
         internal static bool PurpleAlert { get; set; } = true;
@@ -89,7 +89,6 @@ namespace JMCalloutsRemastered
         internal static bool EnableDebugLogging { get; set; }
         internal static bool PoliceAmbush { get; set; } = true;
         internal static bool PolicingRedefinedWarningShown { get; set; } = true;
-        internal static bool PrisonRiot { get; set; } = true;
         internal static bool ProstitutionSting { get; set; } = true;
         internal static bool WarningDisclaimerShown { get; set; } = true;
 
@@ -127,7 +126,7 @@ namespace JMCalloutsRemastered
         Settings.StolenConstructionEquipment = ini.ReadBoolean("Callouts", "StolenConstructionEquipment", true); handled.Add(nameof(StolenConstructionEquipment));
         Settings.DomesticDisturbance = ini.ReadBoolean("Callouts", "DomesticDisturbance", true); handled.Add(nameof(DomesticDisturbance));
         Settings.StolenMilitaryEquipment = ini.ReadBoolean("Callouts", "StolenMilitaryEquipment", true); handled.Add(nameof(StolenMilitaryEquipment));
-        Settings.MovieHopping = ini.ReadBoolean("Callouts", "MovieHopping", false); handled.Add(nameof(MovieHopping));
+        Settings.MovieHopping = ini.ReadBoolean("Callouts", "MovieHopping", true); handled.Add(nameof(MovieHopping));
         Settings.Stalking = ini.ReadBoolean("Callouts", "Stalking", false); handled.Add(nameof(Stalking));
         Settings.PurpleAlert = ini.ReadBoolean("Callouts", "PurpleAlert", true); handled.Add(nameof(PurpleAlert));
         Settings.PeepingTom = ini.ReadBoolean("Callouts", "PeepingTom", true); handled.Add(nameof(PeepingTom));
@@ -178,7 +177,6 @@ namespace JMCalloutsRemastered
         Settings.EnableDebugLogging = ini.ReadBoolean("Settings", "EnableDebugLogging", false); handled.Add(nameof(EnableDebugLogging));
         Settings.PoliceAmbush = ini.ReadBoolean("Settings", "PoliceAmbush", true); handled.Add(nameof(PoliceAmbush));
         Settings.PolicingRedefinedWarningShown = ini.ReadBoolean("Settings", "PolicingRedefinedWarningShown", true); handled.Add(nameof(PolicingRedefinedWarningShown));
-        Settings.PrisonRiot = ini.ReadBoolean("Settings", "PrisonRiot", true); handled.Add(nameof(PrisonRiot));
         Settings.ProstitutionSting = ini.ReadBoolean("Settings", "ProstitutionSting", true); handled.Add(nameof(ProstitutionSting));
         Settings.WarningDisclaimerShown = ini.ReadBoolean("Settings", "WarningDisclaimerShown", true); handled.Add(nameof(WarningDisclaimerShown));
             // Use reflection to load any additional properties that were not explicitly handled above.
@@ -214,7 +212,7 @@ namespace JMCalloutsRemastered
 
     internal static void WriteConfig()
     {
-        var ini = new InitializationFile("plugins\\LSPDFR\\JMCalloutsRemastered\\JMCalloutsRemastered.ini");
+        var ini = new InitializationFile(@"plugins\\LSPDFR\\JMCalloutsRemastered\\JMCalloutsRemastered.ini");
         ini.Create();
 
         var written = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
