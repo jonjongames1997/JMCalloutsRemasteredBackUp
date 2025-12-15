@@ -13,6 +13,7 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 Spawnpoint;
         private static int counter;
         private static readonly string malefemale;
+        private static bool trafficRedirected = false;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -133,28 +134,69 @@ namespace JMCalloutsRemastered.Callouts
                         MainPlayer.Armor = 1500;
                     }
                 }
+                catch
+                {
+                    Game.LogTrivial("[JM Callouts Remastered Log]: Possible Prostitution callout - Error during dialog interaction.");
+                    LoggingManager.Log("JM Callouts Remastered: Possible Prostitution - Error during dialog interaction.");
+                }
+
+                // If suspect is standing in/near the road and causing traffic to slow, request traffic redirection via PolicingRedefined
+                try
+                {
+                    if (Suspect != null && Suspect.Exists() && !trafficRedirected)
+                    {
+                        var all = World.GetAllVehicles();
+                        foreach (var v in all)
+                        {
+                            try
+                            {
+                                if (v == null || !v.Exists()) continue;
+                                float d = v.Position.DistanceTo(Suspect.Position);
+                                // if a vehicle is very close to the suspect (stopped or slowed), assume obstruction
+                                if (d < 6f)
+                                {
+                                    float speed = Math.Abs(v.Speed);
+                                    // consider it obstructing if vehicle is stopped or walking-speed (traffic backed up)
+                                    if (speed < 1.5f || speed > 1.5f)
+                                    {
+                                        // Request traffic control slow/redirect if available
+                                        try
+                                        {
+                                            PolicingRedefined.API.TrafficControlAPI.Slow();
+                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Traffic Control", "Traffic is being redirected around the scene.");
+                                            trafficRedirected = true;
+                                        }
+                                        catch { }
+
+                                        break;
+                                    }
+                                }
+                            }
+                            catch { }
+                        }
+                    }
+                }
                 catch (Exception ex)
                 {
                     Game.LogTrivial("[JM Callouts Remastered Log]: Possible Prostitution callout error: " + ex.Message);
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~r~Error:~w~ " + ex.Message);
                     LoggingManager.Log("JM Callouts Remastered: Possible Prostitution - Error during dialog interaction: " + ex.Message);
                 }
-            }
-                    
 
-            if (MainPlayer.IsDead)
-            {
-                if (Settings.MissionMessages)
+                if (MainPlayer.IsDead)
                 {
-                    BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("Mission Failed", "You'll get 'em next time", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    if (Settings.MissionMessages)
+                    {
+                        BigMessageThread bigMessage = new BigMessageThread();
+                        bigMessage.MessageInstance.ShowColoredShard("Mission Failed", "You'll get 'em next time", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    }
+                    else
+                    {
+                        Settings.MissionMessages = false;
+                    }
+
+                    End();
                 }
-                else
-                {
-                    Settings.MissionMessages = false;
-                }
-                
-                End();
             }
         }
 
