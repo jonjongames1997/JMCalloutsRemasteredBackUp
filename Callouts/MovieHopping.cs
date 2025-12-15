@@ -8,27 +8,47 @@ namespace JMCalloutsRemastered.Callouts
 
     public class MovieHopping : Callout
     {
-        public static Ped suspect;
-        public static Blip suspectBlip;
-        public static Vector3 spawnpoint;
+        // Instance fields to avoid shared static state between callouts
+        private static Ped suspect;
+        private static Blip suspectBlip;
+        private static Vector3 spawnpoint;
         private static int counter;
         private static string malefemale;
+        private static bool dialogKeyWasDown;
+
+        // Shared, readonly list of spawn points to avoid allocating on each callout display
+        private static readonly System.Collections.Generic.List<Vector3> SpawnPoints = new()
+        {
+            new(301.34f, 202.71f, 104.38f), // Oriental Theater on Vinewood Blvd
+            new(395.79f, -711.73f, 29.28f), // Movie theater near Mission Row PD
+            new(-1420.45f, -213.17f, 46.50f), // Movie Theater in Morningwood
+            new(-720.09f, -681.83f, 30.31f), // Valedaz Movie Theater
+            new(-1370.69f, -171.10f, 47.48f) // Movie theater next to Tennis court near Morningwood
+        };
+
+        // Dialog lines in order. Using an array makes the logic simpler and avoids lots of conditional checks.
+        private static readonly string[] DialogLines = new[]
+        {
+            "~b~Player~w~: Excuse me, citizen. Come here and talk to me.",
+            "~y~Suspect~w~: I didn't do anything wrong, Officer. I wanted to see a movie so bad.",
+            "~b~Player~w~: Where is your movie ticket? May I see it please?",
+            "~y~Suspect~w~: I don't have one, I'm broke. Tickets are f***ing almost $15 per person.",
+            "~b~Player~w~: You know you can be charged with a misdemeanor, right?",
+            "~y~Suspect~w~: WHAT?!!!! HOW? That's bullsh*t! I'm not leaving until I see that film",
+            "~b~Player~w~: Citizen, you either leave now or be put in cuffs. It's your choice.",
+            "~y~Suspect~w~: F**K YOU!",
+            "~b~Player~w~: You are under arrest. Put your hands behind your back.",
+            "~y~Suspect~w~: Nope, I'm not going to jail. I can't survive prison, they'll kill me. You'll never take me alive, copper."
+        };
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            List<Vector3> list = new()
-            {
-                new(301.34f, 202.71f, 104.38f), // Oriental Theater on Vinewood Blvd
-                new(395.79f, -711.73f, 29.28f), // Movie theater near Mission Row PD
-                new(-1420.45f, -213.17f, 46.50f), // Movie Theater in Morningwood
-                new(-720.09f, -681.83f, 30.31f), // Valedaz Movie Theater
-                new(-1370.69f, -171.10f, 47.48f) // Movie theater next to Tennis court near Morningwood
-            };
-            spawnpoint = LocationChooser.ChooseNearestLocation(list);
+            // Reuse the shared SpawnPoints list to avoid allocations
+            spawnpoint = LocationChooser.ChooseNearestLocation(SpawnPoints);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Movie_Hopping_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of a movie goer without a movie ticket");
-            CalloutMessage = "Movie Hopping In Progresst";
+            CalloutMessage = "Movie Hopping In Progress";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -36,39 +56,54 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Movie Hopping callout accepted!");
+                LoggingManager.Log("[JM Callouts Remastered Log]: Movie Hopping callout accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
 
-            Game.LogTrivial("[JM Callouts Remastered Log]: Movie Hopping callout accepted!");
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Movie Hopping", "~b~Dispatch~w~: Suspect located. Respond ~r~Code 1~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            if (Settings.HelpMessages)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
+            else
+            {
+                Settings.HelpMessages = false;
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
 
-            suspect = new Ped(spawnpoint);
-            suspect.IsPersistent = true;
-            suspect.BlockPermanentEvents = true;
-            suspect.IsValid();
-            suspect.Exists();
+            suspect = new Ped(spawnpoint)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
 
             suspectBlip = suspect.AttachBlip();
             suspectBlip.Color = System.Drawing.Color.Blue;
             suspectBlip.IsRouteEnabled = true;
-            suspectBlip.Exists();
+
+            counter = 0;
+            dialogKeyWasDown = false;
 
             if (suspect.IsMale)
                 malefemale = "Sir";
             else
                 malefemale = "Ma'am";
 
-            counter = 0;
-
-            return base.OnCalloutAccepted();
+                return base.OnCalloutAccepted();
         }
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect.Exists()) suspect.Delete();
-            if (suspectBlip.Exists()) suspectBlip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (suspectBlip != null && suspectBlip.Exists()) suspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -77,60 +112,38 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
+            // Ensure suspect is valid before performing operations
+            if (suspect == null || !suspect.Exists()) return;
+
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
+                bool isDialogDown = Game.IsKeyDown(Settings.Dialog);
 
-                if (Game.IsKeyDown(Settings.Dialog))
+                // Increment dialog only on key down edge to prevent rapid increments while holding the key
+                if (isDialogDown && !dialogKeyWasDown)
                 {
-                    counter++;
+                    // Show next dialog line if available
+                    if (counter < DialogLines.Length)
+                    {
+                        // Some player lines include the gendered term
+                        string line = string.Format(DialogLines[counter], malefemale);
+                        if (counter == 0)
+                        {
+                            JMCommonLib.TurnPedToPlayer(suspect);
+                        }
+                        Game.DisplaySubtitle(line);
+                        counter++;
 
-                    if (counter == 1)
-                    {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
-                        Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Come here and talk to me.");
-                    }
-                    if (counter == 2)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: I didn't do anything wrong, Officer. I wanted to see a movie so bad.");
-                    }
-                    if (counter == 3)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: Where is your movie ticket? May I see it please?");
-                    }
-                    if (counter == 4)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: I don't have one, I'm broke. Tickets are f***ing almost $15 per person.");
-                    }
-                    if (counter == 5)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: You know you can be charged with a misdemeanor, right?");
-                    }
-                    if (counter == 6)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: WHAT?!!!! HOW? That's bullsh*t! I'm not leaving until I see that film");
-                    }
-                    if (counter == 7)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: " + malefemale + ". You either leave now or be put in cuffs. It's your choice.");
-                    }
-                    if (counter == 8)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: F**K YOU!");
-                    }
-                    if (counter == 9)
-                    {
-                        Game.DisplaySubtitle("~b~Player~w~: You are under arrest. Put your hands behind your back.");
-                    }
-                    if (counter == 10)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: Nope, I'm not going to jail. I can't survive prison, they'll kill me. You'll never take me alive, copper.");
-                    }
-                    if (counter == 11)
-                    {
-                        Game.DisplaySubtitle("Conversation Ended!");
-                        suspect.Tasks.ReactAndFlee(suspect);
+                        // If we've just shown the last scripted line, end the conversation
+                        if (counter == DialogLines.Length)
+                        {
+                            Game.DisplaySubtitle("Conversation Ended!");
+                            suspect.Tasks.ReactAndFlee(suspect);
+                        }
                     }
                 }
+
+                dialogKeyWasDown = isDialogDown;
             }
 
             if (MainPlayer.IsDead)
@@ -144,8 +157,10 @@ namespace JMCalloutsRemastered.Callouts
         public override void End()
         {
             base.End();
-            if (suspect.Exists()) suspect.Dismiss();
-            if (suspectBlip.Exists()) suspectBlip.Delete();
+
+            if (suspect != null && suspect.Exists()) suspect.Dismiss();
+            if (suspectBlip != null && suspectBlip.Exists()) suspectBlip.Delete();
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Movie Hopping", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
@@ -153,7 +168,15 @@ namespace JMCalloutsRemastered.Callouts
 
             bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "Suspect apprehended.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
 
-            Game.LogTrivial("JM Callouts Remastered - Movie Hopping is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                LoggingManager.Log("[JM Callouts Remastered Log]: Movie Hopping callout ended - Code 4.");
+                Game.LogTrivial("JM Callouts Remastered - Movie Hopping is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
         }
     }
 }
