@@ -26,7 +26,7 @@ namespace JMCalloutsRemastered.Callouts
             };
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_TRESPASSING_01", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JM_TrespassingSchool_Crime", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "An unknown individual trespassing on school property");
             CalloutMessage = "Suspicious Individual On School Grounds Reported";
             CalloutPosition = spawnpoint;
