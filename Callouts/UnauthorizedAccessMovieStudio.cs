@@ -167,7 +167,7 @@ namespace JMCalloutsRemastered.Callouts
                     End();
                 }
 
-                if (Game.IsKeyDown(Settings.EndCall))
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
@@ -193,6 +193,7 @@ namespace JMCalloutsRemastered.Callouts
                 BigMessageThread bigMessage = new BigMessageThread();
 
                 bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Neutralized!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
             }
             else
             {
