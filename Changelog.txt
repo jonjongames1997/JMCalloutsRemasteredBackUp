@@ -7,6 +7,8 @@
 - Bug fixes
 - Added 2 new police vehicles to "Stolen Emergency Vehicle", "Officer Involved Shooting" and "Supervisor Requested" callouts (Requires mp_2025_01, patch2025_01, and patch2025_02 DLCs pack installed)
 - Added a DLCChecker for these callouts, if the DLC pack is not installed, the callouts will not load/register.
+- Added new audio files for "Trespassing On School Grounds" and "Person Carrying An Explosive Weapon" callouts
+- Fixed the issue with "Person Carrying An Explosive Weapon" instant Code 4 issue
 
 NOTE: I am working on a seperate build for Ultimate Backup and Stop The Ped Users. ETA for release is January 2026.
 
