@@ -34,7 +34,7 @@ namespace JMCalloutsRemastered.Callouts
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Trespassing_On_Construction_Property_Callout_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "A citizen reporting a trespasser on construction property.");
-            CalloutMessage = "Reports of a trespasser on Construction Property";
+            CalloutMessage = "Trespassing on Construction Property Reported";
             CalloutPosition = Spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -42,10 +42,17 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("[JM Callouts Remasteed Log]: Trespassing On Construction Property Callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remasteed Log]: Trespassing On Construction Property Callout accepted!");
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Trespassing On Construction Property", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
 
@@ -76,8 +83,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (Suspect) Suspect.Delete();
-            if (SuspectBlip) SuspectBlip.Delete();
+            if (Suspect.Exists()) Suspect.Delete();
+            if (SuspectBlip.Exists()) SuspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -97,6 +104,7 @@ namespace JMCalloutsRemastered.Callouts
                         case 1: // Suspect flees immediately
                             if (counter == 1)
                             {
+                                JMCommonLib.TurnPedToPlayer(Suspect);
                                 Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you come talk to me for a minute?");
                             }
                             if(counter == 2)
@@ -109,41 +117,52 @@ namespace JMCalloutsRemastered.Callouts
                         case 2: // Suspect is compliant
                             if (counter == 1)
                             {
+                                JMCommonLib.TurnPedToPlayer(Suspect);
                                 Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you come talk to me for a minute?");
                             }
                             if (counter == 2)
                             {
+                                JMCommonLib.PlayPedAnimation(Suspect, "josh_1_int-11", "enter", -1, AnimationFlags.Loop);
                                 Game.DisplaySubtitle("~y~Suspect~w~: Sure, officer. Is there a problem?");
                             }
                             if (counter == 3)
                             {
+                                JMCommonLib.PlayPedAnimation(Suspect, "rcmjosh1", "idle", -1, AnimationFlags.Loop);
                                 Game.DisplaySubtitle("~b~Player~w~: You can't be on construction property. Are you an employee?");
                             }
                             if (counter == 4)
                             {
+                                JMCommonLib.PlayPedAnimation(Suspect, "josh_1_int-11", "enter", -1, AnimationFlags.Loop);
                                 Game.DisplaySubtitle("~y~Suspect~w~: Yes, here's my ID.");
                             }
                             if (counter == 5)
                             {
+                                JMCommonLib.PlayPedAnimation(Suspect, "rcmjosh1", "idle", -1, AnimationFlags.Loop);
                                 Game.DisplaySubtitle("~b~Player~w~: Thank you, " + malefemale + ". Standby.");
                             }
                             if (counter == 6)
                             {
-                                Game.DisplayHelp("Run the suspect's name then deal the situation you see fit.");
+                                if (Settings.HelpMessages)
+                                {
+                                    Game.DisplayHelp("Run the suspect's name then deal the situation you see fit.");
+                                }
                             }
                             break;
 
                         case 3: // Suspect becomes aggressive
                             if (counter == 1)
                             {
+                                JMCommonLib.TurnPedToPlayer(Suspect);
                                 Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you come talk to me for a minute?");
                             }
                             if (counter == 2)
                             {
+                                JMCommonLib.PlayPedAnimation(Suspect, "josh_1_int-11", "enter", -1, AnimationFlags.Loop);
                                 Game.DisplaySubtitle("~y~Suspect~w~: Get lost! I don't have to talk to you.");
                             }
                             if (counter == 3)
                             {
+                                JMCommonLib.PlayPedAnimation(Suspect, "rcmjosh1", "idle", -1, AnimationFlags.Loop);
                                 Game.DisplaySubtitle("~b~Player~w~: " + malefemale + ", I need you to cooperate.");
                             }
                             if (counter == 4)
@@ -155,10 +174,15 @@ namespace JMCalloutsRemastered.Callouts
                     }
                 }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                if (MainPlayer.IsDead)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    End();
+                }
+
+                if(Game.IsKeyDown(System.Windows.Forms.Keys.End))
+                {
                     End();
                 }
             }
@@ -168,16 +192,31 @@ namespace JMCalloutsRemastered.Callouts
         public override void End()
         {
             base.End();
-            if (Suspect) Suspect.Dismiss();
-            if (SuspectBlip) SuspectBlip.Delete();
+            if (Suspect.Exists()) Suspect.Dismiss();
+            if (SuspectBlip.Exists()) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Trespassing On Construction Property", "~b~You~w~: We are ~g~Code 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            BigMessageThread bigMessage = new BigMessageThread();
+            if (Settings.MissionMessages)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Situation under control!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Situation under control!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
+            }
+            else
+            {
+                Settings.MissionMessages = false; // No big messages will be shown //
+            }
 
-            Game.LogTrivial("JM Callouts Remastered - Trespassing on Construction Property is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered - Trespassing on Construction Property is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false; // No debug messages will be logged in the RAGE Plugin Hook Log or JMCalloutsRemastered Log //
+            }
         }
     }
 }
