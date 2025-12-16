@@ -34,12 +34,17 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Casino Track Callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Casino Track Callout accepted!");
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Trespassing On Casino Track", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
-
-
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_2_Response_Audio");
 
@@ -66,8 +71,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Dismiss();
-            if (suspectBlip) suspectBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -83,7 +88,7 @@ namespace JMCalloutsRemastered.Callouts
 
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1);
+                            JMCommonLib.TurnPedToPlayer(suspect);
                             Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + maleFemale + ". Can you come talk to me for a minute?");
                         }
                         if (counter == 2)
@@ -92,57 +97,57 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 3)
                         {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            JMCommonLib.PlayPedAnimation(suspect, "josh_1_int-5", "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: What do you want? I'm filming here.");
                         }
                         if (counter == 4)
                         {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+                            JMCommonLib.PlayPedAnimation(suspect, "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~Player~w~: You can't be on casino property. It's against the law. Are you an employee of the casino?");
                         }
                         if (counter == 5)
                         {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            JMCommonLib.PlayPedAnimation(suspect, "josh_1_int-5", "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: No, I'm not. I just wanted to film here.");
                         }
                         if (counter == 6)
                         {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+                            JMCommonLib.PlayPedAnimation(suspect, "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~Player~w~: You need to leave the area immediately.");
                         }
                         if (counter == 7)
                         {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            JMCommonLib.PlayPedAnimation(suspect, "josh_1_int-5", "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: Okay, I'm leaving.");
                         }
                         if (counter == 8)
                         {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+                            JMCommonLib.PlayPedAnimation(suspect, "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~Player~w~: Thank you for your cooperation.");
                         }
                         if (counter == 9)
                         {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            JMCommonLib.PlayPedAnimation(suspect, "josh_1_int-5", "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: No problem.");
                         }
                         if (counter == 10)
                         {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+                            JMCommonLib.PlayPedAnimation(suspect, "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~Player~w~: Have a nice day.");
                         }
                         if (counter == 11)
                         {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            JMCommonLib.PlayPedAnimation(suspect, "josh_1_int-5", "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: You too.");
                         }
                         if (counter == 12)
                         {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+                            JMCommonLib.PlayPedAnimation(suspect, "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~Player~w~: You are free to go.");
                         }
                         if (counter == 13)
                         {
-                            suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-5"), "cs_josh_dual-5", -1f, AnimationFlags.Loop);
+                            JMCommonLib.PlayPedAnimation(suspect, "josh_1_int-5", "cs_josh_dual-5", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~y~Suspect~w~: Thank you.");
                         }
                         if (counter == 14)
@@ -153,10 +158,15 @@ namespace JMCalloutsRemastered.Callouts
 
                 }
 
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                if (MainPlayer.IsDead)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    End();
+                }
+
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+                {
                     End();
                 }
             }
@@ -166,11 +176,18 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (suspectBlip) suspectBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (suspectBlip.Exists()) suspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Trespassing On Casino Track", "~b~You~w~: Dispatch, We are ~g~Code 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-            Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Casino Track Callout ended!");
+
+
+
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Trespassing On Casino Track Callout ended!");
+                LoggingManager.Log("[JM Callouts Remastered Log]: Trespassing On Casino Track Callout ended!");
+            }
 
 
             base.End();
