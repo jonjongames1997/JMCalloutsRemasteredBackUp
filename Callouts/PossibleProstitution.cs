@@ -75,7 +75,7 @@ namespace JMCalloutsRemastered.Callouts
                 LoggingManager.Log("JMCallouts Remastered: Possible Prostitution - Backup Requested.");
             }
 
-            if (Game.IsKeyDown(Settings.Dialog))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
             {
                 counter++;
                 try
@@ -195,6 +195,11 @@ namespace JMCalloutsRemastered.Callouts
                         Settings.MissionMessages = false;
                     }
 
+                    End();
+                }
+
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+                {
                     End();
                 }
             }
