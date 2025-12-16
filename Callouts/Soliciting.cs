@@ -112,13 +112,13 @@ namespace JMCalloutsRemastered.Callouts
                         case ScenarioType.Flee:
                             if (counter == 1)
                             {
-                                NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                                JMCommonLib.TurnPedToPlayer(Suspect);
                                 Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you stop and talk to me please?");
                             }
                             if (counter == 2)
                             {
                                 Game.DisplaySubtitle("~y~Suspect:~w~ Oh, Shit!! The po po is here!");
-                                Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@team_idles@male_a"), "idle", -1f, AnimationFlags.Loop);
+                                JMCommonLib.PlayPedAnimation(Suspect, "anim@heists@heist_corona@team_idles@male_a", "idle", -1f, AnimationFlags.Loop);
                             }
                             if (counter == 3)
                             {
@@ -134,7 +134,7 @@ namespace JMCalloutsRemastered.Callouts
                         case ScenarioType.Cooperative:
                             if (counter == 1)
                             {
-                                NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                                JMCommonLib.TurnPedToPlayer(Suspect);
                                 Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". You need to leave. Soliciting is against the law.");
                             }
                             if (counter == 2)
@@ -153,7 +153,7 @@ namespace JMCalloutsRemastered.Callouts
                         case ScenarioType.Aggressive:
                             if (counter == 1)
                             {
-                                NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1f);
+                                JMCommonLib.TurnPedToPlayer(Suspect);
                                 Game.DisplaySubtitle("~b~Player~w~: Excuse me, " + malefemale + ". Can you stop and talk to me please?");
                             }
                             if (counter == 2)
@@ -179,7 +179,7 @@ namespace JMCalloutsRemastered.Callouts
                 End();
             }
 
-            if (Game.IsKeyDown(Settings.EndCall))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
             {
                 End();
             }
