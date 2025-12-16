@@ -8,6 +8,12 @@ namespace JMCalloutsRemastered
         public static bool CalloutInterface;
         public static bool PolicingRedefined;
 
+        public static bool IsDlcInstalled(string dlcName)
+        {
+            uint dlcHash = Game.GetHashKey(dlcName);
+            return NativeFunction.CallByName<bool>("IS_DLC_PRESENT", dlcHash);
+        }
+
         public override void Initialize()
         {
             try
@@ -137,6 +143,21 @@ namespace JMCalloutsRemastered
 
         private static void RegisterCallouts()
         {
+            int registered = 0;
+
+            if (DLCChecker.IsDLCInstalled("patch2025_02"))
+            {
+                if (Settings.StolenEmergencyVehicle) { Functions.RegisterCallout(typeof(StolenEmergencyVehicle)); }
+                if (Settings.OfficerInvolvedShooting) { Functions.RegisterCallout(typeof(OfficerInvolvedShooting)); }
+                if (Settings.SupervisorRequested) { Functions.RegisterCallout(typeof(SupervisorRequested)); }
+                registered++;
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JMCallouts Remastered", "~g~DLC Pack Found!", "~b~mp2025_01~w~ DLC Pack detected! Loading related callout(s)...");
+            }
+            else
+            {
+                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JMCallouts Remastered", "~r~DLC Pack Missing!", "~b~patch2025_02~w~ DLC Pack not detected! Skipping related callout(s)...");
+            }
+
             if (Functions.GetAllUserPlugins().ToList().Any(a => a != null && a.FullName.Contains("CalloutInterface")) == true)
             {
                 if (Settings.EnableDebugLogging)
@@ -197,7 +218,6 @@ namespace JMCalloutsRemastered
                 if (Settings.LostIndividual) { Functions.RegisterCallout(typeof(LostIndividual)); }
                 if (Settings.DeadBody) { Functions.RegisterCallout(typeof(DeadBody)); }
                 if (Settings.SolicitingDelPerro) { Functions.RegisterCallout(typeof(SolicitingDelPerro)); }
-                if (Settings.StolenEmergencyVehicle) { Functions.RegisterCallout(typeof(StolenEmergencyVehicle)); }
                 if (Settings.TrespassingOnSchoolGrounds) { Functions.RegisterCallout(typeof(TrespassingOnSchoolGrounds)); }
                 if (Settings.PersonOnTheHighway) { Functions.RegisterCallout(typeof(PersonOnTheHighway)); }
                 if (Settings.StolenConstructionEquipment) { Functions.RegisterCallout(typeof(StolenConstructionEquipment)); }
@@ -224,8 +244,6 @@ namespace JMCalloutsRemastered
                 if (Settings.UnauthorizedAccessMovieStudio) { Functions.RegisterCallout(typeof(UnauthorizedAccessMovieStudio)); }
                 if (Settings.StolenMoneyTruck) { Functions.RegisterCallout(typeof(StolenMoneyTruck)); }
                 if (Settings.MaritalDispute) { Functions.RegisterCallout(typeof(MaritalDispute)); }
-                if (Settings.SupervisorRequested) { Functions.RegisterCallout(typeof(SupervisorRequested)); }
-                if (Settings.OfficerInvolvedShooting) { Functions.RegisterCallout(typeof(OfficerInvolvedShooting)); }
                 if (Settings.TrespassingOnCasinoTrack) { Functions.RegisterCallout(typeof(TrespassingOnCasinoTrack)); }
                 if (Settings.IllegalProstitution) { Functions.RegisterCallout(typeof(IllegalProstitution)); }
                 if (Settings.SquattersTrespassingOnAbandonedMotelProperty) { Functions.RegisterCallout(typeof(SquattersTrespassingOnAbandonedMotelProperty)); }
