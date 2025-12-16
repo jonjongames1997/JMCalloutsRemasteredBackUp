@@ -1,6 +1,6 @@
 ﻿Changelog:
 
-[December 2025]
+[December 17, 2025]
 
 - Updated LSPDFR API and RAGE SDK to the latest version.
 - Minor adjustments
