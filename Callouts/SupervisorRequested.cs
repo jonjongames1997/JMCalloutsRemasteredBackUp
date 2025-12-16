@@ -19,7 +19,7 @@ namespace JMCalloutsRemastered.Callouts
         private static Vector3 spawnpoint3;
         private static float susheading;
         private static float copheading;
-        private static readonly string[] emergencyVehicleList = new string[] { "POLICE", "POLICE2", "POLICE3", "SHERIFF", "SHERIFF2", "POLICE4", "FBI", "FBI2", "POLICEB", "POLICET", "POLICEOLD1", "POLICEOLD2", "POLICET3", "POLIMPALER5", "POLIMAPLER6", "POLGAUNTLET", "POLICE5", "poldominator10", "poldorado", "polgreenwood", "polimpaler5", "polimpaler6", "polcaracara", "polcoquette4", "polfaction2", "polterminus" };
+        private static readonly string[] emergencyVehicleList = new string[] { "POLICE", "POLICE2", "POLICE3", "SHERIFF", "SHERIFF2", "POLICE4", "FBI", "FBI2", "POLICEB", "POLICET", "POLICEOLD1", "POLICEOLD2", "POLICET3", "POLIMPALER5", "POLIMAPLER6", "POLGAUNTLET", "POLICE5", "poldominator10", "poldorado", "polgreenwood", "polimpaler5", "polimpaler6", "polcaracara", "polcoquette4", "polfaction2", "polterminus", "policeb2" };
         private static readonly string[] copPedList = new string[] { "s_f_y_cop_01", "s_m_y_cop_01", "csb_cop", "s_f_y_sheriff_01", "s_m_y_sheriff_01", "s_m_y_hwaycop_01", };
         private static int counter;
         private static string malefemale;
@@ -131,32 +131,37 @@ namespace JMCalloutsRemastered.Callouts
 
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(cop1, MainPlayer, -1);
+                            JMCommonLib.TurnPedToPlayer(cop1);
                             Game.DisplaySubtitle("~b~You~w~: Hello, what seems to be the issue here, officer?");
                         }
                         if (counter == 2)
                         {
-                            cop1.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_cop_idles@female@idle_b"), "idle_e", -1f, AnimationFlags.Loop);
+                            JMCommonLib.PlayPedAnimation(cop1, "amb@world_human_cop_idles@female@idle_b", "idle_e", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: I stopped this guy for harassing people. He seems impaired.");
                         }
                         if (counter == 3)
                         {
+                            JMCommonLib.PlayPedAnimation(cop1, "josh_1_int-11", "cs_josh_dual-11", -1, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: Ok. Did you notice anything else that I need to know?");
                         }
                         if (counter == 4)
                         {
+                            JMCommonLib.PlayPedAnimation(cop1, "amb@world_human_cop_idles@female@idle_b", "idle_e", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: He refused to show me his I.D., " + Settings.Rank.ToString() + ".");
                         }
                         if (counter == 5)
                         {
+                            JMCommonLib.PlayPedAnimation(cop1, "josh_1_int-11", "cs_josh_dual-11", -1, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~You~w~: Ok, I will take over this from here. Stay right here just in case, he does anything stupid.");
                         }
                         if (counter == 6)
                         {
+                            JMCommonLib.PlayPedAnimation(cop1, "amb@world_human_cop_idles@female@idle_b", "idle_e", -1f, AnimationFlags.Loop);
                             Game.DisplaySubtitle("~b~" + Settings.AIOfficerName.ToString() + "~w~: 10-4, I got your back " + Settings.Rank.ToString() + ".");
                         }
                         if (counter == 7)
                         {
+                            JMCommonLib.PlayPedAnimation(cop1, "josh_1_int-11", "cs_josh_dual-11", -1, AnimationFlags.Loop);
                             Game.DisplaySubtitle("Convo ended. Handle the situation as you see fit.");
                         }
 
@@ -204,10 +209,7 @@ namespace JMCalloutsRemastered.Callouts
                 BigMessageThread bigMessage = new BigMessageThread();
 
                 bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Supervisor Requested is Code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-            }
-            else
-            {
-                Settings.MissionMessages = false;
+                NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
             }
 
 
