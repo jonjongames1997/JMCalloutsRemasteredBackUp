@@ -7,7 +7,7 @@ namespace JMCalloutsRemastered.Callouts
 
     public class StolenEmergencyVehicle : Callout
     {
-        private static readonly string[] emergencyVehicles = new string[] { "POLICE", "POLICE2", "POLICE3", "SHERIFF", "SHERIFF2", "POLICE4", "FBI", "FBI2", "AMBULANCE", "FIRETRUK", "POLICEB", "PBUS", "PRANGER", "POLICET", "RIOT", "RIOT2", "LGUARD", "POLICEOLD1", "POLICEOLD2", "POLICET3", "POLIMPALER5", "POLIMAPLER6", "POLGAUNTLET", "POLICE5", "poldominator10", "poldorado", "polgreenwood", "polimpaler5", "polimpaler6", "polcaracara", "polcoquette4", "polfaction2", "polterminus" };
+        private static readonly string[] emergencyVehicles = new string[] { "POLICE", "POLICE2", "POLICE3", "SHERIFF", "SHERIFF2", "POLICE4", "FBI", "FBI2", "AMBULANCE", "FIRETRUK", "POLICEB", "PBUS", "PRANGER", "POLICET", "RIOT", "RIOT2", "LGUARD", "POLICEOLD1", "POLICEOLD2", "POLICET3", "POLIMPALER5", "POLIMAPLER6", "POLGAUNTLET", "POLICE5", "poldominator10", "poldorado", "polgreenwood", "polimpaler5", "polimpaler6", "polcaracara", "polcoquette4", "polfaction2", "polterminus", "policeb2" };
         private static Vehicle emergencyVehicle;
         private static Ped suspect;
         private static Vector3 spawnpoint;
@@ -15,13 +15,27 @@ namespace JMCalloutsRemastered.Callouts
         private static LHandle pursuit;
         private static bool pursuitCreated = false;
 
+        public static bool IsDlcInstalled(uint dlcHash)
+        {
+            return NativeFunction.CallByName<bool>("IS_DLC_PRESENT", dlcHash);
+        }
+
         public override bool OnBeforeCalloutDisplayed()
         {
+            if (!DLCChecker.AreRequiredDLCsInstalled())
+            {
+                string missing = DLCChecker.GetMissingDLC();
+                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~r~DLC Missing", "~w~JMCallouts Remastered", $"Required DLC '{missing}' is not installed. This callout will not function properly.");
+                Game.LogTrivial("JMCallouts [LOG]: Required DLC '" + missing + "' is not installed. This callout will not function properly.");
+                LoggingManager.Log("JMCallouts [LOG]: Required DLC '" + missing + "' is not installed. This callout will not function properly.");
+                return false;
+            }
+
             spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(500f));
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Stolen_Emergency_Vehicle_Callout_Audio_1");
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of a stolen emergency vehicle in the area");
-            CalloutMessage = "Multiple reports of a stolen emergency vehicle";
+            CalloutMessage = "Stolen Emergency Vehicle Reported";
             CalloutPosition = spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -29,10 +43,18 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("[JM Callouts Remastered Log]: Stolen Emergency Vehicle callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Stolen Emergency Vehicle callout accepted!");
+                LoggingManager.Log("[JM Callouts Remastered Log]: Stolen Emergency Vehicle callout accepted!");
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Stolen Emergency Vehicle", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 3~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            if (Settings.EnableDebugLogging)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
 
@@ -68,19 +90,24 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if (emergencyVehicle) emergencyVehicle.Delete();
-            if (blip) blip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (emergencyVehicle.Exists()) emergencyVehicle.Delete();
+            if (blip.Exists()) blip.Delete();
 
             base.OnCalloutNotAccepted();
         }
 
         public override void Process()
         {
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                End();
+            }
+
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            {
                 End();
             }
 
@@ -89,19 +116,27 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if (emergencyVehicle) emergencyVehicle.Dismiss();
-            if (blip) blip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if (emergencyVehicle.Exists()) emergencyVehicle.Dismiss();
+            if (blip.Exists()) blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Stolen Emergency Vehicle", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            BigMessageThread bigMessage = new BigMessageThread();
+            if (Settings.MissionMessages)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "All units, you can clear this call. No further assistance required.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4", "All units, you can clear this call. No further assistance required.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+            }
 
             base.End();
 
-            Game.LogTrivial("[JM Callouts Remastered Log]: Stolen Police Vehicle is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+
+                Game.LogTrivial("[JM Callouts Remastered Log]: Stolen Police Vehicle is Code 4!");
+
+            }
         }
 
     }
