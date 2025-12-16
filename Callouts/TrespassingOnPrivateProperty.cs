@@ -138,16 +138,19 @@ namespace JMCalloutsRemastered.Callouts
                             // Original dialogue, or make it more compliant
                             if (counter == 1)
                             {
-                                Suspect.Face(MainPlayer);
+                                JMCommonLib.TurnPedToPlayer(Suspect);
                                 Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can I talk to you for a moment?");
                             }
                             if (counter == 2)
                             {
+                                JMCommonLib.PlayPedAnimation(Suspect, "josh_1_int-11", "enter", -1, AnimationFlags.Loop);
                                 Game.DisplaySubtitle("~y~Suspect~w~: Sorry officer, I didn't realize I was trespassing.");
                             }
                             if (counter == 3)
                             {
+                                Suspect.Tasks.Clear();
                                 Game.DisplaySubtitle("~b~Player~w~: Please leave the property.");
+                                GameFiber.Yield();
                                 Suspect.Tasks.Wander();
                                 Game.DisplayNotification("Suspect is leaving the property.");
                             }
@@ -156,20 +159,24 @@ namespace JMCalloutsRemastered.Callouts
                         case ScenarioType.Aggressive:
                             if (counter == 1)
                             {
-                                Suspect.Face(MainPlayer);
+                                JMCommonLib.TurnPedToPlayer(Suspect);
                                 Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can I talk to you for a moment?");
                             }
                             if (counter == 2)
                             {
+                                JMCommonLib.PlayPedAnimation(Suspect, "josh_1_int-11", "enter", -1, AnimationFlags.Loop);
                                 Game.DisplaySubtitle("~y~Suspect~w~: Get lost, cop! I go where I want.");
                             }
                             if (counter == 3)
                             {
+                                JMCommonLib.PlayPedAnimation(Suspect, "rcmjosh1", "idle", -1, AnimationFlags.Loop);
                                 Game.DisplaySubtitle("~b~Player~w~: You need to leave now.");
                             }
                             if (counter == 4)
                             {
+                                JMCommonLib.PlayPedAnimation(Suspect, "josh_1_int-11", "enter", -1, AnimationFlags.Loop);
                                 Game.DisplaySubtitle("~y~Suspect~w~: Make me, bitch!");
+                                GameFiber.Yield();
                                 Suspect.Tasks.FightAgainst(MainPlayer);
                             }
                             break;
@@ -177,12 +184,14 @@ namespace JMCalloutsRemastered.Callouts
                         case ScenarioType.Fleeing:
                             if (counter == 1)
                             {
-                                Suspect.Face(MainPlayer);
+                                JMCommonLib.TurnPedToPlayer(Suspect);
                                 Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can I talk to you for a moment?");
                             }
                             if (counter == 2)
                             {
+                                JMCommonLib.PlayPedAnimation(Suspect, "josh_1_int-11", "enter", -1, AnimationFlags.Loop);
                                 Game.DisplaySubtitle("~y~Suspect~w~: Oh no, I'm not going back to jail!");
+                                GameFiber.Yield();
                                 Suspect.Tasks.ReactAndFlee(MainPlayer);
                                 Game.DisplayNotification("Suspect is fleeing!");
                             }
@@ -191,12 +200,14 @@ namespace JMCalloutsRemastered.Callouts
                         case ScenarioType.Armed:
                             if (counter == 1)
                             {
-                                NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1);
+                                JMCommonLib.TurnPedToPlayer(Suspect);
                                 Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can I talk to you for a moment?");
                             }
                             if (counter == 2)
                             {
+                                JMCommonLib.PlayPedAnimation(Suspect, "josh_1_int-11", "enter", -1, AnimationFlags.Loop);
                                 Game.DisplaySubtitle("~y~Suspect~w~: Stay back! I'm armed!");
+                                GameFiber.Yield();
                                 Suspect.Tasks.FightAgainst(MainPlayer);
                                 Game.DisplayNotification("Suspect is armed and hostile!");
                             }
@@ -212,10 +223,11 @@ namespace JMCalloutsRemastered.Callouts
                 End();
             }
 
-            if(Game.IsKeyDown(Settings.EndCall))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
                 End();
             }
         }
@@ -232,10 +244,6 @@ namespace JMCalloutsRemastered.Callouts
             {
                 Game.LogTrivial("JM Callouts Remastered - Trespasing on Private Property is Code 4!");
             }
-
-            BigMessageThread bigMessage = new BigMessageThread();
-
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect is in custody!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
         }
 
     }
