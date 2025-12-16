@@ -49,7 +49,7 @@ namespace JMCalloutsRemastered.Callouts
             SuspectBlip.IsRouteEnabled = true;
             SuspectBlip.Exists();
 
-            Suspect.Tasks.PlayAnimation(new AnimationDictionary("switch@michael@prostitute"), "base_hooker", -1f, AnimationFlags.Loop);
+            JMCommonLib.PlayPedAnimation(Suspect, "switch@michael@prostitute", "base_hooker", -1f, AnimationFlags.Loop);
 
             counter = 0;
 
