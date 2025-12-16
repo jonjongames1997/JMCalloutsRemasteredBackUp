@@ -3,7 +3,7 @@
 namespace JMCalloutsRemastered.Callouts
 {
 
-    [CalloutInterface("[JM Callouts] Stolen Money Truck [BETA]", CalloutProbability.Medium, "Reports of a stolen money truck", "Code 3", "SAHP")]
+    [CalloutInterface("[JM Callouts] Stolen Money Truck", CalloutProbability.High, "Reports of a stolen money truck", "Code 3", "SAHP")]
 
     public class StolenMoneyTruck : Callout
     {
@@ -32,10 +32,17 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("[JM Callouts Remastered Log]: Stolen Money Truck callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Stolen Money Truck callout accepted!");
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Stolen Money Truck", "~b~Dispatch~w~: The suspect has been spotted! Respond ~r~Code 3~w~.");
 
-            Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            if (Settings.ConsoleCommandHelp)
+            {
+                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
 
@@ -47,6 +54,7 @@ namespace JMCalloutsRemastered.Callouts
             
 
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Dispatch", "Loading ~g~Information~w~ of the ~o~LSPD Database~w~...");
+            
             LSPD_First_Response.Mod.API.Functions.DisplayVehicleRecord(BankTruck, true);
             suspect1 = new Ped(spawnpoint);
             suspect1.IsValid();
@@ -84,22 +92,27 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect1) suspect1.Delete();
-            if (suspect2) suspect2.Delete();
-            if (BankTruck) BankTruck.Delete();
-            if (blip) blip.Delete();
-            if (blip2) blip2.Delete();
-            if (VehicleBlip) VehicleBlip.Delete();
+            if (suspect1.Exists()) suspect1.Delete();
+            if (suspect2.Exists()) suspect2.Delete();
+            if (BankTruck.Exists()) BankTruck.Delete();
+            if (blip.Exists()) blip.Delete();
+            if (blip2.Exists()) blip2.Delete();
+            if (VehicleBlip.Exists()) VehicleBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
 
         public override void Process()
         {
-            if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+            if (MainPlayer.IsDead)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                End();
+            }
+
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            {
                 End();
             }
 
@@ -108,22 +121,30 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect1) suspect1.Dismiss();
-            if (suspect2) suspect2.Dismiss();
-            if (BankTruck) BankTruck.Dismiss();
-            if (VehicleBlip) VehicleBlip.Delete();
-            if (blip) blip.Delete();
-            if (blip2) blip2.Delete();
+            if (suspect1.Exists()) suspect1.Dismiss();
+            if (suspect2.Exists()) suspect2.Dismiss();
+            if (BankTruck.Exists()) BankTruck.Dismiss();
+            if (VehicleBlip.Exists()) VehicleBlip.Delete();
+            if (blip.Exists()) blip.Delete();
+            if (blip2.Exists()) blip2.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Stolen Money Truck", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
-            BigMessageThread bigMessage = new BigMessageThread();
+            if (Settings.MissionMessages)
+            {
+                BigMessageThread bigMessage = new BigMessageThread();
 
-            bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "Stolen Money Truck is Code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "Stolen Money Truck is Code 4!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+
+                NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
+            }
 
             base.End();
 
-            Game.LogTrivial("[JM Callouts Remastered Log]: Stolen Money Truck is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Stolen Money Truck is Code 4!");
+            }
         }
     }
 }
