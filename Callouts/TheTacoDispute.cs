@@ -34,7 +34,6 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_The_Taco_Dispute_Callout_Audio_1");
-            // message key (localization removed - key preserved to avoid breaking CI)
             CalloutInterfaceAPI.Functions.SendMessage(this, "TacoStand_Dispute_Callout");
             CalloutMessage = "Taco Stand Dispute";
             CalloutPosition = spawnpoint;
@@ -84,7 +83,7 @@ namespace JMCalloutsRemastered.Callouts
                 suspect.BlockPermanentEvents = true;
                 suspect.IsValid();
 
-                suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@peds@"), "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
+                JMCommonLib.PlayPedAnimation(suspect, "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
 
                 suspectBlip = suspect.AttachBlip();
                 suspectBlip.Color = System.Drawing.Color.Yellow;
@@ -170,8 +169,7 @@ namespace JMCalloutsRemastered.Callouts
                 if (Settings.MissionMessages)
                 {
                     BigMessageThread bigMessage = new BigMessageThread();
-                    // localization disabled, strings preserved as keys to avoid breaking callers
-                    bigMessage.MessageInstance.ShowColoredShard("Code4_Title", "Code4_Subtitle", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                    bigMessage.MessageInstance.ShowColoredShard("Code 4", "Return back to patrol", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
                 }
 
                 if (Settings.EnableDebugLogging)
