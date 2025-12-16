@@ -108,7 +108,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(suspect, MainPlayer, -1f);
+                            JMCommonLib.TurnPedToPlayer(suspect);
                             Game.DisplaySubtitle("~b~You~w~: POLICE! Drop the weapon or you'll be fucking shot!");
                         }
                         if (counter == 2)
@@ -184,7 +184,7 @@ namespace JMCalloutsRemastered.Callouts
                 End();
             }
 
-            if (Game.IsKeyDown(Settings.EndCall))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
             {
                 End();
             }
@@ -205,15 +205,16 @@ namespace JMCalloutsRemastered.Callouts
                 BigMessageThread bigMessage = new BigMessageThread();
 
                 bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "Rocketman callout is now clear.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-            }
-            else
-            {
-                Settings.MissionMessages = false;
+
+                NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
             }
 
             base.End();
 
-            Game.LogTrivial("JM Callouts Remastered [LOG]: Rocketman callout is Code 4!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("JM Callouts Remastered [LOG]: Rocketman callout is Code 4!");
+            }
         }
 
     }
