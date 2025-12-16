@@ -21,13 +21,26 @@ namespace JMCalloutsRemastered.Callouts
         private static Blip copBlip;
         private static Blip suspectBlip;
         private static Blip vehicleBlip;
-        private static readonly string[] emergencyVehicleList = new string[] { "police", "police2", "police3", "police4", "sheriff", "sheriff2", "police5", "polgauntlet", "policeb", "fbi", "fbi2", "riot", "policeold1", "policeold2", "poldominator10", "poldorado", "polgreenwood", "polimpaler5", "polimpaler6", "polcaracara", "polcoquette4", "polfaction2", "polterminus" };
+        private static readonly string[] emergencyVehicleList = new string[] { "police", "police2", "police3", "police4", "sheriff", "sheriff2", "police5", "polgauntlet", "policeb", "fbi", "fbi2", "riot", "policeold1", "policeold2", "poldominator10", "poldorado", "polgreenwood", "polimpaler5", "polimpaler6", "polcaracara", "polcoquette4", "polfaction2", "polterminus", "policeb2" };
         private static Vector3 vehicleSpawn;
         private static Vehicle LawEnforcementVehicle;
 
+        public static bool IsDlcInstalled(uint dlcHash)
+        {
+            return NativeFunction.CallByName<bool>("IS_DLC_PRESENT", dlcHash);
+        }
 
         public override bool OnBeforeCalloutDisplayed()
         {
+            if (!DLCChecker.AreRequiredDLCsInstalled())
+            {
+                string missing = DLCChecker.GetMissingDLC();
+                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~r~DLC Missing", "~w~JMCallouts Remastered", $"Required DLC '{missing}' is not installed. This callout will not function properly.");
+                Game.LogTrivial("JMCallouts [LOG]: Required DLC '" + missing + "' is not installed. This callout will not function properly.");
+                LoggingManager.Log("JMCallouts [LOG]: Required DLC '" + missing + "' is not installed. This callout will not function properly.");
+                return false;
+            }
+
             spawnpoint = new(1115.81873f, -3115.11768f, 5.80089569f);
             heading = 267.799866f;
             suspectSpawn = new(1147.40564f, -3114.71729f, 5.8009f);
