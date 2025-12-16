@@ -93,7 +93,7 @@ namespace JMCalloutsRemastered
 
                 try
                 {
-                    if (Game.IsKeyDown(Settings.Dialog))
+                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                     {
                         if (counter == 1)
                         {
@@ -140,6 +140,7 @@ namespace JMCalloutsRemastered
                 catch (Exception ex)
                 {
                     Game.LogTrivial($"[ERROR]: {ex.Message}");
+                    LoggingManager.Log($"[JMCallouts ERROR]: {ex.Message}");
                     Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered Error", "~r~An error occurred while processing the callout.", "Please check the game console for more details.");
                 }
             }
