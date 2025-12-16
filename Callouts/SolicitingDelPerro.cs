@@ -134,6 +134,11 @@ namespace JMCalloutsRemastered.Callouts
                 bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 End();
             }
+
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            {
+                End();
+            }
         }
 
         public override void End()
