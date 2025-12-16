@@ -25,8 +25,22 @@ namespace JMCalloutsRemastered.Callouts
         private static string malefemale;
         private static string copGender;
 
+        public static bool IsDlcInstalled(uint dlcHash)
+        {
+            return NativeFunction.CallByName<bool>("IS_DLC_PRESENT", dlcHash);
+        }
+
         public override bool OnBeforeCalloutDisplayed()
         {
+            if (!DLCChecker.AreRequiredDLCsInstalled())
+            {
+                string missing = DLCChecker.GetMissingDLC();
+                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~r~DLC Missing", "~w~JMCallouts Remastered", $"Required DLC '{missing}' is not installed. This callout will not function properly.");
+                Game.LogTrivial("JMCallouts [LOG]: Required DLC '" + missing + "' is not installed. This callout will not function properly.");
+                LoggingManager.Log("JMCallouts [LOG]: Required DLC '" + missing + "' is not installed. This callout will not function properly.");
+                return false;
+            }
+
             spawnpoint = new(78.29f, -1456.59f, 29.29f);
             susheading = 326.97f;
             spawnpoint2 = new(85.85f, -1447.46f, 29.25f);
