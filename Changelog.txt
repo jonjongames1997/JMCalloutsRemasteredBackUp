@@ -5,9 +5,10 @@
 - Updated LSPDFR API and RAGE SDK to the latest version.
 - Minor adjustments
 - Bug fixes
-- Added 2 new police vehicles to "Stolen Emergency Vehicle" and "Supervisor Requested" callouts (Requires mp_2025_01 DLC pack installed)
+- Added 2 new police vehicles to "Stolen Emergency Vehicle", "Officer Involved Shooting" and "Supervisor Requested" callouts (Requires mp_2025_01, patch2025_01, and patch2025_02 DLCs pack installed)
 - Added a DLCChecker for these callouts, if the DLC pack is not installed, the callouts will not load/register.
-- 
+
+NOTE: I am working on a seperate build for Ultimate Backup and Stop The Ped Users. ETA for release is January 2026.
 
 [December 9, 2025]
 
