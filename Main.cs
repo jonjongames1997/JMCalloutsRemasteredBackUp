@@ -151,7 +151,7 @@ namespace JMCalloutsRemastered
                 if (Settings.OfficerInvolvedShooting) { Functions.RegisterCallout(typeof(OfficerInvolvedShooting)); }
                 if (Settings.SupervisorRequested) { Functions.RegisterCallout(typeof(SupervisorRequested)); }
                 registered++;
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JMCallouts Remastered", "~g~DLC Pack Found!", "~b~mp2025_01~w~ DLC Pack detected! Loading related callout(s)...");
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JMCallouts Remastered", "~g~DLC Pack Found!", "~b~patch2025_02~w~ DLC Pack detected! Loading related callout(s)...");
             }
             else
             {
