@@ -26,6 +26,7 @@ namespace JMCalloutsRemastered.VersionChecker
                 Game.Console.Print();
                 Game.Console.Print("==================================================== JM Callouts Remastered ============================================");
                 Game.Console.Print();
+                LoggingManager.Log("JMCallouts Remmastered [LOG]: Failed to check for an update. Please make sure you are connected to the internet or try to reload the plugin.");
                 return false;
             }
             if (recievedData != Settings.PluginVersion)
@@ -38,8 +39,12 @@ namespace JMCalloutsRemastered.VersionChecker
                 Game.Console.Print("[LOG]: Current Version: " + curVersion);
                 Game.Console.Print("[LOG]: New Version: " + recievedData);
                 Game.Console.Print();
+                Game.Console.Print("[LOG]: v5.2.2.1 or Lower is NO Longer Supported. Please Update to latest version for guaranteed support.");
+                Game.Console.Print();
                 Game.Console.Print("===================================================== JM Callouts Remastered ===========================================");
                 Game.Console.Print();
+                LoggingManager.Log("[LOG]: Current Version: " + curVersion);
+                LoggingManager.Log("[LOG]: New Version: " + recievedData);
                 return true;
             }
             else
