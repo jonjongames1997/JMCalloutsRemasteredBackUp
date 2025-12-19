@@ -1,6 +1,6 @@
 ﻿Changelog:
 
-[December 17, 2025]
+[December 19, 2025]
 
 - Updated LSPDFR API and RAGE SDK to the latest version.
 - Minor adjustments
@@ -11,6 +11,8 @@
 - Fixed the issue with "Person Carrying An Explosive Weapon" instant Code 4 issue
 
 NOTE: I am working on a seperate build for Ultimate Backup and Stop The Ped Users. ETA for release is January 2026.
+
+v5.2.2.1 or lower is no longer being supported. Upgrade to latest version for guaranteed support.
 
 [December 9, 2025]
 
