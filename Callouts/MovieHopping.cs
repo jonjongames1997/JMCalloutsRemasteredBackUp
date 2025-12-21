@@ -43,61 +43,117 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            // Reuse the shared SpawnPoints list to avoid allocations
-            spawnpoint = LocationChooser.ChooseNearestLocation(SpawnPoints);
-            ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Movie_Hopping_Audio_1");
-            CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of a movie goer without a movie ticket");
-            CalloutMessage = "Movie Hopping In Progress";
-            CalloutPosition = spawnpoint;
+            try
+            {
+                // Reuse the shared SpawnPoints list to avoid allocations
+                spawnpoint = LocationChooser.ChooseNearestLocation(SpawnPoints);
 
-            return base.OnBeforeCalloutDisplayed();
+                // Validate spawnpoint
+                if (spawnpoint == default(Vector3))
+                {
+                    Game.LogTrivial("[JM Callouts Remastered] MovieHopping: Invalid spawnpoint returned by LocationChooser.");
+                    LoggingManager.Log("MovieHopping: Invalid spawnpoint returned by LocationChooser.");
+                    Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered", "~r~Error", "Failed to determine a valid spawn point for Movie Hopping.");
+                    return false;
+                }
+
+                ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Movie_Hopping_Audio_1");
+                CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of a movie goer without a movie ticket");
+                CalloutMessage = "Movie Hopping In Progress";
+                CalloutPosition = spawnpoint;
+
+                return base.OnBeforeCalloutDisplayed();
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial($"[JM Callouts Remastered] MovieHopping OnBeforeCalloutDisplayed error: {ex.Message}");
+                LoggingManager.Log($"MovieHopping OnBeforeCalloutDisplayed error: {ex.Message}\n{ex.StackTrace}");
+                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered", "~r~Error", "An error occurred while preparing the Movie Hopping callout. See logs.");
+                return false;
+            }
         }
 
         public override bool OnCalloutAccepted()
         {
-            if (Settings.EnableDebugLogging)
+            try
             {
-                Game.LogTrivial("[JM Callouts Remastered Log]: Movie Hopping callout accepted!");
-                LoggingManager.Log("[JM Callouts Remastered Log]: Movie Hopping callout accepted!");
-            }
-            else
-            {
-                Settings.EnableDebugLogging = false;
-            }
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial("[JM Callouts Remastered Log]: Movie Hopping callout accepted!");
+                    LoggingManager.Log("[JM Callouts Remastered Log]: Movie Hopping callout accepted!");
+                }
+                else
+                {
+                    Settings.EnableDebugLogging = false;
+                }
 
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Movie Hopping", "~b~Dispatch~w~: Suspect located. Respond ~r~Code 1~w~.");
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Movie Hopping", "~b~Dispatch~w~: Suspect located. Respond ~r~Code 1~w~.");
 
-            if (Settings.HelpMessages)
-            {
-                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
-            }
-            else
-            {
-                Settings.HelpMessages = false;
-            }
+                if (Settings.HelpMessages)
+                {
+                    Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+                }
+                else
+                {
+                    Settings.HelpMessages = false;
+                }
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
 
-            suspect = new Ped(spawnpoint)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
+                // ensure we have a valid spawnpoint
+                if (spawnpoint == default(Vector3))
+                {
+                    Game.LogTrivial("[JM Callouts Remastered] MovieHopping: spawnpoint invalid in OnCalloutAccepted");
+                    LoggingManager.Log("MovieHopping: spawnpoint invalid in OnCalloutAccepted");
+                    Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered", "~r~Error", "Failed to spawn suspect for Movie Hopping: invalid spawn point.");
+                    return false;
+                }
 
-            suspectBlip = suspect.AttachBlip();
-            suspectBlip.Color = System.Drawing.Color.Blue;
-            suspectBlip.IsRouteEnabled = true;
+                suspect = new Ped(spawnpoint)
+                {
+                    IsPersistent = true,
+                    BlockPermanentEvents = true
+                };
 
-            counter = 0;
-            dialogKeyWasDown = false;
+                // validate suspect
+                if (suspect == null || !suspect.Exists())
+                {
+                    Game.LogTrivial("[JM Callouts Remastered] MovieHopping: Failed to create suspect Ped.");
+                    LoggingManager.Log("MovieHopping: Failed to create suspect Ped.");
+                    Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered", "~r~Error", "Failed to spawn suspect for Movie Hopping. See logs.");
+                    return false;
+                }
 
-            if (suspect.IsMale)
-                malefemale = "Sir";
-            else
-                malefemale = "Ma'am";
+                suspectBlip = suspect.AttachBlip();
+                if (suspectBlip != null)
+                {
+                    suspectBlip.Color = System.Drawing.Color.Blue;
+                    suspectBlip.IsRouteEnabled = true;
+                }
+                else
+                {
+                    Game.LogTrivial("[JM Callouts Remastered] MovieHopping: AttachBlip returned null.");
+                    LoggingManager.Log("MovieHopping: AttachBlip returned null.");
+                }
+
+                counter = 0;
+                dialogKeyWasDown = false;
+
+                if (suspect.IsMale)
+                    malefemale = "Sir";
+                else
+                    malefemale = "Ma'am";
 
                 return base.OnCalloutAccepted();
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial($"[JM Callouts Remastered] MovieHopping OnCalloutAccepted error: {ex.Message}");
+                LoggingManager.Log($"MovieHopping OnCalloutAccepted error: {ex.Message}\n{ex.StackTrace}");
+                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "~w~JM Callouts Remastered", "~r~Error", "An error occurred while starting the Movie Hopping callout. See logs.");
+                return false;
+            }
         }
 
         public override void OnCalloutNotAccepted()
@@ -117,7 +173,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (MainPlayer.DistanceTo(suspect) <= 10f)
             {
-                bool isDialogDown = Game.IsKeyDown(Settings.Dialog);
+                bool isDialogDown = Game.IsKeyDown(System.Windows.Forms.Keys.Y);
 
                 // Increment dialog only on key down edge to prevent rapid increments while holding the key
                 if (isDialogDown && !dialogKeyWasDown)
