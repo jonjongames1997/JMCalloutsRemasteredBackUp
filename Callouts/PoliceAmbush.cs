@@ -10,7 +10,7 @@ namespace JMCalloutsRemastered.Callouts
 
     public class PoliceAmbush : Callout
     {
-        private static readonly string[] GunMenList = new string[] { "s_m_y_armymech_01", "s_m_y_ammucity_01", "ig_ballasog", "g_f_y_ballas_01" }; // List of possible suspect models
+        // Use PolicingRedefined backup API instead of manual AI spawn
         private static Vector3 ambushLocation; // Location where the ambush is set
         private static bool ambushTriggered = false; // Flag to indicate if the ambush has been triggered
         private static Ped theSuspect; // The suspect Ped
@@ -30,7 +30,7 @@ namespace JMCalloutsRemastered.Callouts
             suspectSpawn = new(43.40f, -1831.83f, 24.42f); // The suspect Ped spawn
             suspectHeading = 330.24f; // Heading for the suspect
             ShowCalloutAreaBlipBeforeAccepting(calloutSpawn, 100f); // Show the callout area blip
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("SUSPICIOUS_PERSON", calloutSpawn); // Play scanner audio
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JM_PoliceAmbush_Crime", calloutSpawn); // Play scanner audio
             CalloutInterfaceAPI.Functions.SendMessage(this, "An unknown 911 call"); // Send message to the player
             CalloutMessage = "Unknown 911 call Reported"; // Set the callout message
             CalloutPosition = calloutSpawn; // Set the callout position
@@ -52,7 +52,7 @@ namespace JMCalloutsRemastered.Callouts
 
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Police Ambush", "~b~Dispatch:~w~ An unknown 911 call was received. Respond ~r~Code 2."); // Display notification to the player
 
-            theSuspect = new Ped(GunMenList[new Random().Next((int)GunMenList.Length)], ambushLocation, 0f); // Create the suspect Ped
+            theSuspect = new Ped(suspectSpawn); // Create the suspect Ped
             theSuspect.IsPersistent = true; // Make the suspect persistent
             theSuspect.BlockPermanentEvents = true; // Block permanent events for the suspect
             theSuspect.Armor = suspectArmour; // Set the suspect's armour
@@ -66,6 +66,23 @@ namespace JMCalloutsRemastered.Callouts
                 suspectBlip.IsRouteEnabled = true; 
             }
 
+            // Request PolicingRedefined Code 2 backup at the callout position (falls back internally if PR not available)
+            try
+            {
+                PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup(calloutSpawn);
+
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial("[JM Callouts Remastered Log]: Requested PolicingRedefined Code 2 backup for Police Ambush.");
+                    LoggingManager.Log("Police Ambush: Requested PolicingRedefined Code 2 backup.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Failed to request PolicingRedefined backup: " + ex.Message);
+                LoggingManager.Log("Police Ambush: Failed to request PolicingRedefined backup: " + ex.Message);
+            }
+
             return base.OnCalloutAccepted();
         }
 
@@ -74,12 +91,14 @@ namespace JMCalloutsRemastered.Callouts
             if (theSuspect.Exists()) theSuspect.Delete();
             if (suspectBlip.Exists()) suspectBlip.Delete();
 
+            // PolicingRedefined handles backup entity cleanup
+
             base.OnCalloutNotAccepted();
         }
 
         public override void Process()
         {
-            if(theSuspect != null && theSuspect.Exists() && MainPlayer.DistanceTo(theSuspect) <= 50f)
+            if(!ambushTriggered && theSuspect != null && theSuspect.Exists() && MainPlayer.DistanceTo(theSuspect) <= 50f)
             {
                 ambushTriggered = true;
                 if (Settings.EnableDebugLogging)
@@ -113,6 +132,8 @@ namespace JMCalloutsRemastered.Callouts
         {
             if (theSuspect.Exists()) theSuspect.Delete();
             if (suspectBlip.Exists()) suspectBlip.Delete();
+
+            // PolicingRedefined handles dispatched backup cleanup
             ambushTriggered = false;
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Police Ambush", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
