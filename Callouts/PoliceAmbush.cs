@@ -59,9 +59,12 @@ namespace JMCalloutsRemastered.Callouts
             theSuspect.Exists();
             theSuspect.IsValid();
 
-            suspectBlip = theSuspect.AttachBlip(); // Attach a blip to the suspect
-            suspectBlip.Color = System.Drawing.Color.Red; // Set the blip color to red
-            suspectBlip.IsRouteEnabled = true; // Enable route for the blip
+            suspectBlip = theSuspect.AttachBlip(); 
+            if (suspectBlip != null) 
+            {
+                suspectBlip.Color = Color.Red;
+                suspectBlip.IsRouteEnabled = true; 
+            }
 
             return base.OnCalloutAccepted();
         }
@@ -76,13 +79,13 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
-            if(MainPlayer.DistanceTo(theSuspect) <= 50f)
+            if(theSuspect != null && theSuspect.Exists() && MainPlayer.DistanceTo(theSuspect) <= 50f)
             {
                 ambushTriggered = true;
                 if (Settings.EnableDebugLogging)
                 {
                     Game.LogTrivial("[JM Callouts Remastered Log]: Ambush Triggered");
-                    LoggingManager.Log("Ambush Triggered");
+                    LoggingManager.Log("[JMCallouts]: Ambush Triggered");
                 }
                 else
                 {
@@ -102,6 +105,8 @@ namespace JMCalloutsRemastered.Callouts
             }
 
             base.Process();
+
+            Game.LogTrivial($"suspect==null:{theSuspect == null}, Exists:{theSuspect?.Exists() ?? false}");
         }
 
         public override void End()
