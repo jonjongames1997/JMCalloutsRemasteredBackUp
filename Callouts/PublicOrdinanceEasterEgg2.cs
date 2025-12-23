@@ -1,4 +1,5 @@
 ﻿using CalloutInterfaceAPI;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 
@@ -10,12 +11,16 @@ namespace JMCalloutsRemastered.Callouts
     internal class PublicOrdinanceEasterEgg2 : Callout
     {
         private static readonly string[] pedList = new string[] { "a_m_m_afriamer_01", "a_m_y_downtown_01", "a_m_m_farmer_01", "a_m_m_fatlatin_01", "a_f_m_fatcult_01", "a_f_m_fatwhite_01", "a_m_m_genfat_01" };
+        private static readonly Random rng = new Random(Environment.TickCount);
+
         private static Vector3 spawnpoint;
         private static Blip susBlip;
         private static Ped suspect;
         private static int counter;
         private static string malefemale;
         private static string copMaleFemale;
+        // used to detect a single press of the dialog key
+        private static bool dialogKeyHeld;
 
 
         public override bool OnBeforeCalloutDisplayed()
@@ -25,6 +30,8 @@ namespace JMCalloutsRemastered.Callouts
                 new(-802.29f, 172.75f, 72.84f), // Michael's House
                 new(-7.00f, 515.00f, 174.64f), // Franklin's House in Vinewood
             };
+
+            // choose the nearest location to the player
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DISTURBANCE_02", spawnpoint);
@@ -37,22 +44,30 @@ namespace JMCalloutsRemastered.Callouts
 
 
         public override bool OnCalloutAccepted()
-        { 
-            Game.LogTrivial("[JM Callouts LOG]: Public Ordinance Easter Egg 2 callout accepted!");
+        {
+
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts LOG]: Public Ordinance Easter Egg 2 callout accepted!");
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Ordinance Easter Egg 2", "Dispatch_Backup_Request");
 
-            Game.DisplayHelp("Dialog_Help_Message" + Settings.EndCall.ToString(),5000);
+            if (Settings.HelpMessages)
+            {
+                Game.DisplayHelp("Press ~y~" + Settings.EndCall.ToString() + "~w~ to end the call. Press ~y~" + Settings.Dialog.ToString() + "~w~ to interact.", 7000);
+            }
 
-             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_2_Audio");
 
-
-            suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], spawnpoint, 0f)
+            // create the suspect with a better random seed
+            suspect = new Ped(pedList[rng.Next(pedList.Length)], spawnpoint, 0f)
             {
                 IsPersistent = true,
                 BlockPermanentEvents = true
             };
-            suspect.IsValid();
 
+            // start with the streamer dancing
             suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@lazlow@hi_dancefloor@"), "dancecrowd_li_11_hu_shimmy_laz", -1f, AnimationFlags.Loop);
 
             susBlip = suspect.AttachBlip();
@@ -60,25 +75,19 @@ namespace JMCalloutsRemastered.Callouts
             susBlip.Alpha = 0.75f;
             susBlip.IsRouteEnabled = true;
 
-            if (suspect.IsMale)
-                malefemale = "sir";
-            else
-                malefemale = "ma'am";
-
-            if (MainPlayer.IsMale)
-                copMaleFemale = "Sir";
-            else
-                copMaleFemale = "Ma'am";
+            malefemale = suspect.IsMale ? "sir" : "ma'am";
+            copMaleFemale = MainPlayer.IsMale ? "Sir" : "Ma'am";
 
             counter = 0;
+            dialogKeyHeld = false;
 
             return base.OnCalloutAccepted();
         }
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect) suspect.Delete();
-            if(susBlip) susBlip.Delete();
+            if (suspect.Exists()) suspect.Delete();
+            if (susBlip.Exists()) susBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -86,45 +95,54 @@ namespace JMCalloutsRemastered.Callouts
         public override void Process()
         {
 
-            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup(MainPlayer.Position);
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "Streamer_Loud_Title", "Dispatch_Backup_Request");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Requesting_Code_2_Backup_Audio");
             }
 
-            if(MainPlayer.DistanceTo(suspect) <= 10f)
+            // ensure suspect is valid before trying to use it
+            if (suspect.IsValid())
             {
-
-                if (Game.IsKeyDown(Settings.Dialog))
+                if (MainPlayer.DistanceTo(suspect) <= 10f)
                 {
-                  
-                }
-
-                if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
-                {
-                    if (Settings.MissionMessages)
+                    // dialog key: trigger once per key press
+                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                     {
-                        BigMessageThread bigMessage = new BigMessageThread();
-                        bigMessage.MessageInstance.ShowColoredShard("MissionFailed_Title", "MissionFailed_Subtitle", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black,5000);
+                        if (!dialogKeyHeld)
+                        {
+                            dialogKeyHeld = true;
+                            counter++;
+                            // streamer shouts and waves the camera away
+                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~y~Streamer", "~w~You're banned!", "CHAR_SOCIAL_CLUB");
+                        }
                     }
                     else
                     {
-                        Settings.MissionMessages = false;
-                        return;
+                        dialogKeyHeld = false;
                     }
 
-                    End();
+                    if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                    {
+                        if (Settings.MissionMessages)
+                        {
+                            BigMessageThread bigMessage = new BigMessageThread();
+                            bigMessage.MessageInstance.ShowColoredShard("MissionFailed_Title", "MissionFailed_Subtitle", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                        }
+
+                        End();
+                    }
                 }
-            } 
+            }
 
             base.Process();
         }
 
         public override void End()
         {
-            if (suspect) suspect.Dismiss();
-            if(susBlip) susBlip.Delete();
+            if (suspect.Exists()) suspect.Dismiss();
+            if(susBlip.Exists()) susBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "Streamer_Loud_Title", "Code4_Subtitle");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Public Ordinance Easter Egg 2 is Code 4!");
