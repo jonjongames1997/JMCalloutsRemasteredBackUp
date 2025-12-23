@@ -78,15 +78,15 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect.Exists()) suspect.Delete();
-            if (blip.Exists()) blip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (blip != null && blip.Exists()) blip.Delete();
 
             base.OnCalloutNotAccepted();
         }
 
         public override void Process()
         {
-            if (MainPlayer.DistanceTo(suspect) <= 10f)
+            if (suspect != null && suspect.Exists() && MainPlayer.DistanceTo(suspect) <= 10f)
             {
 
                 if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
@@ -221,8 +221,8 @@ namespace JMCalloutsRemastered.Callouts
         public override void End()
         {
             base.End();
-            if (suspect.Exists()) suspect.Dismiss();
-            if (blip.Exists()) blip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Dismiss();
+            if (blip != null && blip.Exists()) blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Trespassing On School Property", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
