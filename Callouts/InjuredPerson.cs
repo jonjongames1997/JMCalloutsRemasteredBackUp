@@ -74,6 +74,13 @@ namespace JMCalloutsRemastered.Callouts
             suspect.Exists();
             suspect.IsValid();
 
+            // Prepare a pursuit handle so we can add the suspect to a pursuit later
+            try
+            {
+                pursuitHandle = LSPD_First_Response.Mod.API.Functions.CreatePursuit();
+            }
+            catch { }
+
             NativeFunction.Natives.SET_PED_INJURED_ON_GROUND_BEHAVIOUR(victim, -1);
             NativeFunction.Natives.IS_PED_INJURED(victim, true);
 
@@ -182,6 +189,8 @@ namespace JMCalloutsRemastered.Callouts
                     {
                         Game.LogTrivial("JM Callouts Remastered [LOG]: Exception in Injured Person callout: " + ex.Message);
                         Game.LogTrivial("JM Callouts Remastered [LOG]: Exception in Injured Person callout: " + ex.StackTrace);
+                        LoggingManager.Log("JM Callouts Remastered [LOG]: Exception in Injured Person Callout: " + ex.Message);
+                        LoggingManager.Log("JM Callouts Remastered [LOG]: Exception in Injured Person Callout: " + ex.StackTrace);
                     }
                 }
 
