@@ -204,16 +204,6 @@ namespace JMCalloutsRemastered.Callouts
 
             if(Game.IsKeyDown(System.Windows.Forms.Keys.End))
             {
-                if (Settings.HelpMessages)
-                {
-                    BigMessageThread bigMessage = new BigMessageThread();
-                    bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-                }
-                else
-                {
-                    Settings.HelpMessages = false;
-                }
-
                 End();
             }
         }
