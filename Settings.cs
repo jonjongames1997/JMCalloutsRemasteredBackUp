@@ -42,7 +42,6 @@ namespace JMCalloutsRemastered
         internal static bool TheTacoDispute { get; set; } = true;
         internal static bool SuspiciousPerson { get; set; } = false;
         internal static bool FirstAmendmentAuditors { get; set; } = true;
-        internal static bool Rocketman { get; set; } = true;
         internal static bool PrankCall { get; set; } = true;
         internal static bool InjuredPerson { get; set; } = true;
         internal static bool PersonCarryingAnExplosiveWeapon { get; set; } = true;
@@ -132,7 +131,6 @@ namespace JMCalloutsRemastered
         Settings.PeepingTom = ini.ReadBoolean("Callouts", "PeepingTom", true); handled.Add(nameof(PeepingTom));
         Settings.TheTacoDispute = ini.ReadBoolean("Callouts", "TheTacoDispute", true); handled.Add(nameof(TheTacoDispute));
         Settings.SuspiciousPerson = ini.ReadBoolean("Callouts", "SuspiciousPerson", false); handled.Add(nameof(SuspiciousPerson));
-        Settings.Rocketman = ini.ReadBoolean("Callouts", "Rocketman", true); handled.Add(nameof(Rocketman));
         Settings.PrankCall = ini.ReadBoolean("Callouts", "PrankCall", true); handled.Add(nameof(PrankCall));
         Settings.InjuredPerson = ini.ReadBoolean("Callouts", "InjuredPerson", true); handled.Add(nameof(InjuredPerson));
         Settings.PersonCarryingAnExplosiveWeapon = ini.ReadBoolean("Callouts", "PersonCarryingAnExplosiveWeapon", true); handled.Add(nameof(PersonCarryingAnExplosiveWeapon));
@@ -246,7 +244,6 @@ namespace JMCalloutsRemastered
         ini.Write("Callouts", "PeepingTom", true); written.Add("PeepingTom");
         ini.Write("Callouts", "TheTacoDispute", true); written.Add("TheTacoDispute");
         ini.Write("Callouts", "SuspiciousPerson", false); written.Add("SuspiciousPerson");
-        ini.Write("Callouts", "Rocketman", true); written.Add("Rocketman");
         ini.Write("Callouts", "PrankCall", true); written.Add("PrankCall");
         ini.Write("Callouts", "InjuredPerson", true); written.Add("InjuredPerson");
         ini.Write("Callouts", "PersonCarryingAnExplosiveWeapon", true); written.Add("PersonCarryingAnExplosiveWeapon");
