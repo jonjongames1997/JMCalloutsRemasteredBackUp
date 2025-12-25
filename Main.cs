@@ -229,7 +229,6 @@ namespace JMCalloutsRemastered
                 if (Settings.TheTacoDispute) { Functions.RegisterCallout(typeof(TheTacoDispute)); }
                 if (Settings.SuspiciousPerson) { Functions.RegisterCallout(typeof(SuspiciousPerson)); }
                 if (Settings.FirstAmendmentAuditors) { Functions.RegisterCallout(typeof(FirstAmendmentAuditors)); }
-                if (Settings.Rocketman) { Functions.RegisterCallout(typeof(Rocketman)); }
                 if (Settings.PrankCall) { Functions.RegisterCallout(typeof(PrankCall)); }
                 if (Settings.InjuredPerson) { Functions.RegisterCallout(typeof(InjuredPerson)); }
                 if (Settings.PersonCarryingAnExplosiveWeapon) { Functions.RegisterCallout(typeof(PersonCarryingAnExplosiveWeapon)); }
