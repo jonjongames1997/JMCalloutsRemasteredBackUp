@@ -72,10 +72,8 @@ namespace JMCalloutsRemastered.Callouts
                 IsPersistent = true,
                 BlockPermanentEvents = true
             };
-            Suspect.IsValid();
-            Suspect.Exists();
 
-            Suspect.Tasks.PlayAnimation(new AnimationDictionary("oddjobs@assassinate@vice@hooker"), "argue_a", -1f, AnimationFlags.Loop);
+            JMCommonLib.PlayPedAnimation(Suspect, "oddjobs@assassinate@vice@hooker", "argue_a", -1f, AnimationFlags.Loop);
 
             var rand = new Random();
             outcome = (OutcomeType)rand.Next(0, 3);
@@ -103,8 +101,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if(Suspect.Exists()) Suspect.Delete();
-            if(SuspectBlip.Exists()) SuspectBlip.Delete();
+            if(!Suspect) Suspect.Delete();
+            if(!SuspectBlip) SuspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -170,6 +168,7 @@ namespace JMCalloutsRemastered.Callouts
                                 break;
                             case OutcomeType.SuspectAttacks:
                                 Suspect.Tasks.FightAgainst(MainPlayer);
+                                Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
                                 Game.DisplaySubtitle("Suspect is attacking you! Defend yourself.");
                                 break;
                         }
@@ -187,8 +186,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (Suspect.Exists()) Suspect.Dismiss();
-            if (SuspectBlip.Exists()) SuspectBlip.Delete();
+            if (!Suspect) Suspect.Dismiss();
+            if (!SuspectBlip) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Ordinance Easter Egg 1", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
