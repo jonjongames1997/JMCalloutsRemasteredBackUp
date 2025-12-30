@@ -41,13 +41,10 @@ namespace JMCalloutsRemastered.Callouts
             Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 0f);
             Suspect.IsPersistent = true;
             Suspect.BlockPermanentEvents = true;
-            Suspect.IsValid();
-            Suspect.Exists();
 
             SuspectBlip = Suspect.AttachBlip();
             SuspectBlip.Color = System.Drawing.Color.Yellow;
             SuspectBlip.IsRouteEnabled = true;
-            SuspectBlip.Exists();
 
             JMCommonLib.PlayPedAnimation(Suspect, "switch@michael@prostitute", "base_hooker", -1f, AnimationFlags.Loop);
 
@@ -58,8 +55,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (Suspect.Exists()) Suspect.Delete();
-            if (SuspectBlip.Exists()) SuspectBlip.Delete();
+            if (!Suspect) Suspect.Delete();
+            if (!SuspectBlip) SuspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -209,8 +206,8 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.End();
 
-            if (Suspect.Exists()) Suspect.Dismiss();
-            if (SuspectBlip.Exists()) SuspectBlip.Delete();
+            if (!Suspect) Suspect.Dismiss();
+            if (!SuspectBlip) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
