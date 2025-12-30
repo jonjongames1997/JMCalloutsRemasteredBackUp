@@ -53,7 +53,7 @@ namespace JMCalloutsRemastered.Callouts
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance", "~b~Dispatch~w~: Suspect has been spotted. Respond ~r~Code 2~w~.");
 
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("UNITS_RESPOND_CODE_02_01", spawnPoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", spawnPoint);
 
 
             victim = new Ped(spawnPoint, heading)
@@ -61,13 +61,11 @@ namespace JMCalloutsRemastered.Callouts
                 IsPersistent = true,
                 BlockPermanentEvents = true
             };
-            victim.IsValid();
-            victim.Exists();
 
             // use dialog helper instead of direct animation calls in Process
-            victim.Tasks.PlayAnimation(new AnimationDictionary("friends@frj@ig_1"), "wave_a", -1f, AnimationFlags.Loop);
+            JMCommonLib.PlayPedAnimation(victim, "friends@frj@ig_1", "wave_a", -1f, AnimationFlags.Loop);
 
-            PolicingRedefined.API.PedAPI.IsPedHigh(suspect);
+            PolicingRedefined.API.PedAPI.IsPedDrunk(suspect);
 
             suspect = new Ped(suspectSpawnpoint, suspectHeading)
             {
