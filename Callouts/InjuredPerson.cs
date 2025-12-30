@@ -58,21 +58,18 @@ namespace JMCalloutsRemastered.Callouts
             victim.IsPersistent = true;
             victim.BlockPermanentEvents = true;
 
-            victim.IsValid();
-            victim.Exists();
-
             vicBlip = new Blip(victim);
-            vicBlip.Color = System.Drawing.Color.Blue;
+            vicBlip.Color = System.Drawing.Color.Red;
             vicBlip.IsRouteEnabled = true;
 
             vicBlip = victim.AttachBlip();
-            vicBlip.Exists();
 
             suspect = new Ped(suspectSpawn, suspectHeading);
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
-            suspect.Exists();
-            suspect.IsValid();
+
+            suspectBlip = suspect.AttachBlip();
+            suspectBlip.Color = System.Drawing.Color.Red;
 
             // Prepare a pursuit handle so we can add the suspect to a pursuit later
             try
@@ -87,7 +84,7 @@ namespace JMCalloutsRemastered.Callouts
             PolicingRedefined.API.PedAPI.IsPedDrunk(suspect);
             PolicingRedefined.API.PedAPI.SetPedDrunk(suspect, EDrunkLevel.ModeratelyDrunk, true);
 
-            victim.Tasks.PlayAnimation(new AnimationDictionary("misschinese2_crystalmaze"), "2int_loop_a_taocheng", -1f, AnimationFlags.Loop);
+            JMCommonLib.PlayPedAnimation(victim, "misschinese2_crystalmaze", "2int_loop_a_taocheng", -1f, AnimationFlags.Loop);
 
             suspectBlip = new Blip(suspect);
             suspect.AttachBlip();
@@ -103,10 +100,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (victim.Exists()) victim.Delete();
-            if (vicBlip.Exists()) vicBlip.Delete();
-            if (suspect.Exists()) suspect.Delete();
-            if (suspectBlip.Exists()) suspectBlip.Delete();
+            if (!victim) victim.Delete();
+            if (!vicBlip) vicBlip.Delete();
+            if (!suspect) suspect.Delete();
+            if (!suspectBlip) suspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -115,14 +112,14 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestCode3Backup();
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured", "~b~You~w~: Dispatch, I need an additional unit to my location.");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
 
-            if (Game.IsKeyDown(Settings.CallAmbulanceKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Add))
             {
                 PolicingRedefined.API.BackupDispatchAPI.RequestEMSCode3Backup();
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Ambulance_Audio_01");
@@ -137,7 +134,7 @@ namespace JMCalloutsRemastered.Callouts
                     {
                        if(counter == 1)
                        {
-                            NativeFunction.Natives.TASK_LOOK_AT_ENTITY(suspect, MainPlayer, -1);
+                            JMCommonLib.TurnPedToPlayer(suspect);
                             Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can you talk to me for a moment?");
                        }
                        if(counter == 2)
@@ -213,11 +210,11 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect.Exists()) suspect.Dismiss();
-            if (victim.Exists()) victim.Dismiss();
-            if (suspectVehicle.Exists()) suspectVehicle.Delete();
-            if (suspectBlip.Exists()) suspectBlip.Delete();
-            if (vicBlip.Exists()) vicBlip.Delete();
+            if (!suspect) suspect.Dismiss();
+            if (!victim) victim.Dismiss();
+            if (!suspectVehicle) suspectVehicle.Delete();
+            if (!suspectBlip) suspectBlip.Delete();
+            if (!vicBlip) vicBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured Person", "~b~you~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
