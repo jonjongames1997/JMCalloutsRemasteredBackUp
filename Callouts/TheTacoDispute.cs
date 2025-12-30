@@ -34,7 +34,7 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_The_Taco_Dispute_Callout_Audio_1");
-            CalloutInterfaceAPI.Functions.SendMessage(this, "TacoStand_Dispute_Callout");
+            CalloutInterfaceAPI.Functions.SendMessage(this, "A dispute at the taco stand.");
             CalloutMessage = "Taco Stand Dispute";
             CalloutPosition = spawnpoint;
 
@@ -81,7 +81,6 @@ namespace JMCalloutsRemastered.Callouts
                 suspect = new Ped(sideSpawn);
                 suspect.IsPersistent = true;
                 suspect.BlockPermanentEvents = true;
-                suspect.IsValid();
 
                 JMCommonLib.PlayPedAnimation(suspect, "anim@amb@nightclub@peds@", "rcmme_amanda1_stand_loop_cop", -1f, AnimationFlags.Loop);
 
@@ -100,7 +99,7 @@ namespace JMCalloutsRemastered.Callouts
                     theManager.BlockPermanentEvents = true;
                     theManager.IsValid();
 
-                    theManager.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_smoking@male@male_a"), "idle_a", -1f, AnimationFlags.Loop);
+                    JMCommonLib.PlayPedAnimation(theManager, "amb@world_human_smoking@male@male_a", "idle_a", -1f, AnimationFlags.Loop);
 
                     managerBlip = theManager.AttachBlip();
                     managerBlip.Color = System.Drawing.Color.Red;
