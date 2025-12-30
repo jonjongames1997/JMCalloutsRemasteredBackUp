@@ -34,7 +34,7 @@ namespace JMCalloutsRemastered.Callouts
             // choose the nearest location to the player
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("CRIME_DISTURBANCE_02", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_TwitchStreamer01_Crime", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Streamer_Loud_Callout");
             CalloutMessage = "Streamer_Loud_Title";
             CalloutPosition = spawnpoint;
