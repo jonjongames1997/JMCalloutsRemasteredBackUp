@@ -256,7 +256,7 @@ namespace JMCalloutsRemastered
                 {
                     Game.LogTrivial("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
                     LoggingManager.Log("JM Callouts Remastered [LOG]: An error occurred while loading the callouts: " + ex.Message);
-                    Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check JMCalloutsRemastered.log file for more details.");
+                    Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check JMCalloutsRemastered.log and RagePluginHook.log file for more details.");
                 }
             }
             Game.Console.Print("[LOG]: All callouts of the JMCalloutsRemastered.ini were loaded successfully.");
