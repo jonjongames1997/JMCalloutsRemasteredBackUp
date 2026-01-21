@@ -327,9 +327,9 @@ namespace JMCalloutsRemastered
         else
         {
             Settings.EnableDebugLogging = false;
-        }
+        } 
     }
 
-        public static readonly string PluginVersion = "5.2.3.0";
- }
+        public static readonly string PluginVersion = "5.2.4.0";
+    }
 }
