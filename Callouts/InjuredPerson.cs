@@ -100,10 +100,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (!victim) victim.Delete();
-            if (!vicBlip) vicBlip.Delete();
-            if (!suspect) suspect.Delete();
-            if (!suspectBlip) suspectBlip.Delete();
+            if (victim != null && victim.Exists()) victim.Delete();
+            if (vicBlip != null && vicBlip.Exists()) vicBlip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (suspectBlip != null && suspectBlip.Exists()) suspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -210,11 +210,11 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (!suspect) suspect.Dismiss();
-            if (!victim) victim.Dismiss();
-            if (!suspectVehicle) suspectVehicle.Delete();
-            if (!suspectBlip) suspectBlip.Delete();
-            if (!vicBlip) vicBlip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Dismiss();
+            if (victim != null && victim.Exists()) victim.Dismiss();
+            if (suspectVehicle != null && suspectVehicle.Exists()) suspectVehicle.Delete();
+            if (suspectBlip != null && suspectBlip.Exists()) suspectBlip.Delete();
+            if (vicBlip != null && vicBlip.Exists()) vicBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Injured Person", "~b~you~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
