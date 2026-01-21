@@ -1,5 +1,13 @@
 ﻿Changelog:
 
+[January 21, 2026]
+
+v5.2.4.0
+
+- Fixed more null errors when the callout tries to clean up after the call is completed
+- More Bug fixes
+- Added the missing audio file for "Injured Person" callout. 
+
 [January 2026]
 
 - Updated LSPDFR API and RAGE SDK to the latest version.
