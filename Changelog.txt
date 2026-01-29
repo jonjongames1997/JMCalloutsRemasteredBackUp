@@ -1,5 +1,14 @@
 ﻿Changelog:
 
+[Jannuary 29, 2026]
+
+v5.2.5.0
+
+- Updated RagePluginHook Reference to latest version
+- Fixed more null checks in existing callouts
+- Minor changes to "Person On The Highway" callout
+- General Bug Fixes
+
 [January 21, 2026]
 
 v5.2.4.0
