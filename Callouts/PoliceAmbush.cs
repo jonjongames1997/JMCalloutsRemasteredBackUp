@@ -88,8 +88,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (theSuspect.Exists()) theSuspect.Delete();
-            if (suspectBlip.Exists()) suspectBlip.Delete();
+            if (theSuspect != null && theSuspect.Exists()) theSuspect.Delete();
+            if (suspectBlip != null && suspectBlip.Exists()) suspectBlip.Delete();
 
             // PolicingRedefined handles backup entity cleanup
 
@@ -130,8 +130,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (theSuspect.Exists()) theSuspect.Delete();
-            if (suspectBlip.Exists()) suspectBlip.Delete();
+            if (theSuspect != null && theSuspect.Exists()) theSuspect.Delete();
+            if (suspectBlip != null && suspectBlip.Exists()) suspectBlip.Delete();
 
             // PolicingRedefined handles dispatched backup cleanup
             ambushTriggered = false;
