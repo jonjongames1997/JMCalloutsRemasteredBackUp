@@ -55,8 +55,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (!Suspect) Suspect.Delete();
-            if (!SuspectBlip) SuspectBlip.Delete();
+            if (Suspect != null && Suspect.Exists()) Suspect.Delete();
+            if (SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -206,8 +206,8 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.End();
 
-            if (!Suspect) Suspect.Dismiss();
-            if (!SuspectBlip) SuspectBlip.Delete();
+            if (Suspect != null && Suspect.Exists()) Suspect.Dismiss();
+            if (SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
