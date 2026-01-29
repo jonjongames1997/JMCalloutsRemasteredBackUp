@@ -80,9 +80,7 @@ namespace JMCalloutsRemastered.Callouts
                 IsPersistent = true,
                 BlockPermanentEvents = true
             };
-            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub_island@dancers@club@"), "hi_idle_b_m03", -1, AnimationFlags.Loop);
-            suspect.IsValid();
-            suspect.Exists();
+            JMCommonLib.PlayPedAnimation(suspect, "anim@amb@nightclub_island@dancers@club@", "hi_idle_b_m03", -1, AnimationFlags.Loop);
 
             blip = suspect.AttachBlip();
             blip.Color = System.Drawing.Color.Gold;
@@ -104,8 +102,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect.Exists()) suspect.Delete();
-            if (blip.Exists()) blip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (blip != null && blip.Exists()) blip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -114,7 +112,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
                 PolicingRedefined.API.TrafficControlAPI.Slow();
                 PolicingRedefined.API.TrafficControlAPI.IsActive();
