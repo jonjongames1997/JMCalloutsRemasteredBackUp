@@ -330,6 +330,6 @@ namespace JMCalloutsRemastered
         } 
     }
 
-        public static readonly string PluginVersion = "5.2.4.0";
+        public static readonly string PluginVersion = "5.2.5.0";
     }
 }
