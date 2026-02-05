@@ -80,6 +80,7 @@ namespace JMCalloutsRemastered.Callouts
 
             VehicleBlip = BankTruck.AttachBlip();
             VehicleBlip.Color = System.Drawing.Color.Purple;
+            VehicleBlip.IsRouteEnabled = true; // Enable GPS route to the vehicle
 
             pursuit = LSPD_First_Response.Mod.API.Functions.CreatePursuit();
             LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, suspect1);
@@ -104,6 +105,12 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
+            // Update GPS route in real-time to track the moving vehicle
+            if (VehicleBlip != null && VehicleBlip.Exists() && BankTruck != null && BankTruck.Exists())
+            {
+                VehicleBlip.IsRouteEnabled = true;
+            }
+
             if (MainPlayer.IsDead)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
