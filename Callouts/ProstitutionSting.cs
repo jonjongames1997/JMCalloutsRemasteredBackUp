@@ -31,8 +31,9 @@ namespace JMCalloutsRemastered.Callouts
         private static LHandle pursuit;
         // Whether the scripted outcome has already been triggered
         private static bool outcomeTriggered;
-        // simple throttling for HUD updates
-        private static int lastHudTick;
+        // Track the last task stage for which we showed a message to prevent flickering
+        private static int lastShownTaskStage = -1;
+        private int lastHudTick;
 
         // Trigger the previously-randomized scenario outcome
         private void TriggerOutcome()
@@ -185,7 +186,7 @@ namespace JMCalloutsRemastered.Callouts
                 // reset interaction counter and task progression
                 counter = 0;
                 taskStage = 0; // player must talk to worker -> customer -> undercover officer
-            }
+                }
             catch (Exception ex)
             {
                 Game.LogTrivial("[JM Callouts Remastered Log]: Error spawning entities for Prostitution Sting: " + ex.Message);
