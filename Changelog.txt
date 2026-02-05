@@ -1,6 +1,6 @@
 ﻿Changelog:
 
-[Jannuary 29, 2026]
+[February 5, 2026]
 
 v5.2.5.0
 
@@ -8,6 +8,10 @@ v5.2.5.0
 - Fixed more null checks in existing callouts
 - Minor changes to "Person On The Highway" callout
 - General Bug Fixes
+- Partially Added an option to toggle to Auto End the callout (Requested by GorkemRO.) Will expand to more callouts later.
+- Fixed an issue where the tennant wasn't spawning in the "Domestic Disturbance - Paleto Bay" callout
+- Disabled "The Taco Dispute" callout for a complete rewrite
+- Added Dynamic GPS Tracking in "Stolen Money Truck" callout. (Requested by GorkemRO.)
 
 [January 21, 2026]
 
