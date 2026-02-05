@@ -70,8 +70,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (vehicle.Exists()) vehicle.Delete();
-            if (vehicleBlip.Exists()) vehicleBlip.Delete();
+            if (vehicle != null && vehicle.Exists()) vehicle.Delete();
+            if (vehicleBlip != null && vehicleBlip.Exists()) vehicleBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -136,14 +136,41 @@ namespace JMCalloutsRemastered.Callouts
                 End();
             }
 
+            if (Settings.EndCalloutAutomatically)
+            {
+                End();
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial("Callout Ended Automatically. Callout: [JM Callouts] Abandoned Car On Railroad Tracks");
+                    LoggingManager.Log("[LOG]: JM Callouts - Callout Ended Automatically. You can disable this in the ini.");
+                }
+                else
+                {
+                    Settings.EnableDebugLogging = false;
+                }
+            }
+            else
+            {
+                Settings.EndCalloutAutomatically = false;
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial("To enable this feature [End Callout Automatically], You need to enable it in the ini.");
+                    LoggingManager.Log("[LOG]: To enable this feature [End Callout Automatically], You need to enable it in the ini.");
+                }
+                else
+                {
+                    Settings.EnableDebugLogging = false;
+                }
+            }
+
             base.Process();
         }
 
         public override void End()
         {
             base.End();
-            if (vehicle.Exists()) vehicle.Delete();
-            if (vehicleBlip.Exists()) vehicleBlip.Delete();
+            if (vehicle != null && vehicle.Exists()) vehicle.Delete();
+            if (vehicleBlip != null && vehicleBlip.Exists()) vehicleBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Abandoned Vehicle On Railroad Tracks", "~b~You~w~: Dispatch, we are ~g~CODE 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
