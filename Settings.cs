@@ -91,7 +91,7 @@ namespace JMCalloutsRemastered
         internal static bool ProstitutionSting { get; set; } = true;
         internal static bool WarningDisclaimerShown { get; set; } = true;
         internal static bool EndCalloutAutomatically { get; set; } // Requested by user on LCPDFR. Don't know why they requested it. It's whatever.
-
+        internal static bool SuspiciousActivity { get; set; } = true;
 
         internal static void LoadSettings()
         {
@@ -179,7 +179,8 @@ namespace JMCalloutsRemastered
             Settings.ProstitutionSting = ini.ReadBoolean("Settings", "ProstitutionSting", true); handled.Add(nameof(ProstitutionSting));
             Settings.WarningDisclaimerShown = ini.ReadBoolean("Settings", "WarningDisclaimerShown", true); handled.Add(nameof(WarningDisclaimerShown));
             Settings.EndCalloutAutomatically = ini.ReadBoolean("Settings", "EndCalloutAutommatically", true); handled.Add(nameof(EndCalloutAutomatically));
-        
+            Settings.SuspiciousActivity = ini.ReadBoolean("Settings", "SuspiciousActivity", true); handled.Add(nameof(SuspiciousActivity));
+
             // Use reflection to load any additional properties that were not explicitly handled above.
             var type = typeof(Settings);
             var props = type.GetProperties(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
@@ -291,6 +292,7 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "PoliceAmbush", true); written.Add("PoliceAmbush");
             ini.Write("Settings", "PolicingRedefinedWarningShown", true); written.Add("PolicingRedefinedWarningShown");
             ini.Write("Settings", "WarningDisclaimerShown", true); written.Add("WarningDisclaimerShown");
+            ini.Write("Settings", "SuspiciousActivity", true); written.Add("SuspiciousActivity");
 
                 // Reflectively write any other properties that weren't explicitly written above
             var type = typeof(Settings);
