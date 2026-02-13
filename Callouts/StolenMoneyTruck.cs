@@ -62,15 +62,14 @@ namespace JMCalloutsRemastered.Callouts
             suspect1.Inventory.GiveNewWeapon("WEAPON_PISTOL", 500, true);
             suspect1.IsPersistent = true;
             suspect1.BlockPermanentEvents = true;
-            suspect1.Tasks.FightAgainst(MainPlayer);
+            suspect1.Tasks.CruiseWithVehicle(BankTruck, 30f, VehicleDrivingFlags.FollowTraffic | VehicleDrivingFlags.AllowWrongWay);
 
             suspect2 = new Ped(spawnpoint);
             suspect2.IsValid();
-            suspect2.WarpIntoVehicle(BankTruck, -2);
+            suspect2.WarpIntoVehicle(BankTruck, 0);
             suspect2.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 500, true);
             suspect2.IsPersistent = true;
             suspect2.BlockPermanentEvents = true;
-            suspect2.Tasks.FightAgainst(MainPlayer);
 
             blip = suspect1.AttachBlip();
             blip.Color = System.Drawing.Color.Red;
@@ -108,7 +107,10 @@ namespace JMCalloutsRemastered.Callouts
             // Update GPS route in real-time to track the moving vehicle
             if (VehicleBlip != null && VehicleBlip.Exists() && BankTruck != null && BankTruck.Exists())
             {
+                // Continuously re-enable the GPS route to keep it active
+                // and update the blip position to track the vehicle dynamically
                 VehicleBlip.IsRouteEnabled = true;
+                VehicleBlip.Position = BankTruck.Position;
             }
 
             if (MainPlayer.IsDead)
