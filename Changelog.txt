@@ -1,6 +1,6 @@
 ﻿Changelog:
 
-[February 5, 2026]
+[February 13, 2026]
 
 v5.2.5.0
 
@@ -13,6 +13,29 @@ v5.2.5.0
 - Disabled "The Taco Dispute" callout for a complete rewrite
 - Added Dynamic GPS Tracking in "Stolen Money Truck" callout. (Requested by GorkemRO.)
 - Added 1 new callout ("Suspicous Activity") - This is a multi-scenario callout with various outcomes. This is experimental and may contain bugs.
+- Refactored INI configuration loading system for improved startup performance
+- Fixed INI configuration now loads properly on plugin initialization (startup) instead of only when going on duty
+- Fixed missing default values for several settings that could cause inconsistent behavior
+- Fixed typo in INI key: "EndCalloutAutommatically" -> "EndCalloutAutomatically"
+- Fixed Language/Localization setting inconsistency - now properly reads from "Localization" key in INI
+- Fixed CallCoronerKey and CallTowTruckKey defaults were swapped (CallCoronerKey now correctly defaults to Divide, CallTowTruckKey to Multiply)
+- Fixed OfficerPlayerName default now correctly set to "Chickensoup" to match INI file
+- Added missing callout settings: FirstAmendmentAuditors, RefuseToPay, DomesticDisturbanceSandyShores
+- Added default values to all boolean settings (PoliceAmbush, ProstitutionSting, SuspiciousActivity, etc.) for consistency
+- Improved settings initialization - configuration now loads before event handlers are registered
+- Enhanced debug logging for better troubleshooting during initialization
+- Code cleanup and optimization in Settings.cs
+- Organized INI reads/writes by section for better maintainability
+- Improved WriteConfig() to properly write current setting values instead of hardcoded defaults
+- Fixed reflection-based settings loader to handle null string values properly
+- Added comprehensive documentation comments for better code readability
+
+Technical Changes:
+- Settings.LoadSettings() now called in Main.Initialize() for startup loading
+- Settings still reload when going on duty to support runtime configuration changes
+- Removed unused LoadConfig() method from Main.cs
+- Enhanced error handling with additional debug logging
+- Improved HashSet usage for tracking handled properties during reflection
 
 [January 21, 2026]
 
