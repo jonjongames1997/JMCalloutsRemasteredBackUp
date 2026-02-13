@@ -9,7 +9,7 @@ namespace JMCalloutsRemastered.Callouts
     {
 
         // General Variables //
-        private static readonly string[] pedList = new string[] { "IG_AMANDATOWNLEY", "CSB_ANITA", "S_F_Y_BARTENDER_01", "S_F_Y_BAYWATCH_01", "A_F_M_BEACH_01", "A_F_Y_BEACH01", "U_F_Y_BIKERCHIC", "S_F_Y_HOOKER_01", "S_F_Y_HOOKER_02", "S_F_Y_HOOKER_03", "IG_MOLLY", "A_F_Y_TOPLESS_01", "IG_TRACEYDISANTO", "cs_debra", "a_f_y_eastsa_03", "a_f_y_eastsa_02", "g_f_y_families_01", "a_f_m_bevhills_01", "a_f_y_bevhills_01", "mp_f_boatstaff_01", "u_f_y_comjane", "s_f_y_airhostess_01", "ig_ashley", "g_f_y_ballas_01", "a_f_y_beach_01", "ig_agatha", "ig_luchadora" };
+        private static readonly string[] pedList = new string[] { "IG_AMANDATOWNLEY", "CSB_ANITA", "S_F_Y_BARTENDER_01", "S_F_Y_BAYWATCH_01", "A_F_M_BEACH_01", "A_F_Y_BEACH_01", "U_F_Y_BIKERCHIC", "S_F_Y_HOOKER_01", "S_F_Y_HOOKER_02", "S_F_Y_HOOKER_03", "IG_MOLLY", "A_F_Y_TOPLESS_01", "IG_TRACEYDISANTO", "CS_DEBRA", "A_F_Y_EASTSA_03", "A_F_Y_EASTSA_02", "G_F_Y_FAMILIES_01", "A_F_M_BEVHILLS_01", "A_F_Y_BEVHILLS_01", "MP_F_BOATSTAFF_01", "U_F_Y_COMJANE", "S_F_Y_AIRHOSTESS_01", "IG_ASHLEY", "G_F_Y_BALLAS_01", "A_F_Y_BEACH_01", "IG_AGATHA", "IG_LUCHADORA" };
         private static Ped Suspect;
         private static Blip SuspectBlip;
         private static Vector3 Spawnpoint;
@@ -48,8 +48,26 @@ namespace JMCalloutsRemastered.Callouts
             
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Code_2_01", Spawnpoint);
 
-
-            Suspect = new Ped(pedList[new Random().Next((int)pedList.Length)], Spawnpoint, 0f);
+            // Load and validate the model before creating the ped
+            string selectedModel = pedList[new Random().Next(pedList.Length)];
+            Model pedModel = new Model(selectedModel);
+            
+            if (!pedModel.IsValid)
+            {
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial($"JM Callouts Remastered: Invalid model {selectedModel}, using fallback model S_F_Y_HOOKER_01");
+                }
+                else
+                {
+                    Settings.EnableDebugLogging= false;
+                }
+                pedModel = new Model("S_F_Y_HOOKER_01");
+            }
+            
+            pedModel.LoadAndWait();
+            
+            Suspect = new Ped(pedModel, Spawnpoint, 0f);
             Suspect.IsPersistent = true;
             Suspect.BlockPermanentEvents = true;
             Suspect.IsValid();
