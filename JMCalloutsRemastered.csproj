@@ -182,6 +182,7 @@
     <Compile Include="Callouts\SquattersTrespassingOnAbandonedMotelProperty.cs" />
     <Compile Include="Callouts\StolenMoneyTruck.cs" />
     <Compile Include="Callouts\SupervisorRequested.cs" />
+    <Compile Include="Callouts\SuspiciousActivity.cs" />
     <Compile Include="Callouts\TrespassingOnCasinoTrack.cs" />
     <Compile Include="Callouts\_911HangUp.cs" />
     <Compile Include="Callouts\AbandonedCarOnRailroadTracks.cs" />
