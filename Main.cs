@@ -18,9 +18,18 @@ namespace JMCalloutsRemastered
         {
             try
             {
+                // Load configuration file on plugin initialization (startup)
+                Settings.LoadSettings();
+                
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Game.AddConsoleCommands();
                 Localization.SettingsLoadedLanguage = Settings.Language;
+                
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial("[JMCallouts LOG]: JM Callouts Remastered initialized successfully.");
+                    LoggingManager.Log("JM Callouts Remastered initialized successfully at startup.");
+                }
             }
             catch (Exception ex)
             {
@@ -49,10 +58,12 @@ namespace JMCalloutsRemastered
                 {
                     try
                     {
+                        // Reload settings when going on duty (allows for runtime config changes)
                         Settings.LoadSettings();
                         if (Settings.EnableDebugLogging)
                         {
                             Game.Console.Print("[LOG]: Settings and localization reloaded on duty.");
+                            LoggingManager.Log("Settings and localization reloaded on duty.");
                         }
                     }
                     catch (Exception ex)
@@ -285,17 +296,6 @@ namespace JMCalloutsRemastered
             NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
 
             bigMessage.MessageInstance.ShowColoredShard("Mission Passed:", $"{OffDutyMessage.PickRandom()}", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-        }
-
-        private static void LoadConfig()
-        {
-            // Load the configuration file
-            Settings.LoadSettings();
-            if(Settings.EnableDebugLogging)
-            {
-                Game.LogTrivial("[JM Callouts Remastered Log]: JM Callouts Remastered configuration file loaded successfully.");
-                LoggingManager.Log("JM Callouts Remastered configuration file loaded successfully.");
-            }
         }
     }
 }
