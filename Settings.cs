@@ -36,7 +36,7 @@ namespace JMCalloutsRemastered
         internal static bool StolenMilitaryEquipment { get; set; } = true;
         internal static bool MovieHopping { get; set; } = true;
         internal static bool AbandonedVehicleOnRailRoadTracks { get; set; } = true;
-        internal static bool Stalking { get; set; } = true;
+        internal static bool Stalking { get; set; } = false;
         internal static bool PurpleAlert { get; set; } = true;
         internal static bool PeepingTom { get; set; } = true;
         internal static bool TheTacoDispute { get; set; } = false; // Disabled for a complete rewrite //
@@ -46,7 +46,7 @@ namespace JMCalloutsRemastered
         internal static bool InjuredPerson { get; set; } = true;
         internal static bool PersonCarryingAnExplosiveWeapon { get; set; } = true;
         internal static bool BountyHunterRequiringAssistance { get; set; } = false;
-        internal static bool HomelessPerson { get; set; } = false; // Getting a complete rewrite //
+        internal static bool HomelessPerson { get; set; } = true;
         internal static bool DomesticDisturbanceGrapeseed { get; set; } = true;
         internal static bool DomesticDistrubancePaletoBay { get; set; } = true;
         internal static bool DomesticDisturbanceHarmony { get; set; } = true;
@@ -63,35 +63,35 @@ namespace JMCalloutsRemastered
         internal static bool TrespassingOnCasinoTrack { get; set; } = true;
         internal static bool OfficerNotResponding { get; set; } = false;
         internal static bool SquattersTrespassingOnAbandonedMotelProperty { get; set; } = true;
-        internal static bool HelpMessages { get; set; }
-        internal static bool MissionMessages { get; set; }
+        internal static bool PoliceAmbush { get; set; } = true;
+        internal static bool ProstitutionSting { get; set; } = true;
+        internal static bool SuspiciousActivity { get; set; } = true;
+        internal static bool HelpMessages { get; set; } = true;
+        internal static bool MissionMessages { get; set; } = false;
+        internal static bool ConsoleCommandHelp { get; set; } = false;
+        internal static bool EnableDebugLogging { get; set; } = false;
+        internal static bool PolicingRedefinedWarningShown { get; set; } = true;
+        internal static bool WarningDisclaimerShown { get; set; } = true;
+        internal static bool EndCalloutAutomatically { get; set; } = true; // Requested by user on LCPDFR. Don't know why they requested it. It's whatever.
+        internal static bool EnableFloatingMarkers { get; set; } = true;
+        internal static bool EnableHudTaskMessages { get; set; } = true;
         internal static Keys EndCall { get; set; } = Keys.End;
         internal static Keys Dialog { get; set; } = Keys.Y; 
-        internal static Keys CallCoronerKey { get; set; } = Keys.Multiply;
-        internal static Keys CallTowTruckKey { get; set; } = Keys.Divide;
+        internal static Keys CallCoronerKey { get; set; } = Keys.Divide;
+        internal static Keys CallTowTruckKey { get; set; } = Keys.Multiply;
         internal static Keys CallAmbulanceKey { get; set; } = Keys.Add; // Key to call an ambulance, default is Add key on the numpad //
-        internal static Keys CallBackUpUnitKey { get; set; } = Keys.Subtract; // Key to call a backup unit, default is OemMinus key on the numpad //
+        internal static Keys CallBackUpUnitKey { get; set; } = Keys.Subtract; // Key to call a backup unit, default is Subtract key on the numpad //
         internal static string AIOfficerName { get; set; } = "Officer McJackelson";
         internal static string Rank { get; set; } = "Sergeant";
-        internal static string OfficerPlayerName { get; set; } = "Officer Noobie";
+        internal static string OfficerPlayerName { get; set; } = "Chickensoup";
         internal static string ProstitutionWorkerBlipName { get; set; } = "Worker - Talk";
         internal static string ProstitutionCustomerBlipName { get; set; } = "Customer - Talk";
         internal static string ProstitutionOfficerBlipName { get; set; } = "Undercover - Reveal";
-        internal static string Language { get; set; }
-        internal static bool EnableFloatingMarkers { get; set; } = true;
-        internal static bool EnableHudTaskMessages { get; set; } = true;
+        internal static string Language { get; set; } = "en";
         internal static string ProstitutionTaskWorkerText { get; set; } = "Task: Speak to the worker ({0})";
         internal static string ProstitutionTaskCustomerText { get; set; } = "Task: Speak to the customer ({0})";
         internal static string ProstitutionTaskOfficerText { get; set; } = "Task: Prompt the undercover officer ({0})";
         internal static string ProstitutionTaskHandleText { get; set; } = "Task: Handle the situation as you see fit";
-        internal static bool ConsoleCommandHelp { get; set; } 
-        internal static bool EnableDebugLogging { get; set; }
-        internal static bool PoliceAmbush { get; set; } = true;
-        internal static bool PolicingRedefinedWarningShown { get; set; } = true;
-        internal static bool ProstitutionSting { get; set; } = true;
-        internal static bool WarningDisclaimerShown { get; set; } = true;
-        internal static bool EndCalloutAutomatically { get; set; } // Requested by user on LCPDFR. Don't know why they requested it. It's whatever.
-        internal static bool SuspiciousActivity { get; set; } = true;
 
         internal static void LoadSettings()
         {
@@ -103,7 +103,7 @@ namespace JMCalloutsRemastered
             // keep an explicit list of properties we've handled so reflection doesn't duplicate work
             var handled = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
 
-            // Explicit reads (preserve defaults and backward compatibility)
+            // [Callouts] Section - Explicit reads (preserve defaults and backward compatibility)
             Settings.CodeKaren = ini.ReadBoolean("Callouts", "CodeKaren", true); handled.Add(nameof(CodeKaren));
             Settings.IllegalCampfireOnPublicBeach = ini.ReadBoolean("Callouts", "IllegalCampfireOnPublicBeach", true); handled.Add(nameof(IllegalCampfireOnPublicBeach));
             Settings.IllegalProstitution = ini.ReadBoolean("Callouts", "IllegalProstitution", true); handled.Add(nameof(IllegalProstitution));
@@ -111,6 +111,7 @@ namespace JMCalloutsRemastered
             Settings.PossibleProstitution = ini.ReadBoolean("Callouts", "PossibleProstitution", true); handled.Add(nameof(PossibleProstitution));
             Settings.PublicDisturbance = ini.ReadBoolean("Callouts", "PublicDisturbance", true); handled.Add(nameof(PublicDisturbance));
             Settings.RefuseToLeave = ini.ReadBoolean("Callouts", "RefuseToLeave", true); handled.Add(nameof(RefuseToLeave));
+            Settings.RefuseToPay = ini.ReadBoolean("Callouts", "RefuseToPay", true); handled.Add(nameof(RefuseToPay));
             Settings.Soliciting = ini.ReadBoolean("Callouts", "Soliciting", true); handled.Add(nameof(Soliciting));
             Settings.TrespassingOnPrivateProperty = ini.ReadBoolean("Callouts", "TrespassingOnPrivateProperty", true); handled.Add(nameof(TrespassingOnPrivateProperty));
             Settings.TrespassingOnRailRoadProperty = ini.ReadBoolean("Callouts", "TrespassingOnRailRoadProperty", true); handled.Add(nameof(TrespassingOnRailRoadProperty));
@@ -127,59 +128,62 @@ namespace JMCalloutsRemastered
             Settings.DomesticDisturbance = ini.ReadBoolean("Callouts", "DomesticDisturbance", true); handled.Add(nameof(DomesticDisturbance));
             Settings.StolenMilitaryEquipment = ini.ReadBoolean("Callouts", "StolenMilitaryEquipment", true); handled.Add(nameof(StolenMilitaryEquipment));
             Settings.MovieHopping = ini.ReadBoolean("Callouts", "MovieHopping", true); handled.Add(nameof(MovieHopping));
+            Settings.AbandonedCarOnRailroadTracks = ini.ReadBoolean("Callouts", "AbandonedCarOnRailRoadTracks", true); handled.Add(nameof(AbandonedCarOnRailroadTracks));
             Settings.Stalking = ini.ReadBoolean("Callouts", "Stalking", false); handled.Add(nameof(Stalking));
             Settings.PurpleAlert = ini.ReadBoolean("Callouts", "PurpleAlert", true); handled.Add(nameof(PurpleAlert));
             Settings.PeepingTom = ini.ReadBoolean("Callouts", "PeepingTom", true); handled.Add(nameof(PeepingTom));
             Settings.TheTacoDispute = ini.ReadBoolean("Callouts", "TheTacoDispute", false); handled.Add(nameof(TheTacoDispute));
             Settings.SuspiciousPerson = ini.ReadBoolean("Callouts", "SuspiciousPerson", false); handled.Add(nameof(SuspiciousPerson));
+            Settings.FirstAmendmentAuditors = ini.ReadBoolean("Callouts", "FirstAmendmentAuditors", true); handled.Add(nameof(FirstAmendmentAuditors));
             Settings.PrankCall = ini.ReadBoolean("Callouts", "PrankCall", true); handled.Add(nameof(PrankCall));
             Settings.InjuredPerson = ini.ReadBoolean("Callouts", "InjuredPerson", true); handled.Add(nameof(InjuredPerson));
             Settings.PersonCarryingAnExplosiveWeapon = ini.ReadBoolean("Callouts", "PersonCarryingAnExplosiveWeapon", true); handled.Add(nameof(PersonCarryingAnExplosiveWeapon));
             Settings.BountyHunterRequiringAssistance = ini.ReadBoolean("Callouts", "BountyHunterRequiringAssistance", false); handled.Add(nameof(BountyHunterRequiringAssistance));
-            Settings.HomelessPerson = ini.ReadBoolean("Callouts", "HomelessPerson", false); handled.Add(nameof(HomelessPerson));
+            Settings.HomelessPerson = ini.ReadBoolean("Callouts", "HomelessPerson", true); handled.Add(nameof(HomelessPerson));
             Settings.DomesticDisturbanceGrapeseed = ini.ReadBoolean("Callouts", "DomesticDisturbanceGrapeseed", true); handled.Add(nameof(DomesticDisturbanceGrapeseed));
             Settings.DomesticDistrubancePaletoBay = ini.ReadBoolean("Callouts", "DomesticDistrubancePaletoBay", true); handled.Add(nameof(DomesticDistrubancePaletoBay));
             Settings.DomesticDisturbanceHarmony = ini.ReadBoolean("Callouts", "DomesticDisturbanceHarmony", true); handled.Add(nameof(DomesticDisturbanceHarmony));
-            Settings.DomesticDistrubancePaletoBay = ini.ReadBoolean("Callouts", "DomesticDistrubancePaletoBay", false); handled.Add(nameof(DomesticDistrubancePaletoBay));
+            Settings.DomesticDisturbanceSandyShores = ini.ReadBoolean("Callouts", "DomesticDisturbanceSandyShores", true); handled.Add(nameof(DomesticDisturbanceSandyShores));
             Settings.PublicOrdinanceEasterEgg1 = ini.ReadBoolean("Callouts", "PublicOrdinanceEasterEgg1", true); handled.Add(nameof(PublicOrdinanceEasterEgg1));
             Settings.PublicOrdinanceEasterEgg2 = ini.ReadBoolean("Callouts", "PublicOrdinanceEasterEgg2", true); handled.Add(nameof(PublicOrdinanceEasterEgg2));
-            Settings.AbandonedCarOnRailroadTracks = ini.ReadBoolean("Callouts", "AbandonedCarOnRailroadTracks", true); handled.Add(nameof(AbandonedCarOnRailroadTracks));
             Settings.BicycleBlockingRoadway = ini.ReadBoolean("Callouts", "BicycleBlockingRoadway", true); handled.Add(nameof(BicycleBlockingRoadway));
             Settings.StolenMoneyTruck = ini.ReadBoolean("Callouts", "StolenMoneyTruck", true); handled.Add(nameof(StolenMoneyTruck));
             Settings.MaritalDispute = ini.ReadBoolean("Callouts", "MaritalDispute", true); handled.Add(nameof(MaritalDispute));
             Settings.SupervisorRequested = ini.ReadBoolean("Callouts", "SupervisorRequested", true); handled.Add(nameof(SupervisorRequested));
+            Settings.OfficerInvolvedShooting = ini.ReadBoolean("Callouts", "OfficerInvolvedShooting", true); handled.Add(nameof(OfficerInvolvedShooting));
             Settings.TrespassingOnCasinoTrack = ini.ReadBoolean("Callouts", "TrespassingOnCasinoTrack", true); handled.Add(nameof(TrespassingOnCasinoTrack));
             Settings.SquattersTrespassingOnAbandonedMotelProperty = ini.ReadBoolean("Callouts", "SquattersTrespassingOnAbandonedMotelProperty", true); handled.Add(nameof(SquattersTrespassingOnAbandonedMotelProperty));
+            Settings.PoliceAmbush = ini.ReadBoolean("Callouts", "PoliceAmbush", true); handled.Add(nameof(PoliceAmbush));
+            Settings.ProstitutionSting = ini.ReadBoolean("Callouts", "ProstitutionSting", true); handled.Add(nameof(ProstitutionSting));
+            Settings.SuspiciousActivity = ini.ReadBoolean("Callouts", "SuspiciousActivity", true); handled.Add(nameof(SuspiciousActivity));
 
+            // [Settings] Section
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true); handled.Add(nameof(HelpMessages));
-            Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", true); handled.Add(nameof(MissionMessages));
-
-            Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End); handled.Add(nameof(EndCall));
-            Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y); handled.Add(nameof(Dialog));
-            Settings.CallCoronerKey = ini.ReadEnum<Keys>("Keys", "CallCoronerKey", Keys.Multiply); handled.Add(nameof(CallCoronerKey));
-            Settings.CallTowTruckKey = ini.ReadEnum<Keys>("Keys", "CallTowTruckKey", Keys.Divide); handled.Add(nameof(CallTowTruckKey));
-            Settings.CallAmbulanceKey = ini.ReadEnum<Keys>("Keys", "CallAmbulanceKey", Keys.Add); handled.Add(nameof(CallAmbulanceKey));
-            Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.OemMinus); handled.Add(nameof(CallBackUpUnitKey));
-
-            Settings.OfficerPlayerName = ini.ReadString("Settings", "OfficerPlayerName", ""); handled.Add(nameof(OfficerPlayerName));
+            Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", false); handled.Add(nameof(MissionMessages));
+            Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", false); handled.Add(nameof(ConsoleCommandHelp));
+            Settings.EnableDebugLogging = ini.ReadBoolean("Settings", "EnableDebugLogging", false); handled.Add(nameof(EnableDebugLogging));
+            Settings.PolicingRedefinedWarningShown = ini.ReadBoolean("Settings", "PolicingRedefinedWarningShown", true); handled.Add(nameof(PolicingRedefinedWarningShown));
+            Settings.WarningDisclaimerShown = ini.ReadBoolean("Settings", "WarningDisclaimerShown", true); handled.Add(nameof(WarningDisclaimerShown));
+            Settings.EndCalloutAutomatically = ini.ReadBoolean("Settings", "EndCalloutAutomatically", true); handled.Add(nameof(EndCalloutAutomatically));
+            Settings.EnableFloatingMarkers = ini.ReadBoolean("Settings", "EnableFloatingMarkers", true); handled.Add(nameof(EnableFloatingMarkers));
+            Settings.EnableHudTaskMessages = ini.ReadBoolean("Settings", "EnableHudTaskMessages", true); handled.Add(nameof(EnableHudTaskMessages));
+            Settings.OfficerPlayerName = ini.ReadString("Settings", "OfficerPlayerName", "Chickensoup"); handled.Add(nameof(OfficerPlayerName));
             Settings.ProstitutionWorkerBlipName = ini.ReadString("Settings", "ProstitutionWorkerBlipName", "Worker - Talk"); handled.Add(nameof(ProstitutionWorkerBlipName));
             Settings.ProstitutionCustomerBlipName = ini.ReadString("Settings", "ProstitutionCustomerBlipName", "Customer - Talk"); handled.Add(nameof(ProstitutionCustomerBlipName));
             Settings.ProstitutionOfficerBlipName = ini.ReadString("Settings", "ProstitutionOfficerBlipName", "Undercover - Reveal"); handled.Add(nameof(ProstitutionOfficerBlipName));
-            Settings.EnableFloatingMarkers = ini.ReadBoolean("Settings", "EnableFloatingMarkers", true); handled.Add(nameof(EnableFloatingMarkers));
-            Settings.EnableHudTaskMessages = ini.ReadBoolean("Settings", "EnableHudTaskMessages", true); handled.Add(nameof(EnableHudTaskMessages));
             Settings.ProstitutionTaskWorkerText = ini.ReadString("Settings", "ProstitutionTaskWorkerText", "Task: Speak to the worker ({0})"); handled.Add(nameof(ProstitutionTaskWorkerText));
             Settings.ProstitutionTaskCustomerText = ini.ReadString("Settings", "ProstitutionTaskCustomerText", "Task: Speak to the customer ({0})"); handled.Add(nameof(ProstitutionTaskCustomerText));
             Settings.ProstitutionTaskOfficerText = ini.ReadString("Settings", "ProstitutionTaskOfficerText", "Task: Prompt the undercover officer ({0})"); handled.Add(nameof(ProstitutionTaskOfficerText));
             Settings.ProstitutionTaskHandleText = ini.ReadString("Settings", "ProstitutionTaskHandleText", "Task: Handle the situation as you see fit"); handled.Add(nameof(ProstitutionTaskHandleText));
-            Settings.Language = ini.ReadString("Settings", "Language", "en"); handled.Add(nameof(Language));
-            Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", true); handled.Add(nameof(ConsoleCommandHelp));
-            Settings.EnableDebugLogging = ini.ReadBoolean("Settings", "EnableDebugLogging", false); handled.Add(nameof(EnableDebugLogging));
-            Settings.PoliceAmbush = ini.ReadBoolean("Settings", "PoliceAmbush", true); handled.Add(nameof(PoliceAmbush));
-            Settings.PolicingRedefinedWarningShown = ini.ReadBoolean("Settings", "PolicingRedefinedWarningShown", true); handled.Add(nameof(PolicingRedefinedWarningShown));
-            Settings.ProstitutionSting = ini.ReadBoolean("Settings", "ProstitutionSting", true); handled.Add(nameof(ProstitutionSting));
-            Settings.WarningDisclaimerShown = ini.ReadBoolean("Settings", "WarningDisclaimerShown", true); handled.Add(nameof(WarningDisclaimerShown));
-            Settings.EndCalloutAutomatically = ini.ReadBoolean("Settings", "EndCalloutAutommatically", true); handled.Add(nameof(EndCalloutAutomatically));
-            Settings.SuspiciousActivity = ini.ReadBoolean("Settings", "SuspiciousActivity", true); handled.Add(nameof(SuspiciousActivity));
+            Settings.Language = ini.ReadString("Settings", "Localization", "en"); handled.Add(nameof(Language));
+
+            // [Keys] Section
+            Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End); handled.Add(nameof(EndCall));
+            Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y); handled.Add(nameof(Dialog));
+            Settings.CallCoronerKey = ini.ReadEnum<Keys>("Keys", "CallCoronerKey", Keys.Divide); handled.Add(nameof(CallCoronerKey));
+            Settings.CallTowTruckKey = ini.ReadEnum<Keys>("Keys", "CallTowTruckKey", Keys.Multiply); handled.Add(nameof(CallTowTruckKey));
+            Settings.CallAmbulanceKey = ini.ReadEnum<Keys>("Keys", "CallAmbulanceKey", Keys.Add); handled.Add(nameof(CallAmbulanceKey));
+            Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.Subtract); handled.Add(nameof(CallBackUpUnitKey));
 
             // Use reflection to load any additional properties that were not explicitly handled above.
             var type = typeof(Settings);
@@ -203,12 +207,18 @@ namespace JMCalloutsRemastered
                     }
                     else if (p.PropertyType == typeof(string))
                     {
-                        string defaultVal = (string)p.GetValue(null);
+                        string defaultVal = (string)p.GetValue(null) ?? string.Empty;
                         var read = ini.ReadString("Settings", p.Name, defaultVal);
                         p.SetValue(null, read);
                     }
                 }
                 catch { }
+            }
+
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered LOG]: Settings loaded successfully.");
+                LoggingManager.Log("Settings loaded successfully.");
             }
         }
 
@@ -219,82 +229,82 @@ namespace JMCalloutsRemastered
 
             var written = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
 
-            // Explicit writes (preserve current layout)
-            ini.Write("Callouts", "CodeKaren", true); written.Add("CodeKaren");
-            ini.Write("Callouts", "IllegalCampfireOnPublicBeach", true); written.Add("IllegalCampfireOnPublicBeach");
-            ini.Write("Callouts", "IllegalProstitution", true); written.Add("IllegalProstitution");
-            ini.Write("Callouts", "IntoxicatedIndividual", true); written.Add("IntoxicatedIndividual");
-            ini.Write("Callouts", "PossibleProstitution", true); written.Add("PossibleProstitution");
-            ini.Write("Callouts", "PublicDisturbance", true); written.Add("PublicDisturbance");
-            ini.Write("Callouts", "RefuseToLeave", true); written.Add("RefuseToLeave");
-            ini.Write("Callouts", "Soliciting", true); written.Add("Soliciting");
-            ini.Write("Callouts", "TrespassingOnPrivateProperty", true); written.Add("TrespassingOnPrivateProperty");
-            ini.Write("Callouts", "TrespassingOnRailRoadProperty", true); written.Add("TrespassingOnRailRoadProperty");
-            ini.Write("Callouts", "_911HangUp", true); written.Add("_911HangUp");
-            ini.Write("Callouts", "TrespassingOnConstructionProperty", false); written.Add("TrespassingOnConstructionProperty");
-            ini.Write("Callouts", "LostIndividual", true); written.Add("LostIndividual");
-            ini.Write("Callouts", "UnauthorizedAccessMovieStudio", true); written.Add("UnauthorizedAccessMovieStudio");
-            ini.Write("Callouts", "DeadBody", true); written.Add("DeadBody");
-            ini.Write("Callouts", "SolicitingDelPerro", true); written.Add("SolicitingDelPerro");
-            ini.Write("Callouts", "StolenEmergencyVehicle", true); written.Add("StolenEmergencyVehicle");
-            ini.Write("Callouts", "TrespassingOnSchoolGrounds", true); written.Add("TrespassingOnSchoolGrounds");
-            ini.Write("Callouts", "PersonOnTheHighway", true); written.Add("PersonOnTheHighway");
-            ini.Write("Callouts", "StolenConstructionEquipment", true); written.Add("StolenConstructionEquipment");
-            ini.Write("Callouts", "DomesticDisturbance", true); written.Add("DomesticDisturbance");
-            ini.Write("Callouts", "StolenMilitaryEquipment", true); written.Add("StolenMilitaryEquipment");
-            ini.Write("Callouts", "MovieHopping", false); written.Add("MovieHopping");
-            ini.Write("Callouts", "Stalking", false); written.Add("Stalking");
-            ini.Write("Callouts", "PurpleAlert", true); written.Add("PurpleAlert");
-            ini.Write("Callouts", "PeepingTom", true); written.Add("PeepingTom");
-            ini.Write("Callouts", "TheTacoDispute", false); written.Add("TheTacoDispute");
-            ini.Write("Callouts", "SuspiciousPerson", false); written.Add("SuspiciousPerson");
-            ini.Write("Callouts", "PrankCall", true); written.Add("PrankCall");
-            ini.Write("Callouts", "InjuredPerson", true); written.Add("InjuredPerson");
-            ini.Write("Callouts", "PersonCarryingAnExplosiveWeapon", true); written.Add("PersonCarryingAnExplosiveWeapon");
-            ini.Write("Callouts", "HomelessPerson", true); written.Add("HomelessPerson");
-            ini.Write("Callouts", "DomesticDisturbanceGrapeseed", true); written.Add("DomesticDisturbanceGrapeseed");
-            ini.Write("Callouts", "DomesticDistrubancePaletoBay", true); written.Add("DomesticDistrubancePaletoBay");
-            ini.Write("Callouts", "DomesticDisturbanceHarmony", true); written.Add("DomesticDisturbanceHarmony");
-            ini.Write("Callouts", "DomesticDistrubancePaletoBay", true); written.Add("DomesticDistrubancePaletoBay");
-            ini.Write("Callouts", "PublicOrdinanceEasterEgg1", true); written.Add("PublicOrdinanceEasterEgg1");
-            ini.Write("Callouts", "PublicOrdinanceEasterEgg2", true); written.Add("PublicOrdinanceEasterEgg2");
-            ini.Write("Callouts", "AbandonedCarOnRailroadTracks", true); written.Add("AbandonedCarOnRailroadTracks");
-            ini.Write("Callouts", "BicycleBlockingRoadway", true); written.Add("BicycleBlockingRoadway");
-            ini.Write("Callouts", "StolenMoneyTruck", true); written.Add("StolenMoneyTruck");
-            ini.Write("Callouts", "MaritalDispute", true); written.Add("MaritalDispute");
-            ini.Write("Callouts", "SupervisorRequested", true); written.Add("SupervisorRequested");
-            ini.Write("Callouts", "TrespassingOnCasinoTrack", true); written.Add("TrespassingOnCasinoTrack");
-            ini.Write("Callouts", "SquattersTrespassingOnAbandonedMotelProperty", true); written.Add("SquattersTrespassingOnAbandonedMotelProperty");
+            // [Callouts] Section - Explicit writes (preserve current layout)
+            ini.Write("Callouts", "IntoxicatedIndividual", Settings.IntoxicatedIndividual); written.Add("IntoxicatedIndividual");
+            ini.Write("Callouts", "_911HangUp", Settings._911HangUp); written.Add("_911HangUp");
+            ini.Write("Callouts", "CodeKaren", Settings.CodeKaren); written.Add("CodeKaren");
+            ini.Write("Callouts", "IllegalCampfireOnPublicBeach", Settings.IllegalCampfireOnPublicBeach); written.Add("IllegalCampfireOnPublicBeach");
+            ini.Write("Callouts", "IllegalProstitution", Settings.IllegalProstitution); written.Add("IllegalProstitution");
+            ini.Write("Callouts", "LostIndividual", Settings.LostIndividual); written.Add("LostIndividual");
+            ini.Write("Callouts", "PossibleProstitution", Settings.PossibleProstitution); written.Add("PossibleProstitution");
+            ini.Write("Callouts", "PublicDisturbance", Settings.PublicDisturbance); written.Add("PublicDisturbance");
+            ini.Write("Callouts", "RefuseToLeave", Settings.RefuseToLeave); written.Add("RefuseToLeave");
+            ini.Write("Callouts", "RefuseToPay", Settings.RefuseToPay); written.Add("RefuseToPay");
+            ini.Write("Callouts", "Soliciting", Settings.Soliciting); written.Add("Soliciting");
+            ini.Write("Callouts", "TrespassingOnConstructionProperty", Settings.TrespassingOnConstructionProperty); written.Add("TrespassingOnConstructionProperty");
+            ini.Write("Callouts", "TrespassingOnPrivateProperty", Settings.TrespassingOnPrivateProperty); written.Add("TrespassingOnPrivateProperty");
+            ini.Write("Callouts", "TrespassingOnRailRoadProperty", Settings.TrespassingOnRailRoadProperty); written.Add("TrespassingOnRailRoadProperty");
+            ini.Write("Callouts", "UnauthorizedAccessMovieStudio", Settings.UnauthorizedAccessMovieStudio); written.Add("UnauthorizedAccessMovieStudio");
+            ini.Write("Callouts", "DeadBody", Settings.DeadBody); written.Add("DeadBody");
+            ini.Write("Callouts", "StolenEmergencyVehicle", Settings.StolenEmergencyVehicle); written.Add("StolenEmergencyVehicle");
+            ini.Write("Callouts", "TrespassingOnSchoolGrounds", Settings.TrespassingOnSchoolGrounds); written.Add("TrespassingOnSchoolGrounds");
+            ini.Write("Callouts", "PersonOnTheHighway", Settings.PersonOnTheHighway); written.Add("PersonOnTheHighway");
+            ini.Write("Callouts", "StolenConstructionEquipment", Settings.StolenConstructionEquipment); written.Add("StolenConstructionEquipment");
+            ini.Write("Callouts", "DomesticDisturbance", Settings.DomesticDisturbance); written.Add("DomesticDisturbance");
+            ini.Write("Callouts", "MovieHopping", Settings.MovieHopping); written.Add("MovieHopping");
+            ini.Write("Callouts", "StolenMilitaryEquipment", Settings.StolenMilitaryEquipment); written.Add("StolenMilitaryEquipment");
+            ini.Write("Callouts", "AbandonedCarOnRailroadTracks", Settings.AbandonedCarOnRailroadTracks); written.Add("AbandonedCarOnRailroadTracks");
+            ini.Write("Callouts", "Stalking", Settings.Stalking); written.Add("Stalking");
+            ini.Write("Callouts", "PurpleAlert", Settings.PurpleAlert); written.Add("PurpleAlert");
+            ini.Write("Callouts", "PeepingTom", Settings.PeepingTom); written.Add("PeepingTom");
+            ini.Write("Callouts", "TheTacoDispute", Settings.TheTacoDispute); written.Add("TheTacoDispute");
+            ini.Write("Callouts", "SuspiciousPerson", Settings.SuspiciousPerson); written.Add("SuspiciousPerson");
+            ini.Write("Callouts", "FirstAmendmentAuditors", Settings.FirstAmendmentAuditors); written.Add("FirstAmendmentAuditors");
+            ini.Write("Callouts", "PrankCall", Settings.PrankCall); written.Add("PrankCall");
+            ini.Write("Callouts", "InjuredPerson", Settings.InjuredPerson); written.Add("InjuredPerson");
+            ini.Write("Callouts", "PersonCarryingAnExplosiveWeapon", Settings.PersonCarryingAnExplosiveWeapon); written.Add("PersonCarryingAnExplosiveWeapon");
+            ini.Write("Callouts", "HomelessPerson", Settings.HomelessPerson); written.Add("HomelessPerson");
+            ini.Write("Callouts", "DomesticDisturbanceGrapeseed", Settings.DomesticDisturbanceGrapeseed); written.Add("DomesticDisturbanceGrapeseed");
+            ini.Write("Callouts", "DomesticDistrubancePaletoBay", Settings.DomesticDistrubancePaletoBay); written.Add("DomesticDistrubancePaletoBay");
+            ini.Write("Callouts", "DomesticDisturbanceHarmony", Settings.DomesticDisturbanceHarmony); written.Add("DomesticDisturbanceHarmony");
+            ini.Write("Callouts", "DomesticDisturbanceSandyShores", Settings.DomesticDisturbanceSandyShores); written.Add("DomesticDisturbanceSandyShores");
+            ini.Write("Callouts", "PublicOrdinanceEasterEgg1", Settings.PublicOrdinanceEasterEgg1); written.Add("PublicOrdinanceEasterEgg1");
+            ini.Write("Callouts", "PublicOrdinanceEasterEgg2", Settings.PublicOrdinanceEasterEgg2); written.Add("PublicOrdinanceEasterEgg2");
+            ini.Write("Callouts", "BicycleBlockingRoadway", Settings.BicycleBlockingRoadway); written.Add("BicycleBlockingRoadway");
+            ini.Write("Callouts", "StolenMoneyTruck", Settings.StolenMoneyTruck); written.Add("StolenMoneyTruck");
+            ini.Write("Callouts", "MaritalDispute", Settings.MaritalDispute); written.Add("MaritalDispute");
+            ini.Write("Callouts", "SupervisorRequested", Settings.SupervisorRequested); written.Add("SupervisorRequested");
+            ini.Write("Callouts", "OfficerInvolvedShooting", Settings.OfficerInvolvedShooting); written.Add("OfficerInvolvedShooting");
+            ini.Write("Callouts", "SolicitingDelPerro", Settings.SolicitingDelPerro); written.Add("SolicitingDelPerro");
+            ini.Write("Callouts", "TrespassingOnCasinoTrack", Settings.TrespassingOnCasinoTrack); written.Add("TrespassingOnCasinoTrack");
+            ini.Write("Callouts", "SquattersTrespassingOnAbandonedMotelProperty", Settings.SquattersTrespassingOnAbandonedMotelProperty); written.Add("SquattersTrespassingOnAbandonedMotelProperty");
+            ini.Write("Callouts", "PoliceAmbush", Settings.PoliceAmbush); written.Add("PoliceAmbush");
+            ini.Write("Callouts", "ProstitutionSting", Settings.ProstitutionSting); written.Add("ProstitutionSting");
 
-            ini.Write("Settings", "HelpMessages", true); written.Add("HelpMessages");
-            ini.Write("Settings", "MissionMessages", true); written.Add("MissionMessages");
+            // [Settings] Section
+            ini.Write("Settings", "HelpMessages", Settings.HelpMessages); written.Add("HelpMessages");
+            ini.Write("Settings", "OfficerPlayerName", Settings.OfficerPlayerName); written.Add("OfficerPlayerName");
+            ini.Write("Settings", "MissionMessages", Settings.MissionMessages); written.Add("MissionMessages");
+            ini.Write("Settings", "ConsoleCommandHelp", Settings.ConsoleCommandHelp); written.Add("ConsoleCommandHelp");
+            ini.Write("Settings", "EnableDebugLogging", Settings.EnableDebugLogging); written.Add("EnableDebugLogging");
+            ini.Write("Settings", "PolicingRedefinedWarningShown", Settings.PolicingRedefinedWarningShown); written.Add("PolicingRedefinedWarningShown");
+            ini.Write("Settings", "WarningDisclaimerShown", Settings.WarningDisclaimerShown); written.Add("WarningDisclaimerShown");
+            ini.Write("Settings", "ProstitutionWorkerBlipName", Settings.ProstitutionWorkerBlipName); written.Add("ProstitutionWorkerBlipName");
+            ini.Write("Settings", "ProstitutionCustomerBlipName", Settings.ProstitutionCustomerBlipName); written.Add("ProstitutionCustomerBlipName");
+            ini.Write("Settings", "ProstituttionOfficerBlipName", Settings.ProstitutionOfficerBlipName); written.Add("ProstitutionOfficerBlipName");
+            ini.Write("Settings", "EnableFloatingMarkers", Settings.EnableFloatingMarkers); written.Add("EnableFloatingMarkers");
+            ini.Write("Settings", "Localization", Settings.Language); written.Add("Language");
+            ini.Write("Settings", "EndCalloutAutomatically", Settings.EndCalloutAutomatically); written.Add("EndCalloutAutomatically");
 
-            ini.Write("Keys", "EndCall", Keys.End); written.Add("EndCall");
-            ini.Write("Keys", "Dialog", Keys.Y); written.Add("Dialog");
-            ini.Write("Keys", "CallCoronerKey", Keys.Multiply); written.Add("CallCoronerKey");
-            ini.Write("Keys", "CallTowTruckKey", Keys.Divide); written.Add("CallTowTruckKey");
-            ini.Write("Keys", "CallAmbulanceKey", Keys.Add); written.Add("CallAmbulanceKey");
-            ini.Write("Keys", "CallBackUpUnitKey", Keys.OemMinus); written.Add("CallBackUpUnitKey");
+            // [Keys] Section
+            ini.Write("Keys", "Dialog", Settings.Dialog); written.Add("Dialog");
+            ini.Write("Keys", "EndCall", Settings.EndCall); written.Add("EndCall");
+            ini.Write("Keys", "CallCoronerKey", Settings.CallCoronerKey); written.Add("CallCoronerKey");
+            ini.Write("Keys", "CallTowTruckKey", Settings.CallTowTruckKey); written.Add("CallTowTruckKey");
+            ini.Write("Keys", "CallAmbulanceKey", Settings.CallAmbulanceKey); written.Add("CallAmbulanceKey");
+            ini.Write("Keys", "CallBackUpUnitKey", Settings.CallBackUpUnitKey); written.Add("CallBackUpUnitKey");
 
-            ini.Write("Settings", "OfficerPlayerName", ""); written.Add("OfficerPlayerName");
-            ini.Write("Settings", "ProstitutionWorkerBlipName", "Worker - Talk"); written.Add("ProstitutionWorkerBlipName");
-            ini.Write("Settings", "ProstitutionCustomerBlipName", "Customer - Talk"); written.Add("ProstitutionCustomerBlipName");
-            ini.Write("Settings", "ProstitutionOfficerBlipName", "Undercover - Reveal"); written.Add("ProstitutionOfficerBlipName");
-            ini.Write("Settings", "EnableFloatingMarkers", true); written.Add("EnableFloatingMarkers");
-            ini.Write("Settings", "EnableHudTaskMessages", true); written.Add("EnableHudTaskMessages");
-            ini.Write("Settings", "ProstitutionTaskWorkerText", "Task: Speak to the worker ({0})"); written.Add("ProstitutionTaskWorkerText");
-            ini.Write("Settings", "ProstitutionTaskCustomerText", "Task: Speak to the customer ({0})"); written.Add("ProstitutionTaskCustomerText");
-            ini.Write("Settings", "ProstitutionTaskOfficerText", "Task: Prompt the undercover officer ({0})"); written.Add("ProstitutionTaskOfficerText");
-            ini.Write("Settings", "ProstitutionTaskHandleText", "Task: Handle the situation as you see fit"); written.Add("ProstitutionTaskHandleText");
-            ini.Write("Settings", "Language", "en"); written.Add("Language");
-            ini.Write("Settings", "ConsoleCommandHelp", false); written.Add("ConsoleCommandHelp");
-            ini.Write("Settings", "EnableDebugLogging", false); written.Add("EnableDebugLogging");
-            ini.Write("Settings", "PoliceAmbush", true); written.Add("PoliceAmbush");
-            ini.Write("Settings", "PolicingRedefinedWarningShown", true); written.Add("PolicingRedefinedWarningShown");
-            ini.Write("Settings", "WarningDisclaimerShown", true); written.Add("WarningDisclaimerShown");
-            ini.Write("Settings", "SuspiciousActivity", true); written.Add("SuspiciousActivity");
-
-                // Reflectively write any other properties that weren't explicitly written above
+            // Reflectively write any other properties that weren't explicitly written above
             var type = typeof(Settings);
             var props = type.GetProperties(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
             foreach (var p in props)
@@ -329,10 +339,6 @@ namespace JMCalloutsRemastered
                 Game.Console.Print("[LOG]: Config file written successfully.");
                 Game.LogTrivial("Config for JMCalloutsRemastered written successfully.");
             }
-            else
-            {
-                Settings.EnableDebugLogging = false;
-            } 
         }
 
         public static readonly string PluginVersion = "5.2.5.0";
