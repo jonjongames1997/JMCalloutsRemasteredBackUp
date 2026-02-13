@@ -12,6 +12,7 @@ v5.2.5.0
 - Fixed an issue where the tennant wasn't spawning in the "Domestic Disturbance - Paleto Bay" callout
 - Disabled "The Taco Dispute" callout for a complete rewrite
 - Added Dynamic GPS Tracking in "Stolen Money Truck" callout. (Requested by GorkemRO.)
+- Added 1 new callout ("Suspicous Activity") - This is a multi-scenario callout with various outcomes. This is experimental and may contain bugs.
 
 [January 21, 2026]
 
