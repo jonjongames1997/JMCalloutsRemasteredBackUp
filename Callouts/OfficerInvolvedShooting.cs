@@ -124,12 +124,12 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (cop.Exists()) cop.Delete();
-            if (copBlip.Exists()) copBlip.Delete();
-            if (LawEnforcementVehicle.Exists()) LawEnforcementVehicle.Delete();
-            if (vehicleBlip.Exists()) vehicleBlip.Delete();
-            if (suspect.Exists()) suspect.Delete();
-            if (suspectBlip.Exists()) suspectBlip.Delete();
+            if (cop != null && cop.Exists()) cop.Delete();
+            if (copBlip != null && copBlip.Exists()) copBlip.Delete();
+            if (LawEnforcementVehicle != null && LawEnforcementVehicle.Exists()) LawEnforcementVehicle.Delete();
+            if (vehicleBlip != null && vehicleBlip.Exists()) vehicleBlip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (suspectBlip != null && suspectBlip.Exists()) suspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -199,12 +199,12 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (cop.Exists()) cop.Dismiss();
-            if (copBlip.Exists()) copBlip.Delete();
-            if (LawEnforcementVehicle.Exists()) LawEnforcementVehicle.Delete();
-            if (vehicleBlip.Exists()) vehicleBlip.Delete();
-            if (suspect.Exists()) suspect.Dismiss();
-            if (suspectBlip.Exists()) suspectBlip.Delete();
+            if (cop != null && cop.Exists()) cop.Delete();
+            if (copBlip != null && copBlip.Exists()) copBlip.Delete();
+            if (LawEnforcementVehicle != null && LawEnforcementVehicle.Exists()) LawEnforcementVehicle.Delete();
+            if (vehicleBlip != null && vehicleBlip.Exists()) vehicleBlip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (suspectBlip != null && suspectBlip.Exists()) suspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Officer Involved Shooting", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
