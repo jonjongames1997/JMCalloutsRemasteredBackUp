@@ -93,10 +93,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (victim.Exists()) victim.Delete();
-            if (victim2.Exists()) victim2.Delete();
-            if (blip1.Exists()) blip1.Delete();
-            if (blip2.Exists()) blip2.Delete();
+            if (victim != null && victim.Exists()) victim.Delete();
+            if (victim2 != null && victim2.Exists()) victim2.Delete();
+            if (blip1 != null && blip1.Exists()) blip1.Delete();
+            if (blip2 != null && blip2.Exists()) blip2.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -120,7 +120,7 @@ namespace JMCalloutsRemastered.Callouts
 
                         if (counter == 1)
                         {
-                            NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(victim, MainPlayer, -1f);
+                            JMCommonLib.TurnPedToPlayer(MainPlayer);
                             Game.DisplaySubtitle("~b~You~w~: Hello, what's seems to be the issue?");
                         }
                         if (counter == 2)
@@ -201,10 +201,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (victim.Exists()) victim.Dismiss();
-            if (victim2.Exists()) victim2.Dismiss();
-            if (blip1.Exists()) blip1.Delete();
-            if (blip2.Exists()) blip2.Delete();
+            if (victim != null && victim.Exists()) victim.Delete();
+            if (victim2 != null && victim2.Exists()) victim2.Delete();
+            if (blip1 != null && blip1.Exists()) blip1.Delete();
+            if (blip2 != null && blip2.Exists()) blip2.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
