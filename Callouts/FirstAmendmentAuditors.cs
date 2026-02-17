@@ -103,10 +103,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect.Exists()) suspect.Delete();
-            if (securityOfficer.Exists()) securityOfficer.Delete();
-            if (suspectBlip.Exists()) suspectBlip.Delete();
-            if (securityBlip.Exists()) securityBlip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (securityOfficer != null && securityOfficer.Exists()) securityOfficer.Delete();
+            if (suspectBlip != null && suspectBlip.Exists()) suspectBlip.Delete();
+            if (securityBlip != null && securityBlip.Exists()) securityBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -231,10 +231,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect.Exists()) suspect.Dismiss();
-            if (securityOfficer.Exists()) securityOfficer.Dismiss();
-            if (suspectBlip.Exists()) suspectBlip.Delete();
-            if (securityBlip.Exists()) securityBlip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (securityOfficer != null && securityOfficer.Exists()) securityOfficer.Delete();
+            if (suspectBlip != null && suspectBlip.Exists()) suspectBlip.Delete();
+            if (securityBlip != null && securityBlip.Exists()) securityBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~First Amendment Auditor", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
