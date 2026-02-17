@@ -1,6 +1,6 @@
 ﻿Changelog:
 
-[February 13, 2026]
+[February 14, 2026]
 
 v5.2.5.0
 
