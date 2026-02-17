@@ -87,10 +87,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect.Exists()) suspect.Delete();
-            if (susBlip.Exists()) susBlip.Delete();
-            if (victim.Exists()) victim.Delete();
-            if (vicBlip.Exists()) vicBlip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (susBlip != null && susBlip.Exists()) susBlip.Delete();
+            if (victim != null && victim.Exists()) victim.Delete();
+            if (vicBlip != null && vicBlip.Exists()) vicBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -215,10 +215,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (victim.Exists()) victim.Dismiss();
-            if (suspect.Exists()) suspect.Dismiss();
-            if (vicBlip.Exists()) vicBlip.Delete();
-            if (susBlip.Exists()) susBlip.Delete();
+            if (victim != null && victim.Exists()) victim.Dismiss();
+            if (suspect != null && suspect.Exists()) suspect.Dismiss();
+            if (vicBlip != null && vicBlip.Exists()) vicBlip.Delete();
+            if (susBlip != null && susBlip.Exists()) susBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Domestic Disturbance - Harmony", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
