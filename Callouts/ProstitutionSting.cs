@@ -245,7 +245,7 @@ namespace JMCalloutsRemastered.Callouts
                                 case 2: taskText = string.Format(Settings.ProstitutionTaskOfficerText, Settings.Dialog.ToString()); break;
                                 case 3: taskText = Settings.ProstitutionTaskHandleText; break;
                             }
-                            if (!string.IsNullOrEmpty(taskText)) Game.DisplayHelp(taskText, 1000);
+                            if (!string.IsNullOrEmpty(taskText)) Game.DisplayHelp(taskText);
                         }
                     }
                 }
