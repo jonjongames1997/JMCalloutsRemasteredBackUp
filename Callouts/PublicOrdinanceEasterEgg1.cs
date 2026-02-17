@@ -101,8 +101,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if(!Suspect) Suspect.Delete();
-            if(!SuspectBlip) SuspectBlip.Delete();
+            if(Suspect != null && Suspect.Exists()) Suspect.Delete();
+            if(SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -186,16 +186,15 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (!Suspect) Suspect.Dismiss();
-            if (!SuspectBlip) SuspectBlip.Delete();
+            if (Suspect != null && Suspect.Exists()) Suspect.Dismiss();
+            if (SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
+            
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Public Ordinance Easter Egg 1", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
             if (Settings.MissionMessages)
             {
-
                 BigMessageThread bigMessage = new BigMessageThread();
-
                 bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Complied!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
             }
             else
@@ -203,12 +202,10 @@ namespace JMCalloutsRemastered.Callouts
                 Settings.MissionMessages = false;
             }
 
-
             base.End();
 
             if (Settings.EnableDebugLogging)
             {
-
                 Game.LogTrivial("[JM Callouts Remastered Log]: Public Ordinance Easter Egg 1 is Code 4!");
                 LoggingManager.Log("Public Ordinance Easter Egg 1 ended successfully.");
             }
