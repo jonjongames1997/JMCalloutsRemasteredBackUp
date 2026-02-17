@@ -238,7 +238,7 @@ namespace JMCalloutsRemastered.Utilities
         }
 
         // Convenience overload to create a dialog from simple string list
-        internal static List<DialogLine> CreateDialogFromLines(Ped victim2, string speaker, params string[] lines)
+        internal static List<DialogLine> CreateDialogFromLines(Ped ped, string speaker, params string[] lines)
         {
             var list = new List<DialogLine>();
             foreach (var l in lines)
