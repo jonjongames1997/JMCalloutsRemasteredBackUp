@@ -1,4 +1,5 @@
 ﻿using CalloutInterfaceAPI;
+using JMCalloutsRemastered.Stuff; // Add this using statement
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -31,6 +32,10 @@ namespace JMCalloutsRemastered.Callouts
             vicHeading2 = 209.94f;
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 1000f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Marital_Dispute_Crime", spawnpoint);
+            
+            // Play custom sound when callout is displayed
+            AudioManager.PlayAudio("callout_alert.mp3");
+            
             CalloutInterfaceAPI.Functions.SendMessage(this, "Marital Dispute in progress");
             CalloutMessage = "Marital Dispute In Progress";
             CalloutPosition = spawnpoint;
@@ -97,6 +102,9 @@ namespace JMCalloutsRemastered.Callouts
             if (victim2 != null && victim2.Exists()) victim2.Delete();
             if (blip1 != null && blip1.Exists()) blip1.Delete();
             if (blip2 != null && blip2.Exists()) blip2.Delete();
+            
+            // Stop audio when callout is not accepted
+            AudioManager.StopAudio();
 
             base.OnCalloutNotAccepted();
         }
@@ -120,7 +128,7 @@ namespace JMCalloutsRemastered.Callouts
 
                         if (counter == 1)
                         {
-                            JMCommonLib.TurnPedToPlayer(MainPlayer);
+                            JMCommonLib.TurnPedToPlayer(victim);
                             Game.DisplaySubtitle("~b~You~w~: Hello, what's seems to be the issue?");
                         }
                         if (counter == 2)
@@ -165,7 +173,12 @@ namespace JMCalloutsRemastered.Callouts
                         }
                         if (counter == 10)
                         {
+                            // Play dramatic sound when suspect pulls weapon
+                            AudioManager.PlayAudio("weapon_drawn.wav");
+                            
                             victim2.Inventory.GiveNewWeapon("WEAPON_GUSENBERG", 9999, true);
+                            Game.DisplaySubtitle("~r~Suspect~w~: Say hello to my wittle fwiend!");
+                            AudioManager.PlayAudio("scarface.wav");
                             victim2.Tasks.FightAgainst(victim);
                             victim2.Armor = 1000;
                             victim.Tasks.Cower(5000);
@@ -205,6 +218,10 @@ namespace JMCalloutsRemastered.Callouts
             if (victim2 != null && victim2.Exists()) victim2.Delete();
             if (blip1 != null && blip1.Exists()) blip1.Delete();
             if (blip2 != null && blip2.Exists()) blip2.Delete();
+            
+            // Stop any playing audio when callout ends
+            AudioManager.StopAudio();
+            
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Marital Dispute", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
