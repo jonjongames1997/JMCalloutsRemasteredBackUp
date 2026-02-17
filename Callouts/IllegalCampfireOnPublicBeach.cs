@@ -90,8 +90,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (Suspect.Exists()) Suspect.Delete();
-            if (SuspectBlip.Exists()) SuspectBlip.Delete();
+            if (Suspect != null && Suspect.Exists()) Suspect.Delete();
+            if (SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -195,8 +195,8 @@ namespace JMCalloutsRemastered.Callouts
         public override void End()
         {
             base.End();
-            if (Suspect.Exists()) Suspect.Dismiss();
-            if (SuspectBlip.Exists()) SuspectBlip.Delete();
+            if (Suspect != null && Suspect.Exists()) Suspect.Delete();
+            if (SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Illegal Campfire On Public Beach", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
