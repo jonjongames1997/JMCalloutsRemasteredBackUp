@@ -86,8 +86,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect.Exists()) suspect.Delete();
-            if (susBlip.Exists()) susBlip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (susBlip != null && susBlip.Exists()) susBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -123,16 +123,28 @@ namespace JMCalloutsRemastered.Callouts
                         dialogKeyHeld = false;
                     }
 
-                    if (MainPlayer.IsDead || Game.IsKeyDown(Settings.EndCall))
+                    if (MainPlayer.IsDead)
                     {
                         if (Settings.MissionMessages)
                         {
                             BigMessageThread bigMessage = new BigMessageThread();
-                            bigMessage.MessageInstance.ShowColoredShard("MissionFailed_Title", "MissionFailed_Subtitle", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                            bigMessage.MessageInstance.ShowColoredShard("Mission Failed!", "You'll get 'em next time mah boi!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                         }
 
                         End();
                     }
+                }
+
+                if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+                {
+
+                    if (Settings.MissionMessages)
+                    {
+                        BigMessageThread bigMessage = new BigMessageThread();
+                        bigMessage.MessageInstance.ShowColoredShard("Mission Complete!", "Situation under control.", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                    }
+
+                    End();
                 }
             }
 
@@ -141,8 +153,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect.Exists()) suspect.Dismiss();
-            if(susBlip.Exists()) susBlip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (susBlip != null && susBlip.Exists()) susBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "Streamer_Loud_Title", "Code4_Subtitle");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             Game.LogTrivial("[LOG]: JM Callouts Remastered - Public Ordinance Easter Egg 2 is Code 4!");
@@ -156,7 +168,6 @@ namespace JMCalloutsRemastered.Callouts
             else
             {
                 Settings.MissionMessages = false;
-                return;
             }
 
 
