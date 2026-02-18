@@ -75,8 +75,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect.Exists()) suspect.Delete();
-            if (blip.Exists()) blip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (blip != null && blip.Exists()) blip.Delete();
             base.OnCalloutNotAccepted();
         }
 
@@ -117,7 +117,7 @@ namespace JMCalloutsRemastered.Callouts
                 End();
             }
 
-            if (Game.IsKeyDown(Settings.EndCall))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
             {
                 End();
             }
@@ -131,10 +131,12 @@ namespace JMCalloutsRemastered.Callouts
                     if (counter == 1)
                         Game.DisplaySubtitle($"~b~Player~w~: Excuse me, {malefemale}. What's going on? Are you okay?");
                     if (counter == 2)
+                        AudioManager.PlayAudio("jm_callouts_puple_alert_suspect01.wav");
                         Game.DisplaySubtitle("~o~Suspect~w~: Yes, I'm fine. My phone died and I couldn't call anyone.");
                     if (counter == 3)
                         Game.DisplaySubtitle("~b~Player~w~: Your family was worried. Let's get you home.");
                     if (counter == 4)
+                        AudioManager.PlayAudio("jm_callouts_puple_alert_suspect02.wav");
                         Game.DisplaySubtitle("~o~Suspect~w~: Thank you, Officer.");
                     if (counter == 5)
                         Game.DisplaySubtitle("Conversation Ended. Call a Taxi or Uber");
@@ -143,10 +145,12 @@ namespace JMCalloutsRemastered.Callouts
                     if (counter == 1)
                         Game.DisplaySubtitle($"~b~Player~w~: Hello, {malefemale}. Are you lost?");
                     if (counter == 2)
+                        AudioManager.PlayAudio("jm_callouts_puple_alert_suspect03.wav");
                         Game.DisplaySubtitle("~o~Suspect~w~: I... I'm not sure where I am. I was trying to get home.");
                     if (counter == 3)
                         Game.DisplaySubtitle("~b~Player~w~: Your family reported you missing. Let's get you some help.");
                     if (counter == 4)
+                        AudioManager.PlayAudio("jm_callouts_puple_alert_suspect04.wav");
                         Game.DisplaySubtitle("~o~Suspect~w~: Thank you. I got confused and couldn't find my way.");
                     if (counter == 5)
                         Game.DisplaySubtitle("Conversation Ended. Assist the suspect.");
@@ -155,10 +159,12 @@ namespace JMCalloutsRemastered.Callouts
                     if (counter == 1)
                         Game.DisplaySubtitle($"~b~Player~w~: Excuse me, {malefemale}. Can I talk to you?");
                     if (counter == 2)
+                        AudioManager.PlayAudio("jm_callouts_puple_alert_suspect05.wav");
                         Game.DisplaySubtitle("~o~Suspect~w~: Leave me alone! I don't need help.");
                     if (counter == 3)
                         Game.DisplaySubtitle("~b~Player~w~: Your family is worried. Please let me help.");
                     if (counter == 4)
+                        AudioManager.PlayAudio("jm_callouts_puple_alert_suspect06.wav");
                         Game.DisplaySubtitle("~o~Suspect~w~: I said I'm fine! Go away!");
                     if (counter == 5)
                         Game.DisplaySubtitle("Conversation Ended. Consider calling for backup.");
@@ -168,8 +174,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect.Exists()) suspect.Dismiss();
-            if (blip.Exists()) blip.Delete();
+            if (suspect != null && suspect.Exists()) suspect.Delete();
+            if (blip != null && blip.Exists()) blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Purple Alert", "~b~You~w~: Dispatch, We are ~g~CODE 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             base.End();
