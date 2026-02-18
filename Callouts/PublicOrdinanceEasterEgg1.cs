@@ -122,13 +122,14 @@ namespace JMCalloutsRemastered.Callouts
 
                     if(counter == 1)
                     {
-                        NativeFunction.Natives.TASK_TURN_PED_TO_FACE_ENTITY(Suspect, MainPlayer, -1);
+                        JMCommonLib.TurnPedToPlayer(Suspect);
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
                         Game.DisplaySubtitle("~b~You~w~: Police Department. What's going on, " + malefemale + "?. We've gotten a call from your neighbor that you were being too loud and you were breaking your game controllers.");
                     }
                     if(counter == 2)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
+                        AudioManager.PlayAudio("suspect01.wav");
                         Game.DisplaySubtitle("~r~Suspect~w~: Bro, I was only playing my video game on my Playbox Console online.");
                     }
                     if(counter == 3)
@@ -139,6 +140,7 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 4)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
+                        AudioManager.PlayAudio("suspect02.wav");
                         Game.DisplaySubtitle("~r~Suspect~w~: Yes, " + copgender + ". I'm also known as DemonReacts, LReacts, I scored 6 like a touchdown, bitch Reacts, IQReacts, etc. You know what I'm saying.");
                     }
                     if(counter == 5)
@@ -149,6 +151,7 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 6)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
+                        AudioManager.PlayAudio("suspect03.wav");
                         Game.DisplaySubtitle("~r~Suspect~w~: Yes, " + copgender + ". I do apologize about this. Gamer rage gets the best of me.");
                     }
                     if (counter == 7)
