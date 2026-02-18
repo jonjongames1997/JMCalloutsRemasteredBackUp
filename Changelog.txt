@@ -4,6 +4,8 @@
 
 v5.2.5.0
 
+- Added dialog audio files for "Refuse To Leave" and "Public Ordinance Easter Egg 1 & 2" callouts.
+- Added NAudio for AI Voice implementation.
 - Updated RagePluginHook Reference to latest version
 - Fixed more null checks in existing callouts
 - Minor changes to "Person On The Highway" callout
