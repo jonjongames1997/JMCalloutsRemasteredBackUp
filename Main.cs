@@ -18,12 +18,29 @@ namespace JMCalloutsRemastered
         {
             try
             {
-                // Load configuration file on plugin initialization (startup)
+                string configPath = @"Plugins\LSPDFR\JMCalloutsRemastered\JMCalloutsRemastered.ini";
+                string configDirectory = Path.GetDirectoryName(configPath);
+
+                // Ensure directory exists
+                if (!Directory.Exists(configDirectory))
+                {
+                    Game.LogTrivial("[JM Callouts Remastered]: Config directory not found. Creating directory...");
+                    Directory.CreateDirectory(configDirectory);
+                }
+
+                // Check if INI file exists; if not, create it with default settings
+                if (!File.Exists(configPath))
+                {
+                    Game.LogTrivial("[JM Callouts Remastered]: INI file not found. Creating with default settings...");
+                    Settings.WriteConfig(); // Create the file with defaults
+                    Game.LogTrivial("[JM Callouts Remastered]: INI file created successfully with default values.");
+                }
+
+                // Load settings
                 Settings.LoadSettings();
-                
+
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Game.AddConsoleCommands();
-                Localization.SettingsLoadedLanguage = Settings.Language;
                 
                 if (Settings.EnableDebugLogging)
                 {
@@ -33,16 +50,10 @@ namespace JMCalloutsRemastered
             }
             catch (Exception ex)
             {
-                if(Settings.EnableDebugLogging)
-                {
-                    Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check JMCalloutsRemastered.log file for more details.");
-                    Game.DisplayHelp("An error occurred while initializing the plugin. Please check the log file for more details.");
-                    LoggingManager.Log("JMCalloutsRemastered [LOG]: An error occurred while initializing the plugin: " + ex.Message);
-                }
-                else
-                {
-                    Settings.EnableDebugLogging = false;
-                }
+                Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JM Callouts Remastered", "~r~Error Found", "~w~Please check JMCalloutsRemastered.log file for more details.");
+                Game.DisplayHelp("An error occurred while initializing the plugin. Please check the log file for more details.");
+                Game.LogTrivial($"[JMCalloutsRemastered ERROR]: {ex.Message}");
+                Game.LogTrivial($"[JMCalloutsRemastered ERROR]: {ex.StackTrace}");
             }
         }
 
@@ -53,6 +64,25 @@ namespace JMCalloutsRemastered
             bool flag = !onDuty;
             if (!flag)
             {
+                string configPath = @"Plugins\LSPDFR\JMCalloutsRemastered\JMCalloutsRemastered.ini";
+                string configDirectory = Path.GetDirectoryName(configPath);
+
+                // Ensure directory exists
+                if (!Directory.Exists(configDirectory))
+                {
+                    Game.LogTrivial("[JM Callouts Remastered]: Config directory not found. Creating directory...");
+                    Directory.CreateDirectory(configDirectory);
+                }
+
+                // Check if INI file exists; if not, create it with default settings
+                if (!File.Exists(configPath))
+                {
+                    Game.LogTrivial("[JM Callouts Remastered]: INI file not found on duty. Creating with default settings...");
+                    LoggingManager.Log("[JM Callouts Remastered]: INI file not found on duty. Creating with default settings...");
+                    Settings.WriteConfig(); // Create the file with defaults
+                    Game.LogTrivial("[JM Callouts Remastered]: INI file created successfully with default values.");
+                    LoggingManager.Log("[JM Callouts Remastered]: INI file created successfully with default values.");
+                }
 
                 GameFiber.StartNew(delegate
                 {
@@ -68,10 +98,8 @@ namespace JMCalloutsRemastered
                     }
                     catch (Exception ex)
                     {
-                        if (Settings.EnableDebugLogging)
-                        {
-                            Game.LogTrivial("Failed to reload settings on duty: " + ex.Message);
-                        }
+                        Game.LogTrivial("Failed to reload settings on duty: " + ex.Message);
+                        Game.LogTrivial("Stack trace: " + ex.StackTrace);
                     }
 
                     RegisterCallouts();
@@ -95,7 +123,6 @@ namespace JMCalloutsRemastered
 
                     Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~g~v" + Assembly.GetExecutingAssembly().GetName().Version.ToString() + " ~r~by ~o~JM Modifications", "~b~successfully loaded!");
 
-
                     if (Settings.HelpMessages)
                     {
                         Game.DisplayHelp("You can change the settings in the JMCalloutsRemastered.ini at anytime", 5000);
@@ -105,10 +132,6 @@ namespace JMCalloutsRemastered
                         if (Settings.EnableDebugLogging)
                         {
                             LoggingManager.Log("Help messages are disabled. You can enable them in the JMCalloutsRemastered.ini file.");
-                        }
-                        else
-                        {
-                            Settings.EnableDebugLogging = false;
                         }
                     }
 
@@ -120,7 +143,6 @@ namespace JMCalloutsRemastered
                     }
                     else
                     {
-                        Settings.MissionMessages = false;
                         if (Settings.EnableDebugLogging)
                         {
                             LoggingManager.Log("Mission messages are disabled. You can enable them in the JMCalloutsRemastered.ini file.");
@@ -134,14 +156,9 @@ namespace JMCalloutsRemastered
                     }
                     else
                     {
-                        Settings.ConsoleCommandHelp = false;
                         if (Settings.EnableDebugLogging)
                         {
                             LoggingManager.Log("Console command help is disabled. You can enable it in the JMCalloutsRemastered.ini file.");
-                        }
-                        else
-                        {
-                            Settings.EnableDebugLogging = false;
                         }
                     }
 
