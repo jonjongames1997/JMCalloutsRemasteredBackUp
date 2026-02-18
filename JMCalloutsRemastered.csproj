@@ -224,6 +224,7 @@
     <Compile Include="Callouts\UnauthorizedAccessMovieStudio.cs" />
     <Compile Include="GlobalUsing.cs" />
     <Compile Include="IniFile.cs" />
+    <Compile Include="Utilities\AudioManager.cs" />
     <Compile Include="Utilities\Settings.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="Callouts\PersonCarryingAnExplosiveWeapon.cs" />
@@ -248,7 +249,6 @@
   </ItemGroup>
   <ItemGroup>
     <AdditionalFiles Include="JMCalloutsRemastered.ini" />
-    <None Include="app.config" />
     <None Include="packages.config" />
     <None Include="SupportedLSPDFRVersions.md" />
   </ItemGroup>
