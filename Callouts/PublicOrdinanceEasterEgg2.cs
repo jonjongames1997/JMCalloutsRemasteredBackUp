@@ -22,7 +22,6 @@ namespace JMCalloutsRemastered.Callouts
         // used to detect a single press of the dialog key
         private static bool dialogKeyHeld;
 
-
         public override bool OnBeforeCalloutDisplayed()
         {
             List<Vector3> list = new()
@@ -35,7 +34,7 @@ namespace JMCalloutsRemastered.Callouts
             spawnpoint = LocationChooser.ChooseNearestLocation(list);
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_TwitchStreamer01_Crime", spawnpoint);
-            CalloutInterfaceAPI.Functions.SendMessage(this, "Streamer_Loud_Callout");
+            CalloutInterfaceAPI.Functions.SendMessage(this, "");
             CalloutMessage = "Streamer_Loud_Title";
             CalloutPosition = spawnpoint;
 
@@ -114,13 +113,29 @@ namespace JMCalloutsRemastered.Callouts
                         {
                             dialogKeyHeld = true;
                             counter++;
-                            // streamer shouts and waves the camera away
+                            
+                            // Play audio and display streamer shouting
+                            Utilities.AudioManager.PlayAudioFromFolder("StreamerEasterEgg2", "youre_banned.wav", 0.8f);
                             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~y~Streamer", "~w~You're banned!", "CHAR_SOCIAL_CLUB");
+                            
+                            // Make the streamer react with an angry gesture
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("gestures@m@standing@casual"), "gesture_no_way", 2.0f, AnimationFlags.None);
+                            
+                            if (Settings.EnableDebugLogging)
+                            {
+                                Game.LogTrivial($"[JM Callouts LOG]: Streamer interaction #{counter}");
+                            }
                         }
                     }
                     else
                     {
                         dialogKeyHeld = false;
+
+                        // Resume dancing animation after gesture completes
+                        if (!IsPedPlayingAnimation(suspect, "anim@amb@nightclub@lazlow@hi_dancefloor@", "dancecrowd_li_11_hu_shimmy_laz"))
+                        {
+                            suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@nightclub@lazlow@hi_dancefloor@"), "dancecrowd_li_11_hu_shimmy_laz", -1f, AnimationFlags.Loop);
+                        }
                     }
 
                     if (MainPlayer.IsDead)
@@ -163,7 +178,7 @@ namespace JMCalloutsRemastered.Callouts
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
-                bigMessage.MessageInstance.ShowColoredShard("Code4_Title", "Streamer_Code4_Subtitle", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black,5000);
+                bigMessage.MessageInstance.ShowColoredShard("Code 4!", "Situation under control", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black,5000);
             }
             else
             {
@@ -173,6 +188,12 @@ namespace JMCalloutsRemastered.Callouts
 
             base.End();
 
+        }
+
+        private static bool IsPedPlayingAnimation(Ped ped, string animDict, string animName)
+        {
+            // This is a common pattern for checking if a ped is playing an animation in RAGEPluginHook
+            return NativeFunction.CallByName<bool>("IS_ENTITY_PLAYING_ANIM", ped, animDict, animName, 3);
         }
     }
 }
