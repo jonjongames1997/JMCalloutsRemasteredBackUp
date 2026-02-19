@@ -1,6 +1,8 @@
 ﻿using Rage;
 using Rage.Attributes;
 using Rage.ConsoleCommands.AutoCompleters;
+using System.IO;
+using System.Linq;
 
 namespace JMCalloutsRemastered.Utilities
 {
@@ -41,6 +43,56 @@ namespace JMCalloutsRemastered.Utilities
             Game.DisplayNotification("~g~JMCalloutsRemastered~s~: Configuration reloaded successfully.");
             LoggingManager.Log("[JM Callouts Remastered Log]: " + LogLevel.Debug);
             LoggingManager.Log("[JM Callouts Remastered Log]: " + LogLevel.Info);
+        }
+
+        [ConsoleCommand]
+        public static void ListAudioFiles(string filter = "")
+        {
+            try
+            {
+                string audioDir = Path.Combine("Plugins", "LSPDFR", "JMCalloutsRemastered", "audio");
+                
+                if (!Directory.Exists(audioDir))
+                {
+                    Game.Console.Print("~r~Audio directory not found!");
+                    return;
+                }
+
+                Game.Console.Print("=== JM CALLOUTS AUDIO FILES ===");
+                
+                var files = Directory.GetFiles(audioDir, "*.*", SearchOption.AllDirectories)
+                    .Where(f => string.IsNullOrEmpty(filter) ||
+                           Path.GetFileName(f).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0);
+
+                int count = 0;
+                foreach (var file in files)
+                {
+                    string relativePath = file.Replace(audioDir + "\\", "");
+                    Game.Console.Print($"  {relativePath}");
+                    count++;
+                }
+
+                Game.Console.Print($"Total: {count} files");
+            }
+            catch (Exception ex)
+            {
+                Game.Console.Print($"~r~Error: {ex.Message}");
+            }
+        }
+
+        [ConsoleCommand]
+        public static void TestAudio(string fileName)
+        {
+            try
+            {
+                Game.Console.Print($"Testing audio: {fileName}");
+                AudioManager.PlayAudio(fileName, 0.5f);
+                Game.Console.Print("~g~Audio playback started (if file found)");
+            }
+            catch (Exception ex)
+            {
+                Game.Console.Print($"~r~Error: {ex.Message}");
+            }
         }
     }
 }
