@@ -16,21 +16,40 @@ namespace JMCalloutsRemastered.Utilities
 
         /// <summary>
         /// Plays a local audio file asynchronously (WAV/MP3).
+        /// Automatically tries different extensions if file not found.
         /// </summary>
-        /// <param name="fileName">The name of the audio file (e.g., "alert.mp3")</param>
+        /// <param name="fileName">The name of the audio file (with or without extension)</param>
         /// <param name="volume">Volume level from 0.0 to 1.0 (default is 1.0)</param>
         public static void PlayAudio(string fileName, float volume = 1.0f)
         {
             try
             {
-                string filePath = Path.Combine("Plugins", "LSPDFR", "JMCalloutsRemastered", "audio", fileName);
-
-                if (!File.Exists(filePath))
+                // Try to find the file with or without extension
+                string filePath = ResolveAudioFilePath(fileName);
+                
+                if (string.IsNullOrEmpty(filePath))
                 {
-                    Game.LogTrivial($"[AudioManager] Audio file not found: {filePath}");
+                    Game.LogTrivial($"[AudioManager] Audio file not found: {fileName}");
+                    Game.LogTrivial($"[AudioManager] Searched in: Plugins\\LSPDFR\\JMCalloutsRemastered\\audio\\");
+                    
                     if (Settings.EnableDebugLogging)
                     {
-                        LoggingManager.Log($"[AudioManager] Audio file not found: {filePath}");
+                        LoggingManager.Log($"[AudioManager] Audio file not found: {fileName}");
+                        
+                        // List available files for debugging
+                        string audioDir = Path.Combine("Plugins", "LSPDFR", "JMCalloutsRemastered", "audio");
+                        if (Directory.Exists(audioDir))
+                        {
+                            var availableFiles = Directory.GetFiles(audioDir, "*.*", SearchOption.TopDirectoryOnly)
+                                .Select(f => Path.GetFileName(f))
+                                .Where(f => f.StartsWith("JMCallouts_RefuseToLeave", StringComparison.OrdinalIgnoreCase));
+            
+                            LoggingManager.Log($"[AudioManager] Available RefuseToLeave audio files:");
+                            foreach (var file in availableFiles)
+                            {
+                                LoggingManager.Log($"[AudioManager]   - {file}");
+                            }
+                        }
                     }
                     return;
                 }
@@ -54,8 +73,8 @@ namespace JMCalloutsRemastered.Utilities
 
                             if (Settings.EnableDebugLogging)
                             {
-                                Game.LogTrivial($"[AudioManager] Playing audio: {fileName}");
-                                LoggingManager.Log($"[AudioManager] Playing audio: {fileName}");
+                                Game.LogTrivial($"[AudioManager] Playing audio: {Path.GetFileName(filePath)}");
+                                LoggingManager.Log($"[AudioManager] Playing audio: {Path.GetFileName(filePath)}");
                             }
                         }
                     }
@@ -83,6 +102,7 @@ namespace JMCalloutsRemastered.Utilities
 
         /// <summary>
         /// Plays audio from a specific subfolder within the audio directory.
+        /// Automatically tries different extensions if file not found.
         /// </summary>
         /// <param name="subfolder">The subfolder name (e.g., "OfficerGoneRogue")</param>
         /// <param name="fileName">The name of the audio file</param>
@@ -91,14 +111,14 @@ namespace JMCalloutsRemastered.Utilities
         {
             try
             {
-                string filePath = Path.Combine("Plugins", "LSPDFR", "JMCalloutsRemastered", "audio", subfolder, fileName);
-
-                if (!File.Exists(filePath))
+                string filePath = ResolveAudioFilePath(fileName, subfolder);
+                
+                if (string.IsNullOrEmpty(filePath))
                 {
-                    Game.LogTrivial($"[AudioManager] Audio file not found: {filePath}");
+                    Game.LogTrivial($"[AudioManager] Audio file not found: {subfolder}/{fileName}");
                     if (Settings.EnableDebugLogging)
                     {
-                        LoggingManager.Log($"[AudioManager] Audio file not found: {filePath}");
+                        LoggingManager.Log($"[AudioManager] Audio file not found in subfolder: {subfolder}/{fileName}");
                     }
                     return;
                 }
@@ -122,8 +142,8 @@ namespace JMCalloutsRemastered.Utilities
 
                             if (Settings.EnableDebugLogging)
                             {
-                                Game.LogTrivial($"[AudioManager] Playing audio: {subfolder}/{fileName}");
-                                LoggingManager.Log($"[AudioManager] Playing audio: {subfolder}/{fileName}");
+                                Game.LogTrivial($"[AudioManager] Playing audio: {subfolder}/{Path.GetFileName(filePath)}");
+                                LoggingManager.Log($"[AudioManager] Playing audio: {subfolder}/{Path.GetFileName(filePath)}");
                             }
                         }
                     }
@@ -147,6 +167,47 @@ namespace JMCalloutsRemastered.Utilities
                     LoggingManager.Log($"[AudioManager] Stack trace: {ex.StackTrace}");
                 }
             }
+        }
+
+        /// <summary>
+        /// Resolves the full path to an audio file, trying multiple extensions
+        /// </summary>
+        /// <param name="fileName">File name with or without extension</param>
+        /// <param name="subfolder">Optional subfolder</param>
+        /// <returns>Full path if found, null otherwise</returns>
+        private static string ResolveAudioFilePath(string fileName, string subfolder = null)
+        {
+            string baseDir = string.IsNullOrEmpty(subfolder)
+                ? Path.Combine("Plugins", "LSPDFR", "JMCalloutsRemastered", "audio")
+                : Path.Combine("Plugins", "LSPDFR", "JMCalloutsRemastered", "audio", subfolder);
+
+            // If file already has an extension, try it directly
+            if (Path.HasExtension(fileName))
+            {
+                string fullPath = Path.Combine(baseDir, fileName);
+                if (File.Exists(fullPath))
+                    return fullPath;
+            }
+            else
+            {
+                // Try common audio extensions
+                string[] extensions = { ".wav", ".mp3", ".ogg" };
+                
+                foreach (string ext in extensions)
+                {
+                    string fullPath = Path.Combine(baseDir, fileName + ext);
+                    if (File.Exists(fullPath))
+                    {
+                        if (Settings.EnableDebugLogging)
+                        {
+                            Game.LogTrivial($"[AudioManager] Resolved {fileName} to {fileName}{ext}");
+                        }
+                        return fullPath;
+                    }
+                }
+            }
+
+            return null; // File not found
         }
 
         public static void StopAudio()
