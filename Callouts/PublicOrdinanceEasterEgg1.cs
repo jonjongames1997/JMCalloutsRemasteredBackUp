@@ -114,7 +114,10 @@ namespace JMCalloutsRemastered.Callouts
 
             if(MainPlayer.DistanceTo(Suspect) <= 10f)
             {
-                Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
+                if (Settings.ConsoleCommandHelp)
+                {
+                    Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.");
+                }
 
                 if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
