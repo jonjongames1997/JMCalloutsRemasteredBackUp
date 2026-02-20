@@ -147,7 +147,7 @@ namespace JMCalloutsRemastered.Callouts
             if(counter == 2)
             {
                 Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
-                AudioManager.PlayAudio("JMCallouts_RefuseToLeave_Suspect01.wav");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_RefuseToLeave_Suspect01");
                 Game.DisplaySubtitle("~y~Suspect~w~: What do you want, officer? I'm not doing anything wrong!");
             }
             if(counter == 3)
@@ -158,7 +158,7 @@ namespace JMCalloutsRemastered.Callouts
             if(counter == 4)
             {
                 Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
-                AudioManager.PlayAudio("JMCallouts_RefuseToLeave_Suspect02.wav");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_RefuseToLeave_Suspect02");
                 Game.DisplaySubtitle("~y~Suspect~w~: I'm not going anywhere! You can't make me!");
             }
             if(counter == 5)
@@ -169,7 +169,7 @@ namespace JMCalloutsRemastered.Callouts
             if (counter == 6)
             {
                 Game.DisplaySubtitle("~y~Suspect~w~: You think you can scare me? Bring it on!");
-                AudioManager.PlayAudio("JMCallouts_RefuseToLeave_Suspect03.wav");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_RefuseToLeave_Suspect03");
                 Suspect.Tasks.FightAgainst(MainPlayer);
             }
         }
@@ -183,7 +183,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else if (counter == 2)
             {
-                AudioManager.PlayAudio("JMCallouts_RefuseToLeave_Suspect04.wav");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_RefuseToLeave_Suspect04");
                 Game.DisplaySubtitle("~y~Suspect~w~: Yes, officer. I know I shouldn't be here. I'll leave now.");
             }
             else if (counter == 3)
@@ -207,7 +207,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else if (counter == 2)
             {
-                AudioManager.PlayAudio("JMCallouts_RefuseToLeave_Suspect05.wav");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_RefuseToLeave_Suspect05");
                 Game.DisplaySubtitle("~y~Suspect~w~: Get lost, cop! You can't tell me what to do!");
             }
             else if (counter == 3)
@@ -216,7 +216,7 @@ namespace JMCalloutsRemastered.Callouts
             }
             else if (counter == 4)
             {
-                AudioManager.PlayAudio("JMCallouts_RefuseToLeave_Suspect06.wav");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_RefuseToLeave_Suspect06");
                 Game.DisplaySubtitle("~y~Suspect~w~: I've had enough of this!");
                 Suspect.Tasks.FightAgainst(MainPlayer);
                 Suspect.Inventory.GiveNewWeapon("WEAPON_KNIFE", 1, true);
