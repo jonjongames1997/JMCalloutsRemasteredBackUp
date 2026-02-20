@@ -132,7 +132,7 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 2)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        AudioManager.PlayAudio("suspect01.wav");
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("suspect01");
                         Game.DisplaySubtitle("~r~Suspect~w~: Bro, I was only playing my video game on my Playbox Console online.");
                     }
                     if(counter == 3)
@@ -143,7 +143,7 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 4)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        AudioManager.PlayAudio("suspect02.wav");
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("suspect02");
                         Game.DisplaySubtitle("~r~Suspect~w~: Yes, " + copgender + ". I'm also known as DemonReacts, LReacts, I scored 6 like a touchdown, bitch Reacts, IQReacts, etc. You know what I'm saying.");
                     }
                     if(counter == 5)
@@ -154,7 +154,7 @@ namespace JMCalloutsRemastered.Callouts
                     if(counter == 6)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        AudioManager.PlayAudio("suspect03.wav");
+                        LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("suspect03");
                         Game.DisplaySubtitle("~r~Suspect~w~: Yes, " + copgender + ". I do apologize about this. Gamer rage gets the best of me.");
                     }
                     if (counter == 7)
