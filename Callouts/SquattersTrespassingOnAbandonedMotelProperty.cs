@@ -36,7 +36,15 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            Game.LogTrivial("[JM Callouts Remastered Log]: Squatters Trespassing On Abandoned Motel Property Callout accepted!");
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Squatters Trespassing On Abandoned Motel Property Callout accepted!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
+            }
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~Dispatch~w~: Suspects have been spotted. Respond ~r~Code 2~w~.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", _Spawnpoint);
@@ -81,10 +89,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (_Suspect1.Exists()) _Suspect1.Delete();
-            if (_Suspect2.Exists()) _Suspect2.Delete();
-            if (_Suspect1Blip.Exists()) _Suspect1Blip.Delete();
-            if (_Suspect2Blip.Exists()) _Suspect2Blip.Delete();
+            if (_Suspect1 != null && _Suspect1.Exists()) _Suspect1.Delete();
+            if (_Suspect2 != null && _Suspect2.Exists()) _Suspect2.Delete();
+            if (_Suspect1Blip != null && _Suspect1Blip.Exists()) _Suspect1Blip.Delete();
+            if (_Suspect2Blip != null && _Suspect2Blip.Exists()) _Suspect2Blip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -104,8 +112,15 @@ namespace JMCalloutsRemastered.Callouts
             {
                 _counter++;
                 _scenarioType = new Random().Next(1, 5); // Randomly select a scenario type between 1 and 4
-                Game.LogTrivial($"[JM Callouts Remastered Log]: Scenario Type selected: {_scenarioType}");
-                LoggingManager.Log($"[JM Callouts Remastered Log]: Scenario Type selected: {_scenarioType}");
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial($"[JM Callouts Remastered Log]: Scenario Type selected: {_scenarioType}");
+                    LoggingManager.Log($"[JM Callouts Remastered Log]: Scenario Type selected: {_scenarioType}");
+                }
+                else
+                {
+                    Settings.EnableDebugLogging = false;
+                }
             }
 
             switch (_scenarioType)
@@ -147,16 +162,20 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if(_Suspect1.Exists()) _Suspect1.Dismiss();
-            if(_Suspect2.Exists()) _Suspect2.Dismiss();
-            if(_Suspect1Blip.Exists()) _Suspect1Blip.Delete();
-            if(_Suspect2Blip.Exists()) _Suspect2Blip.Delete();
+            if (_Suspect1 != null && _Suspect1.Exists()) _Suspect1.Delete();
+            if (_Suspect2 != null && _Suspect2.Exists()) _Suspect2.Delete();
+            if (_Suspect1Blip != null && _Suspect1Blip.Exists()) _Suspect1Blip.Delete();
+            if (_Suspect2Blip != null && _Suspect2Blip.Exists()) _Suspect2Blip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
             if (Settings.EnableDebugLogging)
             {
                 Game.LogTrivial("JM Callouts Remastered - Squatters Trespassing On Abandoned Motel Property is Code 4!");
+            }
+            else
+            {
+                Settings.EnableDebugLogging = false;
             }
 
             base.End();
