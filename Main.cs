@@ -1,4 +1,6 @@
-﻿[assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
+﻿using Rage.Attributes;
+
+[assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
 
 namespace JMCalloutsRemastered
 {
@@ -38,6 +40,22 @@ namespace JMCalloutsRemastered
 
                 // Load settings
                 Settings.LoadSettings();
+
+                // Check Patreon status on duty
+                if (Settings.EnablePatreonFeatures && Settings.PatreonCheckOnStartup && !string.IsNullOrEmpty(Settings.PatreonAccessToken))
+                {
+                    GameFiber.StartNew(async delegate
+                    {
+                        try
+                        {
+                            await PatreonCheckerManagerHelpers.ShowPatreonStatusNotificationAsync(Settings.PatreonAccessToken);
+                        }
+                        catch (Exception ex)
+                        {
+                            Game.LogTrivial($"[JMCallouts Patreon ERROR]: {ex.Message}");
+                        }
+                    });
+                }
 
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Game.AddConsoleCommands();
@@ -329,6 +347,31 @@ namespace JMCalloutsRemastered
             {
                 Settings.MissionMessages = false;
             }
+        }
+
+        [ConsoleCommand("PatreonTest", Description = "Checks for a valid Patreon Membership", Name = "patreoncheck")]
+        private static void Command_GetPatreonTierIDs()
+        {
+            if (string.IsNullOrEmpty(Settings.PatreonCreatorAccessToken))
+            {
+                Game.Console.Print("[ERROR]: Please set PatreonCreatorAccessToken in your INI file first.");
+                Game.Console.Print("[INFO]: This is your CREATOR access token, not a user token.");
+                Game.Console.Print("[INFO]: Get it from: https://www.patreon.com/portal/registration/register-clients");
+                return;
+            }
+
+            GameFiber.StartNew(async delegate
+            {
+                try
+                {
+                    await PatreonTierIdRetriever.RetrieveAndLogTierIdsAsync(Settings.PatreonCreatorAccessToken);
+                }
+                catch (Exception ex)
+                {
+                    Game.LogTrivial($"[JMCallouts Patreon Setup ERROR]: {ex.Message}");
+                    Game.Console.Print($"[ERROR]: {ex.Message}");
+                }
+            });
         }
     }
 }
