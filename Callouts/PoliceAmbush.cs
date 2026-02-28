@@ -198,7 +198,7 @@ namespace JMCalloutsRemastered.Callouts
             theSuspect.RelationshipGroup = "HATES_PLAYER";
             theSuspect.Tasks.FightAgainst(MainPlayer, -1);
 
-            Game.DisplaySubtitle("~r~It's an ambush! ~w~Take cover!");
+            Game.DisplaySubtitle("~r~It's an ambush! ~w~Take cover!", 5000);
         }
 
         private void StartPursuit()
@@ -271,6 +271,7 @@ namespace JMCalloutsRemastered.Callouts
                 suspectBlip.Delete();
             }
         }
+
         #endregion
     }
 }
