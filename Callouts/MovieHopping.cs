@@ -9,12 +9,11 @@ namespace JMCalloutsRemastered.Callouts
     public class MovieHopping : Callout
     {
         // Instance fields to avoid shared static state between callouts
-        private static Ped suspect;
-        private static Blip suspectBlip;
-        private static Vector3 spawnpoint;
-        private static int counter;
-        private static string malefemale;
-        private static bool dialogKeyWasDown;
+        private Ped suspect;
+        private Blip suspectBlip;
+        private Vector3 spawnpoint;
+        private int counter;
+        private bool dialogKeyWasDown;
 
         // Shared, readonly list of spawn points to avoid allocating on each callout display
         private static readonly System.Collections.Generic.List<Vector3> SpawnPoints = new()
@@ -83,20 +82,12 @@ namespace JMCalloutsRemastered.Callouts
                     Game.LogTrivial("[JM Callouts Remastered Log]: Movie Hopping callout accepted!");
                     LoggingManager.Log("[JM Callouts Remastered Log]: Movie Hopping callout accepted!");
                 }
-                else
-                {
-                    Settings.EnableDebugLogging = false;
-                }
 
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Movie Hopping", "~b~Dispatch~w~: Suspect located. Respond ~r~Code 1~w~.");
 
                 if (Settings.HelpMessages)
                 {
                     Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
-                }
-                else
-                {
-                    Settings.HelpMessages = false;
                 }
 
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_1_Response_Audio");
@@ -140,11 +131,6 @@ namespace JMCalloutsRemastered.Callouts
                 counter = 0;
                 dialogKeyWasDown = false;
 
-                if (suspect.IsMale)
-                    malefemale = "Sir";
-                else
-                    malefemale = "Ma'am";
-
                 return base.OnCalloutAccepted();
             }
             catch (Exception ex)
@@ -181,13 +167,12 @@ namespace JMCalloutsRemastered.Callouts
                     // Show next dialog line if available
                     if (counter < DialogLines.Length)
                     {
-                        // Some player lines include the gendered term
-                        string line = string.Format(DialogLines[counter], malefemale);
+                        // Display the dialog line directly (no formatting needed)
                         if (counter == 0)
                         {
                             JMCommonLib.TurnPedToPlayer(suspect);
                         }
-                        Game.DisplaySubtitle(line);
+                        Game.DisplaySubtitle(DialogLines[counter]);
                         counter++;
 
                         // If we've just shown the last scripted line, end the conversation
@@ -233,20 +218,12 @@ namespace JMCalloutsRemastered.Callouts
 
                 NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
             }
-            else
-            {
-                Settings.MissionMessages = false;
-            }
 
 
             if (Settings.EnableDebugLogging)
             {
                 LoggingManager.Log("[JM Callouts Remastered Log]: Movie Hopping callout ended - Code 4.");
                 Game.LogTrivial("JM Callouts Remastered - Movie Hopping is Code 4!");
-            }
-            else
-            {
-                Settings.EnableDebugLogging = false;
             }
         }
     }
