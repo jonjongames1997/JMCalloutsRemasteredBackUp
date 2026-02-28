@@ -1,7 +1,9 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using NAudio.Wave;
 using Rage;
+using NAudio;
 
 namespace JMCalloutsRemastered.Utilities
 {
@@ -42,13 +44,19 @@ namespace JMCalloutsRemastered.Utilities
                         {
                             var availableFiles = Directory.GetFiles(audioDir, "*.*", SearchOption.TopDirectoryOnly)
                                 .Select(f => Path.GetFileName(f))
-                                .Where(f => f.StartsWith("JMCallouts_RefuseToLeave", StringComparison.OrdinalIgnoreCase));
+                                .Where(f => f.EndsWith(".wav", StringComparison.OrdinalIgnoreCase) || 
+                                           f.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase) || 
+                                           f.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase));
             
-                            LoggingManager.Log($"[AudioManager] Available RefuseToLeave audio files:");
+                            LoggingManager.Log($"[AudioManager] Available audio files:");
                             foreach (var file in availableFiles)
                             {
                                 LoggingManager.Log($"[AudioManager]   - {file}");
                             }
+                        }
+                        else
+                        {
+                            LoggingManager.Log($"[AudioManager] Audio directory does not exist: {audioDir}");
                         }
                     }
                     return;
@@ -181,26 +189,43 @@ namespace JMCalloutsRemastered.Utilities
                 ? Path.Combine("Plugins", "LSPDFR", "JMCalloutsRemastered", "audio")
                 : Path.Combine("Plugins", "LSPDFR", "JMCalloutsRemastered", "audio", subfolder);
 
+            if (Settings.EnableDebugLogging)
+            {
+                Game.LogTrivial($"[AudioManager] Resolving audio file: {fileName} in {baseDir}");
+                LoggingManager.Log($"[AudioManager] Base directory exists: {Directory.Exists(baseDir)}");
+            }
+
             // If file already has an extension, try it directly
             if (Path.HasExtension(fileName))
             {
                 string fullPath = Path.Combine(baseDir, fileName);
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial($"[AudioManager] Trying exact path: {fullPath}");
+                    LoggingManager.Log($"[AudioManager] File exists: {File.Exists(fullPath)}");
+                }
                 if (File.Exists(fullPath))
                     return fullPath;
             }
             else
             {
-                // Try common audio extensions
+                // Try common audio extensions (.wav is first priority)
                 string[] extensions = { ".wav", ".mp3", ".ogg" };
                 
                 foreach (string ext in extensions)
                 {
                     string fullPath = Path.Combine(baseDir, fileName + ext);
+                    if (Settings.EnableDebugLogging)
+                    {
+                        Game.LogTrivial($"[AudioManager] Trying: {fullPath}");
+                        LoggingManager.Log($"[AudioManager] File exists: {File.Exists(fullPath)}");
+                    }
                     if (File.Exists(fullPath))
                     {
+                        Game.LogTrivial($"[AudioManager] Resolved {fileName} to {fileName}{ext}");
                         if (Settings.EnableDebugLogging)
                         {
-                            Game.LogTrivial($"[AudioManager] Resolved {fileName} to {fileName}{ext}");
+                            LoggingManager.Log($"[AudioManager] Successfully resolved to: {fullPath}");
                         }
                         return fullPath;
                     }
