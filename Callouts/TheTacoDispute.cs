@@ -4,24 +4,22 @@ using CalloutInterfaceAPI;
 
 namespace JMCalloutsRemastered.Callouts
 {
-
-
     [CalloutInterface("[JM Callouts] The Taco Dispute", CalloutProbability.Medium, "A taco business requesting police assistance", "CODE2", "LSPD")]
     public class TheTacoDispute : Callout
     {
-        private static Ped suspect;
-        private static Blip suspectBlip;
-        private static Ped theManager;
-        private static Blip managerBlip;
-        private static Vector3 spawnpoint;
-        private static int counter;
-        private static string malefemale;
+        private Ped suspect;
+        private Blip suspectBlip;
+        private Ped theManager;
+        private Blip managerBlip;
+        private Vector3 spawnpoint;
+        private int counter;
+        private string suspectGender;
+        private string copGender;
+        private Vector3 managerSpawn;
+        private bool hasInteracted;
+        
         private static readonly string[] managerPedList = new string[] { "s_m_m_ammucountry", "ig_andreas", "csb_anita", "a_f_y_business_01" };
-        private static Vector3 managerSpawn;
         private static readonly Random rng = new();
-
-        // Dialog lines using JMCommon helper (pre-initialized to avoid null checks)
-        private static List<JMCommonLib.DialogLine> dialogLines = new();
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -60,21 +58,21 @@ namespace JMCalloutsRemastered.Callouts
             try
             {
                 // Offset the suspect slightly to the side of the road so they are not spawned in the middle of traffic
-                var sideSpawn = spawnpoint;
+                Vector3 sideSpawn = spawnpoint;
                 try
                 {
-                    var dirX = spawnpoint.X - MainPlayer.Position.X;
-                    var dirY = spawnpoint.Y - MainPlayer.Position.Y;
-                    var mag = (float)System.Math.Sqrt(dirX * dirX + dirY * dirY);
+                    float dirX = spawnpoint.X - MainPlayer.Position.X;
+                    float dirY = spawnpoint.Y - MainPlayer.Position.Y;
+                    float mag = (float)Math.Sqrt(dirX * dirX + dirY * dirY);
                     if (mag == 0f) mag = 1f;
                     dirX /= mag; dirY /= mag;
-                    var perpX = -dirY; var perpY = dirX;
+                    float perpX = -dirY;
+                    float perpY = dirX;
                     const float sideOffset = 1.8f;
                     sideSpawn = new Vector3(spawnpoint.X + perpX * sideOffset, spawnpoint.Y + perpY * sideOffset, spawnpoint.Z);
                 }
                 catch
                 {
-                    // fallback to original spawnpoint if something goes wrong with math
                     sideSpawn = spawnpoint;
                 }
 
@@ -88,7 +86,7 @@ namespace JMCalloutsRemastered.Callouts
                 suspectBlip.Color = System.Drawing.Color.Yellow;
                 suspectBlip.IsRouteEnabled = true;
 
-                // spawn a manager ped at/near the callout location so the player can roleplay talking to them
+                // Spawn a manager ped at/near the callout location
                 try
                 {
                     managerSpawn = new Vector3(spawnpoint.X + 1.5f, spawnpoint.Y + 0.5f, spawnpoint.Z);
@@ -97,7 +95,6 @@ namespace JMCalloutsRemastered.Callouts
                     theManager = new Ped(managerModel, managerSpawn, 0f);
                     theManager.IsPersistent = true;
                     theManager.BlockPermanentEvents = true;
-                    theManager.IsValid();
 
                     JMCommonLib.PlayPedAnimation(theManager, "amb@world_human_smoking@male@male_a", "idle_a", -1f, AnimationFlags.Loop);
 
@@ -110,60 +107,142 @@ namespace JMCalloutsRemastered.Callouts
                     LoggingManager.Log("JM Callouts Remastered [ERROR]: Failed to spawn manager for The Taco Dispute: " + ex.Message);
                 }
 
-                if (suspect.IsMale)
-                    malefemale = "sir";
-                else
-                    malefemale = "ma'am";
-
-                // ensure dialog list is ready for interactions
-                dialogLines ??= new List<JMCommonLib.DialogLine>();
+                suspectGender = suspect.IsMale ? "sir" : "ma'am";
+                copGender = MainPlayer.IsMale ? "Sir" : "Ma'am";
+                counter = 0;
+                hasInteracted = false;
             }
             catch (Exception ex)
             {
                 Game.LogTrivial("[JM Callouts Remastered Log]: Error in OnCalloutAccepted for The Taco Dispute: " + ex.Message);
                 LoggingManager.Log("JM Callouts Remastered [ERROR]: OnCalloutAccepted error: " + ex.Message);
-                // If a fatal error occurs, ensure cleanup
                 End();
             }
 
             return base.OnCalloutAccepted();
         }
 
+        public override void OnCalloutNotAccepted()
+        {
+            CleanupEntities();
+            base.OnCalloutNotAccepted();
+        }
+
+        public override void Process()
+        {
+            base.Process();
+
+            try
+            {
+                // End callout with configured key
+                if (Game.IsKeyDown(Settings.EndCall))
+                {
+                    End();
+                }
+
+                // Request backup
+                if (Game.IsKeyDown(Settings.CallBackUpUnitKey))
+                {
+                    PolicingRedefined.API.BackupDispatchAPI.RequestCode2Backup();
+                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~The Taco Dispute", "~b~You~w~: Dispatch, I need an additional unit to my location.");
+                    LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
+                }
+
+                // Check to see if the player is dead
+                if (MainPlayer.IsDead || !MainPlayer.IsAlive)
+                {
+                    End();
+                }
+
+                // Check if entities still exist
+                if (suspect == null || !suspect.Exists() || suspect.IsDead)
+                {
+                    if (suspect != null && suspect.IsDead)
+                    {
+                        Game.DisplayNotification("~r~The suspect has died. Callout ending.");
+                    }
+                    End();
+                    return;
+                }
+
+                // Dialog interaction when close to suspect
+                if (MainPlayer.DistanceTo(suspect) <= 10f && !hasInteracted)
+                {
+                    if (suspectBlip != null && suspectBlip.Exists())
+                    {
+                        suspectBlip.IsRouteEnabled = false;
+                    }
+
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to interact with the suspect.", 100);
+
+                    if (Game.IsKeyDown(Settings.Dialog))
+                    {
+                        counter++;
+
+                        switch (counter)
+                        {
+                            case 1:
+                                JMCommonLib.TurnPedToPlayer(suspect);
+                                Game.DisplaySubtitle("~b~You~w~: Hello " + suspectGender + ", what seems to be the problem here?");
+                                break;
+                            case 2:
+                                suspect.Tasks.PlayAnimation(new AnimationDictionary("gestures@m@standing@casual"), "gesture_pleased", -1f, AnimationFlags.UpperBodyOnly);
+                                Game.DisplaySubtitle("~y~Suspect~w~: Officer! This taco stand gave me the wrong order! I ordered carne asada and they gave me chicken!");
+                                break;
+                            case 3:
+                                Game.DisplaySubtitle("~b~You~w~: Citizen, this is not a police matter. You need to work this out with the manager or corporate.");
+                                break;
+                            case 4:
+                                suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.UpperBodyOnly);
+                                Game.DisplaySubtitle("~y~Suspect~w~: I've tried talking to them! They won't help me! This is theft!");
+                                break;
+                            case 5:
+                                JMCommonLib.PlayPedAnimation(suspect, "rcmjosh1", "idle", -1f, AnimationFlags.Loop);
+                                Game.DisplaySubtitle("~b~You~w~: Alright, let me speak with the manager. Please calm down and wait here.");
+                                break;
+                            case 6:
+                                Game.DisplaySubtitle("~y~Suspect~w~: Fine. But if this isn't resolved, I'm never eating here again!");
+                                hasInteracted = true;
+                                Game.DisplayHelp("~g~Talk to the manager (red blip) or resolve the situation as you see fit.", 5000);
+                                break;
+                        }
+
+                        GameFiber.Sleep(1500);
+                    }
+                }
+
+                // Optional: Dialog with manager
+                if (theManager != null && theManager.Exists() && MainPlayer.DistanceTo(theManager) <= 8f && hasInteracted)
+                {
+                    Game.DisplayHelp("Press ~y~" + Settings.Dialog.ToString() + "~w~ to speak with the manager, or handle the situation as you wish.", 100);
+                    
+                    
+                }
+
+                // Auto-end if suspect is arrested or detained
+                if (LSPD_First_Response.Mod.API.Functions.IsPedStoppedByPlayer(suspect) || 
+                    LSPD_First_Response.Mod.API.Functions.IsPedArrested(suspect))
+                {
+                    GameFiber.Sleep(2000);
+                    End();
+                }
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: Error in Process() for The Taco Dispute: " + ex.Message);
+                LoggingManager.Log("JM Callouts Remastered [ERROR]: Process() error: " + ex.Message);
+                End();
+            }
+        }
+
         public override void End()
         {
             try
             {
-                if (suspect != null && suspect.Exists())
-                {
-                    suspect.Dismiss();
-                    suspect = null;
-                }
+                CleanupEntities();
 
-                if (suspectBlip != null && suspectBlip.Exists())
-                {
-                    suspectBlip.Delete();
-                    suspectBlip = null;
-                }
-
-                if (theManager != null && theManager.Exists())
-                {
-                    theManager.Dismiss();
-                    theManager = null;
-                }
-
-                if (managerBlip != null && managerBlip.Exists())
-                {
-                    managerBlip.Delete();
-                    managerBlip = null;
-                }
-
-                // Reset dialog state
-                dialogLines = null;
-                counter = 0;
-
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~The Taco Dispute", "~b~You~w~: Dispatch, we are ~g~Code4~w~. Show me back10-8.");
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~The Taco Dispute", "~b~You~w~: Dispatch, we are ~g~Code4~w~. Show me back 10-8.");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-                base.End();
 
                 if (Settings.MissionMessages)
                 {
@@ -175,11 +254,36 @@ namespace JMCalloutsRemastered.Callouts
                 {
                     Game.LogTrivial("JM Callouts Remastered - The Taco Dispute is Code4!");
                 }
+
+                base.End();
             }
             catch (Exception ex)
             {
                 Game.LogTrivial("[JM Callouts Remastered Log]: Error during End() for The Taco Dispute: " + ex.Message);
                 LoggingManager.Log("JM Callouts Remastered [ERROR]: End() error: " + ex.Message);
+            }
+        }
+
+        private void CleanupEntities()
+        {
+            if (suspect != null && suspect.Exists())
+            {
+                suspect.Dismiss();
+            }
+
+            if (suspectBlip != null && suspectBlip.Exists())
+            {
+                suspectBlip.Delete();
+            }
+
+            if (theManager != null && theManager.Exists())
+            {
+                theManager.Dismiss();
+            }
+
+            if (managerBlip != null && managerBlip.Exists())
+            {
+                managerBlip.Delete();
             }
         }
     }
