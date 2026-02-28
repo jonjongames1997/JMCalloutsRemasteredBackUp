@@ -93,12 +93,6 @@ namespace JMCalloutsRemastered
         internal static string ProstitutionTaskOfficerText { get; set; } = "Task: Prompt the undercover officer ({0})";
         internal static string ProstitutionTaskHandleText { get; set; } = "Task: Handle the situation as you see fit";
 
-        // Patreon Settings
-        internal static string PatreonAccessToken { get; set; } = "";
-        internal static bool EnablePatreonFeatures { get; set; } = true;
-        internal static bool PatreonCheckOnStartup { get; set; } = true;
-        internal static string PatreonCreatorAccessToken { get; set; } = ""; // Only for tier ID retrieval, keep secret!
-
         internal static void LoadSettings()
         {
             Game.Console.Print("[LOG]: Loading config file from JM Callouts Remastered.");
@@ -182,11 +176,6 @@ namespace JMCalloutsRemastered
             Settings.ProstitutionTaskOfficerText = ini.ReadString("Settings", "ProstitutionTaskOfficerText", "Task: Prompt the undercover officer ({0})"); handled.Add(nameof(ProstitutionTaskOfficerText));
             Settings.ProstitutionTaskHandleText = ini.ReadString("Settings", "ProstitutionTaskHandleText", "Task: Handle the situation as you see fit"); handled.Add(nameof(ProstitutionTaskHandleText));
             Settings.Language = ini.ReadString("Settings", "Localization", "en"); handled.Add(nameof(Language));
-
-            // [Patreon] Section
-            Settings.PatreonAccessToken = ini.ReadString("Patreon", "AccessToken", ""); handled.Add(nameof(PatreonAccessToken));
-            Settings.EnablePatreonFeatures = ini.ReadBoolean("Patreon", "EnablePatreonFeatures", true); handled.Add(nameof(EnablePatreonFeatures));
-            Settings.PatreonCheckOnStartup = ini.ReadBoolean("Patreon", "PatreonCheckOnStartup", true); handled.Add(nameof(PatreonCheckOnStartup));
 
             // [Keys] Section
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End); handled.Add(nameof(EndCall));
@@ -306,11 +295,6 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "EnableFloatingMarkers", Settings.EnableFloatingMarkers); written.Add("EnableFloatingMarkers");
             ini.Write("Settings", "Localization", Settings.Language); written.Add("Language");
             ini.Write("Settings", "EndCalloutAutomatically", Settings.EndCalloutAutomatically); written.Add("EndCalloutAutomatically");
-
-            // [Patreon] Section
-            ini.Write("Patreon", "AccessToken", Settings.PatreonAccessToken); written.Add("PatreonAccessToken");
-            ini.Write("Patreon", "EnablePatreonFeatures", Settings.EnablePatreonFeatures); written.Add("EnablePatreonFeatures");
-            ini.Write("Patreon", "PatreonCheckOnStartup", Settings.PatreonCheckOnStartup); written.Add("PatreonCheckOnStartup");
 
             // [Keys] Section
             ini.Write("Keys", "Dialog", Settings.Dialog); written.Add("Dialog");
