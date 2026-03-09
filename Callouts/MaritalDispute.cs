@@ -102,9 +102,6 @@ namespace JMCalloutsRemastered.Callouts
             if (victim2 != null && victim2.Exists()) victim2.Delete();
             if (blip1 != null && blip1.Exists()) blip1.Delete();
             if (blip2 != null && blip2.Exists()) blip2.Delete();
-            
-            // Stop audio when callout is not accepted
-            AudioManager.StopAudio();
 
             base.OnCalloutNotAccepted();
         }
