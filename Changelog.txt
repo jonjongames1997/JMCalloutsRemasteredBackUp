@@ -1,5 +1,13 @@
 ﻿Changelog:
 
+[March 18, 2026]
+
+v5.2.6.0
+
+- Updated LSPDFR and RAGE Plugin Hook references to latest version
+- Bug Fixes
+- Minor Improvements
+
 [March 13, 2026]
 
 v5.2.5.0
