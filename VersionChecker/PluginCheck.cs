@@ -39,7 +39,7 @@ namespace JMCalloutsRemastered.VersionChecker
                 Game.Console.Print("[LOG]: Current Version: " + curVersion);
                 Game.Console.Print("[LOG]: New Version: " + recievedData);
                 Game.Console.Print();
-                Game.Console.Print("[LOG]: v5.2.2.1 or Lower is NO Longer Supported. Please Update to latest version for guaranteed support.");
+                Game.Console.Print("[LOG]: v5.2.5.0 or Lower is NO Longer Supported. Please Update to latest version for guaranteed support.");
                 Game.Console.Print();
                 Game.Console.Print("===================================================== JM Callouts Remastered ===========================================");
                 Game.Console.Print();
