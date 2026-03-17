@@ -7,6 +7,7 @@ v5.2.6.0
 - Updated LSPDFR and RAGE Plugin Hook references to latest version
 - Bug Fixes
 - Minor Improvements
+- Added 1 new callout ("Pacific Bank Heist" Inspired by AssortedCallouts)
 
 [March 13, 2026]
 
