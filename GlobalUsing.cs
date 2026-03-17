@@ -29,8 +29,6 @@ global using static JMCalloutsRemastered.Stuff.LoggingManager;
 global using JMCalloutsRemastered.VersionChecker;
 global using static JMCalloutsRemastered.Utilities.ArrayManager;
 global using JMCalloutsRemastered.Utilities;
-global using IniParser;
-global using IniParser.Model;
 global using LSPD_First_Response.Mod.Utils;
 global using System.Xml.Linq;
 global using System.Threading;
