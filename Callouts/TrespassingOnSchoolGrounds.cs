@@ -15,6 +15,7 @@ namespace JMCalloutsRemastered.Callouts
         private static string malefemale;
         private enum ScenarioType { Compliant, Aggressive, Fleeing }
         private static ScenarioType scenario;
+        private static int suspectArmor = 3500;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -154,6 +155,7 @@ namespace JMCalloutsRemastered.Callouts
                                     Game.DisplaySubtitle("~r~Suspect~w~: Shit! They know I am not a student here. Take your last breath of fresh air, Motherfucker!");
                                     suspect.Inventory.GiveNewWeapon(wepList[new Random().Next(wepList.Length)], 500, true);
                                     suspect.Tasks.FightAgainst(MainPlayer);
+                                    suspectArmor = 3500;
                                 }
                                 break;
 
