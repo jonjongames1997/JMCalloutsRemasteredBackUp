@@ -1,5 +1,12 @@
 ﻿Changelog:
 
+[March 19, 2026]
+
+v5.2.6.1 - Emergency Patch
+
+- Fixed the wrong version number in Settings.cs file.
+- Disabled 'Pacific Bank Heist' due to a major bug. Will return when a fix is made.
+
 [March 18, 2026]
 
 v5.2.6.0
