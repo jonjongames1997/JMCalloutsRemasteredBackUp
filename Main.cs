@@ -279,6 +279,7 @@ namespace JMCalloutsRemastered
                 if (Settings.PoliceAmbush) { Functions.RegisterCallout(typeof(PoliceAmbush)); }
                 if (Settings.ProstitutionSting) { Functions.RegisterCallout(typeof(ProstitutionSting)); }
                 if (Settings.SuspiciousActivity) { Functions.RegisterCallout(typeof(SuspiciousActivity)); }
+                if (Settings.PacificBankHeist) { Functions.RegisterCallout(typeof(PacificBankHeist)); }
             }
             catch (Exception ex)
             {
