@@ -92,6 +92,7 @@ namespace JMCalloutsRemastered
         internal static string ProstitutionTaskCustomerText { get; set; } = "Task: Speak to the customer ({0})";
         internal static string ProstitutionTaskOfficerText { get; set; } = "Task: Prompt the undercover officer ({0})";
         internal static string ProstitutionTaskHandleText { get; set; } = "Task: Handle the situation as you see fit";
+        internal static bool PacificBankHeist { get; set; } = false; // Disabled until a fix is made //
 
         internal static void LoadSettings()
         {
@@ -156,6 +157,7 @@ namespace JMCalloutsRemastered
             Settings.PoliceAmbush = ini.ReadBoolean("Callouts", "PoliceAmbush", true); handled.Add(nameof(PoliceAmbush));
             Settings.ProstitutionSting = ini.ReadBoolean("Callouts", "ProstitutionSting", true); handled.Add(nameof(ProstitutionSting));
             Settings.SuspiciousActivity = ini.ReadBoolean("Callouts", "SuspiciousActivity", true); handled.Add(nameof(SuspiciousActivity));
+            Settings.PacificBankHeist = ini.ReadBoolean("Callouts", "PacificBankHeist", false); handled.Add(nameof(PacificBankHeist));
 
             // [Settings] Section
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true); handled.Add(nameof(HelpMessages));
@@ -280,6 +282,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "SquattersTrespassingOnAbandonedMotelProperty", Settings.SquattersTrespassingOnAbandonedMotelProperty); written.Add("SquattersTrespassingOnAbandonedMotelProperty");
             ini.Write("Callouts", "PoliceAmbush", Settings.PoliceAmbush); written.Add("PoliceAmbush");
             ini.Write("Callouts", "ProstitutionSting", Settings.ProstitutionSting); written.Add("ProstitutionSting");
+            ini.Write("Callouts", "PacificBankHeist", Settings.PacificBankHeist); written.Add("PacificBankHeist");
 
             // [Settings] Section
             ini.Write("Settings", "HelpMessages", Settings.HelpMessages); written.Add("HelpMessages");
@@ -341,6 +344,6 @@ namespace JMCalloutsRemastered
             }
         }
 
-        public static readonly string PluginVersion = "5.2.5.0";
+        public static readonly string PluginVersion = "5.2.6.1";
     }
 }
