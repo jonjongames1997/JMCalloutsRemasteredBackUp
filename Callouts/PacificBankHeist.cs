@@ -1,4 +1,6 @@
 using CalloutInterfaceAPI;
+using System;
+using System.Linq;
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -6,23 +8,36 @@ namespace JMCalloutsRemastered.Callouts
     [CalloutInterface("[JM Callouts] Pacific Bank Heist", CalloutProbability.Medium, "Armed robbery in progress at a bank", "Code 3", "LSPD")]
     public class PacificBankHeist : Callout
     {
+        // Constants
+        private const int SUSPECT_COUNT = 3;
+        private const int HOSTAGE_COUNT = 2;
+        private const float SPAWN_RADIUS = 800f;
+        private const float CALLOUT_AREA_RADIUS = 150f;
+        private const float SUSPECT_SPAWN_OFFSET = 2f;
+        private const float HOSTAGE_SPAWN_OFFSET = 1.5f;
+        private const float DIALOG_INTERACTION_DISTANCE = 8f;
+
         // Spawn / scenario objects
         private static Vector3 spawnPoint;
         private static Vehicle getawayVehicle;
-        private static Ped[] suspects = new Ped[3];
-        private static Ped[] hostages = new Ped[2];
-        private static Blip[] suspectBlips = new Blip[3];
-        private static Blip[] hostageBlips = new Blip[2];
+        private static Ped[] suspects = new Ped[SUSPECT_COUNT];
+        private static Ped[] hostages = new Ped[HOSTAGE_COUNT];
+        private static Blip[] suspectBlips = new Blip[SUSPECT_COUNT];
+        private static Blip[] hostageBlips = new Blip[HOSTAGE_COUNT];
         private static Blip vehicleBlip;
         private static LHandle pursuit;
         private static bool pursuitCreated = false;
-        private static int dialogCounter = 0;
+        private static int[] dialogCounterPerHostage = new int[HOSTAGE_COUNT];
+        private static bool[] dialogKeyPressedLastFrame = new bool[HOSTAGE_COUNT];
+
+        // State management
+        private static bool isCalloutActive = false;
 
         public override bool OnBeforeCalloutDisplayed()
         {
             // Pick a street near the player (keeps the callout flexible across maps)
-            spawnPoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(800f));
-            ShowCalloutAreaBlipBeforeAccepting(spawnPoint, 150f);
+            spawnPoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(SPAWN_RADIUS));
+            ShowCalloutAreaBlipBeforeAccepting(spawnPoint, CALLOUT_AREA_RADIUS);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Pacific_Bank_Heist_Crime", spawnPoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Multiple 10-90s reported at location.");
             CalloutMessage = "Bank Heist Reported at Pacific Standard Bank";
@@ -47,9 +62,39 @@ namespace JMCalloutsRemastered.Callouts
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Respond_Code_3_Audio");
 
+            try
+            {
+                SpawnScenario();
+                isCalloutActive = true;
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial("[JM Callouts Remastered Log]: PacificBankHeist setup error: " + ex.Message);
+                LoggingManager.Log("[JM Callouts Remastered Log]: PacificBankHeist setup error: " + ex.Message);
+                End();
+                return false;
+            }
+
+            // Initialize dialog tracking
+            for (int i = 0; i < HOSTAGE_COUNT; i++)
+            {
+                dialogCounterPerHostage[i] = 0;
+                dialogKeyPressedLastFrame[i] = false;
+            }
+
+            return base.OnCalloutAccepted();
+        }
+
+        private void SpawnScenario()
+        {
             // Spawn getaway vehicle
             string[] vehiclePool = new string[] { "stockade", "villager", "gburrito" };
             getawayVehicle = new Vehicle(vehiclePool[new Random().Next(vehiclePool.Length)], spawnPoint);
+            if (getawayVehicle == null || !getawayVehicle.Exists())
+            {
+                throw new Exception("Failed to spawn getaway vehicle");
+            }
+
             getawayVehicle.IsPersistent = true;
             try { getawayVehicle.IsStolen = true; } catch { }
             getawayVehicle.FuelTankHealth = 100f;
@@ -57,42 +102,56 @@ namespace JMCalloutsRemastered.Callouts
             // Spawn suspects and equip weapons
             for (int i = 0; i < suspects.Length; i++)
             {
-                suspects[i] = new Ped(spawnPoint.Around(2f));
-                suspects[i].IsPersistent = true;
-                suspects[i].BlockPermanentEvents = true;
-                suspects[i].Inventory.GiveNewWeapon(i == 0 ? "WEAPON_ASSAULTRIFLE" : "WEAPON_CARBINERIFLE", 9999, true);
-                suspects[i].WarpIntoVehicle(getawayVehicle, i == 0 ? -1 : (i == 1 ? 0 : 1));
-                suspectBlips[i] = suspects[i].AttachBlip();
-                suspectBlips[i].Color = System.Drawing.Color.Red;
+                suspects[i] = new Ped(spawnPoint.Around(SUSPECT_SPAWN_OFFSET));
+                if (suspects[i] != null && suspects[i].Exists())
+                {
+                    suspects[i].IsPersistent = true;
+                    suspects[i].BlockPermanentEvents = true;
+                    suspects[i].Inventory.GiveNewWeapon(i == 0 ? "WEAPON_ASSAULTRIFLE" : "WEAPON_CARBINERIFLE", 9999, true);
+                    suspects[i].WarpIntoVehicle(getawayVehicle, i == 0 ? -1 : (i == 1 ? 0 : 1));
+                    suspectBlips[i] = suspects[i].AttachBlip();
+                    if (suspectBlips[i] != null && suspectBlips[i].Exists())
+                    {
+                        suspectBlips[i].Color = System.Drawing.Color.Red;
+                    }
+                }
             }
 
             // Spawn hostages inside bank (cowering)
             for (int h = 0; h < hostages.Length; h++)
             {
-                hostages[h] = new Ped(spawnPoint.Around(1.5f));
-                hostages[h].IsPersistent = true;
-                hostages[h].BlockPermanentEvents = true;
-                hostages[h].Tasks.Cower(-1);
-                hostageBlips[h] = hostages[h].AttachBlip();
-                hostageBlips[h].Color = System.Drawing.Color.Yellow;
+                hostages[h] = new Ped(spawnPoint.Around(HOSTAGE_SPAWN_OFFSET));
+                if (hostages[h] != null && hostages[h].Exists())
+                {
+                    hostages[h].IsPersistent = true;
+                    hostages[h].BlockPermanentEvents = true;
+                    hostages[h].Tasks.Cower(-1);
+                    hostageBlips[h] = hostages[h].AttachBlip();
+                    if (hostageBlips[h] != null && hostageBlips[h].Exists())
+                    {
+                        hostageBlips[h].Color = System.Drawing.Color.Yellow;
+                    }
+                }
             }
 
             vehicleBlip = getawayVehicle.AttachBlip();
-            vehicleBlip.Color = System.Drawing.Color.Purple;
-            vehicleBlip.IsRouteEnabled = true;
+            if (vehicleBlip != null && vehicleBlip.Exists())
+            {
+                vehicleBlip.Color = System.Drawing.Color.Purple;
+                vehicleBlip.IsRouteEnabled = true;
+            }
 
             // Create pursuit and add suspects
             pursuit = LSPD_First_Response.Mod.API.Functions.CreatePursuit();
             foreach (var s in suspects)
             {
-                LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, s);
+                if (s != null && s.Exists())
+                {
+                    LSPD_First_Response.Mod.API.Functions.AddPedToPursuit(pursuit, s);
+                }
             }
             LSPD_First_Response.Mod.API.Functions.SetPursuitIsActiveForPlayer(pursuit, true);
             pursuitCreated = true;
-
-            dialogCounter = 0;
-
-            return base.OnCalloutAccepted();
         }
 
         public override void OnCalloutNotAccepted()
@@ -103,6 +162,11 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void Process()
         {
+            if (!isCalloutActive)
+            {
+                return;
+            }
+
             // Keep vehicle blip route updated if vehicle exists
             if (vehicleBlip != null && vehicleBlip.Exists() && getawayVehicle != null && getawayVehicle.Exists())
             {
@@ -111,50 +175,52 @@ namespace JMCalloutsRemastered.Callouts
             }
 
             // Dialog interaction when near a hostage: press dialog key to calm and gather info
-            foreach (var hostage in hostages)
+            for (int h = 0; h < hostages.Length; h++)
             {
-                if (hostage != null && hostage.Exists() && MainPlayer.DistanceTo(hostage) <= 8f)
+                var hostage = hostages[h];
+                if (hostage != null && hostage.Exists() && MainPlayer.DistanceTo(hostage) <= DIALOG_INTERACTION_DISTANCE)
                 {
-                    if (Game.IsKeyDown(Settings.Dialog))
+                    bool dialogKeyDown = Game.IsKeyDown(Settings.Dialog);
+
+                    // Detect key press (not held) - only trigger once per press
+                    if (dialogKeyDown && !dialogKeyPressedLastFrame[h])
                     {
-                        dialogCounter++;
+                        dialogCounterPerHostage[h]++;
                         try
                         {
-                            if (dialogCounter == 1)
+                            if (dialogCounterPerHostage[h] == 1)
                             {
                                 JMCommonLib.TurnPedToPlayer(hostage);
-                                Game.DisplaySubtitle("~b~You~w~: You're safe. Did they take anything else? Any injuries?");
+                                Game.DisplaySubtitle("~b~You~w~: You're safe. Did they take anything else? Any injuries?", 5000);
                             }
-                            else if (dialogCounter == 2)
+                            else if (dialogCounterPerHostage[h] == 2)
                             {
-                                Game.DisplaySubtitle("~o~Hostage~w~: They forced us into the vault... they took everything. Please hurry!");
+                                Game.DisplaySubtitle("~o~Hostage~w~: They forced us into the vault... they took everything. Please hurry!", 5000);
                             }
-                            else if (dialogCounter == 3)
+                            else if (dialogCounterPerHostage[h] == 3)
                             {
-                                Game.DisplaySubtitle("~b~You~w~: Stay down. Officers are on scene.");
+                                Game.DisplaySubtitle("~b~You~w~: Stay down. Officers are on scene.", 5000);
+                                dialogCounterPerHostage[h] = 3; // Cap at 3 to prevent overflow
                             }
                         }
                         catch (Exception ex)
                         {
-                            Game.LogTrivial("[LOG]: PacificBankHeist dialog error: " + ex.Message);
-                            LoggingManager.Log("[LOG]: PacificBankHeist dialog error: " + ex.Message);
+                            Game.LogTrivial("[JM Callouts Remastered Log]: PacificBankHeist dialog error: " + ex.Message);
+                            LoggingManager.Log("[JM Callouts Remastered Log]: PacificBankHeist dialog error: " + ex.Message);
                         }
                     }
+
+                    dialogKeyPressedLastFrame[h] = dialogKeyDown;
+                }
+                else
+                {
+                    // Reset key state when player is out of range
+                    dialogKeyPressedLastFrame[h] = false;
                 }
             }
 
             // End conditions: all suspects are arrested/dead or player dies or manual end
-            bool anySuspectAlive = false;
-            foreach (var s in suspects)
-            {
-                if (s != null && s.Exists() && !s.IsDead && !s.IsInjured)
-                {
-                    anySuspectAlive = true;
-                    break;
-                }
-            }
-
-            if (!anySuspectAlive)
+            if (AllSuspectsNeutralized())
             {
                 if (Settings.MissionMessages)
                 {
@@ -179,7 +245,7 @@ namespace JMCalloutsRemastered.Callouts
                 return;
             }
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            if (Game.IsKeyDown(Settings.EndCall))
             {
                 End();
                 return;
@@ -188,8 +254,20 @@ namespace JMCalloutsRemastered.Callouts
             base.Process();
         }
 
+        private bool AllSuspectsNeutralized()
+        {
+            return suspects.All(s => s == null || !s.Exists() || s.IsDead || LSPD_First_Response.Mod.API.Functions.IsPedArrested(s));
+        }
+
         public override void End()
         {
+            if (!isCalloutActive)
+            {
+                return;
+            }
+
+            isCalloutActive = false;
+
             // Play Code 4 audio and notify
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Pacific Bank Heist", "~b~You~w~: Dispatch, scene is ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
@@ -208,40 +286,69 @@ namespace JMCalloutsRemastered.Callouts
         {
             try
             {
-                if (pursuitCreated)
+                // Properly end pursuit
+                if (pursuitCreated && pursuit != null)
                 {
-                    try { LSPD_First_Response.Mod.API.Functions.IsPursuitStillRunning(pursuit); } catch { }
+                    try
+                    {
+                        if (LSPD_First_Response.Mod.API.Functions.IsPursuitStillRunning(pursuit))
+                        {
+                            LSPD_First_Response.Mod.API.Functions.ForceEndPursuit(pursuit);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Game.LogTrivial("[JM Callouts Remastered Log]: PacificBankHeist pursuit cleanup error: " + ex.Message);
+                    }
                     pursuitCreated = false;
                 }
 
-                if (getawayVehicle != null && getawayVehicle.Exists()) getawayVehicle.Dismiss();
+                if (getawayVehicle != null && getawayVehicle.Exists())
+                {
+                    getawayVehicle.Dismiss();
+                }
 
                 foreach (var s in suspects)
                 {
-                    if (s != null && s.Exists()) s.Dismiss();
+                    if (s != null && s.Exists())
+                    {
+                        s.Dismiss();
+                    }
                 }
 
                 foreach (var h in hostages)
                 {
-                    if (h != null && h.Exists()) h.Dismiss();
+                    if (h != null && h.Exists())
+                    {
+                        h.Dismiss();
+                    }
                 }
 
-                if (vehicleBlip != null && vehicleBlip.Exists()) vehicleBlip.Delete();
+                if (vehicleBlip != null && vehicleBlip.Exists())
+                {
+                    vehicleBlip.Delete();
+                }
 
                 foreach (var b in suspectBlips)
                 {
-                    if (b != null && b.Exists()) b.Delete();
+                    if (b != null && b.Exists())
+                    {
+                        b.Delete();
+                    }
                 }
 
                 foreach (var hb in hostageBlips)
                 {
-                    if (hb != null && hb.Exists()) hb.Delete();
+                    if (hb != null && hb.Exists())
+                    {
+                        hb.Delete();
+                    }
                 }
             }
             catch (Exception ex)
             {
-                Game.LogTrivial("[LOG]: PacificBankHeist cleanup error: " + ex.Message);
-                LoggingManager.Log("[LOG]: PacificBankHeist cleanup error: " + ex.Message);
+                Game.LogTrivial("[JM Callouts Remastered Log]: PacificBankHeist cleanup error: " + ex.Message);
+                LoggingManager.Log("[JM Callouts Remastered Log]: PacificBankHeist cleanup error: " + ex.Message);
             }
         }
     }
