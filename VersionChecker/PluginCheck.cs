@@ -43,18 +43,17 @@ namespace JMCalloutsRemastered.VersionChecker
                 Game.Console.Print();
                 Game.Console.Print("===================================================== JM Callouts Remastered ===========================================");
                 Game.Console.Print();
-                if (Settings.EnableDebugLogging)
-                {
-                    LoggingManager.Log("[LOG]: Current Version: " + curVersion);
-                    LoggingManager.Log("[LOG]: New Version: " + recievedData);
-                    LoggingManager.Log("JM Callouts Remastered [LOG]: v5.2.5.0 or Lower is NO Longer Supported. Please Update to latest version for guaranteed support.");
-                }
+                LoggingManager.Log("[LOG]: Current Version: " + curVersion);
+                LoggingManager.Log("[LOG]: New Version: " + recievedData);
+                LoggingManager.Log("JM Callouts Remastered [LOG]: v5.2.5.0 or Lower is NO Longer Supported. Please Update to latest version for guaranteed support.");
+
 
                 return true;
             }
             else
             {
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "", "Detected the ~g~latest~w~ build of ~o~JM Callouts Remastered~w~! Thank you for downloading! :-)");
+                LoggingManager.Log("JMCallouts Remastered [LOG]: Latest version detected: " + curVersion);
                 return false;
             }
         }
