@@ -18,20 +18,22 @@ namespace JMCalloutsRemastered.Callouts
         private const float DIALOG_INTERACTION_DISTANCE = 8f;
 
         // Spawn / scenario objects
-        private static Vector3 spawnPoint;
-        private static Vehicle getawayVehicle;
-        private static Ped[] suspects = new Ped[SUSPECT_COUNT];
-        private static Ped[] hostages = new Ped[HOSTAGE_COUNT];
-        private static Blip[] suspectBlips = new Blip[SUSPECT_COUNT];
-        private static Blip[] hostageBlips = new Blip[HOSTAGE_COUNT];
-        private static Blip vehicleBlip;
-        private static LHandle pursuit;
-        private static bool pursuitCreated = false;
-        private static int[] dialogCounterPerHostage = new int[HOSTAGE_COUNT];
-        private static bool[] dialogKeyPressedLastFrame = new bool[HOSTAGE_COUNT];
+        private Vector3 spawnPoint;
+        private Vehicle getawayVehicle;
+        private Ped[] suspects = new Ped[SUSPECT_COUNT];
+        private Ped[] hostages = new Ped[HOSTAGE_COUNT];
+        private Blip[] suspectBlips = new Blip[SUSPECT_COUNT];
+        private Blip[] hostageBlips = new Blip[HOSTAGE_COUNT];
+        private Blip vehicleBlip;
+        private LHandle pursuit;
+        private bool pursuitCreated = false;
+        private int[] dialogCounterPerHostage = new int[HOSTAGE_COUNT];
+        private bool[] dialogKeyPressedLastFrame = new bool[HOSTAGE_COUNT];
 
         // State management
-        private static bool isCalloutActive = false;
+        private bool isCalloutActive = false;
+        private int frameCounter = 0;
+        private const int BLIP_UPDATE_INTERVAL = 10;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -167,18 +169,22 @@ namespace JMCalloutsRemastered.Callouts
                 return;
             }
 
-            // Keep vehicle blip route updated if vehicle exists
-            if (vehicleBlip != null && vehicleBlip.Exists() && getawayVehicle != null && getawayVehicle.Exists())
+            frameCounter++;
+
+            // Keep vehicle blip route updated if vehicle exists (update every 10 frames)
+            if (frameCounter % BLIP_UPDATE_INTERVAL == 0 && vehicleBlip != null && vehicleBlip.Exists() && getawayVehicle != null && getawayVehicle.Exists())
             {
                 vehicleBlip.IsRouteEnabled = true;
                 vehicleBlip.Position = getawayVehicle.Position;
             }
 
             // Dialog interaction when near a hostage: press dialog key to calm and gather info
+            // Only check distance every 5 frames for performance
+            bool shouldCheckDistance = frameCounter % 5 == 0;
             for (int h = 0; h < hostages.Length; h++)
             {
                 var hostage = hostages[h];
-                if (hostage != null && hostage.Exists() && MainPlayer.DistanceTo(hostage) <= DIALOG_INTERACTION_DISTANCE)
+                if (hostage != null && hostage.Exists() && (!shouldCheckDistance || MainPlayer.DistanceTo(hostage) <= DIALOG_INTERACTION_DISTANCE))
                 {
                     bool dialogKeyDown = Game.IsKeyDown(Settings.Dialog);
 
@@ -256,7 +262,15 @@ namespace JMCalloutsRemastered.Callouts
 
         private bool AllSuspectsNeutralized()
         {
-            return suspects.All(s => s == null || !s.Exists() || s.IsDead || LSPD_First_Response.Mod.API.Functions.IsPedArrested(s));
+            for (int i = 0; i < suspects.Length; i++)
+            {
+                var s = suspects[i];
+                if (s != null && s.Exists() && !s.IsDead && !LSPD_First_Response.Mod.API.Functions.IsPedArrested(s))
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
         public override void End()
