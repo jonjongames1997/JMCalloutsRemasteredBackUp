@@ -1,5 +1,10 @@
 ﻿Changelog:
 
+[May 2026]
+
+- Optimization fixes to a few callouts
+- Minor adjustments
+
 [March 19, 2026]
 
 v5.2.6.1 - Emergency Patch
