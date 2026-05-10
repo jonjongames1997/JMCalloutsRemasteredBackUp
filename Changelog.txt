@@ -4,6 +4,9 @@
 
 - Optimization fixes to a few callouts
 - Minor adjustments
+- Added NPCAI Support
+
+Note: NPCAI support for Stop The Ped and Ultimate Backup build will be added later down the road. 
 
 [March 19, 2026]
 
