@@ -192,27 +192,47 @@ namespace JMCalloutsRemastered.Callouts
                         {
                             JMCommonLib.TurnPedToPlayer(victim);
                             victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(dialogueOptions[dialogueVariant][0]);
+                            // Only show subtitle if NPCAI is not installed
+                            if (!Main.NPCAI)
+                            {
+                                Game.DisplaySubtitle(dialogueOptions[dialogueVariant][0]);
+                            }
                         }
                         if (counter == 2)
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(dialogueOptions[dialogueVariant][1]);
+                            // Only show subtitle if NPCAI is not installed
+                            if (!Main.NPCAI)
+                            {
+                                Game.DisplaySubtitle(dialogueOptions[dialogueVariant][1]);
+                            }
                         }
                         if (counter == 3)
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(dialogueOptions[dialogueVariant][2]);
+                            // Only show subtitle if NPCAI is not installed
+                            if (!Main.NPCAI)
+                            {
+                                Game.DisplaySubtitle(dialogueOptions[dialogueVariant][2]);
+                            }
                         }
                         if (counter == 4)
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle(dialogueOptions[dialogueVariant][3]);
+                            // Only show subtitle if NPCAI is not installed
+                            if (!Main.NPCAI)
+                            {
+                                Game.DisplaySubtitle(dialogueOptions[dialogueVariant][3]);
+                            }
                         }
                         if (counter == 5)
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("Conversation Ended!");
+                            // Only show subtitle if NPCAI is not installed
+                            if (!Main.NPCAI)
+                            {
+                                Game.DisplaySubtitle("Conversation Ended!");
+                            }
                         }
                         if (counter == 6)
                         {
