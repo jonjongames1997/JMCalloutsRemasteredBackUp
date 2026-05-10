@@ -1,4 +1,5 @@
-﻿using Rage.Attributes;
+﻿using JMCalloutsRemastered.Callouts;
+using Rage.Attributes;
 
 [assembly: Rage.Attributes.Plugin("JMCalloutsRemastered", Description = "LSPDFR Callout Pack", Author = "JM Modifications")]
 
@@ -9,6 +10,7 @@ namespace JMCalloutsRemastered
     {
         public static bool CalloutInterface;
         public static bool PolicingRedefined;
+        public static bool NPCAI;
 
         public static bool IsDlcInstalled(string dlcName)
         {
@@ -226,6 +228,27 @@ namespace JMCalloutsRemastered
                 }
                 Game.DisplayNotification("commonmenu", "mp_alerttriangle", "JMCallouts Remastered", "~r~Policing Redefined Integration", "Policing Redefined Integration has stopped....");
                 PolicingRedefined = false;
+            }
+
+            // Check for NPCAI installation
+            if (File.Exists("Plugins\\LSPDFR\\NPCAI.dll") || File.Exists("Plugins\\NPCAI.dll"))
+            {
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial("User has NPCAI 3.0+ by Doublehook INSTALLED. Disabling subtitles in favor of NPCAI dialogue.......");
+                    LoggingManager.Log("User has NPCAI 3.0+ by Doublehook INSTALLED. Disabling subtitles in favor of NPCAI dialogue.......");
+                }
+                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JMCallouts Remastered", "~g~NPCAI Integration", "NPCAI detected! Subtitles will be disabled in favor of NPCAI dialogue.");
+                NPCAI = true;
+            }
+            else
+            {
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial("User does NOT have NPCAI installed. Using standard subtitles....");
+                    LoggingManager.Log("User does NOT have NPCAI installed. Using standard subtitles....");
+                }
+                NPCAI = false;
             }
 
             Game.Console.Print();
