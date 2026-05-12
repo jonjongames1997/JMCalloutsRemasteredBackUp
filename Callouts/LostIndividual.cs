@@ -181,14 +181,15 @@ namespace JMCalloutsRemastered.Callouts
                     return;
                 }
 
-                if (MainPlayer.DistanceTo(victim) <= 10f)
+                // Check if victim is valid before calculating distance
+                if (victim.Exists() && MainPlayer.Exists() && MainPlayer.DistanceTo(victim) <= 10f)
                 {
 
                     if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                     {
                         counter++;
 
-                        if (counter == 1)
+                        if (counter == 1 && victim.Exists())
                         {
                             JMCommonLib.TurnPedToPlayer(victim);
                             victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
@@ -198,7 +199,7 @@ namespace JMCalloutsRemastered.Callouts
                                 Game.DisplaySubtitle(dialogueOptions[dialogueVariant][0]);
                             }
                         }
-                        if (counter == 2)
+                        if (counter == 2 && victim.Exists())
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
                             // Only show subtitle if NPCAI is not installed
@@ -207,7 +208,7 @@ namespace JMCalloutsRemastered.Callouts
                                 Game.DisplaySubtitle(dialogueOptions[dialogueVariant][1]);
                             }
                         }
-                        if (counter == 3)
+                        if (counter == 3 && victim.Exists())
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
                             // Only show subtitle if NPCAI is not installed
@@ -216,7 +217,7 @@ namespace JMCalloutsRemastered.Callouts
                                 Game.DisplaySubtitle(dialogueOptions[dialogueVariant][2]);
                             }
                         }
-                        if (counter == 4)
+                        if (counter == 4 && victim.Exists())
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_a", -1f, AnimationFlags.Loop);
                             // Only show subtitle if NPCAI is not installed
@@ -225,7 +226,7 @@ namespace JMCalloutsRemastered.Callouts
                                 Game.DisplaySubtitle(dialogueOptions[dialogueVariant][3]);
                             }
                         }
-                        if (counter == 5)
+                        if (counter == 5 && victim.Exists())
                         {
                             victim.Tasks.PlayAnimation(new AnimationDictionary("special_ped@mani@trevor_1@trevor_1d"), "convo_trevor_whahellholaamigo_3", -1f, AnimationFlags.Loop);
                             // Only show subtitle if NPCAI is not installed
@@ -234,7 +235,7 @@ namespace JMCalloutsRemastered.Callouts
                                 Game.DisplaySubtitle("Conversation Ended!");
                             }
                         }
-                        if (counter == 6)
+                        if (counter == 6 && victim.Exists() && suspect.Exists())
                         {
                             suspect.Inventory.GiveNewWeapon(weplist[new Random().Next((int)weplist.Length)], 500, true);
                             suspect.Tasks.FightAgainst(MainPlayer);
