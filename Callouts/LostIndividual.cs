@@ -116,12 +116,12 @@ namespace JMCalloutsRemastered.Callouts
             if (!suspect.Exists())
             {
                 Game.LogTrivial("[JM Callouts Remastered Log]: Failed to spawn suspect ped");
-                if (victim.Exists()) victim.Delete();
+                if (suspect.Exists()) suspect.Delete();
                 return false;
             }
+
             suspect.IsPersistent = true;
             suspect.BlockPermanentEvents = true;
-            suspect.KeepTasks = true;
             suspect.Tasks.StandStill(3000);
 
             vicBlip = victim.AttachBlip();
@@ -162,7 +162,7 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
-                PolicingRedefined.API.BackupAPI.RequestBackup(EBackupUnit.LocalFemalePatrol, PolicingRedefined.Backup.Entities.EBackupResponseCode.Code1, true, true, true);
+                PolicingRedefined.API.BackupAPI.RequestBackup(EBackupUnit.LocalFemalePatrol, PolicingRedefined.Backup.Entities.EBackupResponseCode.Code2, true, true, true);
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Lost Individual", "~b~You~w~: Dispatch, I need an additional unit to my location.");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Backup_Audio_01");
             }
@@ -243,6 +243,7 @@ namespace JMCalloutsRemastered.Callouts
                             victim.Armor = 3500;
                             MainPlayer.Armor = 3500;
                             victim.Inventory.GiveNewWeapon(weplist[new Random().Next((int)weplist.Length)], 500, true);
+                            PolicingRedefined.API.BackupAPI.RequestPanicBackup();
                         }
 
                     }
