@@ -5,7 +5,7 @@
 [assembly: AssemblyCompany("JM Modifications")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyProduct("JMCalloutsRemastered")]
-[assembly: AssemblyCopyright("Copyright ©  2022 - 2025")]
+[assembly: AssemblyCopyright("Copyright ©  2022 - 2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 [assembly: ComVisible(false)]
