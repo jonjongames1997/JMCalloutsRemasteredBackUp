@@ -5,6 +5,7 @@
 - Optimization fixes to a few callouts
 - Minor adjustments
 - Added NPCAI Support
+- Changed the version checker URL API Endpoint to the newest version check url endpoint
 
 Note: NPCAI support for Stop The Ped and Ultimate Backup build will be added later down the road. 
 
