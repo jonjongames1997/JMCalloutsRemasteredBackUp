@@ -7,7 +7,7 @@ namespace JMCalloutsRemastered.VersionChecker
         public static bool IsUpdateAvailable()
         {
             string curVersion = Settings.PluginVersion;
-            Uri latestVersionUri = new("https://www.lcpdfr.com/applications/downloadsng/interface/api.php?do=checkForUpdates&fileId=43616&textOnly=1");
+            Uri latestVersionUri = new("https://api-prod.lcpdfr.com/api/downloadsng/files/43616/version");
             WebClient webClient = new();
             string recievedData;
             try
