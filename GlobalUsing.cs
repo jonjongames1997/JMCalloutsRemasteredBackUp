@@ -52,5 +52,5 @@ global using PolicingRedefined.Interaction.Assets.PedAttributes;
 global using PolicingRedefined.Interaction.Assets.VehicleAttributes;
 global using CalloutToolbox;
 global using System.Windows.Forms;
-
+global using static JMCalloutsRemastered.Main;
 #endregion
