@@ -279,6 +279,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Changelog.txt" />
+    <Content Include="NPCAI Text Custom Text Prompt for JMCallouts Remastred\NPCAI Custom Text Prompt for JMCallouts Remastered.txt" />
     <Content Include="ReadMe.txt" />
   </ItemGroup>
   <ItemGroup />
