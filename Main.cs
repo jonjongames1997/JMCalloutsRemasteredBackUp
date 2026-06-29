@@ -231,7 +231,7 @@ namespace JMCalloutsRemastered
             }
 
             // Check for NPCAI installation
-            if (File.Exists("Plugins\\LSPDFR\\NPCAI.dll") || File.Exists("Plugins\\NPCAI.dll"))
+            if (File.Exists("Plugins\\LSPDFR\\NPCI.dlls"))
             {
                 if (Settings.EnableDebugLogging)
                 {
@@ -240,6 +240,7 @@ namespace JMCalloutsRemastered
                 }
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JMCallouts Remastered", "~g~NPCAI Integration", "NPCAI detected! Subtitles will be disabled in favor of NPCAI dialogue.");
                 NPCAI = true;
+                Settings.isSubtitlesEnabled = false;
             }
             else
             {
@@ -249,6 +250,7 @@ namespace JMCalloutsRemastered
                     LoggingManager.Log("User does NOT have NPCAI installed. Using standard subtitles....");
                 }
                 NPCAI = false;
+                Settings.isSubtitlesEnabled = true;
             }
 
             Game.Console.Print();
@@ -302,7 +304,6 @@ namespace JMCalloutsRemastered
                 if (Settings.PoliceAmbush) { Functions.RegisterCallout(typeof(PoliceAmbush)); }
                 if (Settings.ProstitutionSting) { Functions.RegisterCallout(typeof(ProstitutionSting)); }
                 if (Settings.SuspiciousActivity) { Functions.RegisterCallout(typeof(SuspiciousActivity)); }
-                if (Settings.PacificBankHeist) { Functions.RegisterCallout(typeof(PacificBankHeist)); }
             }
             catch (Exception ex)
             {
