@@ -2,9 +2,10 @@
 
 [May 2026]
 
+- Added option to enable/disable subtitles
 - Optimization fixes to a few callouts
 - Minor adjustments
-- Added NPCAI Support
+- Added patrtial NPCAI Support (check "NPCAI Text Custom Text Prompt for JMCallouts Remastred" folder for the NPCAI Prompt.)
 - Changed the version checker URL API Endpoint to the newest version check url endpoint
 
 Note: NPCAI support for Stop The Ped and Ultimate Backup build will be added later down the road. 
