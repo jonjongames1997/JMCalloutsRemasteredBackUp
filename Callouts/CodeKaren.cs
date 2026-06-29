@@ -104,8 +104,8 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (Suspect.Exists()) Suspect.Delete();
-            if (SuspectBlip.Exists()) SuspectBlip.Delete();
+            if (Suspect != null && Suspect.Exists()) Suspect.Delete();
+            if (SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
 
             base.OnCalloutNotAccepted();
         }
@@ -131,42 +131,98 @@ namespace JMCalloutsRemastered.Callouts
                         if(counter == 1)
                         {
                             JMCommonLib.TurnPedToPlayer(Suspect);
-                            Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 2)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 3)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: We received a call about a disturbance in this area. Can you tell me what's going on?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: We received a call about a disturbance in this area. Can you tell me what's going on?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 4)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: I'm just trying to get some service here, and this place is terrible!");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: I'm just trying to get some service here, and this place is terrible!");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 5)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Alright, well, you just need to calm down. Can I see your ID?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Alright, well, you just need to calm down. Can I see your ID?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 6)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is. Is that all?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is. Is that all?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 7)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 8)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 9)
                         {
@@ -213,8 +269,8 @@ namespace JMCalloutsRemastered.Callouts
         public override void End()
         {
             base.End();
-            if (Suspect.Exists()) Suspect.Dismiss();
-            if (SuspectBlip.Exists()) SuspectBlip.Delete();
+            if (Suspect != null && Suspect.Exists()) Suspect.Dismiss();
+            if (SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Code Karen", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
