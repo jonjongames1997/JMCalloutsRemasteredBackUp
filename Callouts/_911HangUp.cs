@@ -125,101 +125,237 @@ namespace JMCalloutsRemastered.Callouts
                         if (counter == 1)
                         {
                             JMCommonLib.TurnPedToPlayer(Suspect);
-                            Game.DisplaySubtitle("~b~Player~w~: Excuse me, Citizen, Can I speak to you for a moment?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Excuse me, Citizen, Can I speak to you for a moment?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if (counter == 2)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if (counter == 3)
                         {
-                            Game.DisplaySubtitle("~b~Player~w~: We received a call from your cell phone ping. Did you call 9-1-1?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: We received a call from your cell phone ping. Did you call 9-1-1?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if (counter == 4)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: No I didn't call 9-1-1, what made you think that?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: No I didn't call 9-1-1, what made you think that?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if (counter == 5)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: We received a 9-1-1 call from your phone, but it was disconnected. Are you sure you didn't call?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: We received a 9-1-1 call from your phone, but it was disconnected. Are you sure you didn't call?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if (counter == 6)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: I didn't call 9-1-1, I don't know why you would think that.");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: I didn't call 9-1-1, I don't know why you would think that.");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if (counter == 7)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Well, we have to check it out. Can I see your ID?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Well, we have to check it out. Can I see your ID?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if (counter == 8)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is. Is that all?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is. Is that all?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 9)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 10)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here.");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here.");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 11)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~b~Player~w~: Thank you for your cooperation.");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Thank you for your cooperation.");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 12)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: If you didn't call 9-1-1, then why did we receive a call from your phone?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: If you didn't call 9-1-1, then why did we receive a call from your phone?");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 13)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: I don't know, maybe it was a mistake or a pocket dial.");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: I don't know, maybe it was a mistake or a pocket dial.");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 14)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Alright, well, if you didn't call 9-1-1, then we have to let you go. But please be careful with your phone.");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Alright, well, if you didn't call 9-1-1, then we have to let you go. But please be careful with your phone.");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 15)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: I will, Officer. Thank you for checking.");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: I will, Officer. Thank you for checking.");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 16)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: No problem, have a good day.");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: No problem, have a good day.");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 17)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: You too, Officer. Take care.");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: You too, Officer. Take care.");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 18)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~b~Player~w~: If you have any further questions, feel free to call us back.");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: If you have any further questions, feel free to call us back.");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                         if(counter == 19)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("missheist_agency3aig_24"), "agent02_conversation", -1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: I will, thank you. Goodbye.");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: I will, thank you. Goodbye.");
+                            }
                         }
                         if(counter == 20)
                         {
                             Suspect.Tasks.Wander();
-                            Game.DisplaySubtitle("Conversation Ended");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("Conversation Ended");
+                            }
+                            else
+                            {
+                                Settings.isSubtitlesEnabled = false;
+                            }
                         }
                     }
                     catch (Exception ex)
