@@ -93,6 +93,7 @@ namespace JMCalloutsRemastered
         internal static string ProstitutionTaskOfficerText { get; set; } = "Task: Prompt the undercover officer ({0})";
         internal static string ProstitutionTaskHandleText { get; set; } = "Task: Handle the situation as you see fit";
         internal static bool PacificBankHeist { get; set; } = false; // Disabled until a fix is made //
+        internal static bool isSubtitlesEnabled { get; set; } = true; // Enable/Disabled subtitles //
 
         internal static void LoadSettings()
         {
@@ -178,6 +179,7 @@ namespace JMCalloutsRemastered
             Settings.ProstitutionTaskOfficerText = ini.ReadString("Settings", "ProstitutionTaskOfficerText", "Task: Prompt the undercover officer ({0})"); handled.Add(nameof(ProstitutionTaskOfficerText));
             Settings.ProstitutionTaskHandleText = ini.ReadString("Settings", "ProstitutionTaskHandleText", "Task: Handle the situation as you see fit"); handled.Add(nameof(ProstitutionTaskHandleText));
             Settings.Language = ini.ReadString("Settings", "Localization", "en"); handled.Add(nameof(Language));
+            Settings.isSubtitlesEnabled = ini.ReadBoolean("Settings", "IsSubtitlesEnabled", true); handled.Add(nameof(isSubtitlesEnabled));
 
             // [Keys] Section
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End); handled.Add(nameof(EndCall));
@@ -298,6 +300,7 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "EnableFloatingMarkers", Settings.EnableFloatingMarkers); written.Add("EnableFloatingMarkers");
             ini.Write("Settings", "Localization", Settings.Language); written.Add("Language");
             ini.Write("Settings", "EndCalloutAutomatically", Settings.EndCalloutAutomatically); written.Add("EndCalloutAutomatically");
+            ini.Write("Settings", "IsSubtitlesEnabled", Settings.isSubtitlesEnabled); written.Add("IsSubtitlesEnabled");
 
             // [Keys] Section
             ini.Write("Keys", "Dialog", Settings.Dialog); written.Add("Dialog");
