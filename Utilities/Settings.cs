@@ -99,10 +99,9 @@ namespace JMCalloutsRemastered
         {
             Game.Console.Print("[LOG]: Loading config file from JM Callouts Remastered.");
             var ini = new InitializationFile("Plugins\\LSPDFR\\JMCalloutsRemastered\\JMCalloutsRemastered.ini");
-            ini.Create();
+            ini.ReCreate();
             Game.LogTrivial("Initializing Config for JMCalloutsRemastered....");
 
-            // keep an explicit list of properties we've handled so reflection doesn't duplicate work
             var handled = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
 
             // [Callouts] Section - Explicit reads (preserve defaults and backward compatibility)
@@ -229,7 +228,8 @@ namespace JMCalloutsRemastered
         internal static void WriteConfig()
         {
             var ini = new InitializationFile("Plugins\\LSPDFR\\JMCalloutsRemastered\\JMCalloutsRemastered.ini");
-            ini.Create();
+
+            ini.ReCreate();
 
             var written = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
 
