@@ -1,26 +1,37 @@
 ﻿using CalloutInterfaceAPI;
+using System;
+using System.Collections.Generic;
 
 namespace JMCalloutsRemastered.Callouts
 {
-
     [CalloutInterface("[JM Callouts] Code Karen", CalloutProbability.Medium, "An individual causing a scene", "Code 2", "LSPD")]
-
-
     public class CodeKaren : Callout
     {
+        // Instance fields (avoid static state across callouts)
+        private Ped _suspect;
+        private Blip _suspectBlip;
+        private Vector3 _spawnPoint;
+        private int _dialogueIndex;
 
-        // General Variables //
-        private static Ped Suspect;
-        private static Blip SuspectBlip;
-        private static Vector3 Spawnpoint;
-        private static readonly string malefemale;
-        private static int counter;
+        // Dialogue/animation steps for interaction (indexing starts at 1 for clarity)
+        private readonly IReadOnlyList<(AnimationDictionary AnimDict, string AnimName, string Subtitle)> _dialogueSteps
+            = new List<(AnimationDictionary, string, string)>
+        {
+            (new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", "~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?"),
+            (new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", "~y~Suspect~w~: Of course, Officer. What's going on?"),
+            (new AnimationDictionary("rcmjosh1"), "idle", "~b~Player~w~: We received a call about a disturbance in this area. Can you tell me what's going on?"),
+            (new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", "~y~Suspect~w~: I'm just trying to get some service here, and this place is terrible!"),
+            (new AnimationDictionary("rcmjosh1"), "idle", "~b~Player~w~: Alright, well, you just need to calm down. Can I see your ID?"),
+            (new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", "~y~Suspect~w~: Sure, here it is. Is that all?"),
+            (new AnimationDictionary("rcmjosh1"), "idle", "~b~Player~w~: Yes, thank you. Just stand by for me, please."),
+            (new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", "~y~Suspect~w~: No problem, Officer. I'll be right here")
+        };
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            List<Vector3> list = new()
+            var list = new List<Vector3>
             {
-                new(-624.7086f, -231.8441f, 38.05705f), // Vangelico Jewellery Store // 
+                new(-624.7086f, -231.8441f, 38.05705f), // Vangelico Jewellery Store
                 new(4.01f, 6512.48f, 31.88f), // Discount Store in Paleto Bay
                 new(843.45f, -1031.66f, 28.19f), // Ammunation in Vespucci Blvd near Garment Factory
                 new(1197.06f, 2709.98f, 38.22f), // Clothing Shop on Route 68
@@ -33,9 +44,9 @@ namespace JMCalloutsRemastered.Callouts
                 new(-162.73f, -303.62f, 39.73f), // Ponsynby's in Vinewood
                 new(148.06f, -1040.05f, 29.38f), // Fleeca Bank in Los Santos
                 new(76.46f, -1391.67f, 29.38f),  // Clothing Shop on Innocence Blvd near Strip Club
-                new(1699.80f, 4924.14f, 42.06f), // Grapeseed Gas Station //
+                new(1699.80f, 4924.14f, 42.06f), // Grapeseed Gas Station
                 new(1693.83f, 4821.21f, 42.06f), // Grapeseed clothing shop
-                new(1791.17f, 4590.48f, 37.68f), // OCRP Postal 2018 
+                new(1791.17f, 4590.48f, 37.68f), // OCRP Postal 2018
                 new(1962.04f, 3740.62f, 32.34f), // 24/7 in Sandy Shores
                 new(-3242.32f, 1002.13f, 12.83f), // 24/7 in Chumash
                 new(-1337.89f, -1273.98f, 4.90f), // Mask Shop in Vespucci
@@ -47,12 +58,13 @@ namespace JMCalloutsRemastered.Callouts
                 new(1959.95f, 3743.31f, 32.34f), // Sandy Shores
                 new(1706.72f, 4928.24f, 42.06f), // GrapeSeed
             };
-            Spawnpoint = LocationChooser.ChooseNearestLocation(list);
-            ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
+
+            _spawnPoint = LocationChooser.ChooseNearestLocation(list);
+            ShowCalloutAreaBlipBeforeAccepting(_spawnPoint, 100f);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A business employee reporting an individual causing a scene. Respond Code 2. Possibly a Karen.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Code_Karen_01", Spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Code_Karen_01", _spawnPoint);
             CalloutMessage = "Code Karen Reported";
-            CalloutPosition = Spawnpoint;
+            CalloutPosition = _spawnPoint;
 
             return base.OnBeforeCalloutDisplayed();
         }
@@ -64,49 +76,36 @@ namespace JMCalloutsRemastered.Callouts
                 Game.LogTrivial("[JM Callouts Remastered Log]: Code Karen callout accepted!");
                 LoggingManager.Log("JM Callouts Remastered Log: Code Karen callout accepted!");
             }
-            else
-            {
-                Settings.EnableDebugLogging = false;
-            }
 
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Code Karan", "~b~Dispatch~w~: Suspect spotted. Respond ~r~Code 2~w~.");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Code Karen", "~b~Dispatch~w~: Suspect spotted. Respond ~r~Code 2~w~.");
 
             if (Settings.ConsoleCommandHelp)
             {
                 Game.DisplayHelp("If you are having issues with using the ~y~" + Settings.EndCall.ToString() + "~w~ key, consider using the 'EndCurrentJMCalloutsRemasteredCallout' command to end the callout.", 5000);
             }
-            else
-            {
-                Settings.ConsoleCommandHelp = false;
-            }
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", Spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", _spawnPoint);
 
-            Suspect = new Ped(Spawnpoint)
+            _suspect = new Ped(_spawnPoint)
             {
                 IsPersistent = true,
                 BlockPermanentEvents = true
             };
-            Suspect.Inventory.GiveNewWeapon("WEAPON_UNARMED", 500, true);
-            Suspect.IsValid();
-            Suspect.Exists();
+            _suspect.Inventory.GiveNewWeapon("WEAPON_UNARMED", 500, true);
+            _suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
 
-            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
+            _suspectBlip = _suspect.AttachBlip();
+            _suspectBlip.Color = System.Drawing.Color.Coral;
+            _suspectBlip.IsRouteEnabled = true;
 
-            SuspectBlip = Suspect.AttachBlip();
-            SuspectBlip.Color = System.Drawing.Color.Coral;
-            SuspectBlip.IsRouteEnabled = true;
-
-            counter = 0;
+            _dialogueIndex = 0;
 
             return base.OnCalloutAccepted();
         }
 
         public override void OnCalloutNotAccepted()
         {
-            if (Suspect != null && Suspect.Exists()) Suspect.Delete();
-            if (SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
-
+            SafeDeleteSuspect();
             base.OnCalloutNotAccepted();
         }
 
@@ -120,116 +119,29 @@ namespace JMCalloutsRemastered.Callouts
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Request_Backup_Audio_01");
             }
 
-            if (MainPlayer.DistanceTo(Suspect) <= 10f)
+            if (_suspect != null && _suspect.Exists() && MainPlayer.DistanceTo(_suspect) <= 10f)
             {
-
                 if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
-                    counter++;
+                    _dialogueIndex++;
                     try
                     {
-                        if(counter == 1)
+                        if (_dialogueIndex >= 1 && _dialogueIndex <= _dialogueSteps.Count)
                         {
-                            JMCommonLib.TurnPedToPlayer(Suspect);
+                            var step = _dialogueSteps[_dialogueIndex - 1];
+                            _suspect.Tasks.PlayAnimation(step.AnimDict, step.AnimName, -1f, AnimationFlags.Loop);
                             if (Settings.isSubtitlesEnabled)
                             {
-                                Game.DisplaySubtitle("~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?");
-                            }
-                            else
-                            {
-                                Settings.isSubtitlesEnabled = false;
+                                Game.DisplaySubtitle(step.Subtitle);
                             }
                         }
-                        if(counter == 2)
+                        else if (_dialogueIndex == _dialogueSteps.Count + 1)
                         {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                            if (Settings.isSubtitlesEnabled)
-                            {
-                                Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
-                            }
-                            else
-                            {
-                                Settings.isSubtitlesEnabled = false;
-                            }
-                        }
-                        if(counter == 3)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            if (Settings.isSubtitlesEnabled)
-                            {
-                                Game.DisplaySubtitle("~b~Player~w~: We received a call about a disturbance in this area. Can you tell me what's going on?");
-                            }
-                            else
-                            {
-                                Settings.isSubtitlesEnabled = false;
-                            }
-                        }
-                        if(counter == 4)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                            if (Settings.isSubtitlesEnabled)
-                            {
-                                Game.DisplaySubtitle("~y~Suspect~w~: I'm just trying to get some service here, and this place is terrible!");
-                            }
-                            else
-                            {
-                                Settings.isSubtitlesEnabled = false;
-                            }
-                        }
-                        if(counter == 5)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            if (Settings.isSubtitlesEnabled)
-                            {
-                                Game.DisplaySubtitle("~b~Player~w~: Alright, well, you just need to calm down. Can I see your ID?");
-                            }
-                            else
-                            {
-                                Settings.isSubtitlesEnabled = false;
-                            }
-                        }
-                        if(counter == 6)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                            if (Settings.isSubtitlesEnabled)
-                            {
-                                Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is. Is that all?");
-                            }
-                            else
-                            {
-                                Settings.isSubtitlesEnabled = false;
-                            }
-                        }
-                        if(counter == 7)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", -1f, AnimationFlags.Loop);
-                            if (Settings.isSubtitlesEnabled)
-                            {
-                                Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
-                            }
-                            else
-                            {
-                                Settings.isSubtitlesEnabled = false;
-                            }
-                        }
-                        if(counter == 8)
-                        {
-                            Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                            if (Settings.isSubtitlesEnabled)
-                            {
-                                Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here");
-                            }
-                            else
-                            {
-                                Settings.isSubtitlesEnabled = false;
-                            }
-                        }
-                        if(counter == 9)
-                        {
-                            Suspect.Tasks.FightAgainstClosestHatedTarget(100f, 1000);
-                            Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
-                            Suspect.Armor = 1500;
-                            Suspect.Tasks.FightAgainst(MainPlayer);
+                            // escalate to combat
+                            _suspect.Tasks.FightAgainstClosestHatedTarget(100f, 1000);
+                            _suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
+                            _suspect.Armor = 1500;
+                            _suspect.Tasks.FightAgainst(MainPlayer);
                             MainPlayer.Armor = 1500;
                         }
                     }
@@ -247,20 +159,17 @@ namespace JMCalloutsRemastered.Callouts
             {
                 if (Settings.MissionMessages)
                 {
-                    BigMessageThread bigMessage = new BigMessageThread();
+                    var bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
-                }
-                else
-                {
-                    Settings.MissionMessages = false;
                 }
 
                 End();
+                return;
             }
 
-            if(Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
             {
-                BigMessageThread bigMessage = new BigMessageThread();
+                var bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("Callout Complete!", "Nice work, Officer!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
                 End();
             }
@@ -269,20 +178,15 @@ namespace JMCalloutsRemastered.Callouts
         public override void End()
         {
             base.End();
-            if (Suspect != null && Suspect.Exists()) Suspect.Dismiss();
-            if (SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
+            SafeDeleteSuspect();
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Code Karen", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
             if (Settings.MissionMessages)
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-
+                var bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Suspect Apprehended!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-            }
-            else
-            {
-                Settings.MissionMessages = false;
             }
 
             if (Settings.EnableDebugLogging)
@@ -290,9 +194,33 @@ namespace JMCalloutsRemastered.Callouts
                 Game.LogTrivial("JM Callouts Remastered - Code Karen is Code 4!");
                 LoggingManager.Log("JM Callouts Remastered - Code Karen is Code 4!");
             }
-            else
+        }
+
+        // Helper to safely cleanup suspect and related entities
+        private void SafeDeleteSuspect()
+        {
+            try
             {
-                Settings.EnableDebugLogging = false;
+                if (_suspect != null && _suspect.Exists())
+                {
+                    // Dismiss so the engine can manage cleanup; delete if required in other contexts
+                    _suspect.Dismiss();
+                }
+
+                if (_suspectBlip != null && _suspectBlip.Exists())
+                {
+                    _suspectBlip.Delete();
+                }
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial("[LOG]: SafeDeleteSuspect Error: " + ex.Message);
+                LoggingManager.Log("[LOG]: SafeDeleteSuspect Error: " + ex.Message);
+            }
+            finally
+            {
+                _suspect = null;
+                _suspectBlip = null;
             }
         }
     }
