@@ -1,22 +1,27 @@
-﻿using CalloutInterfaceAPI;
+﻿using System.Collections.Generic;
+using System.Drawing;
+using System.Windows.Forms;
+using CalloutInterfaceAPI;
+using RAGENativeUI.Elements;
+using Rage;
 
 namespace JMCalloutsRemastered.Callouts
 {
-
     [CalloutInterface("[JM Callouts] Person On The Highway", CalloutProbability.Medium, "A citizen's report of an individual on the freeway", "Code 2", "SAHP")]
-
     public class PersonOnTheHighway : Callout
     {
-        private static Blip blip;
-        private static Ped suspect;
-        private static Vector3 spawnpoint;
-        private static int counter;
-        private static string malefemale;
+        private const float CalloutAreaRadius = 100f;
+        private const float InteractionRange = 10f;
 
+        private Blip _blip;
+        private Ped _suspect;
+        private Vector3 _spawnPoint;
+        private int _dialogueStep;
+        private string _salutation = "Sir";
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            List<Vector3> list = new()
+            var candidateLocations = new List<Vector3>
             {
                 new(2865.42f, 4259.82f, 50.08f), // Route 13 near Maude's House 
                 new(1707.10f, 1413.60f, 85.92f), // Route 13 going into Blaine County
@@ -45,12 +50,13 @@ namespace JMCalloutsRemastered.Callouts
                 new(-906.17f, -1824.35f, 35.34f),
                 new(-228.77f, -2455.10f, 55.88f),
             };
-            spawnpoint = LocationChooser.ChooseNearestLocation(list);
-            ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Person_On_The_Highway_01", spawnpoint);
+
+            _spawnPoint = LocationChooser.ChooseNearestLocation(candidateLocations);
+            ShowCalloutAreaBlipBeforeAccepting(_spawnPoint, CalloutAreaRadius);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Person_On_The_Highway_01", _spawnPoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Reports of an individual on the highway");
             CalloutMessage = "Person On The Highway Reported";
-            CalloutPosition = spawnpoint;
+            CalloutPosition = _spawnPoint;
 
             return base.OnBeforeCalloutDisplayed();
         }
@@ -73,38 +79,18 @@ namespace JMCalloutsRemastered.Callouts
                 Settings.ConsoleCommandHelp = false;
             }
 
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", _spawnPoint);
 
-            suspect = new Ped(spawnpoint)
-            {
-                IsPersistent = true,
-                BlockPermanentEvents = true
-            };
-            JMCommonLib.PlayPedAnimation(suspect, "anim@amb@nightclub_island@dancers@club@", "hi_idle_b_m03", -1, AnimationFlags.Loop);
+            CreateSuspect();
 
-            blip = suspect.AttachBlip();
-            blip.Color = System.Drawing.Color.Gold;
-            blip.IsRouteEnabled = true;
-            blip.Exists();
-
-            suspect.KeepTasks = true;
-            suspect.Inventory.GiveNewWeapon("WEAPON_UNARMED", 500, true);
-
-            if (suspect.IsMale)
-                malefemale = "Sir";
-            else
-                malefemale = "Ma'am";
-
-            counter = 0;
+            _dialogueStep = 0;
 
             return base.OnCalloutAccepted();
         }
 
         public override void OnCalloutNotAccepted()
         {
-            if (suspect != null && suspect.Exists()) suspect.Delete();
-            if (blip != null && blip.Exists()) blip.Delete();
-
+            CleanupEntities();
             base.OnCalloutNotAccepted();
         }
 
@@ -112,7 +98,7 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
+            if (IsKeyDown(Keys.Subtract))
             {
                 PolicingRedefined.API.TrafficControlAPI.Slow();
                 PolicingRedefined.API.TrafficControlAPI.IsActive();
@@ -120,81 +106,34 @@ namespace JMCalloutsRemastered.Callouts
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Requesting_Code_2_Backup_Audio");
             }
 
-            if(MainPlayer.DistanceTo(suspect) <= 10f)
+            if (_suspect != null && _suspect.Exists() && MainPlayer.DistanceTo(_suspect) <= InteractionRange)
             {
-
-                if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                if (IsKeyDown(Keys.Y))
                 {
-                    counter++;
-
-                    if (counter == 1)
-                    {
-                        JMCommonLib.TurnPedToPlayer(suspect);
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Officer (You)~w~: Hey there, " + malefemale + ". What goin' on? Come talk to me real quick.");
-                    }
-                    if (counter == 2)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Hi, Officer, My Uber driver kicked me out his car for no reason.");
-                    }
-                    if (counter == 3)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Officer (You)~w~: Why would your driver do that? What was the reason?");
-                    }
-                    if (counter == 4)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: The driver is very picky on who they pick up. I find that as discrimination.");
-                    }
-                    if (counter == 5)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Officer (You)~w~: Ok, you didn't call a taxi? If you are being discriminated, you can contact Uber and file a complaint with them cause that's on the company. If the driver was threatening you or anything criminal, that's when we step in.");
-                    }
-                    if (counter == 6)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: No I didn't call a taxi. I prefer to walk. I know it's against the law to do that but nobody will stop and help me.");
-                    }
-                    if (counter == 7)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Officer (You)~w~: I am more than happy to call you a taxi. I don't want to put you in cuffs. Let me call you a taxi and get you home safe. I am worried for your safety,");
-                    }
-                    if (counter == 8)
-                    {
-                        suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Thank you, officer.");
-                        suspect.Tasks.Clear();
-                    }
-                    if (counter == 9)
-                    {
-                        Game.DisplaySubtitle("~y~Suspect~w~: You got to catch me first.");
-                        suspect.Tasks.ReactAndFlee(suspect);
-                    }
+                    _dialogueStep++;
+                    HandleDialogueStep(_dialogueStep);
                 }
             }
 
             if (MainPlayer.IsDead)
             {
-                if(Settings.MissionMessages)
+                if (Settings.MissionMessages)
                 {
-                    BigMessageThread bigMessage = new BigMessageThread();
+                    var bigMessage = new BigMessageThread();
                     bigMessage.MessageInstance.ShowColoredShard("MISSION FAILED!", "You'll get 'em next time!", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                 }
                 else
                 {
                     Settings.MissionMessages = false;
                 }
-                
+
                 End();
+                return;
             }
 
-            if (Game.IsKeyDown(System.Windows.Forms.Keys.End))
+            if (IsKeyDown(Keys.End))
             {
-                BigMessageThread bigMessage = new BigMessageThread();
+                var bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("Mission Ended", "You ended the callout manually", RAGENativeUI.HudColor.Yellow, RAGENativeUI.HudColor.Black, 5000);
                 End();
 
@@ -204,16 +143,15 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
-            if (suspect != null && suspect.Exists()) suspect.Delete();
-            if (blip != null && blip.Exists()) blip.Delete();
+            CleanupEntities();
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Person On The Highway", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
             PolicingRedefined.API.TrafficControlAPI.Clear();
 
             if (Settings.MissionMessages)
             {
-                BigMessageThread bigMessage = new BigMessageThread();
-
+                var bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("CODE 4!", "You handled the situation well!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
             }
             else
@@ -233,5 +171,83 @@ namespace JMCalloutsRemastered.Callouts
 
             base.End();
         }
+
+        private void CreateSuspect()
+        {
+            _suspect = new Ped(_spawnPoint)
+            {
+                IsPersistent = true,
+                BlockPermanentEvents = true
+            };
+
+            JMCommonLib.PlayPedAnimation(_suspect, "anim@amb@nightclub_island@dancers@club@", "hi_idle_b_m03", -1, AnimationFlags.Loop);
+
+            _blip = _suspect.AttachBlip();
+            _blip.Color = Color.Gold;
+            _blip.IsRouteEnabled = true;
+
+            _suspect.KeepTasks = true;
+            _suspect.Inventory.GiveNewWeapon("WEAPON_UNARMED", 500, true);
+
+            _salutation = _suspect.IsMale ? "Sir" : "Ma'am";
+        }
+
+        private void CleanupEntities()
+        {
+            if (_suspect != null && _suspect.Exists()) _suspect.Delete();
+            if (_blip != null && _blip.Exists()) _blip.Delete();
+        }
+
+        private void HandleDialogueStep(int step)
+        {
+            if (_suspect == null || !_suspect.Exists()) return;
+
+            switch (step)
+            {
+                case 1:
+                    JMCommonLib.TurnPedToPlayer(_suspect);
+                    _suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
+                    Game.DisplaySubtitle("~b~Officer (You)~w~: Hey there, " + _salutation + ". What goin' on? Come talk to me real quick.");
+                    break;
+                case 2:
+                    _suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
+                    Game.DisplaySubtitle("~y~Suspect~w~: Hi, Officer, My Uber driver kicked me out his car for no reason.");
+                    break;
+                case 3:
+                    _suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
+                    Game.DisplaySubtitle("~b~Officer (You)~w~: Why would your driver do that? What was the reason?");
+                    break;
+                case 4:
+                    _suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
+                    Game.DisplaySubtitle("~y~Suspect~w~: The driver is very picky on who they pick up. I find that as discrimination.");
+                    break;
+                case 5:
+                    _suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
+                    Game.DisplaySubtitle("~b~Officer (You)~w~: Ok, you didn't call a taxi? If you are being discriminated, you can contact Uber and file a complaint with them cause that's on the company. If the driver was threatening you or anything criminal, that's when we step in.");
+                    break;
+                case 6:
+                    _suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
+                    Game.DisplaySubtitle("~y~Suspect~w~: No I didn't call a taxi. I prefer to walk. I know it's against the law to do that but nobody will stop and help me.");
+                    break;
+                case 7:
+                    _suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@heists@heist_corona@single_team"), "single_team_loop_boss", -1f, AnimationFlags.Loop);
+                    Game.DisplaySubtitle("~b~Officer (You)~w~: I am more than happy to call you a taxi. I don't want to put you in cuffs. Let me call you a taxi and get you home safe. I am worried for your safety,");
+                    break;
+                case 8:
+                    _suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", -1f, AnimationFlags.Loop);
+                    Game.DisplaySubtitle("~y~Suspect~w~: Thank you, officer.");
+                    _suspect.Tasks.Clear();
+                    break;
+                case 9:
+                    Game.DisplaySubtitle("~y~Suspect~w~: You got to catch me first.");
+                    _suspect.Tasks.ReactAndFlee(_suspect);
+                    break;
+                default:
+                    // No further dialogue
+                    break;
+            }
+        }
+
+        private static bool IsKeyDown(Keys key) => Game.IsKeyDown(key);
     }
 }
