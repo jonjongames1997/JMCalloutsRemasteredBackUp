@@ -213,8 +213,8 @@ namespace JMCalloutsRemastered
             {
                 if (Settings.EnableDebugLogging)
                 {
-                    Game.LogTrivial("User has Policing Redefined 1.0.0.2 by MarcelWRLD INSTALLED. starting integration.......");
-                    LoggingManager.Log("User has Policing Redefined 1.0.0.2 by MarcelWRLD INSTALLED. starting integration.......");
+                    Game.LogTrivial("User has Policing Redefined 1.0.0.5 by MarcelWRLD INSTALLED. starting integration.......");
+                    LoggingManager.Log("User has Policing Redefined 1.0.0.5 by MarcelWRLD INSTALLED. starting integration.......");
                 }
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JMCallouts Remastered", "~g~Policing Redefined Integration", "Policing Redefined Integration has started....");
                 PolicingRedefined = true;
@@ -231,7 +231,7 @@ namespace JMCalloutsRemastered
             }
 
             // Check for NPCAI installation
-            if (File.Exists("Plugins\\LSPDFR\\NPCI.dlls"))
+            if (File.Exists("Plugins\\LSPDFR\\NPCI.dll"))
             {
                 if (Settings.EnableDebugLogging)
                 {
