@@ -1,4 +1,5 @@
 ﻿using CalloutInterfaceAPI;
+using System;
 
 namespace JMCalloutsRemastered.Callouts
 {
@@ -17,12 +18,22 @@ namespace JMCalloutsRemastered.Callouts
         private int _scenarioType; // 1 = Flee, 2 = Compliant, 3 = Aggressive, 4 = Shooting
         private bool _scenarioTriggered;
 
+        private readonly Random _rng = new();
+
+        private const float DetectionRadius = 10f;
+        private const float CalloutAreaRadius = 100f;
+        private const string Suspect1Model = "ig_luchadora";
+        private const string Suspect2Model = "ig_imani";
+        private const int WeaponAmmoMelee = 300;
+        private const int WeaponAmmoFirearm = 30;
+        private const string BlipTexture = "web_jonjongames";
+
         public override bool OnBeforeCalloutDisplayed()
         {
             _Spawnpoint = new Vector3(1537.75f, 3592.10f, 38.77f);
             _Spawnpoint2 = new Vector3(1540.44f, 3592.08f, 38.77f);
-            
-            ShowCalloutAreaBlipBeforeAccepting(_Spawnpoint, 100f);
+
+            ShowCalloutAreaBlipBeforeAccepting(_Spawnpoint, CalloutAreaRadius);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Trespassing_SandyShores_Motel_Crime", _Spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "A citizen reporting squatters trespassing on abandoned motel property.");
             CalloutMessage = "Squatters Reported";
@@ -38,24 +49,12 @@ namespace JMCalloutsRemastered.Callouts
                 Game.LogTrivial("[JM Callouts Remastered Log]: Squatters Trespassing On Abandoned Motel Property Callout accepted!");
             }
 
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~Dispatch~w~: Suspects have been spotted. Respond ~r~Code 2~w~.");
+            Game.DisplayNotification(BlipTexture, BlipTexture, "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~Dispatch~w~: Suspects have been spotted. Respond ~r~Code 2~w~.");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", _Spawnpoint);
 
-            _Suspect1 = new Ped("ig_luchadora", _Spawnpoint, 211.79f);
-            _Suspect1.IsPersistent = true;
-            _Suspect1.BlockPermanentEvents = true;
-
-            _Suspect2 = new Ped("ig_imani", _Spawnpoint2, 166.86f);
-            _Suspect2.IsPersistent = true;
-            _Suspect2.BlockPermanentEvents = true;
-
-            _Suspect1Blip = _Suspect1.AttachBlip();
-            _Suspect1Blip.Color = System.Drawing.Color.Yellow;
-            _Suspect1Blip.IsRouteEnabled = true;
-            
-            _Suspect2Blip = _Suspect2.AttachBlip();
-            _Suspect2Blip.Color = System.Drawing.Color.Yellow;
+            SpawnSuspect(ref _Suspect1, _Spawnpoint, Suspect1Model, 211.79f, out _Suspect1Blip, true);
+            SpawnSuspect(ref _Suspect2, _Spawnpoint2, Suspect2Model, 166.86f, out _Suspect2Blip, false);
 
             return base.OnCalloutAccepted();
         }
@@ -70,26 +69,25 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            // Backup request
             if (Game.IsKeyDown(System.Windows.Forms.Keys.Subtract))
             {
                 LSPD_First_Response.Mod.API.Functions.RequestBackup(MainPlayer.Position, LSPD_First_Response.EBackupResponseType.Code2, LSPD_First_Response.EBackupUnitType.LocalUnit);
-                Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~You~w~: Dispatch, I have a ~g~Code 2~w~ Squatters Trespassing on Abandoned Motel Property in progress. Requesting backup.");
+                Game.DisplayNotification(BlipTexture, BlipTexture, "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~You~w~: Dispatch, I have a ~g~Code 2~w~ Squatters Trespassing on Abandoned Motel Property in progress. Requesting backup.");
                 LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Backup_Audio");
             }
 
-            // Check if suspects still exist
-            if (!_Suspect1.Exists() || !_Suspect2.Exists())
+            if (!ExistsSafe(_Suspect1) || !ExistsSafe(_Suspect2))
             {
+                End();
                 return;
             }
 
             // Trigger scenario when player gets close
-            if (!_scenarioTriggered && MainPlayer.DistanceTo(_Suspect1) < 10f && MainPlayer.DistanceTo(_Suspect2) < 10f)
+            if (!_scenarioTriggered && MainPlayer.DistanceTo(_Suspect1) < DetectionRadius && MainPlayer.DistanceTo(_Suspect2) < DetectionRadius)
             {
                 _scenarioTriggered = true;
-                _scenarioType = new Random().Next(1, 5); // Randomly select a scenario type between 1 and 4
-                
+                _scenarioType = _rng.Next(1, 5); // 1..4 inclusive
+
                 if (Settings.EnableDebugLogging)
                 {
                     Game.LogTrivial($"[JM Callouts Remastered Log]: Scenario Type selected: {_scenarioType}");
@@ -102,7 +100,7 @@ namespace JMCalloutsRemastered.Callouts
 
         private void ExecuteScenario()
         {
-            if (!_Suspect1.Exists() || !_Suspect2.Exists())
+            if (!ExistsSafe(_Suspect1) || !ExistsSafe(_Suspect2))
             {
                 return;
             }
@@ -120,17 +118,23 @@ namespace JMCalloutsRemastered.Callouts
                     break;
 
                 case 3: // Aggressive (Melee)
-                    _Suspect1.Inventory.GiveNewWeapon("WEAPON_BAT", 300, true);
-                    _Suspect2.Inventory.GiveNewWeapon("WEAPON_KNIFE", 300, true);
+                    _Suspect1.Inventory.GiveNewWeapon("WEAPON_BAT", WeaponAmmoMelee, true);
+                    _Suspect2.Inventory.GiveNewWeapon("WEAPON_KNIFE", WeaponAmmoMelee, true);
                     _Suspect1.Tasks.FightAgainst(MainPlayer);
                     _Suspect2.Tasks.FightAgainst(MainPlayer);
                     break;
 
                 case 4: // Aggressive (Shooting)
-                    _Suspect1.Inventory.GiveNewWeapon("WEAPON_PISTOL", 30, true);
-                    _Suspect2.Inventory.GiveNewWeapon("WEAPON_PISTOL", 30, true);
+                    _Suspect1.Inventory.GiveNewWeapon("WEAPON_PISTOL", WeaponAmmoFirearm, true);
+                    _Suspect2.Inventory.GiveNewWeapon("WEAPON_PISTOL", WeaponAmmoFirearm, true);
                     _Suspect1.Tasks.FightAgainst(MainPlayer);
                     _Suspect2.Tasks.FightAgainst(MainPlayer);
+                    break;
+
+                default:
+                    // Unknown scenario: default to compliant to avoid surprises
+                    _Suspect1.Tasks.PutHandsUp(-1, MainPlayer);
+                    _Suspect2.Tasks.PutHandsUp(-1, MainPlayer);
                     break;
             }
         }
@@ -138,8 +142,8 @@ namespace JMCalloutsRemastered.Callouts
         public override void End()
         {
             CleanupEntities();
-            
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8!");
+
+            Game.DisplayNotification(BlipTexture, BlipTexture, "~w~JM Callouts Remastered", "~w~Squatters Trespassing On Abandoned Motel Property", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8!");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
             if (Settings.EnableDebugLogging)
@@ -150,28 +154,77 @@ namespace JMCalloutsRemastered.Callouts
             base.End();
         }
 
+        private void SpawnSuspect(ref Ped suspect, Vector3 position, string modelName, float heading, out Blip blip, bool enableRoute)
+        {
+            blip = null;
+
+            try
+            {
+                suspect = new Ped(modelName, position, heading);
+                suspect.IsPersistent = true;
+                suspect.BlockPermanentEvents = true;
+
+                blip = suspect.AttachBlip();
+                blip.Color = System.Drawing.Color.Yellow;
+
+                if (enableRoute)
+                {
+                    blip.IsRouteEnabled = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                if (Settings.EnableDebugLogging)
+                {
+                    Game.LogTrivial($"[JM Callouts Remastered] Failed to spawn suspect {modelName}: {ex}");
+                }
+
+                if (suspect != null && suspect.Exists())
+                {
+                    suspect.IsPersistent = false;
+                    suspect.Delete();
+                    suspect = null;
+                }
+
+                if (blip != null && blip.Exists())
+                {
+                    blip.Delete();
+                    blip = null;
+                }
+            }
+        }
+
+        private static bool ExistsSafe(Ped ped)
+        {
+            return ped != null && ped.Exists();
+        }
+
         private void CleanupEntities()
         {
             if (_Suspect1 != null && _Suspect1.Exists())
             {
                 _Suspect1.IsPersistent = false;
                 _Suspect1.Delete();
+                _Suspect1 = null;
             }
 
             if (_Suspect2 != null && _Suspect2.Exists())
             {
                 _Suspect2.IsPersistent = false;
                 _Suspect2.Delete();
+                _Suspect2 = null;
             }
 
             if (_Suspect1Blip != null && _Suspect1Blip.Exists())
             {
                 _Suspect1Blip.Delete();
+                _Suspect1Blip = null;
             }
 
             if (_Suspect2Blip != null && _Suspect2Blip.Exists())
             {
                 _Suspect2Blip.Delete();
+                _Suspect2Blip = null;
             }
         }
     }
