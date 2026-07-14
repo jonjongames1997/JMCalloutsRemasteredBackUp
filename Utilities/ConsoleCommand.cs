@@ -11,7 +11,6 @@ namespace JMCalloutsRemastered.Utilities
         // Credit to Rich for the original code for this command. Source: https://www.lcpdfr.com/forums/topic/148138-lspdfr-plugin-visual-studio-project-template/#comment-797893
 
         [ConsoleCommand("EndCurrentJMCalloutsCallout", Description = "End the current callout from JMCallouts Remastered")]
-        
         internal static void Command_EndCurrentJMCalloutsCallout([ConsoleCommandParameter(AutoCompleterType = typeof(ConsoleCommandAutoCompleterBoolean))] bool endCallout = true)
         {
             if (!endCallout)
@@ -31,7 +30,6 @@ namespace JMCalloutsRemastered.Utilities
 
         // This command reloads the configuration file for the plugin
         [ConsoleCommand("ReloadJMCalloutsRemasteredConfig", Description = "Reloads the JMCalloutsRemastered configuration file")]
-
         internal static void Command_ReloadJMCalloutsRemasteredConfig([ConsoleCommandParameter(AutoCompleterType = typeof(ConsoleCommandAutoCompleterBoolean))] bool reloadConfig = true)
         {
             if (!reloadConfig)
@@ -45,53 +43,35 @@ namespace JMCalloutsRemastered.Utilities
             LoggingManager.Log("[JM Callouts Remastered Log]: " + LogLevel.Info);
         }
 
-        [ConsoleCommand]
-        public static void ListAudioFiles(string filter = "")
+        // New: runtime language switch command (examples: "en", "es")
+        [ConsoleCommand("SetJMCalloutsLanguage", Description = "Set JMCallouts Remastered localization (e.g. en, es).")]
+        internal static void Command_SetJMCalloutsLanguage(string language = "es")
         {
+            if (string.IsNullOrWhiteSpace(language))
+            {
+                Game.DisplayNotification("JMCalloutsRemastered: Invalid language code.");
+                return;
+            }
+
+            // Persist language setting and reload localization at runtime
             try
             {
-                string audioDir = Path.Combine("Plugins", "LSPDFR", "JMCalloutsRemastered", "audio");
-                
-                if (!Directory.Exists(audioDir))
+                Settings.Language = language;
+                // Save to INI immediately so change persists across sessions
+                Settings.WriteConfig();
+
+                LocalizationManager.Load(language);
+
+                Game.DisplayNotification($"JMCalloutsRemastered: Language set to {language}.");
+                if (Settings.EnableDebugLogging)
                 {
-                    Game.Console.Print("~r~Audio directory not found!");
-                    return;
+                    Game.LogTrivial($"[JM Callouts Remastered] Language switched to '{language}' at runtime.");
                 }
-
-                Game.Console.Print("=== JM CALLOUTS AUDIO FILES ===");
-                
-                var files = Directory.GetFiles(audioDir, "*.*", SearchOption.AllDirectories)
-                    .Where(f => string.IsNullOrEmpty(filter) ||
-                           Path.GetFileName(f).IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0);
-
-                int count = 0;
-                foreach (var file in files)
-                {
-                    string relativePath = file.Replace(audioDir + "\\", "");
-                    Game.Console.Print($"  {relativePath}");
-                    count++;
-                }
-
-                Game.Console.Print($"Total: {count} files");
             }
-            catch (Exception ex)
+            catch (System.Exception ex)
             {
-                Game.Console.Print($"~r~Error: {ex.Message}");
-            }
-        }
-
-        [ConsoleCommand]
-        public static void TestAudio(string fileName)
-        {
-            try
-            {
-                Game.Console.Print($"Testing audio: {fileName}");
-                AudioManager.PlayAudio(fileName, 0.5f);
-                Game.Console.Print("~g~Audio playback started (if file found)");
-            }
-            catch (Exception ex)
-            {
-                Game.Console.Print($"~r~Error: {ex.Message}");
+                Game.DisplayNotification("JMCalloutsRemastered: Failed to set language. See log.");
+                Game.LogTrivial($"[JM Callouts Remastered] Error switching language: {ex}");
             }
         }
     }
