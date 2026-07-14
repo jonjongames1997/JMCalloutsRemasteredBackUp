@@ -6,6 +6,7 @@ using System.IO;
 using System.Text;
 using System.Reflection;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace JMCalloutsRemastered
 {
@@ -95,6 +96,11 @@ namespace JMCalloutsRemastered
         internal static bool PacificBankHeist { get; set; } = false; // Disabled until a fix is made //
         internal static bool isSubtitlesEnabled { get; set; } = true; // Enable/Disabled subtitles //
 
+        // Exposed RefuseToPay settings (configurable via INI)
+        internal static double RefuseToPay_AggressiveFleeProbability { get; set; } = 0.6;
+        internal static double RefuseToPay_AggressiveFightProbability { get; set; } = 0.4;
+        internal static double RefuseToPay_IntoxicatedCallEmsProbability { get; set; } = 0.5;
+
         internal static void LoadSettings()
         {
             Game.Console.Print("[LOG]: Loading config file from JM Callouts Remastered.");
@@ -179,6 +185,26 @@ namespace JMCalloutsRemastered
             Settings.ProstitutionTaskHandleText = ini.ReadString("Settings", "ProstitutionTaskHandleText", "Task: Handle the situation as you see fit"); handled.Add(nameof(ProstitutionTaskHandleText));
             Settings.Language = ini.ReadString("Settings", "Localization", "en"); handled.Add(nameof(Language));
             Settings.isSubtitlesEnabled = ini.ReadBoolean("Settings", "IsSubtitlesEnabled", true); handled.Add(nameof(isSubtitlesEnabled));
+
+            // [RefuseToPay] Section - new tunable settings
+            try
+            {
+                var fleeStr = ini.ReadString("RefuseToPay", "AggressiveFleeProbability", Settings.RefuseToPay_AggressiveFleeProbability.ToString(CultureInfo.InvariantCulture));
+                if (double.TryParse(fleeStr, NumberStyles.Float, CultureInfo.InvariantCulture, out var fleeVal))
+                    Settings.RefuseToPay_AggressiveFleeProbability = fleeVal;
+                handled.Add(nameof(RefuseToPay_AggressiveFleeProbability));
+
+                var fightStr = ini.ReadString("RefuseToPay", "AggressiveFightProbability", Settings.RefuseToPay_AggressiveFightProbability.ToString(CultureInfo.InvariantCulture));
+                if (double.TryParse(fightStr, NumberStyles.Float, CultureInfo.InvariantCulture, out var fightVal))
+                    Settings.RefuseToPay_AggressiveFightProbability = fightVal;
+                handled.Add(nameof(RefuseToPay_AggressiveFightProbability));
+
+                var emsStr = ini.ReadString("RefuseToPay", "IntoxicatedCallEmsProbability", Settings.RefuseToPay_IntoxicatedCallEmsProbability.ToString(CultureInfo.InvariantCulture));
+                if (double.TryParse(emsStr, NumberStyles.Float, CultureInfo.InvariantCulture, out var emsVal))
+                    Settings.RefuseToPay_IntoxicatedCallEmsProbability = emsVal;
+                handled.Add(nameof(RefuseToPay_IntoxicatedCallEmsProbability));
+            }
+            catch { }
 
             // [Keys] Section
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End); handled.Add(nameof(EndCall));
@@ -285,6 +311,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "PoliceAmbush", Settings.PoliceAmbush); written.Add("PoliceAmbush");
             ini.Write("Callouts", "ProstitutionSting", Settings.ProstitutionSting); written.Add("ProstitutionSting");
             ini.Write("Callouts", "PacificBankHeist", Settings.PacificBankHeist); written.Add("PacificBankHeist");
+            ini.Write("Callouts", "SuspiciousActivity", Settings.SuspiciousActivity); written.Add("SuspiciousActivity");
 
             // [Settings] Section
             ini.Write("Settings", "HelpMessages", Settings.HelpMessages); written.Add("HelpMessages");
@@ -301,6 +328,11 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "Localization", Settings.Language); written.Add("Language");
             ini.Write("Settings", "EndCalloutAutomatically", Settings.EndCalloutAutomatically); written.Add("EndCalloutAutomatically");
             ini.Write("Settings", "IsSubtitlesEnabled", Settings.isSubtitlesEnabled); written.Add("IsSubtitlesEnabled");
+
+            // [RefuseToPay] Section - write tunable settings
+            ini.Write("RefuseToPay", "AggressiveFleeProbability", Settings.RefuseToPay_AggressiveFleeProbability.ToString(CultureInfo.InvariantCulture)); written.Add(nameof(RefuseToPay_AggressiveFleeProbability));
+            ini.Write("RefuseToPay", "AggressiveFightProbability", Settings.RefuseToPay_AggressiveFightProbability.ToString(CultureInfo.InvariantCulture)); written.Add(nameof(RefuseToPay_AggressiveFightProbability));
+            ini.Write("RefuseToPay", "IntoxicatedCallEmsProbability", Settings.RefuseToPay_IntoxicatedCallEmsProbability.ToString(CultureInfo.InvariantCulture)); written.Add(nameof(RefuseToPay_IntoxicatedCallEmsProbability));
 
             // [Keys] Section
             ini.Write("Keys", "Dialog", Settings.Dialog); written.Add("Dialog");
