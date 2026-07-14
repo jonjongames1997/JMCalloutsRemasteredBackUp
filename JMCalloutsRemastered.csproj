@@ -252,6 +252,8 @@
     <Compile Include="GlobalUsing.cs" />
     <Compile Include="IniFile.cs" />
     <Compile Include="Utilities\AudioManager.cs" />
+    <Compile Include="Utilities\InitializationFile.cs" />
+    <Compile Include="Utilities\LocalizationManager.cs" />
     <Compile Include="Utilities\Settings.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="Callouts\PersonCarryingAnExplosiveWeapon.cs" />
