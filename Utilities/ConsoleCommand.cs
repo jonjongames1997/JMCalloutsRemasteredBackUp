@@ -42,37 +42,5 @@ namespace JMCalloutsRemastered.Utilities
             LoggingManager.Log("[JM Callouts Remastered Log]: " + LogLevel.Debug);
             LoggingManager.Log("[JM Callouts Remastered Log]: " + LogLevel.Info);
         }
-
-        // New: runtime language switch command (examples: "en", "es")
-        [ConsoleCommand("SetJMCalloutsLanguage", Description = "Set JMCallouts Remastered localization (e.g. en, es).")]
-        internal static void Command_SetJMCalloutsLanguage(string language = "es")
-        {
-            if (string.IsNullOrWhiteSpace(language))
-            {
-                Game.DisplayNotification("JMCalloutsRemastered: Invalid language code.");
-                return;
-            }
-
-            // Persist language setting and reload localization at runtime
-            try
-            {
-                Settings.Language = language;
-                // Save to INI immediately so change persists across sessions
-                Settings.WriteConfig();
-
-                LocalizationManager.Load(language);
-
-                Game.DisplayNotification($"JMCalloutsRemastered: Language set to {language}.");
-                if (Settings.EnableDebugLogging)
-                {
-                    Game.LogTrivial($"[JM Callouts Remastered] Language switched to '{language}' at runtime.");
-                }
-            }
-            catch (System.Exception ex)
-            {
-                Game.DisplayNotification("JMCalloutsRemastered: Failed to set language. See log.");
-                Game.LogTrivial($"[JM Callouts Remastered] Error switching language: {ex}");
-            }
-        }
     }
 }
