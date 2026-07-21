@@ -114,50 +114,130 @@ namespace JMCalloutsRemastered.Callouts
                         if (counter == 1)
                         {
                             JMCommonLib.TurnPedToPlayer(Suspect);
-                            Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
+                            }
+
+                            if (Settings.EnableGeminiTTS)
+                            {
+                                GeminiTTSManager.Speak("Excuse me, miss. Can I speak to you for a moment?", "Puck", 0.5f);
+                            }
                         }
                         if (counter == 2)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-11"), "cs_josh_dual-11", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
+                            }
+
+                            if (Settings.EnableGeminiTTS)
+                            {
+                                GeminiTTSManager.Speak("Of course, Officer. What's going on?", "", 0.5f);
+                            }
                         }
                         if (counter == 3)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: We received a call about illegal prostitution activity in this area. Are you involved in that?");
+
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: We received a call about illegal prostitution activity in this area. Are you involved in that?");
+                            }
+
+                            if (Settings.EnableGeminiTTS)
+                            {
+                                GeminiTTSManager.Speak("We received a call about illegal prostitution activity in this area. Are you involved in that?", "Puck", 0.5f);
+                            }
                         }
                         if (counter == 4)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-11"), "cs_josh_dual-11", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: No, Officer. I'm just waiting for my boyfriend");
+
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: No, Officer. I'm just waiting for my boyfriend");
+                            }
+
+                            if (Settings.EnableGeminiTTS)
+                            {
+                                GeminiTTSManager.Speak("No, Officer. I'm just waiting for my boyfriend. Why would I be doing that? That's a such accusation.", "", 0.5f);
+                            }
                         }
                         if (counter == 5)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("Player--: I see. Can I have your ID, please? I need to check if you have any outstanding warrants or criminal records.");
+
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("Player--: I see. Can I have your ID, please? I need to check if you have any outstanding warrants or criminal records.");
+                            }
+
+                            if (Settings.EnableGeminiTTS)
+                            {
+                                GeminiTTSManager.Speak("I see. Can I have your ID, please? I need to check if you have any outstanding warrants or criminal records.", "Puck", 0.5f);
+                            }
                         }
                         if (counter == 6)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("mini@atm_femaleenter"), "enter", 1f, AnimationFlags.UpperBodyOnly);
-                            Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is.");
+
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is.");
+                            }
+
+                            if(Settings.EnableGeminiTTS)
+                            {
+                                GeminiTTSManager.Speak("Sure, here it is.");
+                            }
                         }
                         if (counter == 7)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
+
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
+                            }
+
+                            if (Settings.EnableGeminiTTS)
+                            {
+                                GeminiTTSManager.Speak("Yes, thank you. Just stand by for me, please.");
+                            }
                         }
                         if (counter == 8)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("josh_1_int-11"), "cs_josh_dual-11", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here.");
+
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here.");
+                            }
+
+                            if (Settings.EnableGeminiTTS)
+                            {
+                                GeminiTTSManager.Speak("No problem, Officer. I'll be right here.", "", 0.5f);
+                            }
                         }
                         if (counter == 9)
                         {
                             Suspect.Tasks.PlayAnimation(new AnimationDictionary("amb@world_human_stand_impatient@female@no_sign@base"), "base", -1f, AnimationFlags.Loop);
-                            Game.DisplaySubtitle("~b~Player~w~: Thank you for your cooperation.");
+
+                            if (Settings.isSubtitlesEnabled)
+                            {
+                                Game.DisplaySubtitle("~b~Player~w~: Thank you for your cooperation.");
+                            }
+
+                            if (Settings.EnableGeminiTTS)
+                            {
+                                GeminiTTSManager.Speak("Thank you for your cooperation.", "Puck", 0.5f);
+                            }
                         }
                         if (counter == 10)
                         {
+                            GeminiTTSManager.Stop();
                             Game.DisplaySubtitle("Conversation Ended.");
                             Suspect.Tasks.FightAgainst(MainPlayer);
                             Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 999, true);
@@ -212,20 +292,13 @@ namespace JMCalloutsRemastered.Callouts
                 Game.LogTrivial("[LOG]: JM Callouts Remastered - Illegal Prostitution is Code 4!");
                 LoggingManager.Log("JM Callouts Remastered - Illegal Prostitution is Code 4!");
             }
-            else
-            {
-                Settings.EnableDebugLogging = false;
-            }
+
 
             if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("CODE 4", "Illegal Prostitution is under control", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
                 NativeFunction.Natives.PLAY_SOUND_FRONTEND(-1, "Mission_Pass_Notify", "DLC_HEISTS_GENERAL_FRONTEND_SOUNDS", true);
-            }
-            else
-            {
-                Settings.MissionMessages = false;
             }
                 base.End();
         }
