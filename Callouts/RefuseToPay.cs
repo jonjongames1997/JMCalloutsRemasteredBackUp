@@ -8,24 +8,21 @@ namespace JMCalloutsRemastered.Callouts
     [CalloutInterface("[JM Callouts] Refuse To Pay", CalloutProbability.Medium, "An Individual refusing to pay", "Code 2", "LSPD")]
     public class RefuseToPay : Callout
     {
-        // Instance variables
-        private Ped Suspect;
-        private Blip SuspectBlip;
-        private Vector3 Spawnpoint;
-        private int counter;
-        private string malefemale;
-
+        // General Variables //
+        private static Ped Suspect;
+        private static Blip SuspectBlip;
+        private static Vector3 Spawnpoint;
+        private static int counter;
+        private static string malefemale;
         private enum ScenarioType { Cooperative, Aggressive, Intoxicated }
-        private ScenarioType scenarioType;
+        private static ScenarioType scenarioType;
 
         private static readonly Random Rand = new();
 
         public override bool OnBeforeCalloutDisplayed()
         {
-            // Ensure localization is loaded for the current language before the callout shows
-            LocalizationManager.Load(Settings.Language);
 
-            var list = new List<Vector3>
+            List<Vector3> list = new()
             {
                 new(-53.57f, -1757.29f, 29.44f), // LTD on Grove Street
                 new(166.99f, -1554.36f, 29.26f), // Ron Station on MacDonald Street/Davis Ave
@@ -73,17 +70,24 @@ namespace JMCalloutsRemastered.Callouts
             SuspectBlip.Color = System.Drawing.Color.HotPink;
             SuspectBlip.IsRouteEnabled = true;
 
-            malefemale = Suspect.IsMale ? "Sir" : "Ma'am";
+            if (Suspect.IsMale)
+                malefemale = "Sir";
+            else
+                malefemale = "Ma'am";
 
             counter = 0;
-            scenarioType = (ScenarioType)Rand.Next(0, Enum.GetNames(typeof(ScenarioType)).Length);
+
+            Random rand = new Random();
+            scenarioType = (ScenarioType)rand.Next(0, 3);
 
             return base.OnCalloutAccepted();
         }
 
         public override void OnCalloutNotAccepted()
         {
-            Cleanup();
+            if (Suspect != null && Suspect.Exists()) Suspect.Delete();
+            if (SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
+
             base.OnCalloutNotAccepted();
         }
 
@@ -101,7 +105,64 @@ namespace JMCalloutsRemastered.Callouts
                 if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
                 {
                     counter++;
-                    HandleInteraction();
+
+                    switch (scenarioType)
+                    {
+                        case ScenarioType.Cooperative:
+                            if (counter == 1)
+                                JMCommonLib.TurnPedToPlayer(Suspect);
+                            Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can you tell me what's going on?");
+                            if (counter == 2)
+                                Game.DisplaySubtitle("~y~Suspect~w~: I'm so sorry, officer. I forgot my wallet and the cashier wouldn't let me leave to get it.");
+                            if (counter == 3)
+                                Game.DisplaySubtitle("~b~Player~w~: Alright, let's sort this out calmly.");
+                            if (counter == 4)
+                                Game.DisplaySubtitle("~y~Suspect~w~: Thank you, officer. I really didn't mean any trouble.");
+                            if (counter == 5)
+                            {
+                                Game.DisplayNotification("You resolved the situation peacefully. The suspect is cooperative.");
+                                End();
+                            }
+                            break;
+
+                        case ScenarioType.Aggressive:
+                            if (counter == 1)
+                                JMCommonLib.TurnPedToPlayer(Suspect);
+                            Game.DisplaySubtitle("~b~Player~w~: Hello " + malefemale + ", can you come talk to me?");
+                            if (counter == 2)
+                                Game.DisplaySubtitle("~y~Suspect~w~: About time you showed up! This is bullshit!");
+                            if (counter == 3)
+                                Game.DisplaySubtitle("~b~Player~w~: Calm down, I just want to hear your side.");
+                            if (counter == 4)
+                                Game.DisplaySubtitle("~y~Suspect~w~: I'm not talking to you. I'm outta here!");
+                            if (counter == 5)
+                            {
+                                Game.DisplaySubtitle("Suspect is fleeing!");
+                                Suspect.Tasks.ReactAndFlee(Suspect);
+                                Suspect.Armor = 1500;
+                                Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
+                                GameFiber.Yield();
+                                Suspect.Tasks.FightAgainst(MainPlayer);
+
+                            }
+                            break;
+
+                        case ScenarioType.Intoxicated:
+                            if (counter == 1)
+                                JMCommonLib.TurnPedToPlayer(Suspect);
+                            Game.DisplaySubtitle("~b~Player~w~: Hey " + malefemale + ", what's going on?");
+                            if (counter == 2)
+                                Game.DisplaySubtitle("~y~Suspect~w~: Officer... hic... I just wanted some chips. The room is spinning...");
+                            if (counter == 3)
+                                Game.DisplaySubtitle("~b~Player~w~: Have you been drinking?");
+                            if (counter == 4)
+                                Game.DisplaySubtitle("~y~Suspect~w~: Maybe a little... I can't remember if I paid or not.");
+                            if (counter == 5)
+                            {
+                                Game.DisplayNotification("The suspect appears intoxicated. Consider calling EMS or detaining.");
+                            }
+                            break;
+                    }
                 }
             }
 
@@ -119,154 +180,9 @@ namespace JMCalloutsRemastered.Callouts
             }
         }
 
-        private void HandleInteraction()
-        {
-            switch (scenarioType)
-            {
-                case ScenarioType.Cooperative:
-                    HandleCooperative();
-                    break;
-                case ScenarioType.Aggressive:
-                    HandleAggressive();
-                    break;
-                case ScenarioType.Intoxicated:
-                    HandleIntoxicated();
-                    break;
-            }
-        }
-
-        private void HandleCooperative()
-        {
-            if (counter == 1)
-            {
-                JMCommonLib.TurnPedToPlayer(Suspect);
-                Game.DisplaySubtitle(LocalizationManager.Get("Coop_Player_1", malefemale));
-                return;
-            }
-
-            if (counter == 2)
-            {
-                Game.DisplaySubtitle(LocalizationManager.Get("Coop_Suspect_2"));
-                return;
-            }
-
-            if (counter == 3)
-            {
-                Game.DisplaySubtitle(LocalizationManager.Get("Coop_Player_3"));
-                return;
-            }
-
-            if (counter == 4)
-            {
-                Game.DisplaySubtitle(LocalizationManager.Get("Coop_Suspect_4"));
-                return;
-            }
-
-            if (counter >= 5)
-            {
-                Game.DisplayNotification(LocalizationManager.Get("Coop_Resolved"));
-                End();
-            }
-        }
-
-        private void HandleAggressive()
-        {
-            if (counter == 1)
-            {
-                JMCommonLib.TurnPedToPlayer(Suspect);
-                Game.DisplaySubtitle(LocalizationManager.Get("Agg_Player_1", malefemale));
-                return;
-            }
-
-            if (counter == 2)
-            {
-                var choices = new[] { "Agg_Suspect_2_A", "Agg_Suspect_2_B" };
-                var pickKey = choices[Rand.Next(choices.Length)];
-                Game.DisplaySubtitle(LocalizationManager.Get(pickKey));
-                return;
-            }
-
-            if (counter == 3)
-            {
-                Game.DisplaySubtitle(LocalizationManager.Get("Agg_Player_3"));
-                return;
-            }
-
-            if (counter == 4)
-            {
-                Game.DisplaySubtitle(LocalizationManager.Get("Agg_Suspect_4"));
-                return;
-            }
-
-            if (counter >= 5)
-            {
-                var randVal = Rand.NextDouble();
-                if (randVal < Settings.RefuseToPay_AggressiveFleeProbability)
-                {
-                    Game.DisplaySubtitle(LocalizationManager.Get("Agg_Flee"));
-                    Suspect.Tasks.ReactAndFlee(Suspect);
-                }
-                else if (randVal < Settings.RefuseToPay_AggressiveFleeProbability + Settings.RefuseToPay_AggressiveFightProbability)
-                {
-                    Game.DisplaySubtitle(LocalizationManager.Get("Agg_Fight"));
-                    Suspect.Armor = 1500;
-                    Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 9999, true);
-                    GameFiber.Yield();
-                    Suspect.Tasks.FightAgainst(MainPlayer);
-                }
-                else
-                {
-                    Game.DisplaySubtitle(LocalizationManager.Get("Agg_Flee"));
-                    Suspect.Tasks.ReactAndFlee(Suspect);
-                }
-            }
-        }
-
-        private void HandleIntoxicated()
-        {
-            if (counter == 1)
-            {
-                JMCommonLib.TurnPedToPlayer(Suspect);
-                Game.DisplaySubtitle(LocalizationManager.Get("Intox_Player_1", malefemale));
-                return;
-            }
-
-            if (counter == 2)
-            {
-                Game.DisplaySubtitle(LocalizationManager.Get("Intox_Suspect_2"));
-                return;
-            }
-
-            if (counter == 3)
-            {
-                Game.DisplaySubtitle(LocalizationManager.Get("Intox_Player_3"));
-                return;
-            }
-
-            if (counter == 4)
-            {
-                Game.DisplaySubtitle(LocalizationManager.Get("Intox_Suspect_4"));
-                return;
-            }
-
-            if (counter >= 5)
-            {
-                var randVal = Rand.NextDouble();
-                if (randVal < Settings.RefuseToPay_IntoxicatedCallEmsProbability)
-                {
-                    Game.DisplayNotification(LocalizationManager.Get("Intox_Resolved_Ems"));
-                }
-                else
-                {
-                    Game.DisplayNotification(LocalizationManager.Get("Intox_Resolved_Warn"));
-                }
-            }
-        }
-
         public override void End()
         {
             base.End();
-            Cleanup();
 
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Refuse To Pay", "~b~You~w~: We are ~g~Code-4~w~! Show me back 10-8.");
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
@@ -280,31 +196,6 @@ namespace JMCalloutsRemastered.Callouts
             {
                 BigMessageThread bigMessage = new BigMessageThread();
                 bigMessage.MessageInstance.ShowColoredShard("CODE 4", "All units return to patrol!", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
-            }
-        }
-
-        private void Cleanup()
-        {
-            try
-            {
-                if (Suspect != null && Suspect.Exists())
-                {
-                    Suspect.Delete();
-                    Suspect = null;
-                }
-
-                if (SuspectBlip != null && SuspectBlip.Exists())
-                {
-                    SuspectBlip.Delete();
-                    SuspectBlip = null;
-                }
-            }
-            catch (Exception ex)
-            {
-                if (Settings.EnableDebugLogging)
-                {
-                    Game.LogTrivial($"[JM Callouts Remastered] Cleanup error: {ex}");
-                }
             }
         }
     }
