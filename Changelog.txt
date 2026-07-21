@@ -1,12 +1,14 @@
 ﻿Changelog:
 
-[July 2026]
+[July 21, 2026]
 
+- Updated LSPDFR API reference to latest version
 - Added option to enable/disable subtitles
 - Optimization fixes to a few callouts
 - Minor adjustments
 - Added patrtial NPCAI Support (check "NPCAI Text Custom Text Prompt for JMCallouts Remastred" folder for the NPCAI Prompt.)
 - Changed the version checker URL API Endpoint to the newest version check url endpoint
+- Added Partial Google Gemini Support (Callouts that has Google Gemini Support: Illegal Prostitution) - More to come
 
 Note: NPCAI support for Stop The Ped and Ultimate Backup build will be added later down the road. 
 
