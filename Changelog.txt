@@ -1,5 +1,9 @@
 ﻿Changelog:
 
+[July 22, 2026]
+
+- Fixed the issue with the version checker throwing internet connection issue each time. (Patched)
+
 [July 21, 2026]
 
 - Updated LSPDFR API reference to latest version
