@@ -95,9 +95,7 @@ namespace JMCalloutsRemastered
         internal static string ProstitutionTaskHandleText { get; set; } = "Task: Handle the situation as you see fit";
         internal static bool PacificBankHeist { get; set; } = false; // Disabled until a fix is made //
         internal static bool isSubtitlesEnabled { get; set; } = true; // Enable/Disabled subtitles //
-        internal static string GeminiApiKey { get; set; } = "";
-        internal static string GeminiTTSVoice { get; set; } = "Charon";
-        internal static bool EnableGeminiTTS { get; set; } = false;
+        internal static bool GTA66Heist { get; set; } = true;
 
         internal static void LoadSettings()
         {
@@ -162,6 +160,7 @@ namespace JMCalloutsRemastered
             Settings.ProstitutionSting = ini.ReadBoolean("Callouts", "ProstitutionSting", true); handled.Add(nameof(ProstitutionSting));
             Settings.SuspiciousActivity = ini.ReadBoolean("Callouts", "SuspiciousActivity", true); handled.Add(nameof(SuspiciousActivity));
             Settings.PacificBankHeist = ini.ReadBoolean("Callouts", "PacificBankHeist", false); handled.Add(nameof(PacificBankHeist));
+            Settings.GTA66Heist = ini.ReadBoolean("Callouts", "GTA6Heist", true); handled.Add(nameof(GTA66Heist));
 
             // [Settings] Section
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true); handled.Add(nameof(HelpMessages));
@@ -183,9 +182,6 @@ namespace JMCalloutsRemastered
             Settings.ProstitutionTaskHandleText = ini.ReadString("Settings", "ProstitutionTaskHandleText", "Task: Handle the situation as you see fit"); handled.Add(nameof(ProstitutionTaskHandleText));
             Settings.Language = ini.ReadString("Settings", "Localization", "en"); handled.Add(nameof(Language));
             Settings.isSubtitlesEnabled = ini.ReadBoolean("Settings", "IsSubtitlesEnabled", true); handled.Add(nameof(isSubtitlesEnabled));
-            Settings.GeminiApiKey = ini.ReadString("Settings", "GeminiApiKey", ""); handled.Add(nameof(GeminiApiKey));
-            Settings.GeminiTTSVoice = ini.ReadString("Settings", "GeminiTTSVoice", "Charon"); handled.Add(nameof(GeminiTTSVoice));
-            Settings.EnableGeminiTTS = ini.ReadBoolean("Settings", "EnableGeminiTTS", false); handled.Add(nameof(EnableGeminiTTS));
 
             // [Keys] Section
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End); handled.Add(nameof(EndCall));
@@ -293,6 +289,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "ProstitutionSting", Settings.ProstitutionSting); written.Add("ProstitutionSting");
             ini.Write("Callouts", "PacificBankHeist", Settings.PacificBankHeist); written.Add("PacificBankHeist");
             ini.Write("Callouts", "SuspiciousActivity", Settings.SuspiciousActivity); written.Add("SuspiciousActivity");
+            ini.Write("Callouts", "GTA6Heist", Settings.GTA66Heist); written.Add("GTA6Heist");
 
             // [Settings] Section
             ini.Write("Settings", "HelpMessages", Settings.HelpMessages); written.Add("HelpMessages");
@@ -309,9 +306,6 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "Localization", Settings.Language); written.Add("Language");
             ini.Write("Settings", "EndCalloutAutomatically", Settings.EndCalloutAutomatically); written.Add("EndCalloutAutomatically");
             ini.Write("Settings", "IsSubtitlesEnabled", Settings.isSubtitlesEnabled); written.Add("IsSubtitlesEnabled");
-            ini.Write("Settings", "GeminiApiKey", Settings.GeminiApiKey); written.Add("GeminiApiKey");
-            ini.Write("Settings", "GeminiTTSVoice", Settings.GeminiTTSVoice); written.Add("GeminiTTSVoice");
-            ini.Write("Settings", "EnableGeminiTTS", Settings.EnableGeminiTTS); written.Add("EnableGeminiTTS");
 
             // [Keys] Section
             ini.Write("Keys", "Dialog", Settings.Dialog); written.Add("Dialog");
@@ -358,6 +352,6 @@ namespace JMCalloutsRemastered
             }
         }
 
-        public static readonly string PluginVersion = "5.2.7.2";
+        public static readonly string PluginVersion = "5.2.8.3";
     }
 }
