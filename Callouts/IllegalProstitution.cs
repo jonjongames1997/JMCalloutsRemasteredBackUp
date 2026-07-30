@@ -118,11 +118,6 @@ namespace JMCalloutsRemastered.Callouts
                             {
                                 Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
                             }
-
-                            if (Settings.EnableGeminiTTS)
-                            {
-                                GeminiTTSManager.Speak("Excuse me, miss. Can I speak to you for a moment?", "Puck", 0.5f);
-                            }
                         }
                         if (counter == 2)
                         {
@@ -130,11 +125,6 @@ namespace JMCalloutsRemastered.Callouts
                             if (Settings.isSubtitlesEnabled)
                             {
                                 Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
-                            }
-
-                            if (Settings.EnableGeminiTTS)
-                            {
-                                GeminiTTSManager.Speak("Of course, Officer. What's going on?", "", 0.5f);
                             }
                         }
                         if (counter == 3)
@@ -145,11 +135,6 @@ namespace JMCalloutsRemastered.Callouts
                             {
                                 Game.DisplaySubtitle("~b~Player~w~: We received a call about illegal prostitution activity in this area. Are you involved in that?");
                             }
-
-                            if (Settings.EnableGeminiTTS)
-                            {
-                                GeminiTTSManager.Speak("We received a call about illegal prostitution activity in this area. Are you involved in that?", "Puck", 0.5f);
-                            }
                         }
                         if (counter == 4)
                         {
@@ -158,11 +143,6 @@ namespace JMCalloutsRemastered.Callouts
                             if (Settings.isSubtitlesEnabled)
                             {
                                 Game.DisplaySubtitle("~y~Suspect~w~: No, Officer. I'm just waiting for my boyfriend");
-                            }
-
-                            if (Settings.EnableGeminiTTS)
-                            {
-                                GeminiTTSManager.Speak("No, Officer. I'm just waiting for my boyfriend. Why would I be doing that? That's a such accusation.", "", 0.5f);
                             }
                         }
                         if (counter == 5)
@@ -174,10 +154,6 @@ namespace JMCalloutsRemastered.Callouts
                                 Game.DisplaySubtitle("Player--: I see. Can I have your ID, please? I need to check if you have any outstanding warrants or criminal records.");
                             }
 
-                            if (Settings.EnableGeminiTTS)
-                            {
-                                GeminiTTSManager.Speak("I see. Can I have your ID, please? I need to check if you have any outstanding warrants or criminal records.", "Puck", 0.5f);
-                            }
                         }
                         if (counter == 6)
                         {
@@ -187,11 +163,6 @@ namespace JMCalloutsRemastered.Callouts
                             {
                                 Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is.");
                             }
-
-                            if(Settings.EnableGeminiTTS)
-                            {
-                                GeminiTTSManager.Speak("Sure, here it is.");
-                            }
                         }
                         if (counter == 7)
                         {
@@ -200,11 +171,6 @@ namespace JMCalloutsRemastered.Callouts
                             if (Settings.isSubtitlesEnabled)
                             {
                                 Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
-                            }
-
-                            if (Settings.EnableGeminiTTS)
-                            {
-                                GeminiTTSManager.Speak("Yes, thank you. Just stand by for me, please.");
                             }
                         }
                         if (counter == 8)
@@ -216,10 +182,6 @@ namespace JMCalloutsRemastered.Callouts
                                 Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here.");
                             }
 
-                            if (Settings.EnableGeminiTTS)
-                            {
-                                GeminiTTSManager.Speak("No problem, Officer. I'll be right here.", "", 0.5f);
-                            }
                         }
                         if (counter == 9)
                         {
@@ -230,14 +192,9 @@ namespace JMCalloutsRemastered.Callouts
                                 Game.DisplaySubtitle("~b~Player~w~: Thank you for your cooperation.");
                             }
 
-                            if (Settings.EnableGeminiTTS)
-                            {
-                                GeminiTTSManager.Speak("Thank you for your cooperation.", "Puck", 0.5f);
-                            }
                         }
                         if (counter == 10)
                         {
-                            GeminiTTSManager.Stop();
                             Game.DisplaySubtitle("Conversation Ended.");
                             Suspect.Tasks.FightAgainst(MainPlayer);
                             Suspect.Inventory.GiveNewWeapon("WEAPON_COMBATPISTOL", 999, true);
