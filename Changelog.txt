@@ -1,6 +1,12 @@
 ﻿Changelog:
 
-[July 22, 2026]
+[July 27, 2026]
+
+- Removed Google Gemini Support permanently from the project as it was freezing LSPDFR.
+- Added Subtitle Settings (NPCAI Support) to Possible Prostitution callout.
+- The version checker is now using GitHub version checker API as a temporary solution for now.
+
+[July 26, 2026]
 
 - Fixed the issue with the version checker throwing internet connection issue each time. (Patched)
 
