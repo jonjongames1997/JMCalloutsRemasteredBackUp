@@ -199,6 +199,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Callouts\BicycleBlockingRoadway.cs" />
+    <Compile Include="Callouts\GTA6Heist.cs" />
     <Compile Include="Callouts\MaritalDispute.cs" />
     <Compile Include="Callouts\OfficerInvolvedShooting.cs" />
     <Compile Include="Callouts\PacificBankHeist.cs" />
@@ -252,7 +253,6 @@
     <Compile Include="GlobalUsing.cs" />
     <Compile Include="IniFile.cs" />
     <Compile Include="Utilities\AudioManager.cs" />
-    <Compile Include="Utilities\GeminiTTSManager.cs" />
     <Compile Include="Utilities\InitializationFile.cs" />
     <Compile Include="Utilities\Settings.cs" />
     <Compile Include="Main.cs" />
@@ -281,7 +281,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Changelog.txt" />
-    <Content Include="Gemini Info.txt" />
     <Content Include="NPCAI Text Custom Text Prompt for JMCallouts Remastred\NPCAI Custom Text Prompt for JMCallouts Remastered.txt" />
     <Content Include="ReadMe.txt" />
   </ItemGroup>
