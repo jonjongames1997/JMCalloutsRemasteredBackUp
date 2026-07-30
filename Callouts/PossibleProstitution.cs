@@ -80,48 +80,76 @@ namespace JMCalloutsRemastered.Callouts
                     if (counter == 1)
                     {
                         JMCommonLib.TurnPedToPlayer(Suspect);
-                        Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
+                        if (Settings.isSubtitlesEnabled)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
+                        }
                     }
 
                     if (counter == 2)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
+
+                        if (Settings.isSubtitlesEnabled)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
+                        }
                     }
 
                     if (counter == 3)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: We received a call about possible prostitution activity in this area. Are you involved in that?");
+
+                        if (Settings.isSubtitlesEnabled)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: We received a call about possible prostitution activity in this area. Are you involved in that?");
+                        }
                     }
 
                     if (counter == 4)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: No, Officer. I'm just waiting for a friend.");
+                        if (Settings.isSubtitlesEnabled)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: No, Officer. I'm just waiting for a friend.");
+                        }
                     }
 
                     if (counter == 5)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: Alright, well, we just wanted to check it out. Can I see your ID?");
+                        if (Settings.isSubtitlesEnabled)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: Alright, well, we just wanted to check it out. Can I see your ID?");
+                        }
                     }
 
                     if (counter == 6)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is. Is that all?");
+
+                        if (Settings.isSubtitlesEnabled)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is. Is that all?");
+                        }
                     }
 
                     if (counter == 7)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
+
+                        if (Settings.isSubtitlesEnabled)
+                        {
+                            Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
+                        }
                     }
                     if (counter == 8)
                     {
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
-                        Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here.");
+                        if (Settings.isSubtitlesEnabled)
+                        {
+                            Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here.");
+                        }
                     }
                     if (counter == 9)
                     {
@@ -217,19 +245,12 @@ namespace JMCalloutsRemastered.Callouts
 
                 bigMessage.MessageInstance.ShowColoredShard("Code 4", "No further assistance needed.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
             }
-            else
-            {
-                Settings.MissionMessages = false;
-            }
 
             if (Settings.EnableDebugLogging)
             {
                 Game.LogTrivial("JM Callouts Remastered - Possible Prostitution is Code 4!");
             }
-            else
-            {
-                Settings.EnableDebugLogging = false;
-            }
+
         }
 
     }
