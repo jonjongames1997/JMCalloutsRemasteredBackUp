@@ -253,6 +253,7 @@
     <Compile Include="GlobalUsing.cs" />
     <Compile Include="IniFile.cs" />
     <Compile Include="Utilities\AudioManager.cs" />
+    <Compile Include="Utilities\CalloutMenu.cs" />
     <Compile Include="Utilities\InitializationFile.cs" />
     <Compile Include="Utilities\Settings.cs" />
     <Compile Include="Main.cs" />
