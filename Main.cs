@@ -107,6 +107,7 @@ namespace JMCalloutsRemastered
                     }
 
                     RegisterCallouts();
+                    CalloutMenu.Initialize();
                     Game.Console.Print();
                     Game.Console.Print("=============================================== JM Callouts Remastered by JM Modifications ================================================");
                     Game.Console.Print();
