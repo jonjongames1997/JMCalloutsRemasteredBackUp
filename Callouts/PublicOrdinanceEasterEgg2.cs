@@ -114,8 +114,6 @@ namespace JMCalloutsRemastered.Callouts
                             dialogKeyHeld = true;
                             counter++;
                             
-                            // Play audio and display streamer shouting
-                            Utilities.AudioManager.PlayAudioFromFolder("StreamerEasterEgg2", "youre_banned.wav", 0.8f);
                             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~y~Streamer", "~w~You're banned!", "CHAR_SOCIAL_CLUB");
                             
                             // Make the streamer react with an angry gesture

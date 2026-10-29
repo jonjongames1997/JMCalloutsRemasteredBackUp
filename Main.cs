@@ -42,6 +42,7 @@ namespace JMCalloutsRemastered
 
                 // Load settings
                 Settings.LoadSettings();
+                Loc.Initialize(Settings.Language);
 
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Game.AddConsoleCommands();
@@ -107,7 +108,7 @@ namespace JMCalloutsRemastered
                     }
 
                     RegisterCallouts();
-                    CalloutMenu.Initialize();
+                    PoliceToolsMenu.Initialize();
                     Game.Console.Print();
                     Game.Console.Print("=============================================== JM Callouts Remastered by JM Modifications ================================================");
                     Game.Console.Print();
@@ -126,7 +127,7 @@ namespace JMCalloutsRemastered
                     Game.Console.Print("=============================================== JM Callouts Remastered by JM Modifications ================================================");
                     Game.Console.Print();
 
-                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", "~g~v" + Assembly.GetExecutingAssembly().GetName().Version.ToString() + " ~r~by ~o~JM Modifications", "~b~successfully loaded!");
+                    Game.DisplayNotification("web_lossantospolicedept", "web_lossantospolicedept", Loc.Get("general.pluginName"), "~g~v" + Assembly.GetExecutingAssembly().GetName().Version.ToString() + " ~r~by JM Modifications", Loc.Get("general.loaded"));
 
                     if (Settings.HelpMessages)
                     {
@@ -305,7 +306,6 @@ namespace JMCalloutsRemastered
                 if (Settings.PoliceAmbush) { Functions.RegisterCallout(typeof(PoliceAmbush)); }
                 if (Settings.ProstitutionSting) { Functions.RegisterCallout(typeof(ProstitutionSting)); }
                 if (Settings.SuspiciousActivity) { Functions.RegisterCallout(typeof(SuspiciousActivity)); }
-                if (Settings.GTA66Heist) { Functions.RegisterCallout(typeof(GTA6Heist)); }
             }
             catch (Exception ex)
             {

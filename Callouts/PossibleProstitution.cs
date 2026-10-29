@@ -1,8 +1,10 @@
-﻿using CalloutInterfaceAPI;
+using CalloutInterfaceAPI;
 
 namespace JMCalloutsRemastered.Callouts
 {
 
+    // NOTE: attribute arguments must be compile-time constants, so this text cannot use Loc.Get().
+    // It is the callout's registered name in Callout Interface; leave it in English.
     [CalloutInterface("[JM Callouts] Possible Prostitution", CalloutProbability.Medium, "Possible Prositution Reported", "Code 2", "LSPD")]
 
     public class PossibleProstitution : Callout
@@ -15,13 +17,27 @@ namespace JMCalloutsRemastered.Callouts
         private static readonly string malefemale;
         private static bool trafficRedirected = false;
 
+        // ---- Localization helpers (keys live in Localization/<lang>.ini) ----
+        private const string DialogPrefix = "dialog.PossibleProstitution.";
+
+        // Wraps a dialogue line with the speaker label, e.g. "~b~Player~w~: <line>"
+        private static string PlayerSays(int line)
+        {
+            return Loc.Get("common.say.player", Loc.Get(DialogPrefix + line));
+        }
+
+        private static string SuspectSays(int line)
+        {
+            return Loc.Get("common.say.suspect", Loc.Get(DialogPrefix + line));
+        }
+
         public override bool OnBeforeCalloutDisplayed()
         {
             Spawnpoint = World.GetNextPositionOnStreet(MainPlayer.Position.Around(500f));
             ShowCalloutAreaBlipBeforeAccepting(Spawnpoint, 100f);
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Possible_Prostitution_01", Spawnpoint);
-            CalloutInterfaceAPI.Functions.SendMessage(this, "A prostitute on the streets");
-            CalloutMessage = "Possible Prostitute reported";
+            CalloutInterfaceAPI.Functions.SendMessage(this, Loc.Get("callout.PossibleProstitution.ciMessage"));
+            CalloutMessage = Loc.Get("callout.PossibleProstitution.calloutMessage");
             CalloutPosition = Spawnpoint;
 
             return base.OnBeforeCalloutDisplayed();
@@ -34,7 +50,7 @@ namespace JMCalloutsRemastered.Callouts
                 Game.LogTrivial("[JM Callouts Remastered Log]: Possible Prostitution callout accepted!");
             }
 
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~b~Dispatch:~w~ Suspect has been spotted. Respond ~r~Code 2.");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", Loc.Get("common.notificationTitle"), Loc.Get("callout.PossibleProstitution.notificationSubtitle"), Loc.Get("common.dispatch.suspectSpottedCode2"));
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_Respond_Code_2_Audio", Spawnpoint);
 
@@ -82,7 +98,7 @@ namespace JMCalloutsRemastered.Callouts
                         JMCommonLib.TurnPedToPlayer(Suspect);
                         if (Settings.isSubtitlesEnabled)
                         {
-                            Game.DisplaySubtitle("~b~Player~w~: Excuse me, miss. Can I speak to you for a moment?");
+                            Game.DisplaySubtitle(PlayerSays(1));
                         }
                     }
 
@@ -92,7 +108,7 @@ namespace JMCalloutsRemastered.Callouts
 
                         if (Settings.isSubtitlesEnabled)
                         {
-                            Game.DisplaySubtitle("~y~Suspect~w~: Of course, Officer. What's going on?");
+                            Game.DisplaySubtitle(SuspectSays(2));
                         }
                     }
 
@@ -102,7 +118,7 @@ namespace JMCalloutsRemastered.Callouts
 
                         if (Settings.isSubtitlesEnabled)
                         {
-                            Game.DisplaySubtitle("~b~Player~w~: We received a call about possible prostitution activity in this area. Are you involved in that?");
+                            Game.DisplaySubtitle(PlayerSays(3));
                         }
                     }
 
@@ -111,7 +127,7 @@ namespace JMCalloutsRemastered.Callouts
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
                         if (Settings.isSubtitlesEnabled)
                         {
-                            Game.DisplaySubtitle("~y~Suspect~w~: No, Officer. I'm just waiting for a friend.");
+                            Game.DisplaySubtitle(SuspectSays(4));
                         }
                     }
 
@@ -120,7 +136,7 @@ namespace JMCalloutsRemastered.Callouts
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("rcmjosh1"), "idle", 1f, AnimationFlags.Loop);
                         if (Settings.isSubtitlesEnabled)
                         {
-                            Game.DisplaySubtitle("~b~Player~w~: Alright, well, we just wanted to check it out. Can I see your ID?");
+                            Game.DisplaySubtitle(PlayerSays(5));
                         }
                     }
 
@@ -130,7 +146,7 @@ namespace JMCalloutsRemastered.Callouts
 
                         if (Settings.isSubtitlesEnabled)
                         {
-                            Game.DisplaySubtitle("~y~Suspect~w~: Sure, here it is. Is that all?");
+                            Game.DisplaySubtitle(SuspectSays(6));
                         }
                     }
 
@@ -140,7 +156,7 @@ namespace JMCalloutsRemastered.Callouts
 
                         if (Settings.isSubtitlesEnabled)
                         {
-                            Game.DisplaySubtitle("~b~Player~w~: Yes, thank you. Just stand by for me, please.");
+                            Game.DisplaySubtitle(PlayerSays(7));
                         }
                     }
                     if (counter == 8)
@@ -148,7 +164,7 @@ namespace JMCalloutsRemastered.Callouts
                         Suspect.Tasks.PlayAnimation(new AnimationDictionary("anim@amb@casino@hangout@ped_female@stand_withdrink@01a@idles_convo"), "idle_d", -1f, AnimationFlags.Loop);
                         if (Settings.isSubtitlesEnabled)
                         {
-                            Game.DisplaySubtitle("~y~Suspect~w~: No problem, Officer. I'll be right here.");
+                            Game.DisplaySubtitle(SuspectSays(8));
                         }
                     }
                     if (counter == 9)
@@ -188,7 +204,7 @@ namespace JMCalloutsRemastered.Callouts
                                         try
                                         {
                                             PolicingRedefined.API.TrafficControlAPI.Slow();
-                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Traffic Control", "Traffic is being redirected around the scene.");
+                                            Game.DisplayNotification("web_jonjongames", "web_jonjongames", Loc.Get("common.notificationTitle"), Loc.Get("common.trafficControl.title"), Loc.Get("common.trafficControl.redirected"));
                                             trafficRedirected = true;
                                         }
                                         catch { }
@@ -204,7 +220,7 @@ namespace JMCalloutsRemastered.Callouts
                 catch (Exception ex)
                 {
                     Game.LogTrivial("[JM Callouts Remastered Log]: Possible Prostitution callout error: " + ex.Message);
-                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~r~Error:~w~ " + ex.Message);
+                    Game.DisplayNotification("web_jonjongames", "web_jonjongames", Loc.Get("common.notificationTitle"), Loc.Get("callout.PossibleProstitution.notificationSubtitle"), Loc.Get("common.error", ex.Message));
                     LoggingManager.Log("JM Callouts Remastered: Possible Prostitution - Error during dialog interaction: " + ex.Message);
                 }
 
@@ -213,7 +229,7 @@ namespace JMCalloutsRemastered.Callouts
                     if (Settings.MissionMessages)
                     {
                         BigMessageThread bigMessage = new BigMessageThread();
-                        bigMessage.MessageInstance.ShowColoredShard("Mission Failed", "You'll get 'em next time", RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
+                        bigMessage.MessageInstance.ShowColoredShard(Loc.Get("common.missionFailed.title"), Loc.Get("common.missionFailed.subtitle"), RAGENativeUI.HudColor.Red, RAGENativeUI.HudColor.Black, 5000);
                     }
                     else
                     {
@@ -236,14 +252,14 @@ namespace JMCalloutsRemastered.Callouts
 
             if (Suspect != null && Suspect.Exists()) Suspect.Dismiss();
             if (SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
-            Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~Possible Prostitution", "~b~You~w~: Dispatch, we are ~g~Code 4~w~. Show me back 10-8.");
+            Game.DisplayNotification("web_jonjongames", "web_jonjongames", Loc.Get("common.notificationTitle"), Loc.Get("callout.PossibleProstitution.notificationSubtitle"), Loc.Get("common.code4.radio"));
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
 
             if (Settings.MissionMessages)
             {
                 BigMessageThread bigMessage = new BigMessageThread();
 
-                bigMessage.MessageInstance.ShowColoredShard("Code 4", "No further assistance needed.", RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
+                bigMessage.MessageInstance.ShowColoredShard(Loc.Get("common.code4.title"), Loc.Get("common.code4.subtitle"), RAGENativeUI.HudColor.Green, RAGENativeUI.HudColor.Black, 5000);
             }
 
             if (Settings.EnableDebugLogging)

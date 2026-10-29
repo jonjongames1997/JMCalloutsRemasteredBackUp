@@ -88,7 +88,6 @@ namespace JMCalloutsRemastered
         internal static string ProstitutionWorkerBlipName { get; set; } = "Worker - Talk";
         internal static string ProstitutionCustomerBlipName { get; set; } = "Customer - Talk";
         internal static string ProstitutionOfficerBlipName { get; set; } = "Undercover - Reveal";
-        internal static string Language { get; set; } = "en";
         internal static string ProstitutionTaskWorkerText { get; set; } = "Task: Speak to the worker ({0})";
         internal static string ProstitutionTaskCustomerText { get; set; } = "Task: Speak to the customer ({0})";
         internal static string ProstitutionTaskOfficerText { get; set; } = "Task: Prompt the undercover officer ({0})";
@@ -96,6 +95,10 @@ namespace JMCalloutsRemastered
         internal static bool PacificBankHeist { get; set; } = false; // Disabled until a fix is made //
         internal static bool isSubtitlesEnabled { get; set; } = true; // Enable/Disabled subtitles //
         internal static bool GTA66Heist { get; set; } = true;
+        internal static bool isPoliceToolBoxEnabled { get; set; } = true;
+        internal static Keys PoliceToolBoxMenuKey = Keys.OemQuestion;
+
+        internal static string Language = "auto";
 
         internal static void LoadSettings()
         {
@@ -161,6 +164,7 @@ namespace JMCalloutsRemastered
             Settings.SuspiciousActivity = ini.ReadBoolean("Callouts", "SuspiciousActivity", true); handled.Add(nameof(SuspiciousActivity));
             Settings.PacificBankHeist = ini.ReadBoolean("Callouts", "PacificBankHeist", false); handled.Add(nameof(PacificBankHeist));
             Settings.GTA66Heist = ini.ReadBoolean("Callouts", "GTA6Heist", true); handled.Add(nameof(GTA66Heist));
+            Settings.Language = ini.ReadString("General", "Language", "auto");
 
             // [Settings] Section
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true); handled.Add(nameof(HelpMessages));
@@ -180,8 +184,8 @@ namespace JMCalloutsRemastered
             Settings.ProstitutionTaskCustomerText = ini.ReadString("Settings", "ProstitutionTaskCustomerText", "Task: Speak to the customer ({0})"); handled.Add(nameof(ProstitutionTaskCustomerText));
             Settings.ProstitutionTaskOfficerText = ini.ReadString("Settings", "ProstitutionTaskOfficerText", "Task: Prompt the undercover officer ({0})"); handled.Add(nameof(ProstitutionTaskOfficerText));
             Settings.ProstitutionTaskHandleText = ini.ReadString("Settings", "ProstitutionTaskHandleText", "Task: Handle the situation as you see fit"); handled.Add(nameof(ProstitutionTaskHandleText));
-            Settings.Language = ini.ReadString("Settings", "Localization", "en"); handled.Add(nameof(Language));
             Settings.isSubtitlesEnabled = ini.ReadBoolean("Settings", "IsSubtitlesEnabled", true); handled.Add(nameof(isSubtitlesEnabled));
+            Settings.isPoliceToolBoxEnabled = ini.ReadBoolean("Settings", "IsPoliceToolBoxEnabled", true);
 
             // [Keys] Section
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End); handled.Add(nameof(EndCall));
@@ -190,6 +194,7 @@ namespace JMCalloutsRemastered
             Settings.CallTowTruckKey = ini.ReadEnum<Keys>("Keys", "CallTowTruckKey", Keys.Multiply); handled.Add(nameof(CallTowTruckKey));
             Settings.CallAmbulanceKey = ini.ReadEnum<Keys>("Keys", "CallAmbulanceKey", Keys.Add); handled.Add(nameof(CallAmbulanceKey));
             Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.Subtract); handled.Add(nameof(CallBackUpUnitKey));
+            Settings.PoliceToolBoxMenuKey = ini.ReadEnum<Keys>("Keys", "PoliceToolBoxMenuKey", Keys.OemQuestion); handled.Add(nameof(PoliceToolBoxMenuKey));
 
             // Use reflection to load any additional properties that were not explicitly handled above.
             var type = typeof(Settings);
@@ -303,9 +308,9 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "ProstitutionCustomerBlipName", Settings.ProstitutionCustomerBlipName); written.Add("ProstitutionCustomerBlipName");
             ini.Write("Settings", "ProstituttionOfficerBlipName", Settings.ProstitutionOfficerBlipName); written.Add("ProstitutionOfficerBlipName");
             ini.Write("Settings", "EnableFloatingMarkers", Settings.EnableFloatingMarkers); written.Add("EnableFloatingMarkers");
-            ini.Write("Settings", "Localization", Settings.Language); written.Add("Language");
             ini.Write("Settings", "EndCalloutAutomatically", Settings.EndCalloutAutomatically); written.Add("EndCalloutAutomatically");
             ini.Write("Settings", "IsSubtitlesEnabled", Settings.isSubtitlesEnabled); written.Add("IsSubtitlesEnabled");
+            ini.Write("Settings", "IsPoliceToolBoxEnabled", Settings.isPoliceToolBoxEnabled); written.Add("IsPoliceToolBoxEnabled");
 
             // [Keys] Section
             ini.Write("Keys", "Dialog", Settings.Dialog); written.Add("Dialog");
@@ -314,6 +319,7 @@ namespace JMCalloutsRemastered
             ini.Write("Keys", "CallTowTruckKey", Settings.CallTowTruckKey); written.Add("CallTowTruckKey");
             ini.Write("Keys", "CallAmbulanceKey", Settings.CallAmbulanceKey); written.Add("CallAmbulanceKey");
             ini.Write("Keys", "CallBackUpUnitKey", Settings.CallBackUpUnitKey); written.Add("CallBackUpUnitKey");
+            ini.Write("Keys", "PoliceToolBoxMenuKey", Settings.PoliceToolBoxMenuKey); written.Add("PoliceToolBoxMenuKey");
 
             // Reflectively write any other properties that weren't explicitly written above
             var type = typeof(Settings);
@@ -352,6 +358,6 @@ namespace JMCalloutsRemastered
             }
         }
 
-        public static readonly string PluginVersion = "5.2.8.3";
+        public static readonly string PluginVersion = "5.2.9.0";
     }
 }
