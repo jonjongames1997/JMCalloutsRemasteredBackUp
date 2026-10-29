@@ -95,7 +95,9 @@ namespace JMCalloutsRemastered
         internal static string ProstitutionTaskHandleText { get; set; } = "Task: Handle the situation as you see fit";
         internal static bool PacificBankHeist { get; set; } = false; // Disabled until a fix is made //
         internal static bool isSubtitlesEnabled { get; set; } = true; // Enable/Disabled subtitles //
-        internal static bool GTA66Heist { get; set; } = true;
+        internal static bool GTA66Heist { get; set; } = false; // Disabled for some fixes with the spawning.
+        internal static bool isPoliceToolBoxEnabled { get; set; } = true;
+        internal static Keys PoliceToolBoxMenuKey = Keys.Multiply;
 
         internal static void LoadSettings()
         {
@@ -160,7 +162,7 @@ namespace JMCalloutsRemastered
             Settings.ProstitutionSting = ini.ReadBoolean("Callouts", "ProstitutionSting", true); handled.Add(nameof(ProstitutionSting));
             Settings.SuspiciousActivity = ini.ReadBoolean("Callouts", "SuspiciousActivity", true); handled.Add(nameof(SuspiciousActivity));
             Settings.PacificBankHeist = ini.ReadBoolean("Callouts", "PacificBankHeist", false); handled.Add(nameof(PacificBankHeist));
-            Settings.GTA66Heist = ini.ReadBoolean("Callouts", "GTA6Heist", true); handled.Add(nameof(GTA66Heist));
+            Settings.GTA66Heist = ini.ReadBoolean("Callouts", "GTA6Heist", false); handled.Add(nameof(GTA66Heist));
 
             // [Settings] Section
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true); handled.Add(nameof(HelpMessages));
@@ -182,6 +184,7 @@ namespace JMCalloutsRemastered
             Settings.ProstitutionTaskHandleText = ini.ReadString("Settings", "ProstitutionTaskHandleText", "Task: Handle the situation as you see fit"); handled.Add(nameof(ProstitutionTaskHandleText));
             Settings.Language = ini.ReadString("Settings", "Localization", "en"); handled.Add(nameof(Language));
             Settings.isSubtitlesEnabled = ini.ReadBoolean("Settings", "IsSubtitlesEnabled", true); handled.Add(nameof(isSubtitlesEnabled));
+            Settings.isPoliceToolBoxEnabled = ini.ReadBoolean("Settings", "IsPoliceToolBoxEnabled", true);
 
             // [Keys] Section
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End); handled.Add(nameof(EndCall));
@@ -190,6 +193,7 @@ namespace JMCalloutsRemastered
             Settings.CallTowTruckKey = ini.ReadEnum<Keys>("Keys", "CallTowTruckKey", Keys.Multiply); handled.Add(nameof(CallTowTruckKey));
             Settings.CallAmbulanceKey = ini.ReadEnum<Keys>("Keys", "CallAmbulanceKey", Keys.Add); handled.Add(nameof(CallAmbulanceKey));
             Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.Subtract); handled.Add(nameof(CallBackUpUnitKey));
+            Settings.PoliceToolBoxMenuKey = ini.ReadEnum<Keys>("Keys", "PoliceToolBoxMenuKey", Keys.Multiply); handled.Add(nameof(PoliceToolBoxMenuKey));
 
             // Use reflection to load any additional properties that were not explicitly handled above.
             var type = typeof(Settings);
@@ -306,6 +310,7 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "Localization", Settings.Language); written.Add("Language");
             ini.Write("Settings", "EndCalloutAutomatically", Settings.EndCalloutAutomatically); written.Add("EndCalloutAutomatically");
             ini.Write("Settings", "IsSubtitlesEnabled", Settings.isSubtitlesEnabled); written.Add("IsSubtitlesEnabled");
+            ini.Write("Settings", "IsPoliceToolBoxEnabled", Settings.isPoliceToolBoxEnabled); written.Add("IsPoliceToolBoxEnabled");
 
             // [Keys] Section
             ini.Write("Keys", "Dialog", Settings.Dialog); written.Add("Dialog");
@@ -314,6 +319,7 @@ namespace JMCalloutsRemastered
             ini.Write("Keys", "CallTowTruckKey", Settings.CallTowTruckKey); written.Add("CallTowTruckKey");
             ini.Write("Keys", "CallAmbulanceKey", Settings.CallAmbulanceKey); written.Add("CallAmbulanceKey");
             ini.Write("Keys", "CallBackUpUnitKey", Settings.CallBackUpUnitKey); written.Add("CallBackUpUnitKey");
+            ini.Write("Keys", "PoliceToolBoxMenuKey", Settings.PoliceToolBoxMenuKey); written.Add("PoliceToolBoxMenuKey");
 
             // Reflectively write any other properties that weren't explicitly written above
             var type = typeof(Settings);

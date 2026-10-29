@@ -107,7 +107,7 @@ namespace JMCalloutsRemastered
                     }
 
                     RegisterCallouts();
-                    CalloutMenu.Initialize();
+                    PoliceToolsMenu.Initialize();
                     Game.Console.Print();
                     Game.Console.Print("=============================================== JM Callouts Remastered by JM Modifications ================================================");
                     Game.Console.Print();
@@ -305,7 +305,6 @@ namespace JMCalloutsRemastered
                 if (Settings.PoliceAmbush) { Functions.RegisterCallout(typeof(PoliceAmbush)); }
                 if (Settings.ProstitutionSting) { Functions.RegisterCallout(typeof(ProstitutionSting)); }
                 if (Settings.SuspiciousActivity) { Functions.RegisterCallout(typeof(SuspiciousActivity)); }
-                if (Settings.GTA66Heist) { Functions.RegisterCallout(typeof(GTA6Heist)); }
             }
             catch (Exception ex)
             {

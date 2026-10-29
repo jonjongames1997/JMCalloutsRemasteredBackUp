@@ -1,10 +1,12 @@
 ﻿Changelog:
 
-[July 27, 2026]
+[October 2026]
 
 - Removed Google Gemini Support permanently from the project as it was freezing LSPDFR.
 - Added Subtitle Settings (NPCAI Support) to Possible Prostitution callout.
 - The version checker is now using GitHub version checker API as a temporary solution for now.
+- Removed NAudio completely from the project
+- Added police tool box menu (More features coming soon)
 
 [July 26, 2026]
 
