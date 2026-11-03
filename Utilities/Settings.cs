@@ -95,8 +95,6 @@ namespace JMCalloutsRemastered
         internal static bool PacificBankHeist { get; set; } = false; // Disabled until a fix is made //
         internal static bool isSubtitlesEnabled { get; set; } = true; // Enable/Disabled subtitles //
         internal static bool GTA66Heist { get; set; } = true;
-        internal static bool isPoliceToolBoxEnabled { get; set; } = true;
-        internal static Keys PoliceToolBoxMenuKey = Keys.OemQuestion;
 
         internal static string Language = "auto";
 
@@ -164,7 +162,6 @@ namespace JMCalloutsRemastered
             Settings.SuspiciousActivity = ini.ReadBoolean("Callouts", "SuspiciousActivity", true); handled.Add(nameof(SuspiciousActivity));
             Settings.PacificBankHeist = ini.ReadBoolean("Callouts", "PacificBankHeist", false); handled.Add(nameof(PacificBankHeist));
             Settings.GTA66Heist = ini.ReadBoolean("Callouts", "GTA6Heist", true); handled.Add(nameof(GTA66Heist));
-            Settings.Language = ini.ReadString("General", "Language", "auto");
 
             // [Settings] Section
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true); handled.Add(nameof(HelpMessages));
@@ -194,7 +191,6 @@ namespace JMCalloutsRemastered
             Settings.CallTowTruckKey = ini.ReadEnum<Keys>("Keys", "CallTowTruckKey", Keys.Multiply); handled.Add(nameof(CallTowTruckKey));
             Settings.CallAmbulanceKey = ini.ReadEnum<Keys>("Keys", "CallAmbulanceKey", Keys.Add); handled.Add(nameof(CallAmbulanceKey));
             Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.Subtract); handled.Add(nameof(CallBackUpUnitKey));
-            Settings.PoliceToolBoxMenuKey = ini.ReadEnum<Keys>("Keys", "PoliceToolBoxMenuKey", Keys.OemQuestion); handled.Add(nameof(PoliceToolBoxMenuKey));
 
             // Use reflection to load any additional properties that were not explicitly handled above.
             var type = typeof(Settings);
