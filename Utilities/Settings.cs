@@ -96,6 +96,9 @@ namespace JMCalloutsRemastered
         internal static bool isSubtitlesEnabled { get; set; } = true; // Enable/Disabled subtitles //
         internal static bool GTA66Heist { get; set; } = true;
 
+        internal static bool isPoliceToolBoxEnabled { get; set; } = true;
+        internal static Keys PoliceToolBoxMenuKey { get; set; } = Keys.F11;
+
         internal static string Language = "auto";
 
         internal static void LoadSettings()
@@ -181,16 +184,51 @@ namespace JMCalloutsRemastered
             Settings.ProstitutionTaskCustomerText = ini.ReadString("Settings", "ProstitutionTaskCustomerText", "Task: Speak to the customer ({0})"); handled.Add(nameof(ProstitutionTaskCustomerText));
             Settings.ProstitutionTaskOfficerText = ini.ReadString("Settings", "ProstitutionTaskOfficerText", "Task: Prompt the undercover officer ({0})"); handled.Add(nameof(ProstitutionTaskOfficerText));
             Settings.ProstitutionTaskHandleText = ini.ReadString("Settings", "ProstitutionTaskHandleText", "Task: Handle the situation as you see fit"); handled.Add(nameof(ProstitutionTaskHandleText));
-            Settings.isSubtitlesEnabled = ini.ReadBoolean("Settings", "IsSubtitlesEnabled", true); handled.Add(nameof(isSubtitlesEnabled));
-            Settings.isPoliceToolBoxEnabled = ini.ReadBoolean("Settings", "IsPoliceToolBoxEnabled", true);
+            Settings.isSubtitlesEnabled = ini.ReadBoolean("Settings", "IsSubtitlesEnabled", true);
+            handled.Add(nameof(isSubtitlesEnabled));
+
+            Settings.isPoliceToolBoxEnabled = ini.ReadBoolean(
+                "Settings",
+                "IsPoliceToolBoxEnabled",
+                true);
+            handled.Add(nameof(isPoliceToolBoxEnabled));
 
             // [Keys] Section
-            Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End); handled.Add(nameof(EndCall));
-            Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y); handled.Add(nameof(Dialog));
-            Settings.CallCoronerKey = ini.ReadEnum<Keys>("Keys", "CallCoronerKey", Keys.Divide); handled.Add(nameof(CallCoronerKey));
-            Settings.CallTowTruckKey = ini.ReadEnum<Keys>("Keys", "CallTowTruckKey", Keys.Multiply); handled.Add(nameof(CallTowTruckKey));
-            Settings.CallAmbulanceKey = ini.ReadEnum<Keys>("Keys", "CallAmbulanceKey", Keys.Add); handled.Add(nameof(CallAmbulanceKey));
-            Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>("Keys", "CallBackUpUnitKey", Keys.Subtract); handled.Add(nameof(CallBackUpUnitKey));
+            Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
+            handled.Add(nameof(EndCall));
+
+            Settings.Dialog = ini.ReadEnum<Keys>("Keys", "Dialog", Keys.Y);
+            handled.Add(nameof(Dialog));
+
+            Settings.CallCoronerKey = ini.ReadEnum<Keys>(
+                "Keys",
+                "CallCoronerKey",
+                Keys.Divide);
+            handled.Add(nameof(CallCoronerKey));
+
+            Settings.CallTowTruckKey = ini.ReadEnum<Keys>(
+                "Keys",
+                "CallTowTruckKey",
+                Keys.Multiply);
+            handled.Add(nameof(CallTowTruckKey));
+
+            Settings.CallAmbulanceKey = ini.ReadEnum<Keys>(
+                "Keys",
+                "CallAmbulanceKey",
+                Keys.Add);
+            handled.Add(nameof(CallAmbulanceKey));
+
+            Settings.CallBackUpUnitKey = ini.ReadEnum<Keys>(
+                "Keys",
+                "CallBackUpUnitKey",
+                Keys.Subtract);
+            handled.Add(nameof(CallBackUpUnitKey));
+
+            Settings.PoliceToolBoxMenuKey = ini.ReadEnum<Keys>(
+                "Keys",
+                "PoliceToolBoxMenuKey",
+                Keys.F11);
+            handled.Add(nameof(PoliceToolBoxMenuKey));
 
             // Use reflection to load any additional properties that were not explicitly handled above.
             var type = typeof(Settings);

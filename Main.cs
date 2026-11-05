@@ -95,6 +95,7 @@ namespace JMCalloutsRemastered
                     {
                         // Reload settings when going on duty (allows for runtime config changes)
                         Settings.LoadSettings();
+                        Loc.Initialize(Settings.Language);
                         if (Settings.EnableDebugLogging)
                         {
                             Game.Console.Print("[LOG]: Settings and localization reloaded on duty.");
