@@ -13,7 +13,10 @@ namespace JMCalloutsRemastered.Utilities
     /// </summary>
     internal static class PoliceToolsMenu
     {
-        private static readonly Keys OpenKey = Keys.F11;
+        private static Keys OpenKey
+        {
+            get { return Settings.PoliceToolBoxMenuKey; }
+        }
 
         private static ObjectPool _pool;
         private static NativeMenu _mainMenu;
@@ -165,7 +168,12 @@ namespace JMCalloutsRemastered.Utilities
                     false);
 
                 player.Inventory.GiveNewWeapon(
-                    "WEAPON_CARBINERIFLE_MK2",
+                    "WEAPON_CARBINERIFLE",
+                    300,
+                    false);
+
+                player.Inventory.GiveNewWeapon(
+                    "WEAPON_TACTICALRIFLE",
                     300,
                     false);
 
