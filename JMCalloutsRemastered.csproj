@@ -107,6 +107,9 @@
     <Reference Include="LemonUI.RagePluginHook, Version=2.2.0.0, Culture=neutral, processorArchitecture=AMD64">
       <HintPath>packages\LemonUI.RagePluginHook.2.2.0\lib\net472\LemonUI.RagePluginHook.dll</HintPath>
     </Reference>
+    <Reference Include="LosSantosAlive.API">
+      <HintPath>..\SteamLibrary\steamapps\common\Grand Theft Auto V\LosSantosAlive.API.dll</HintPath>
+    </Reference>
     <Reference Include="LSPD First Response, Version=0.4.9572.22921, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Users\JonJo\OneDrive\Documentos\references\LSPD First Response.dll</HintPath>
