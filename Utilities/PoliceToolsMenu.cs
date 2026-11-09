@@ -29,7 +29,7 @@ namespace JMCalloutsRemastered.Utilities
             try
             {
                 _pool = new ObjectPool();
-                _mainMenu = new NativeMenu("JM Callouts Remastered", "Police Tools");
+                _mainMenu = new NativeMenu("JMR Menu", "Police Tools");
 
                 NativeItem getAmmoItem = new NativeItem(
                     "Get Ammo",
