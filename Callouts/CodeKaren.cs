@@ -14,8 +14,8 @@ namespace JMCalloutsRemastered.Callouts
         private int _dialogueIndex;
 
         // Dialogue/animation steps for interaction (indexing starts at 1 for clarity)
-        private readonly IReadOnlyList<(AnimationDictionary AnimDict, string AnimName, string Subtitle)> _dialogueSteps
-            = new List<(AnimationDictionary, string, string)>
+        private readonly IReadOnlyList<(AnimationDictionary AnimDict, string AnimName, string Subtitle)> _dialogueSteps 
+        = new List<(AnimationDictionary, string, string)>
         {
             (new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", "~b~Player~w~: Excuse me, citizen. Can I speak to you for a moment?"),
             (new AnimationDictionary("anim@amb@casino@brawl@fights@argue@"), "arguement_loop_mp_m_brawler_01", "~y~Suspect~w~: Of course, Officer. What's going on?"),
