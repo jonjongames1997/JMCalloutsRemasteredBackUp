@@ -307,6 +307,7 @@ namespace JMCalloutsRemastered
                 if (Settings.PoliceAmbush) { Functions.RegisterCallout(typeof(PoliceAmbush)); }
                 if (Settings.ProstitutionSting) { Functions.RegisterCallout(typeof(ProstitutionSting)); }
                 if (Settings.SuspiciousActivity) { Functions.RegisterCallout(typeof(SuspiciousActivity)); }
+                if(Settings.GTA6Heist) { Functions.RegisterCallout(typeof(GTA6Heist)); }
             }
             catch (Exception ex)
             {
@@ -335,6 +336,7 @@ namespace JMCalloutsRemastered
 
         public override void Finally()
         {
+
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JM Callouts Remastered", " ~r~by ~o~JM Modifications", "~b~successfully unloaded!");
             
             if (Settings.EnableDebugLogging)
