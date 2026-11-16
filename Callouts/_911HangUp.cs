@@ -81,8 +81,6 @@ namespace JMCalloutsRemastered.Callouts
             Suspect = new Ped(Spawnpoint);
             Suspect.IsPersistent = true;
             Suspect.BlockPermanentEvents = true;
-            Suspect.IsValid();
-            Suspect.Exists(); // Checks whether the Ped exists in the game world //
 
             SuspectBlip = Suspect.AttachBlip();
             Suspect.Tasks.PutHandsUp(500, MainPlayer);
@@ -180,6 +178,8 @@ namespace JMCalloutsRemastered.Callouts
                             {
                                 Settings.isSubtitlesEnabled = false;
                             }
+
+                            
                         }
                         if (counter == 6)
                         {
@@ -418,6 +418,7 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void End()
         {
+
             if (Suspect != null && Suspect.Exists()) Suspect.Dismiss();
             if (SuspectBlip != null && SuspectBlip.Exists()) SuspectBlip.Delete();
             Game.DisplayNotification("web_jonjongames", "web_jonjongames", "~w~JM Callouts Remastered", "~w~9-1-1 Hang Up", "~b~You~w~: Dispatch, we are ~g~Code 4~w~! Show me back 10-8.");
