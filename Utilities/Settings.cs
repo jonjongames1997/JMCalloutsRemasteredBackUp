@@ -94,7 +94,7 @@ namespace JMCalloutsRemastered
         internal static string ProstitutionTaskHandleText { get; set; } = "Task: Handle the situation as you see fit";
         internal static bool PacificBankHeist { get; set; } = false; // Disabled until a fix is made //
         internal static bool isSubtitlesEnabled { get; set; } = true; // Enable/Disabled subtitles //
-        internal static bool GTA66Heist { get; set; } = true;
+        internal static bool GTA6Heist { get; set; } = true;
 
         internal static bool isPoliceToolBoxEnabled { get; set; } = true;
         internal static Keys PoliceToolBoxMenuKey { get; set; } = Keys.F11;
@@ -164,7 +164,7 @@ namespace JMCalloutsRemastered
             Settings.ProstitutionSting = ini.ReadBoolean("Callouts", "ProstitutionSting", true); handled.Add(nameof(ProstitutionSting));
             Settings.SuspiciousActivity = ini.ReadBoolean("Callouts", "SuspiciousActivity", true); handled.Add(nameof(SuspiciousActivity));
             Settings.PacificBankHeist = ini.ReadBoolean("Callouts", "PacificBankHeist", false); handled.Add(nameof(PacificBankHeist));
-            Settings.GTA66Heist = ini.ReadBoolean("Callouts", "GTA6Heist", true); handled.Add(nameof(GTA66Heist));
+            Settings.GTA6Heist = ini.ReadBoolean("Callouts", "GTA6Heist", true); handled.Add(nameof(GTA6Heist));
 
             // [Settings] Section
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true); handled.Add(nameof(HelpMessages));
@@ -328,7 +328,7 @@ namespace JMCalloutsRemastered
             ini.Write("Callouts", "ProstitutionSting", Settings.ProstitutionSting); written.Add("ProstitutionSting");
             ini.Write("Callouts", "PacificBankHeist", Settings.PacificBankHeist); written.Add("PacificBankHeist");
             ini.Write("Callouts", "SuspiciousActivity", Settings.SuspiciousActivity); written.Add("SuspiciousActivity");
-            ini.Write("Callouts", "GTA6Heist", Settings.GTA66Heist); written.Add("GTA6Heist");
+            ini.Write("Callouts", "GTA6Heist", Settings.GTA6Heist); written.Add("GTA6Heist");
 
             // [Settings] Section
             ini.Write("Settings", "HelpMessages", Settings.HelpMessages); written.Add("HelpMessages");
