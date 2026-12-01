@@ -43,6 +43,7 @@ namespace JMCalloutsRemastered
                 // Load settings
                 Settings.LoadSettings();
                 Loc.Initialize(Settings.Language);
+                Settings.WriteConfig();
 
                 Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
                 Game.AddConsoleCommands();
@@ -238,8 +239,8 @@ namespace JMCalloutsRemastered
             {
                 if (Settings.EnableDebugLogging)
                 {
-                    Game.LogTrivial("User has NPCAI 3.0+ by Doublehook INSTALLED. Disabling subtitles in favor of NPCAI dialogue.......");
-                    LoggingManager.Log("User has NPCAI 3.0+ by Doublehook INSTALLED. Disabling subtitles in favor of NPCAI dialogue.......");
+                    Game.LogTrivial("User has NPCAI 4.0+ by Doublehook INSTALLED. Disabling subtitles in favor of NPCAI dialogue.......");
+                    LoggingManager.Log("User has NPCAI 4.0+ by Doublehook INSTALLED. Disabling subtitles in favor of NPCAI dialogue.......");
                 }
                 Game.DisplayNotification("web_jonjongames", "web_jonjongames", "JMCallouts Remastered", "~g~NPCAI Integration", "NPCAI detected! Subtitles will be disabled in favor of NPCAI dialogue.");
                 NPCAI = true;
@@ -307,7 +308,7 @@ namespace JMCalloutsRemastered
                 if (Settings.PoliceAmbush) { Functions.RegisterCallout(typeof(PoliceAmbush)); }
                 if (Settings.ProstitutionSting) { Functions.RegisterCallout(typeof(ProstitutionSting)); }
                 if (Settings.SuspiciousActivity) { Functions.RegisterCallout(typeof(SuspiciousActivity)); }
-                if(Settings.GTA6Heist) { Functions.RegisterCallout(typeof(GTA6Heist)); }
+                if (Settings.GTA6Heist) { Functions.RegisterCallout(typeof(GTA6Heist)); }
             }
             catch (Exception ex)
             {
