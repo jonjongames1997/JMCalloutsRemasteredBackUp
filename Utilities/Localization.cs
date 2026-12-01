@@ -22,7 +22,7 @@ namespace JMCalloutsRemastered
     {
         private const string DefaultLanguage = "en-US";
         private static readonly string Folder =
-            Path.Combine("Plugins", "LSPDFR", "JMCalloutsRemastered", "Localization");
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Plugins", "LSPDFR", "JMCalloutsRemastered", "Localization");
 
         private static Dictionary<string, string> _current = NewDict();
         private static Dictionary<string, string> _fallback = NewDict();
@@ -50,6 +50,7 @@ namespace JMCalloutsRemastered
             }
             else
             {
+                EnsureLanguageFile(lang);
                 _current = LoadFile(lang) ?? _fallback;
                 ReportIncompleteTranslation(lang);
             }
@@ -195,6 +196,46 @@ namespace JMCalloutsRemastered
                 return null;
             }
             return dict;
+        }
+
+        private static void EnsureLanguageFile(string lang)
+        {
+            if (_fallback.Count == 0)
+            {
+                Game.LogTrivial($"[JMCR Localization] Cannot populate {lang}.ini because {DefaultLanguage}.ini is missing or empty.");
+                return;
+            }
+
+            string path = PathFor(lang);
+            Dictionary<string, string> current = LoadFile(lang) ?? NewDict();
+            var missingEntries = new List<string>();
+
+            foreach (KeyValuePair<string, string> entry in _fallback)
+            {
+                if (current.ContainsKey(entry.Key)) continue;
+
+                current[entry.Key] = entry.Value;
+                missingEntries.Add(entry.Key + "=" + entry.Value.Replace("\n", "\\n"));
+            }
+
+            if (missingEntries.Count == 0) return;
+
+            try
+            {
+                Directory.CreateDirectory(Folder);
+
+                using (var writer = new StreamWriter(path, true, new UTF8Encoding(false)))
+                {
+                    foreach (string entry in missingEntries)
+                        writer.WriteLine(entry);
+                }
+
+                Game.LogTrivial($"[JMCR Localization] Added {missingEntries.Count} fallback entries to {path}.");
+            }
+            catch (Exception ex)
+            {
+                Game.LogTrivial($"[JMCR Localization] Failed to write {path}: {ex.Message}");
+            }
         }
 
         // Logs keys that exist in en-US but not in the chosen language, so translators know what's left.
