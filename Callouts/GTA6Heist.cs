@@ -7,7 +7,6 @@ using CalloutInterfaceAPI;
 namespace JMCalloutsRemastered.Callouts
 {
     [CalloutInterface("[JM Callouts] GTA 6 Heist", CalloutProbability.High, "Multiple Armed Suspects robbing", "CODE 3", "SWAT")]
-
     public class GTA6Heist : Callout
     {
         // Suspects (story mode characters by ped model)
@@ -18,22 +17,22 @@ namespace JMCalloutsRemastered.Callouts
 
         // Hostage
         private Ped _hostage;
-        private Vector3 victimPos = new Vector3(-11.2562f, -1429.7890f, 31.1015f);
-        private readonly float victimHeading = 358.6149f;
+        private readonly Vector3 _victimPosition = new Vector3(-11.2562f, -1429.7890f, 31.1015f);
+        private readonly float _victimHeading = 358.6149f;
 
-        private Vector3 suspect1Pos = new Vector3(-10.8436f, -1432.7220f, 31.1168f);
-        private readonly float suspect1Heading = 69.0030f;
+        private readonly Vector3 _suspect1Position = new Vector3(-10.8436f, -1432.7220f, 31.1168f);
+        private readonly float _suspect1Heading = 69.0030f;
 
-        private Vector3 suspect2Pos = new Vector3(-9.7338f, -1439.5030f, 31.1016f);
-        private readonly float suspect2Heading = 23.8456f;
+        private readonly Vector3 _suspect2Position = new Vector3(-9.7338f, -1439.5030f, 31.1016f);
+        private readonly float _suspect2Heading = 23.8456f;
 
-        private Vector3 suspect3Pos = new Vector3(-17.8061f, -1440.0080f, 31.1016f);
-        private readonly float suspect3Heading = 304.3584f;
+        private readonly Vector3 _suspect3Position = new Vector3(-17.8061f, -1440.0080f, 31.1016f);
+        private readonly float _suspect3Heading = 304.3584f;
 
-        private Vector3 suspect4Pos = new Vector3(-13.3535f, -1429.1390f, 31.1015f);
-        private readonly float suspect4Heading = 113.4051f;
+        private readonly Vector3 _suspect4Position = new Vector3(-13.3535f, -1429.1390f, 31.1015f);
+        private readonly float _suspect4Heading = 113.4051f;
 
-        private readonly int suspectArmor = 1500;
+        private const int SuspectArmor = 1500;
 
         // Blips
         private Blip _calloutBlip;
@@ -42,10 +41,10 @@ namespace JMCalloutsRemastered.Callouts
         private Blip _maryannBlip;
         private Blip _luciaBlip;
 
-        // Spawn position (Paleto Bay Bank area)
+        // Spawn position
         private readonly Vector3 _spawnPosition = new Vector3(-114.8210f, -1472.6800f, 33.8227f);
 
-        private bool _calloutEnded = false;
+        private bool _calloutEnded;
 
         public override bool OnBeforeCalloutDisplayed()
         {
@@ -60,7 +59,10 @@ namespace JMCalloutsRemastered.Callouts
 
         public override bool OnCalloutAccepted()
         {
-            base.OnCalloutAccepted();
+            if (!base.OnCalloutAccepted())
+            {
+                return false;
+            }
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_GTA6_Heist_Crime_02");
 
@@ -70,40 +72,34 @@ namespace JMCalloutsRemastered.Callouts
                 LoggingManager.Log("[JM Callouts Remastered LOG]: GTA 6 Heist callout accepted!");
             }
 
-            // Spawn suspects
-            _traceyDeSanta = new Ped("ig_tracydisanto", suspect1Pos, suspect1Heading);
-            _amandaDeSanta = new Ped("ig_amandatownley", suspect2Pos, suspect2Heading);
-            _maryann = new Ped("ig_maryann", suspect3Pos, suspect3Heading);
-            _luciaPed = new Ped("a_f_y_hipster_04", suspect4Pos, suspect4Heading);
+            _traceyDeSanta = new Ped("ig_tracydisanto", _suspect1Position, _suspect1Heading);
+            _amandaDeSanta = new Ped("ig_amandatownley", _suspect2Position, _suspect2Heading);
+            _maryann = new Ped("ig_maryann", _suspect3Position, _suspect3Heading);
+            _luciaPed = new Ped("a_f_y_hipster_04", _suspect4Position, _suspect4Heading);
+            _hostage = new Ped("a_f_y_tourist_01", _victimPosition, _victimHeading);
 
-            _amandaDeSanta.Armor = suspectArmor;
-            _traceyDeSanta.Armor = suspectArmor;
-            _maryann.Armor = suspectArmor;
-            _luciaPed.Armor = suspectArmor;
+            SetSuspectArmor(_traceyDeSanta);
+            SetSuspectArmor(_amandaDeSanta);
+            SetSuspectArmor(_maryann);
+            SetSuspectArmor(_luciaPed);
 
-            // Spawn hostage
-            _hostage = new Ped("a_f_y_tourist_01", victimPos, victimHeading);
-
-            // Arm suspects
             ArmPed(_traceyDeSanta, WeaponHash.Pistol);
             ArmPed(_amandaDeSanta, WeaponHash.MicroSMG);
             ArmPed(_maryann, WeaponHash.AssaultRifle);
             ArmPed(_luciaPed, WeaponHash.CarbineRifle);
 
-            // Make hostage crouch/surrender
-            if (_hostage && _hostage.IsValid())
+            if (IsPedValid(_hostage))
             {
                 _hostage.Tasks.PutHandsUp(-1, _traceyDeSanta);
                 NativeFunction.Natives.SET_PED_RELATIONSHIP_GROUP_HASH(_hostage, NativeFunction.Natives.GET_HASH_KEY<uint>("CIVMALE"));
             }
 
-            // Make suspects hostile to player/cops
-            MakePedHostile(_traceyDeSanta);
-            MakePedHostile(_amandaDeSanta);
-            MakePedHostile(_maryann);
-            MakePedHostile(_luciaPed);
+            uint hostileRelationshipGroup = ConfigureHostileRelationships();
+            MakePedHostile(_traceyDeSanta, hostileRelationshipGroup);
+            MakePedHostile(_amandaDeSanta, hostileRelationshipGroup);
+            MakePedHostile(_maryann, hostileRelationshipGroup);
+            MakePedHostile(_luciaPed, hostileRelationshipGroup);
 
-            // Add blips
             _calloutBlip = new Blip(_spawnPosition, 40f)
             {
                 Color = System.Drawing.Color.Red,
@@ -111,29 +107,10 @@ namespace JMCalloutsRemastered.Callouts
                 IsRouteEnabled = true
             };
 
-            _traceyBlip = new Blip(_traceyDeSanta)
-            {
-                Color = System.Drawing.Color.Red,
-                Name = "Tracey De Santa"
-            };
-
-            _amandaBlip = new Blip(_amandaDeSanta)
-            {
-                Color = System.Drawing.Color.Red,
-                Name = "Amanda De Santa"
-            };
-
-            _maryannBlip = new Blip(_maryann)
-            {
-                Color = System.Drawing.Color.Red,
-                Name = "Maryann"
-            };
-
-            _luciaBlip = new Blip(_luciaPed)
-            {
-                Color = System.Drawing.Color.Red,
-                Name = "Lucia Caminos"
-            };
+            _traceyBlip = CreateSuspectBlip(_traceyDeSanta, "Tracey De Santa");
+            _amandaBlip = CreateSuspectBlip(_amandaDeSanta, "Amanda De Santa");
+            _maryannBlip = CreateSuspectBlip(_maryann, "Maryann");
+            _luciaBlip = CreateSuspectBlip(_luciaPed, "Lucia Caminos");
 
             LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_GTA6_Heist_Crimes", _spawnPosition);
 
@@ -145,14 +122,17 @@ namespace JMCalloutsRemastered.Callouts
 
         public override void OnCalloutNotAccepted()
         {
-            if (_amandaDeSanta != null && _amandaDeSanta.Exists()) _amandaDeSanta.Delete();
-            if (_traceyDeSanta != null && !_traceyDeSanta.Exists()) _traceyDeSanta.Delete();
-            if (_maryann != null && _maryann.Exists()) _maryann.Delete();
-            if (_luciaPed != null && _luciaPed.Exists()) _luciaPed.Delete();
-            if (_amandaBlip != null && _amandaBlip.Exists()) _amandaBlip.Delete();
-            if (_traceyBlip != null && _traceyBlip.Exists()) _traceyBlip.Delete();
-            if (_maryannBlip != null && _maryannBlip.Exists()) _maryannBlip.Delete();
-            if (_luciaBlip != null && _luciaBlip.Exists()) _luciaBlip.Delete();
+            CleanUpPed(_traceyDeSanta);
+            CleanUpPed(_amandaDeSanta);
+            CleanUpPed(_maryann);
+            CleanUpPed(_luciaPed);
+            CleanUpPed(_hostage);
+
+            SafeDeleteBlip(ref _calloutBlip);
+            SafeDeleteBlip(ref _traceyBlip);
+            SafeDeleteBlip(ref _amandaBlip);
+            SafeDeleteBlip(ref _maryannBlip);
+            SafeDeleteBlip(ref _luciaBlip);
 
             base.OnCalloutNotAccepted();
         }
@@ -161,20 +141,25 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (_calloutEnded) return;
-
-            // End callout if all suspects are dead or arrested
-            bool traceyDown = !IsActiveSuspect(_traceyDeSanta);
-            bool amandaDown = !IsActiveSuspect(_amandaDeSanta);
-            bool maryannDown = !IsActiveSuspect(_maryann);
-            bool luciaDown = !IsActiveSuspect(_luciaPed);
-
-            if (traceyDown && amandaDown && maryannDown && luciaDown)
+            if (_calloutEnded)
             {
-                Game.DisplayNotification("~g~[GTA 6 Heist]~s~ All suspects have been neutralized or arrested. Good work, officer.");
-                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-                End();
+                return;
             }
+
+            bool allSuspectsDown =
+                !IsActiveSuspect(_traceyDeSanta) &&
+                !IsActiveSuspect(_amandaDeSanta) &&
+                !IsActiveSuspect(_maryann) &&
+                !IsActiveSuspect(_luciaPed);
+
+            if (!allSuspectsDown)
+            {
+                return;
+            }
+
+            Game.DisplayNotification("~g~[GTA 6 Heist]~s~ All suspects have been neutralized or arrested. Good work, officer.");
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+            End();
         }
 
         public override void End()
@@ -196,33 +181,68 @@ namespace JMCalloutsRemastered.Callouts
             base.End();
         }
 
-        // ── Helpers ──────────────────────────────────────────────────────────
+        private static void SetSuspectArmor(Ped ped)
+        {
+            if (IsPedValid(ped))
+            {
+                ped.Armor = SuspectArmor;
+            }
+        }
+
+        private static Blip CreateSuspectBlip(Ped ped, string name)
+        {
+            if (!IsPedValid(ped))
+            {
+                return null;
+            }
+
+            return new Blip(ped)
+            {
+                Color = System.Drawing.Color.Red,
+                Name = name
+            };
+        }
 
         private static void ArmPed(Ped ped, WeaponHash weapon)
         {
-            if (!IsPedValid(ped)) return;
+            if (!IsPedValid(ped))
+            {
+                return;
+            }
+
             ped.Inventory.GiveNewWeapon(weapon, 999, true);
         }
 
-        private static void MakePedHostile(Ped ped)
+        private static uint ConfigureHostileRelationships()
         {
-            if (!IsPedValid(ped)) return;
+            uint hostileRelationshipGroup = NativeFunction.Natives.GET_HASH_KEY<uint>("HATES_PLAYER");
+            uint copRelationshipGroup = NativeFunction.Natives.GET_HASH_KEY<uint>("COP");
+
+            NativeFunction.Natives.SET_RELATIONSHIP_BETWEEN_GROUPS(
+                5,
+                hostileRelationshipGroup,
+                copRelationshipGroup);
+
+            return hostileRelationshipGroup;
+        }
+
+        private static void MakePedHostile(Ped ped, uint hostileRelationshipGroup)
+        {
+            if (!IsPedValid(ped))
+            {
+                return;
+            }
 
             ped.BlockPermanentEvents = false;
             ped.IsPersistent = true;
 
-            NativeFunction.Natives.SET_PED_RELATIONSHIP_GROUP_HASH(ped, NativeFunction.Natives.GET_HASH_KEY<uint>("HATES_PLAYER"));
-            NativeFunction.Natives.SET_RELATIONSHIP_BETWEEN_GROUPS(5,
-                NativeFunction.Natives.GET_HASH_KEY<uint>("HATES_PLAYER"),
-                NativeFunction.Natives.GET_HASH_KEY<uint>("COP"));
-
+            NativeFunction.Natives.SET_PED_RELATIONSHIP_GROUP_HASH(ped, hostileRelationshipGroup);
             ped.Tasks.FightAgainstClosestHatedTarget(150f);
         }
 
         private static bool IsActiveSuspect(Ped ped)
         {
-            if (!IsPedValid(ped)) return false;
-            return !ped.IsDead && !LSPD_First_Response.Mod.API.Functions.IsPedArrested(ped);
+            return IsPedValid(ped) && !ped.IsDead && !LSPD_First_Response.Mod.API.Functions.IsPedArrested(ped);
         }
 
         private static bool IsPedValid(Ped ped)
@@ -232,7 +252,11 @@ namespace JMCalloutsRemastered.Callouts
 
         private static void CleanUpPed(Ped ped)
         {
-            if (!IsPedValid(ped)) return;
+            if (!IsPedValid(ped))
+            {
+                return;
+            }
+
             ped.IsPersistent = false;
             ped.Dismiss();
         }
@@ -243,6 +267,7 @@ namespace JMCalloutsRemastered.Callouts
             {
                 blip.Delete();
             }
+
             blip = null;
         }
     }
