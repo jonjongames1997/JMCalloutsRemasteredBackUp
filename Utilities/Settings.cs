@@ -163,10 +163,6 @@ namespace JMCalloutsRemastered
             Settings.PoliceAmbush = ini.ReadBoolean("Callouts", "PoliceAmbush", true); handled.Add(nameof(PoliceAmbush));
             Settings.ProstitutionSting = ini.ReadBoolean("Callouts", "ProstitutionSting", true); handled.Add(nameof(ProstitutionSting));
             Settings.SuspiciousActivity = ini.ReadBoolean("Callouts", "SuspiciousActivity", true); handled.Add(nameof(SuspiciousActivity));
-            Settings.PacificBankHeist = ini.ReadBoolean("Callouts", "PacificBankHeist", false); handled.Add(nameof(PacificBankHeist));
-            Settings.GTA6Heist = ini.ReadBoolean("Callouts", "GTA6Heist", true); handled.Add(nameof(GTA6Heist));
-
-            // [Settings] Section
             Settings.HelpMessages = ini.ReadBoolean("Settings", "HelpMessages", true); handled.Add(nameof(HelpMessages));
             Settings.MissionMessages = ini.ReadBoolean("Settings", "MissionMessages", false); handled.Add(nameof(MissionMessages));
             Settings.ConsoleCommandHelp = ini.ReadBoolean("Settings", "ConsoleCommandHelp", false); handled.Add(nameof(ConsoleCommandHelp));
@@ -184,14 +180,9 @@ namespace JMCalloutsRemastered
             Settings.ProstitutionTaskCustomerText = ini.ReadString("Settings", "ProstitutionTaskCustomerText", "Task: Speak to the customer ({0})"); handled.Add(nameof(ProstitutionTaskCustomerText));
             Settings.ProstitutionTaskOfficerText = ini.ReadString("Settings", "ProstitutionTaskOfficerText", "Task: Prompt the undercover officer ({0})"); handled.Add(nameof(ProstitutionTaskOfficerText));
             Settings.ProstitutionTaskHandleText = ini.ReadString("Settings", "ProstitutionTaskHandleText", "Task: Handle the situation as you see fit"); handled.Add(nameof(ProstitutionTaskHandleText));
-            Settings.isSubtitlesEnabled = ini.ReadBoolean("Settings", "IsSubtitlesEnabled", true);
-            handled.Add(nameof(isSubtitlesEnabled));
-
-            Settings.isPoliceToolBoxEnabled = ini.ReadBoolean(
-                "Settings",
-                "IsPoliceToolBoxEnabled",
-                true);
-            handled.Add(nameof(isPoliceToolBoxEnabled));
+            Settings.PacificBankHeist = ini.ReadBoolean("Callouts", "PacificBankHeist", false); handled.Add(nameof(PacificBankHeist));
+            Settings.GTA6Heist = ini.ReadBoolean("Callouts", "GTA6Heist", true); handled.Add(nameof(GTA6Heist));
+            Settings.Language = ini.ReadString("Settings", "Language", "auto"); handled.Add(nameof(Language));
 
             // [Keys] Section
             Settings.EndCall = ini.ReadEnum<Keys>("Keys", "EndCall", Keys.End);
@@ -345,6 +336,7 @@ namespace JMCalloutsRemastered
             ini.Write("Settings", "EndCalloutAutomatically", Settings.EndCalloutAutomatically); written.Add("EndCalloutAutomatically");
             ini.Write("Settings", "IsSubtitlesEnabled", Settings.isSubtitlesEnabled); written.Add("IsSubtitlesEnabled");
             ini.Write("Settings", "IsPoliceToolBoxEnabled", Settings.isPoliceToolBoxEnabled); written.Add("IsPoliceToolBoxEnabled");
+            ini.Write("Settings", "Language", Settings.Language); written.Add("Language");
 
             // [Keys] Section
             ini.Write("Keys", "Dialog", Settings.Dialog); written.Add("Dialog");
