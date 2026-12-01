@@ -24,6 +24,7 @@ namespace JMCalloutsRemastered.Callouts
         private static int counter;
         private static string malefemale;
         private static string copGender;
+        private static bool _dialogKeyWasDown;
 
         public static bool IsDlcInstalled(uint dlcHash)
         {
@@ -118,6 +119,7 @@ namespace JMCalloutsRemastered.Callouts
                 copGender = "Ma'am";
 
             counter = 0;
+            _dialogKeyWasDown = false;
 
             return base.OnCalloutAccepted();
         }
@@ -139,7 +141,11 @@ namespace JMCalloutsRemastered.Callouts
             {
                 if (MainPlayer.DistanceTo(cop1) <= 10f)
                 {
-                    if (Game.IsKeyDown(System.Windows.Forms.Keys.Y))
+                    bool dialogKeyDown = Game.IsKeyDown(System.Windows.Forms.Keys.Y);
+                    bool dialogKeyPressed = dialogKeyDown && !_dialogKeyWasDown;
+                    _dialogKeyWasDown = dialogKeyDown;
+
+                    if (dialogKeyPressed)
                     {
                         counter++;
 
