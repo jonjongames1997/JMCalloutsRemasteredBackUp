@@ -3,6 +3,7 @@
 namespace JMCalloutsRemastered.Callouts
 {
     [CalloutInterface("[JM Callouts] 1st Amendment Auditor - Union Depository", CalloutProbability.Medium, "Security reporting an individual refusing to leave government property", "Code 2", "LSPD")]
+    
     public class FirstAmendmentAuditors : Callout
     {
         private Ped suspect;
@@ -30,7 +31,7 @@ namespace JMCalloutsRemastered.Callouts
             securityHeading = 203.73f;
             
             ShowCalloutAreaBlipBeforeAccepting(spawnpoint, 100f);
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_FirstAmendment_Auditor", spawnpoint);
+            LSPD_First_Response.Mod.API.Functions.PlayScannerAudioUsingPosition("JMCallouts_First_Amendment_Auditor_Crimes_01", spawnpoint);
             CalloutInterfaceAPI.Functions.SendMessage(this, "Security officer requiring assistance.");
             CalloutMessage = "First Amendment Auditor Reported";
             CalloutPosition = spawnpoint;
