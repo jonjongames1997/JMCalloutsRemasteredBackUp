@@ -76,7 +76,7 @@ namespace JMCalloutsRemastered.Callouts
             _amandaDeSanta = new Ped("ig_amandatownley", _suspect2Position, _suspect2Heading);
             _maryann = new Ped("ig_maryann", _suspect3Position, _suspect3Heading);
             _luciaPed = new Ped("a_f_y_hipster_04", _suspect4Position, _suspect4Heading);
-            _hostage = new Ped("a_f_y_tourist_01", _victimPosition, _victimHeading);
+            _hostage = new Ped(_victimPosition, _victimHeading);
 
             SetSuspectArmor(_traceyDeSanta);
             SetSuspectArmor(_amandaDeSanta);
@@ -141,25 +141,12 @@ namespace JMCalloutsRemastered.Callouts
         {
             base.Process();
 
-            if (_calloutEnded)
+            if (Settings.EndCalloutAutomatically)
             {
-                return;
+                Game.DisplayNotification("~g~[GTA 6 Heist]~s~ All suspects have been neutralized or arrested. Good work, officer.");
+                LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
+                End();
             }
-
-            bool allSuspectsDown =
-                !IsActiveSuspect(_traceyDeSanta) &&
-                !IsActiveSuspect(_amandaDeSanta) &&
-                !IsActiveSuspect(_maryann) &&
-                !IsActiveSuspect(_luciaPed);
-
-            if (!allSuspectsDown)
-            {
-                return;
-            }
-
-            Game.DisplayNotification("~g~[GTA 6 Heist]~s~ All suspects have been neutralized or arrested. Good work, officer.");
-            LSPD_First_Response.Mod.API.Functions.PlayScannerAudio("JMCallouts_Code_4_Audio");
-            End();
         }
 
         public override void End()
